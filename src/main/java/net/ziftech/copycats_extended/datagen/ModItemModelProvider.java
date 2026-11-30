@@ -33,6 +33,10 @@ public final class ModItemModelProvider extends ItemModelProvider {
       .parent(new ModelFile.UncheckedModelFile(
         ResourceLocation.fromNamespaceAndPath("create", "block/mechanical_drill/item")
       ));
+    getBuilder("copycat_saw")
+      .parent(new ModelFile.UncheckedModelFile(
+        ResourceLocation.fromNamespaceAndPath("create", "block/mechanical_saw/item")
+      ));
   }
 
   private void registerBlockItem(Block block) {
