@@ -38,15 +38,11 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
     List<Block> pickaxeBlocks = List.of(
       ModBlocks.COPYCAT_PYRAMID.get(),
       ModBlocks.COPYCAT_PYRAMID_LAYER.get(),
-      ModBlocks.DOUBLE_BLOCK.get(),
-      ModBlocks.COPYCAT_DRILL.get()
+      ModBlocks.DOUBLE_BLOCK.get()
     );
 
     var pickaxeTag = tag(BlockTags.MINEABLE_WITH_PICKAXE);
     var ironToolTag = tag(BlockTags.NEEDS_IRON_TOOL);
-    var axeTag = tag(BlockTags.MINEABLE_WITH_AXE);
-    axeTag.add(ModBlocks.COPYCAT_DRILL.get());
-    pickaxeTag.add(ModBlocks.COPYCAT_DRILL.get());
     var axeTag = tag(BlockTags.MINEABLE_WITH_AXE);
     axeTag.add(ModBlocks.COPYCAT_DRILL.get());
     pickaxeTag.add(ModBlocks.COPYCAT_DRILL.get());
