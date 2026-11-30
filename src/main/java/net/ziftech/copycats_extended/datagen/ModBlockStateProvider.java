@@ -23,7 +23,26 @@ public final class ModBlockStateProvider extends BlockStateProvider {
   protected void registerStatesAndModels() {
     registerAirState(ModBlocks.COPYCAT_PYRAMID.get());
     registerAirState(ModBlocks.COPYCAT_PYRAMID_LAYER.get());
-    registerAirState(ModBlocks.DOUBLE_BLOCK.get());
+    registerAirState(ModBlocks.DOUBLE_BLOCK.get());\n    registerDrillState();
+  }
+
+  private void registerDrillState() {
+    var model = models().getExistingFile(
+      net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("create", "block/mechanical_drill/block")
+    );
+    getVariantBuilder(ModBlocks.COPYCAT_DRILL.get()).forAllStates(state -> {
+      var facing = state.getValue(com.simibubi.create.content.kinetics.base.DirectionalKineticBlock.FACING);
+      int x = 0, y = 0;
+      switch (facing) {
+        case UP -> x = 180;
+        case NORTH -> x = 90;
+        case SOUTH -> x = 270;
+        case WEST -> { x = 90; y = 90; }
+        case EAST -> { x = 90; y = 270; }
+        default -> { }
+      }
+      return ConfiguredModel.builder().modelFile(model).rotationX(x).rotationY(y).build();
+    });
   }
 
   private void registerAirState(Block block) {

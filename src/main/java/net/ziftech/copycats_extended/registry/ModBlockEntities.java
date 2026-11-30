@@ -63,6 +63,6 @@ public final class ModBlockEntities {
     COPYCAT_DRILL = registerBlockEntity(
     "copycat_drill",
     CopycatDrillBlockEntity::new,
-    (java.util.function.Supplier<Block>) ModBlocks.COPYCAT_DRILL
+    ModBlocks.COPYCAT_DRILL
   );
 }

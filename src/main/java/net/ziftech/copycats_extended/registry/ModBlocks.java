@@ -54,6 +54,6 @@ public class ModBlocks {
 
 
   public static final DeferredBlock<CopycatDrillBlock> COPYCAT_DRILL =
-    registerCopycatBlock("copycat_drill", CopycatDrillBlock::new);
+    registerCopycatBlock(ModRegistryNames.COPYCAT_DRILL, CopycatDrillBlock::new);
 
 }

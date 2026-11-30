@@ -96,6 +96,8 @@ public final class ModLanguageProvider extends LanguageProvider {
       EN("Double Block")
     );
 
+    add("block.copycats_extended." + COPYCAT_DRILL, RU("Копикат-бур"), EN("Copycat Drill"));
+
     // Item's
     add(
       "item.copycats_extended." + COPYCAT_KEY,

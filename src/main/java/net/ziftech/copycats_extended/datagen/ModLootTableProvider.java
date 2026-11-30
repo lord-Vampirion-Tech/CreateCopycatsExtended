@@ -45,7 +45,7 @@ public final class ModLootTableProvider extends LootTableProvider {
     protected void generate() {
       dropSelf(ModBlocks.COPYCAT_PYRAMID.get());
       dropSelf(ModBlocks.COPYCAT_PYRAMID_LAYER.get());
-      dropSelf(ModBlocks.DOUBLE_BLOCK.get());
+      dropSelf(ModBlocks.DOUBLE_BLOCK.get());\n      dropSelf(ModBlocks.COPYCAT_DRILL.get());
     }
 
     @Override
@@ -53,7 +53,7 @@ public final class ModLootTableProvider extends LootTableProvider {
       return List.of(
         ModBlocks.COPYCAT_PYRAMID.get(),
         ModBlocks.COPYCAT_PYRAMID_LAYER.get(),
-        ModBlocks.DOUBLE_BLOCK.get()
+        ModBlocks.DOUBLE_BLOCK.get(),\n        ModBlocks.COPYCAT_DRILL.get()
       );
     }
   }

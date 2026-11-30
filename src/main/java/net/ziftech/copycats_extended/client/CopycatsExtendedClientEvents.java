@@ -1,7 +1,7 @@
 package net.ziftech.copycats_extended.client;
 
 import com.copycatsplus.copycats.foundation.copycat.ICopycatBlock;
-import com.copycatsplus.copycats.foundation.copycat.model.CopycatModelCore;
+import com.copycatsplus.copycats.foundation.copycat.model.CopycatModelCore;\nimport com.copycatsplus.copycats.content.copycat.block.CopycatBlockModelCore;\nimport com.simibubi.create.AllPartialModels;\nimport com.simibubi.create.content.kinetics.base.OrientedRotatingVisual;\nimport com.simibubi.create.content.kinetics.drill.DrillRenderer;\nimport dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
 
 import com.copycatsplus.copycats.foundation.copycat.multistate.IMultiStateCopycatBlock;
 import net.minecraft.client.renderer.block.BlockModelShaper;
@@ -12,11 +12,11 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;\nimport net.neoforged.neoforge.client.event.EntityRenderersEvent;\nimport net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 
 import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.client.model.*;
-import net.ziftech.copycats_extended.registry.ModBlocks;
+import net.ziftech.copycats_extended.registry.ModBlocks;\nimport net.ziftech.copycats_extended.registry.ModBlockEntities;
 
 @EventBusSubscriber(
   modid = CopycatsExtended.MOD_ID,
@@ -31,7 +31,7 @@ public final class CopycatsExtendedClientEvents {
     registerModel(event, ModBlocks.COPYCAT_PYRAMID.get(), pyramidModel, true);
     registerModel(event, ModBlocks.COPYCAT_PYRAMID_LAYER.get(), pyramidModel, true);
 
-    registerModel(event, ModBlocks.DOUBLE_BLOCK.get(), new DoubleBlock_ModelCore());
+    registerModel(event, ModBlocks.DOUBLE_BLOCK.get(), new DoubleBlock_ModelCore());\n    registerModel(event, ModBlocks.COPYCAT_DRILL.get(), new CopycatBlockModelCore());
   }
 
   private static void registerModel(
