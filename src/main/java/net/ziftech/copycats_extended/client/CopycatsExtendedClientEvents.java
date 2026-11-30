@@ -2,13 +2,16 @@ package net.ziftech.copycats_extended.client;
 
 import com.copycatsplus.copycats.foundation.copycat.ICopycatBlock;
 import com.copycatsplus.copycats.foundation.copycat.model.CopycatModelCore;
-import com.copycatsplus.copycats.content.copycat.block.CopycatBlockModelCore;
+import com.copycatsplus.copycats.foundation.copycat.multistate.IMultiStateCopycatBlock;
+
 import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.content.kinetics.base.OrientedRotatingVisual;
 import com.simibubi.create.content.kinetics.drill.DrillRenderer;
+import com.simibubi.create.content.kinetics.saw.SawRenderer;
+import com.simibubi.create.content.kinetics.saw.SawVisual;
+
 import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
 
-import com.copycatsplus.copycats.foundation.copycat.multistate.IMultiStateCopycatBlock;
 import net.minecraft.client.renderer.block.BlockModelShaper;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
@@ -18,10 +21,10 @@ import net.minecraft.world.level.block.Block;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 
 import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.client.model.*;
@@ -76,9 +79,8 @@ public final class CopycatsExtendedClientEvents {
         (location, originalModel) -> {
           BakedModel model = CopycatModelCore.createModel(originalModel, modelCore);
 
-          if (adjustSlopeAO) {
+          if (adjustSlopeAO)
             model = new PyramidAmbientOcclusionModel(model);
-          }
 
           return model;
         }
@@ -88,19 +90,36 @@ public final class CopycatsExtendedClientEvents {
 
   @SubscribeEvent
   public static void registerAdditionalModels(ModelEvent.RegisterAdditional event) {
+    registerAdditionalModel(event, "block/mechanical_drill/block");
+    registerAdditionalModel(event, "block/mechanical_saw/horizontal");
+    registerAdditionalModel(event, "block/mechanical_saw/vertical");
+  }
+
+  private static void registerAdditionalModel(
+    ModelEvent.RegisterAdditional event,
+    String path
+  ) {
     event.register(
       ModelResourceLocation.standalone(
-        ResourceLocation.fromNamespaceAndPath(
-          "create",
-          "block/mechanical_drill/block"
-        )
+        ResourceLocation.fromNamespaceAndPath("create", path)
       )
     );
   }
 
   @SubscribeEvent
   public static void registerDrillRenderer(EntityRenderersEvent.RegisterRenderers event) {
-    event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_DRILL.get(), DrillRenderer::new);
+    event.registerBlockEntityRenderer(
+      ModBlockEntities.COPYCAT_DRILL.get(),
+      DrillRenderer::new
+    );
+  }
+
+  @SubscribeEvent
+  public static void registerSawRenderer(EntityRenderersEvent.RegisterRenderers event) {
+    event.registerBlockEntityRenderer(
+      ModBlockEntities.COPYCAT_SAW.get(),
+      SawRenderer::new
+    );
   }
 
   @SubscribeEvent
@@ -114,9 +133,17 @@ public final class CopycatsExtendedClientEvents {
   }
 
   @SubscribeEvent
-  public static void registerBlockColors(
-    RegisterColorHandlersEvent.Block event
-  ) {
+  public static void registerSawVisual(FMLClientSetupEvent event) {
+    event.enqueueWork(() ->
+      SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_SAW.get())
+        .factory(SawVisual::new)
+        .skipVanillaRender(be -> true)
+        .apply()
+    );
+  }
+
+  @SubscribeEvent
+  public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
     event.register(
       ICopycatBlock.wrappedColor(),
       ModBlocks.COPYCAT_PYRAMID.get(),
@@ -125,7 +152,6 @@ public final class CopycatsExtendedClientEvents {
       ModBlocks.COPYCAT_SAW.get()
     );
 
-    // MultiState Copycat-блоки
     event.register(
       IMultiStateCopycatBlock.wrappedColor(),
       ModBlocks.DOUBLE_BLOCK.get()
