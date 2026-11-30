@@ -13,6 +13,9 @@ import net.ziftech.copycats_extended.registry.ModItems;
 import net.ziftech.copycats_extended.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
@@ -21,10 +24,19 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.Explosion;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.neoforged.neoforge.common.world.AuxiliaryLightManager;
+import org.jetbrains.annotations.NotNull;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
 import org.jetbrains.annotations.Nullable;
 
@@ -87,6 +99,92 @@ public class CopycatDrillBlock extends DrillBlock implements ICopycatBlock {
         placed -> placed.setValue(FACING, state.getValue(FACING)));
     }
   }
+
+  @Override
+  public SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos, @Nullable net.minecraft.world.entity.Entity entity) {
+    return ICopycatBlock.getMaterial(level, pos).getSoundType();
+  }
+
+  @Override
+  public float getFriction(BlockState state, LevelReader level, BlockPos pos, net.minecraft.world.entity.Entity entity) {
+    return ICopycatBlock.getMaterial(level, pos).getFriction(level, pos, entity);
+  }
+
+  @Override
+  public int getLightEmission(BlockState state, BlockGetter level, BlockPos pos) {
+    AuxiliaryLightManager lightManager = level.getAuxLightManager(pos);
+    if (lightManager != null)
+      return lightManager.getLightAt(pos);
+    return super.getLightEmission(state, level, pos);
+  }
+
+  @Override
+  public boolean canHarvestBlock(BlockState state, BlockGetter level, BlockPos pos, Player player) {
+    return ICopycatBlock.getMaterial(level, pos).canHarvestBlock(level, pos, player);
+  }
+
+  @Override
+  public float getExplosionResistance(BlockState state, BlockGetter level, BlockPos pos, Explosion explosion) {
+    return ICopycatBlock.getMaterial(level, pos).getExplosionResistance(level, pos, explosion);
+  }
+
+  @Override
+  public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, @Nullable Player player) {
+    BlockState material = ICopycatBlock.getMaterial(level, pos);
+    if (com.simibubi.create.AllBlocks.COPYCAT_BASE.has(material) || player != null && player.isShiftKeyDown())
+      return super.getCloneItemStack(level, pos, state);
+    return material.getCloneItemStack(target, level, pos, player);
+  }
+
+  @Override
+  public boolean addLandingEffects(BlockState state, ServerLevel level, BlockPos pos, BlockState state2,
+      LivingEntity entity, int numberOfParticles) {
+    BlockState material = ICopycatBlock.getMaterial(level, pos);
+    if (material.addLandingEffects(level, pos, state2, entity, numberOfParticles))
+      return true;
+    level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, material).setPos(pos),
+      entity.getX(), entity.getY(), entity.getZ(), numberOfParticles, 0, 0, 0, 0.15);
+    return true;
+  }
+
+  @Override
+  public boolean addRunningEffects(BlockState state, Level level, BlockPos pos, net.minecraft.world.entity.Entity entity) {
+    return ICopycatBlock.getMaterial(level, pos).addRunningEffects(level, pos, entity);
+  }
+
+  @Override
+  public float getEnchantPowerBonus(BlockState state, LevelReader level, BlockPos pos) {
+    return ICopycatBlock.getMaterial(level, pos).getEnchantPowerBonus(level, pos);
+  }
+
+  @Override
+  public boolean canEntityDestroy(BlockState state, BlockGetter level, BlockPos pos, net.minecraft.world.entity.Entity entity) {
+    return ICopycatBlock.getMaterial(level, pos).canEntityDestroy(level, pos, entity);
+  }
+
+  @Override
+  public void fallOn(@NotNull Level level, @NotNull BlockState state, @NotNull BlockPos pos,
+      @NotNull net.minecraft.world.entity.Entity entity, float fallDistance) {
+    BlockState material = ICopycatBlock.getMaterial(level, pos);
+    material.getBlock().fallOn(level, material, pos, entity, fallDistance);
+  }
+
+  @Override
+  public float getDestroyProgress(@NotNull BlockState state, @NotNull Player player, @NotNull BlockGetter level,
+      @NotNull BlockPos pos) {
+    return ICopycatBlock.getMaterial(level, pos).getDestroyProgress(player, level, pos);
+  }
+
+  @Override
+  public BlockState rotate(BlockState state, Rotation rotation) {
+    return ICopycatBlock.super.rotate(state, rotation);
+  }
+
+  @Override
+  public BlockState mirror(BlockState state, Mirror mirror) {
+    return ICopycatBlock.super.mirror(state, mirror);
+  }
+
 
   @Override public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
     super.setPlacedBy(level, pos, state, placer, stack);
