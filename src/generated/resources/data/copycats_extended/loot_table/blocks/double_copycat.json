@@ -11,11 +11,11 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "copycats_extended:copycat_drill"
+          "name": "copycats_extended:double_copycat"
         }
       ],
       "rolls": 1
     }
   ],
-  "random_sequence": "copycats_extended:blocks/copycat_drill"
+  "random_sequence": "copycats_extended:blocks/double_copycat"
 }
