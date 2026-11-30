@@ -84,13 +84,29 @@ public final class CopycatsExtendedClientEvents {
   }
 
   @SubscribeEvent
+  public static void registerDrillRenderer(EntityRenderersEvent.RegisterRenderers event) {
+    event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_DRILL.get(), DrillRenderer::new);
+  }
+
+  @SubscribeEvent
+  public static void registerDrillVisual(FMLClientSetupEvent event) {
+    event.enqueueWork(() ->
+      SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_DRILL.get())
+        .factory(OrientedRotatingVisual.of(AllPartialModels.DRILL_HEAD))
+        .skipVanillaRender(be -> true)
+        .apply()
+    );
+  }
+
+  @SubscribeEvent
   public static void registerBlockColors(
     RegisterColorHandlersEvent.Block event
   ) {
     event.register(
       ICopycatBlock.wrappedColor(),
       ModBlocks.COPYCAT_PYRAMID.get(),
-      ModBlocks.COPYCAT_PYRAMID_LAYER.get()
+      ModBlocks.COPYCAT_PYRAMID_LAYER.get(),
+      ModBlocks.COPYCAT_DRILL.get()
     );
 
     // MultiState Copycat-блоки
