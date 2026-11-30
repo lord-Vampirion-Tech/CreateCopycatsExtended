@@ -144,6 +144,7 @@ public final class CopycatsExtendedClientEvents {
 
       SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_SAW.get())
         .factory(SawVisual::new)
+        .skipVanillaRender(be -> false)
         .apply();
     });
   }
