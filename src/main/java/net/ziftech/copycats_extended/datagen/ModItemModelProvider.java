@@ -28,7 +28,11 @@ public final class ModItemModelProvider extends ItemModelProvider {
   protected void registerModels() {
     registerBlockItem(ModBlocks.COPYCAT_PYRAMID.get());
     registerBlockItem(ModBlocks.COPYCAT_PYRAMID_LAYER.get());
-    registerBlockItem(ModBlocks.DOUBLE_BLOCK.get());\n    getBuilder("copycat_drill")\n      .parent(new ModelFile.UncheckedModelFile(\n        ResourceLocation.fromNamespaceAndPath("create", "block/mechanical_drill/item")\n      ));
+    registerBlockItem(ModBlocks.DOUBLE_BLOCK.get());
+    getBuilder("copycat_drill")
+      .parent(new ModelFile.UncheckedModelFile(
+        ResourceLocation.fromNamespaceAndPath("create", "block/mechanical_drill/item")
+      ));
   }
 
   private void registerBlockItem(Block block) {
