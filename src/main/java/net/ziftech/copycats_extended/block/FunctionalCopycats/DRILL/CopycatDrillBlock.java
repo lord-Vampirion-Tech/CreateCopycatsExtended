@@ -194,4 +194,20 @@ public class CopycatDrillBlock extends DrillBlock implements ICopycatBlock {
     ICopycatBlock.super.playerWillDestroy(level, pos, state, player);
     return state;
   }
+
+  @Override
+  public boolean isIgnoredConnectivitySide(
+    @Nullable BlockAndTintGetter reader,
+    @Nullable BlockState state,
+    @Nullable Direction face,
+    @Nullable BlockPos fromPos,
+    @Nullable BlockPos toPos,
+    @Nullable BlockState toState
+  ) {
+    assert state != null;
+    assert reader != null;
+    return !isCTEnabled(state, reader, fromPos);
+  }
+
+
 }

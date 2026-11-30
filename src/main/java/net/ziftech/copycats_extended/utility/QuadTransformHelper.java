@@ -65,29 +65,30 @@ public class QuadTransformHelper {
     };
   }
 
-  public static int notFace(Direction... excluded) {
+  public static int notFace(int... excluded) {
     int mask = 0;
 
     for (Direction direction : Direction.values()) {
+      int face = switch (direction) {
+        case DOWN -> MutableCullFace.DOWN;
+        case UP -> MutableCullFace.UP;
+        case NORTH -> MutableCullFace.NORTH;
+        case SOUTH -> MutableCullFace.SOUTH;
+        case WEST -> MutableCullFace.WEST;
+        case EAST -> MutableCullFace.EAST;
+      };
+
       boolean exclude = false;
 
-      for (Direction face : excluded) {
-        if (direction == face) {
+      for (int cull : excluded) {
+        if (face == cull) {
           exclude = true;
           break;
         }
       }
 
-      if (!exclude) {
-        mask |= switch (direction) {
-          case DOWN -> MutableCullFace.DOWN;
-          case UP -> MutableCullFace.UP;
-          case NORTH -> MutableCullFace.NORTH;
-          case SOUTH -> MutableCullFace.SOUTH;
-          case WEST -> MutableCullFace.WEST;
-          case EAST -> MutableCullFace.EAST;
-        };
-      }
+      if (!exclude)
+        mask |= face;
     }
 
     return mask;
