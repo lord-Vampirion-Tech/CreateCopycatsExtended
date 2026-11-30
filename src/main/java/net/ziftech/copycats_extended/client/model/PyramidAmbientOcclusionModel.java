@@ -10,8 +10,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.BakedModelWrapper;
 import net.neoforged.neoforge.client.model.data.ModelData;
-import net.ziftech.copycats_extended.block.Pyramids.BASE_CopycatPyramidBlock;
-import net.ziftech.copycats_extended.block.Pyramids.CopycatPyramidCorner;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;

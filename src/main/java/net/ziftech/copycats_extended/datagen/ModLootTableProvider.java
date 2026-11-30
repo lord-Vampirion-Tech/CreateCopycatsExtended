@@ -43,24 +43,16 @@ public final class ModLootTableProvider extends LootTableProvider {
 
     @Override
     protected void generate() {
-      //dropSelf(ModBlocks.COPYCAT_ADV_SLOPE.get());
-      //dropSelf(ModBlocks.COPYCAT_ADV_SLOPE_LAYER.get());
-      //dropSelf(ModBlocks.TEST_COPYCAT_BLOCK.get());
       dropSelf(ModBlocks.COPYCAT_PYRAMID.get());
-      dropSelf(ModBlocks.COPYCAT_PYRAMID_SIDE.get());
-      dropSelf(ModBlocks.COPYCAT_PYRAMID_CORNER.get());
+      dropSelf(ModBlocks.COPYCAT_PYRAMID_LAYER.get());
       dropSelf(ModBlocks.DOUBLE_BLOCK.get());
     }
 
     @Override
     protected @NotNull Iterable<Block> getKnownBlocks() {
       return List.of(
-        //ModBlocks.COPYCAT_ADV_SLOPE.get(),
-        //ModBlocks.COPYCAT_ADV_SLOPE_LAYER.get(),
-        //ModBlocks.TEST_COPYCAT_BLOCK.get(),
         ModBlocks.COPYCAT_PYRAMID.get(),
-        ModBlocks.COPYCAT_PYRAMID_SIDE.get(),
-        ModBlocks.COPYCAT_PYRAMID_CORNER.get(),
+        ModBlocks.COPYCAT_PYRAMID_LAYER.get(),
         ModBlocks.DOUBLE_BLOCK.get()
       );
     }

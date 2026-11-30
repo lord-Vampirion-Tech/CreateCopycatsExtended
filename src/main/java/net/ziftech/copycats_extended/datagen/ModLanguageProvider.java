@@ -84,34 +84,11 @@ public final class ModLanguageProvider extends LanguageProvider {
     );
 
     add(
-      "block.copycats_extended." + COPYCAT_PYRAMID_SIDE,
-      RU("Боковая Пирамида"),
-      EN("Pyramid Side")
+      "block.copycats_extended." + COPYCAT_PYRAMID_LAYER,
+      RU("Слоистая пирамида"),
+      EN("Layer's Pyramid")
     );
 
-    add(
-      "block.copycats_extended." + COPYCAT_PYRAMID_CORNER,
-      RU("Угловая пирамида"),
-      EN("Corner Pyramid")
-    );
-
-    add(
-      "block.copycats_extended."  + COPYCAT_PYRAMID_OPPOSITE,
-      RU("Двусторонняя пирамида"),
-      EN("Opposite Pyramid")
-    );
-
-    add(
-      "block.copycats_extended."  + COPYCAT_PYRAMID_QUAD,
-      RU("Четырёхсторонняя пирамида"),
-      EN("Four-Sided Pyramid")
-    );
-
-    add(
-      "block.copycats_extended." + COPYCAT_PYRAMID_TRIPLE,
-      RU("Трёхсторонняя пирамида"),
-      EN("Three-Sided Pyramid")
-    );
 
     add(
       "block.copycats_extended." + DOUBLE_COPYCAT,

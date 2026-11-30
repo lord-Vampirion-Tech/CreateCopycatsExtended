@@ -29,11 +29,8 @@ public final class CopycatsExtendedClientEvents {
     CopycatModelCore pyramidModel = new CopycatPyramid_ModelCore();
 
     registerModel(event, ModBlocks.COPYCAT_PYRAMID.get(), pyramidModel, true);
-    registerModel(event, ModBlocks.COPYCAT_PYRAMID_SIDE.get(), pyramidModel, true);
-    registerModel(event, ModBlocks.COPYCAT_PYRAMID_CORNER.get(), pyramidModel, true);
-    registerModel(event, ModBlocks.COPYCAT_PYRAMID_SIDE_CORNER.get(), pyramidModel, true);
-
     registerModel(event, ModBlocks.COPYCAT_PYRAMID_LAYER.get(), pyramidModel, true);
+
     registerModel(event, ModBlocks.DOUBLE_BLOCK.get(), new DoubleBlock_ModelCore());
   }
 
@@ -69,7 +66,6 @@ public final class CopycatsExtendedClientEvents {
 
           if (adjustSlopeAO) {
             model = new PyramidAmbientOcclusionModel(model);
-            model = new QuadDebugModel(model);
           }
 
           return model;
@@ -84,18 +80,8 @@ public final class CopycatsExtendedClientEvents {
   ) {
     event.register(
       ICopycatBlock.wrappedColor(),
-//      ModBlocks.COPYCAT_ADV_SLOPE.get(),
-//      ModBlocks.COPYCAT_ADV_SLOPE_LAYER.get(),
-//      ModBlocks.TEST_COPYCAT_BLOCK.get(),
       ModBlocks.COPYCAT_PYRAMID.get(),
-      ModBlocks.COPYCAT_PYRAMID_SIDE.get(),
-      ModBlocks.COPYCAT_PYRAMID_CORNER.get(),
-      ModBlocks.COPYCAT_PYRAMID_SIDE_CORNER.get(),
-
       ModBlocks.COPYCAT_PYRAMID_LAYER.get()
-//      ModBlocks.COPYCAT_PYRAMID_OPPOSITE.get(),
-//      ModBlocks.COPYCAT_PYRAMID_QUAD.get(),
-//      ModBlocks.COPYCAT_PYRAMID_TRIPLE.get()
     );
 
     // MultiState Copycat-блоки

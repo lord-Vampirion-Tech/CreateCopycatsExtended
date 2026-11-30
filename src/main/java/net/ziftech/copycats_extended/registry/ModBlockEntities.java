@@ -14,7 +14,9 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.block.DoubleBlock_Entity;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.DRILL.CopycatDrillBlockEntity;
 import net.ziftech.copycats_extended.block.Pyramids.CopycatPyramid_Entity;
+import net.minecraft.world.level.block.Block;
 
 public final class ModBlockEntities {
 
@@ -47,14 +49,7 @@ public final class ModBlockEntities {
     "copycat_pyramid",
     CopycatPyramid_Entity::new,
     ModBlocks.COPYCAT_PYRAMID,
-    ModBlocks.COPYCAT_PYRAMID_SIDE,
-    ModBlocks.COPYCAT_PYRAMID_CORNER,
-    ModBlocks.COPYCAT_PYRAMID_SIDE_CORNER,
-
     ModBlocks.COPYCAT_PYRAMID_LAYER
-//    ModBlocks.COPYCAT_PYRAMID_OPPOSITE,
-//    ModBlocks.COPYCAT_PYRAMID_QUAD,
-//    ModBlocks.COPYCAT_PYRAMID_TRIPLE
   );
 
   public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DoubleBlock_Entity>>
@@ -64,4 +59,10 @@ public final class ModBlockEntities {
     ModBlocks.DOUBLE_BLOCK
   );
 
+  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatDrillBlockEntity>>
+    COPYCAT_DRILL = registerBlockEntity(
+    "copycat_drill",
+    CopycatDrillBlockEntity::new,
+    (java.util.function.Supplier<Block>) ModBlocks.COPYCAT_DRILL
+  );
 }

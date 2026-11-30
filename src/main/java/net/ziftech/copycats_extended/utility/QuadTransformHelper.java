@@ -5,6 +5,8 @@ import com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadSlop
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadTransform;
 
 import net.minecraft.core.Direction.Axis;
+import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableCullFace;
+import net.minecraft.core.Direction;
 
 public class QuadTransformHelper {
 
@@ -63,19 +65,34 @@ public class QuadTransformHelper {
     };
   }
 
-  public static QuadTransform roundCoordinates() {
-    return (quad, sprite) -> {
-      for (int i = 0; i < 4; i++) {
-        MutableVec3 vertex = quad.vertices.get(i).xyz;
+  public static int notFace(Direction... excluded) {
+    int mask = 0;
 
-        vertex.x = roundEdge(vertex.x);
-        vertex.y = roundEdge(vertex.y);
-        vertex.z = roundEdge(vertex.z);
+    for (Direction direction : Direction.values()) {
+      boolean exclude = false;
+
+      for (Direction face : excluded) {
+        if (direction == face) {
+          exclude = true;
+          break;
+        }
       }
 
-      return true;
-    };
+      if (!exclude) {
+        mask |= switch (direction) {
+          case DOWN -> MutableCullFace.DOWN;
+          case UP -> MutableCullFace.UP;
+          case NORTH -> MutableCullFace.NORTH;
+          case SOUTH -> MutableCullFace.SOUTH;
+          case WEST -> MutableCullFace.WEST;
+          case EAST -> MutableCullFace.EAST;
+        };
+      }
+    }
+
+    return mask;
   }
+
 
   private static double roundEdge(double value) {
     if (Math.abs(value) < 0.002) return 0.0;

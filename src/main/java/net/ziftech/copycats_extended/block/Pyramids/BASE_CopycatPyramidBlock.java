@@ -83,16 +83,6 @@ public abstract class BASE_CopycatPyramidBlock extends CCWaterloggedCopycatBlock
     return state.setValue(FACING, context.getClickedFace());
   }
 
-//  @Override
-//  public boolean canConnectTexturesToward(
-//    BlockAndTintGetter reader,
-//    BlockPos fromPos,
-//    BlockPos toPos,
-//    BlockState state
-//  ) {
-//    return true;
-//  }
-
   @Override
   public boolean isIgnoredConnectivitySide(
     @Nullable BlockAndTintGetter reader,

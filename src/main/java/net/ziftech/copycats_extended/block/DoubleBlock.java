@@ -9,13 +9,14 @@ import com.copycatsplus.copycats.foundation.copycat.multistate.MultiStateCopycat
 import com.copycatsplus.copycats.foundation.copycat.multistate.MultiStateCopycatBlockEntity;
 import com.copycatsplus.copycats.utility.BlockEntityUtils;
 import com.simibubi.create.content.contraptions.StructureTransform;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.BlockGetter;
@@ -27,29 +28,17 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-
 import net.ziftech.copycats_extended.client.model.DoubleBlock_Geometry;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
-
-import com.copycatsplus.copycats.utility.InteractionUtils;
-
-import net.createmod.catnip.placement.PlacementHelpers;
-import net.createmod.catnip.placement.PlacementOffset;
-
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.item.ItemStack;
-
-import net.ziftech.copycats_extended.block.DoubleBlockPlacementHelper;
-
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -63,7 +52,6 @@ public class DoubleBlock extends MultiStateCopycatBlock {
   public static final BooleanProperty CONNECT_HALF = BooleanProperty.create("connect_half");
   public static final IntegerProperty SLICE_Y = IntegerProperty.create("slice_y", 1, 7);
   public static final EnumProperty<Direction.Axis> AXIS = BlockStateProperties.AXIS;
-  private static final int PLACEMENT_HELPER_ID = PlacementHelpers.register(new DoubleBlockPlacementHelper());
 
   public DoubleBlock(Properties properties) {
     super(properties);
@@ -129,6 +117,18 @@ public class DoubleBlock extends MultiStateCopycatBlock {
     };
   }
 
+  private String getClickedPart(BlockState state, Vec3 hit) {
+    double coordinate = switch (state.getValue(AXIS)) {
+      case X -> hit.x;
+      case Y -> hit.y;
+      case Z -> hit.z;
+    };
+
+    return coordinate >= state.getValue(SLICE_Y) / 8.0
+      ? TWO
+      : ONE;
+  }
+
   @Override
   public @NotNull String getPropertyFromInteraction(
     BlockState state,
@@ -138,13 +138,7 @@ public class DoubleBlock extends MultiStateCopycatBlock {
     @NotNull Direction facing,
     @NotNull Vec3 unscaledHit
   ) {
-    double coordinate = switch (state.getValue(AXIS)) {
-      case X -> unscaledHit.x;
-      case Y -> unscaledHit.y;
-      case Z -> unscaledHit.z;
-    };
-
-    return coordinate >= state.getValue(SLICE_Y) / 8.0 ? TWO : ONE;
+    return getClickedPart(state, unscaledHit);
   }
 
   @Override
@@ -366,6 +360,20 @@ public class DoubleBlock extends MultiStateCopycatBlock {
   }
 
   @Override
+  public @NotNull InteractionResult useWithoutItem(
+    @NotNull BlockState state,
+    @NotNull Level level,
+    @NotNull BlockPos pos,
+    @NotNull Player player,
+    @NotNull BlockHitResult hitResult
+  ) {
+    System.out.println("[DoubleBlock] useWithoutItem called");
+    System.out.println("[DoubleBlock] Shift: " + player.isShiftKeyDown());
+
+    return super.useWithoutItem(state, level, pos, player, hitResult);
+  }
+
+  @Override
   public @NotNull ItemInteractionResult useItemOn(
     @NotNull ItemStack stack,
     @NotNull BlockState state,
@@ -375,9 +383,59 @@ public class DoubleBlock extends MultiStateCopycatBlock {
     @NotNull InteractionHand hand,
     @NotNull BlockHitResult hitResult
   ) {
-    return InteractionUtils.sequentialItem(
-      () -> InteractionUtils.usePlacementHelper(PLACEMENT_HELPER_ID, stack, state, level, pos, player, hand, hitResult),
-      () -> super.useItemOn(stack, state, level, pos, player, hand, hitResult)
+    System.out.println("[DoubleBlock] useItemOn called");
+    System.out.println("[DoubleBlock] Item: " + stack.getItem());
+    System.out.println("[DoubleBlock] Shift: " + player.isShiftKeyDown());
+
+    if (!stack.is(com.simibubi.create.AllItems.ZINC_NUGGET.get())) {
+      return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
+    }
+
+    if (player.isShiftKeyDown()) {
+      boolean oldValue = state.getValue(CONNECT_HALF);
+      boolean newValue = !oldValue;
+
+      System.out.println("[DoubleBlock] Toggle CONNECT_HALF: " + oldValue + " -> " + newValue);
+
+      if (!level.isClientSide) {
+        boolean result = level.setBlock(
+          pos,
+          state.setValue(CONNECT_HALF, newValue),
+          3
+        );
+
+        System.out.println("[DoubleBlock] setBlock: " + result);
+      }
+
+      return ItemInteractionResult.SUCCESS;
+    }
+
+    Vec3 localHit = hitResult.getLocation().subtract(
+      pos.getX(),
+      pos.getY(),
+      pos.getZ()
     );
+
+    String part = getClickedPart(state, localHit);
+
+    int oldValue = state.getValue(SLICE_Y);
+    int newValue = part.equals(ONE)
+      ? Math.min(7, oldValue + 1)
+      : Math.max(1, oldValue - 1);
+
+    System.out.println("[DoubleBlock] Part: " + part);
+    System.out.println("[DoubleBlock] SLICE_Y: " + oldValue + " -> " + newValue);
+
+    if (!level.isClientSide) {
+      boolean result = level.setBlock(
+        pos,
+        state.setValue(SLICE_Y, newValue),
+        3
+      );
+
+      System.out.println("[DoubleBlock] setBlock: " + result);
+    }
+
+    return ItemInteractionResult.SUCCESS;
   }
 }

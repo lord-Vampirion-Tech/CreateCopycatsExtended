@@ -9,6 +9,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import net.ziftech.copycats_extended.CopycatsExtended;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.DRILL.CopycatDrillBlock;
 import net.ziftech.copycats_extended.block.Pyramids.*;
 import net.ziftech.copycats_extended.block.DoubleBlock;
 
@@ -45,17 +46,14 @@ public class ModBlocks {
 
   public static final DeferredBlock<BASE_CopycatPyramidBlock> COPYCAT_PYRAMID =
     registerCopycatBlock(ModRegistryNames.COPYCAT_PYRAMID, CopycatPyramidBase::new);
-  public static final DeferredBlock<BASE_CopycatPyramidBlock> COPYCAT_PYRAMID_SIDE =
-    registerCopycatBlock(ModRegistryNames.COPYCAT_PYRAMID_SIDE, CopycatPyramidSide::new);
-  public static final DeferredBlock<BASE_CopycatPyramidBlock> COPYCAT_PYRAMID_CORNER =
-    registerCopycatBlock(ModRegistryNames.COPYCAT_PYRAMID_CORNER, CopycatPyramidCorner::new);
-  public static final DeferredBlock<BASE_CopycatPyramidBlock> COPYCAT_PYRAMID_SIDE_CORNER =
-    registerCopycatBlock(ModRegistryNames.COPYCAT_PYRAMID_SIDE_CORNER, CopycatPyramidSideCorner::new);
-
   public static final DeferredBlock<BASE_CopycatPyramidBlock> COPYCAT_PYRAMID_LAYER =
     registerCopycatBlock(ModRegistryNames.COPYCAT_PYRAMID_LAYER, CopycatPyramidLayer::new);
 
   public static final DeferredBlock<DoubleBlock> DOUBLE_BLOCK =
     registerCopycatBlock(ModRegistryNames.DOUBLE_COPYCAT, DoubleBlock::new);
+
+
+  public static final DeferredBlock<CopycatDrillBlock> COPYCAT_DRILL =
+    registerCopycatBlock("copycat_drill", CopycatDrillBlock::new);
 
 }

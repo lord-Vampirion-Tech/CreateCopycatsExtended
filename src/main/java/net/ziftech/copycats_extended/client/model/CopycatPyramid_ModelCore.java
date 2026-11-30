@@ -1,16 +1,18 @@
 package net.ziftech.copycats_extended.client.model;
 
+
 import com.copycatsplus.copycats.foundation.copycat.model.CopycatModelCore;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.AssemblyTransform;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.ziftech.copycats_extended.block.Pyramids.*;
+import net.ziftech.copycats_extended.block.Pyramids.BASE_CopycatPyramidBlock;
 
 import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.*;
-import static net.minecraft.core.Direction.*;
-import static net.ziftech.copycats_extended.utility.QuadTransformHelper.*;
+import static com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableCullFace.*;
+import static net.ziftech.copycats_extended.utility.QuadTransformHelper.notFace;
+import static net.ziftech.copycats_extended.utility.QuadTransformHelper.symmetricSlope;
 
 public class CopycatPyramid_ModelCore extends CopycatModelCore {
 
@@ -69,25 +71,7 @@ public class CopycatPyramid_ModelCore extends CopycatModelCore {
     Direction facing = state.getValue(BASE_CopycatPyramidBlock.FACING);
 
     switch (((BASE_CopycatPyramidBlock) state.getBlock()).getShapeType()) {
-      case PYRAMID -> context.assemblePiece(
-        TRANSFORMS[facing.ordinal()],
-        vec3(0, 0, 0),
-        aabb(16, 16, 16),
-        cull(0),
-        updateUV(
-          symmetricSlope(Axis.X, (a, b) -> 16 - a),
-          symmetricSlope(Axis.Z, (a, b) -> 16 - b)
-        )
-      );
-      case PYRAMID_LAYER -> {
-        int layers = state.getValue(BlockStateProperties.LAYERS);
-        int geometryLayers = layers * 2;
-
-        int slopeLayers = geometryLayers <= 8
-          ? geometryLayers
-          : 16 - geometryLayers;
-
-        double offsetY = Math.max(0, geometryLayers - 8) * 2.0;
+      case PYRAMID -> {
 
         context.assemblePiece(
           TRANSFORMS[facing.ordinal()],
@@ -95,12 +79,54 @@ public class CopycatPyramid_ModelCore extends CopycatModelCore {
           aabb(16, 16, 16),
           cull(0),
           updateUV(
-            symmetricSlope(Axis.X, (a, b) -> 16 - a),
-            symmetricSlope(Axis.Z, (a, b) -> 16 - b),
-            slope(Direction.UP, (a, b) -> slopeLayers * 2)
-          ),
-          translate(0, offsetY, 0)
+            symmetricSlope(Direction.Axis.X, (a, b) -> 16 - a),
+            symmetricSlope(Direction.Axis.Z, (a, b) -> 16 - b)
+          )
         );
+      }
+      case PYRAMID_LAYER -> {
+        int layers = state.getValue(BlockStateProperties.LAYERS);
+
+
+        int geometryLayers = layers * 2;
+
+        double slopLayers = geometryLayers <= 8
+          ? (double) geometryLayers
+          : (double) (16 - geometryLayers);
+
+        double SlopLayers = layers <= 4
+          ? (double) layers / 4
+          : (double) (8 - layers) / 4;
+
+        double offsetY = Math.max(0, geometryLayers - 8) ;
+        double offsetY_2 = Math.max(0, geometryLayers - 8) * 2.0;
+
+
+        context.assemblePiece(
+          TRANSFORMS[facing.ordinal()],
+          vec3(0, 0, 0),
+          aabb(16, offsetY_2, 16),
+          cull(0)
+        );
+
+        if (layers == 8)
+          return;
+
+        context.assemblePiece(
+          TRANSFORMS[facing.ordinal()],
+          vec3(0, 0, 0),
+          aabb(16, 16, 16),
+          cull(DOWN),
+          updateUV(
+            symmetricSlope(Direction.Axis.X, (a, b) -> 16 - a),
+            symmetricSlope(Direction.Axis.Z, (a, b) -> 16 - b),
+            slope(
+              geometryLayers <= 8 ? Direction.UP : Direction.DOWN,
+              (a, b) -> slopLayers * 2)
+          )
+        );
+
+
       }
     }
   }
