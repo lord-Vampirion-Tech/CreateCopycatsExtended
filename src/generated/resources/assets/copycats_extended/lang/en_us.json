@@ -5,5 +5,6 @@
   "block.copycats_extended.double_copycat": "Double Block",
   "item.copycats_extended.copycat_key": "Copycat Key",
   "itemGroup.copycats_extended.mod_name": "Copycats+ | Extended",
-  "block.copycats_extended.copycat_drill": "Copycat Drill"
+  "block.copycats_extended.copycat_drill": "Copycat Drill",
+  "block.copycats_extended.copycat_saw": "Copycat Saw"
 }
