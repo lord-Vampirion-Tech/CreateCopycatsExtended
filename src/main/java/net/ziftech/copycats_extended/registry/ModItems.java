@@ -119,7 +119,8 @@ public final class ModItems {
       COPYCAT_PYRAMID.get(),
       COPYCAT_PYRAMID_LAYER.get(),
 
-      DOUBLE_COPYCAT.get(),\n      COPYCAT_DRILL.get()
+      DOUBLE_COPYCAT.get(),
+      COPYCAT_DRILL.get()
     );
   }
 }

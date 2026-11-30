@@ -23,7 +23,8 @@ public final class ModBlockStateProvider extends BlockStateProvider {
   protected void registerStatesAndModels() {
     registerAirState(ModBlocks.COPYCAT_PYRAMID.get());
     registerAirState(ModBlocks.COPYCAT_PYRAMID_LAYER.get());
-    registerAirState(ModBlocks.DOUBLE_BLOCK.get());\n    registerDrillState();
+    registerAirState(ModBlocks.DOUBLE_BLOCK.get());
+    registerDrillState();
   }
 
   private void registerDrillState() {
