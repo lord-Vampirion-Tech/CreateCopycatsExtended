@@ -12,6 +12,8 @@ import com.simibubi.create.content.kinetics.saw.SawVisual;
 
 import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
 
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.BlockModelShaper;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
@@ -134,11 +136,16 @@ public final class CopycatsExtendedClientEvents {
 
   @SubscribeEvent
   public static void registerSawVisual(FMLClientSetupEvent event) {
-    event.enqueueWork(() ->
+    event.enqueueWork(() -> {
+      ItemBlockRenderTypes.setRenderLayer(
+        ModBlocks.COPYCAT_SAW.get(),
+        RenderType.cutoutMipped()
+      );
+
       SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_SAW.get())
         .factory(SawVisual::new)
-        .apply()
-    );
+        .apply();
+    });
   }
 
   @SubscribeEvent
