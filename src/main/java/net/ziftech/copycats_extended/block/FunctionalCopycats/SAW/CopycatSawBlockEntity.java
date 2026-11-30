@@ -8,6 +8,7 @@ import com.simibubi.create.content.kinetics.saw.SawBlockEntity;
 import com.simibubi.create.content.schematics.requirement.ItemRequirement;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -16,6 +17,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.client.model.data.ModelData;
 
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
@@ -25,6 +28,14 @@ public class CopycatSawBlockEntity extends SawBlockEntity implements ICopycatBlo
   protected BlockState material;
   protected ItemStack consumedItem;
   protected boolean enableCT;
+
+  public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+    event.registerBlockEntity(
+      Capabilities.ItemHandler.BLOCK,
+      ModBlockEntities.COPYCAT_SAW.get(),
+      (be, side) -> side != Direction.DOWN ? be.inventory : null
+    );
+  }
 
   public CopycatSawBlockEntity(BlockPos pos, BlockState state) {
     super(ModBlockEntities.COPYCAT_SAW.get(), pos, state);
