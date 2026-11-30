@@ -43,6 +43,7 @@ public final class CopycatsExtendedClientEvents {
 
     registerModel(event, ModBlocks.DOUBLE_BLOCK.get(), new DoubleBlock_ModelCore());
     registerModel(event, ModBlocks.COPYCAT_DRILL.get(), new CopycatDrillModelCore());
+    registerModel(event, ModBlocks.COPYCAT_SAW.get(), new CopycatSawModelCore());
   }
 
   private static void registerModel(
@@ -120,7 +121,8 @@ public final class CopycatsExtendedClientEvents {
       ICopycatBlock.wrappedColor(),
       ModBlocks.COPYCAT_PYRAMID.get(),
       ModBlocks.COPYCAT_PYRAMID_LAYER.get(),
-      ModBlocks.COPYCAT_DRILL.get()
+      ModBlocks.COPYCAT_DRILL.get(),
+      ModBlocks.COPYCAT_SAW.get()
     );
 
     // MultiState Copycat-блоки

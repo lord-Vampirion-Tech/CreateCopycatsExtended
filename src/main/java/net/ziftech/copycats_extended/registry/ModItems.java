@@ -103,6 +103,10 @@ public final class ModItems {
     newItem(ModRegistryNames.COPYCAT_DRILL, ModBlocks.COPYCAT_DRILL,
       CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
 
+  public static final DeferredItem<BlockItem> COPYCAT_SAW =
+    newItem(ModRegistryNames.COPYCAT_SAW, ModBlocks.COPYCAT_SAW,
+      CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
+
   // ITEM'S
   public static final DeferredItem<CopycatKeyItem> COPYCAT_KEY =
     ITEMS.register(
@@ -120,7 +124,8 @@ public final class ModItems {
       COPYCAT_PYRAMID_LAYER.get(),
 
       DOUBLE_COPYCAT.get(),
-      COPYCAT_DRILL.get()
+      COPYCAT_DRILL.get(),
+      COPYCAT_SAW.get()
     );
   }
 }
