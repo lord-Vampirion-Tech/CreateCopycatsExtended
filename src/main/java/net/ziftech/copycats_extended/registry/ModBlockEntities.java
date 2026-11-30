@@ -70,6 +70,6 @@ public final class ModBlockEntities {
     COPYCAT_SAW = registerBlockEntity(
     ModRegistryNames.COPYCAT_SAW,
     CopycatSawBlockEntity::new,
-    ModBlocks.COPYCAT_DRILL
+    ModBlocks.COPYCAT_SAW
   );
 }
