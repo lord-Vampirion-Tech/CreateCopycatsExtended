@@ -44,7 +44,13 @@ public class CopycatDrillBlock extends DrillBlock implements ICopycatBlock {
   private static final int PLACEMENT_HELPER_ID = PlacementHelpers.register(new PlacementHelper());
 
   public CopycatDrillBlock(Properties properties) { super(properties); }
-  @Override public Class<CopycatDrillBlockEntity> getBlockEntityClass() { return CopycatDrillBlockEntity.class; }
+
+  @SuppressWarnings("unchecked")
+  @Override
+  public Class<DrillBlockEntity> getBlockEntityClass() {
+    return (Class<DrillBlockEntity>) (Class<?>) CopycatDrillBlockEntity.class;
+  }
+
   @Override public BlockEntityType<? extends DrillBlockEntity> getBlockEntityType() { return ModBlockEntities.COPYCAT_DRILL.get(); }
 
   @Override
@@ -83,7 +89,7 @@ public class CopycatDrillBlock extends DrillBlock implements ICopycatBlock {
 
     @Override
     public Predicate<BlockState> getStatePredicate() {
-      return ModBlocks.COPYCAT_DRILL::has;
+      return state -> state.is(ModBlocks.COPYCAT_DRILL.get());
     }
 
     @Override
@@ -173,16 +179,6 @@ public class CopycatDrillBlock extends DrillBlock implements ICopycatBlock {
   public float getDestroyProgress(@NotNull BlockState state, @NotNull Player player, @NotNull BlockGetter level,
       @NotNull BlockPos pos) {
     return ICopycatBlock.getMaterial(level, pos).getDestroyProgress(player, level, pos);
-  }
-
-  @Override
-  public BlockState rotate(BlockState state, Rotation rotation) {
-    return ICopycatBlock.super.rotate(state, rotation);
-  }
-
-  @Override
-  public BlockState mirror(BlockState state, Mirror mirror) {
-    return ICopycatBlock.super.mirror(state, mirror);
   }
 
 

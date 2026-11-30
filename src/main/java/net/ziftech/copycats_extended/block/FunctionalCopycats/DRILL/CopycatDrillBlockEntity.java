@@ -1,6 +1,6 @@
 package net.ziftech.copycats_extended.block.FunctionalCopycats.DRILL;
 import com.copycatsplus.copycats.foundation.copycat.ICopycatBlockEntity;
-import com.copycatsplus.copycats.neoforge.model.CopycatModelNeoForge;
+import com.copycatsplus.copycats.foundation.copycat.model.neoforge.CopycatModelNeoForge;
 import com.simibubi.create.content.kinetics.drill.DrillBlockEntity;
 import com.simibubi.create.content.schematics.requirement.ItemRequirement;
 import net.minecraft.core.BlockPos;
@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.model.data.ModelData;
+import net.neoforged.neoforge.client.model.data.ModelData;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
 
 public class CopycatDrillBlockEntity extends DrillBlockEntity implements ICopycatBlockEntity {

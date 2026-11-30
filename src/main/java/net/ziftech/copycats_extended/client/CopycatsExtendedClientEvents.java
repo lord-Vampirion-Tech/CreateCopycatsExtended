@@ -11,6 +11,8 @@ import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
 import com.copycatsplus.copycats.foundation.copycat.multistate.IMultiStateCopycatBlock;
 import net.minecraft.client.renderer.block.BlockModelShaper;
 import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 
 import net.neoforged.api.distmarker.Dist;
@@ -28,7 +30,6 @@ import net.ziftech.copycats_extended.registry.ModBlockEntities;
 
 @EventBusSubscriber(
   modid = CopycatsExtended.MOD_ID,
-  bus = EventBusSubscriber.Bus.MOD,
   value = Dist.CLIENT
 )
 public final class CopycatsExtendedClientEvents {
@@ -41,7 +42,7 @@ public final class CopycatsExtendedClientEvents {
     registerModel(event, ModBlocks.COPYCAT_PYRAMID_LAYER.get(), pyramidModel, true);
 
     registerModel(event, ModBlocks.DOUBLE_BLOCK.get(), new DoubleBlock_ModelCore());
-    registerModel(event, ModBlocks.COPYCAT_DRILL.get(), new CopycatBlockModelCore());
+    registerModel(event, ModBlocks.COPYCAT_DRILL.get(), new CopycatDrillModelCore());
   }
 
   private static void registerModel(
@@ -82,6 +83,18 @@ public final class CopycatsExtendedClientEvents {
         }
       );
     }
+  }
+
+  @SubscribeEvent
+  public static void registerAdditionalModels(ModelEvent.RegisterAdditional event) {
+    event.register(
+      ModelResourceLocation.standalone(
+        ResourceLocation.fromNamespaceAndPath(
+          "create",
+          "block/mechanical_drill/block"
+        )
+      )
+    );
   }
 
   @SubscribeEvent
