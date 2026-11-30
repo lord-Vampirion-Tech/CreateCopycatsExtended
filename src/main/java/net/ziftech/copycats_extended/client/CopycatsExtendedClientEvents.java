@@ -35,6 +35,7 @@ import net.ziftech.copycats_extended.registry.ModBlockEntities;
 
 @EventBusSubscriber(
   modid = CopycatsExtended.MOD_ID,
+  bus = EventBusSubscriber.Bus.MOD,
   value = Dist.CLIENT
 )
 public final class CopycatsExtendedClientEvents {
