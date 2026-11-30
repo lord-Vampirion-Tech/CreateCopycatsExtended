@@ -45,7 +45,9 @@ public final class ModBlockTagsProvider extends BlockTagsProvider {
     var ironToolTag = tag(BlockTags.NEEDS_IRON_TOOL);
     var axeTag = tag(BlockTags.MINEABLE_WITH_AXE);
     axeTag.add(ModBlocks.COPYCAT_DRILL.get());
+    axeTag.add(ModBlocks.COPYCAT_SAW.get());
     pickaxeTag.add(ModBlocks.COPYCAT_DRILL.get());
+    pickaxeTag.add(ModBlocks.COPYCAT_SAW.get());
 
     for (Block block : pickaxeBlocks) {
       pickaxeTag.add(block);
