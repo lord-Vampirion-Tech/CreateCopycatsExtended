@@ -1,6 +1,7 @@
 
 package net.ziftech.copycats_extended.block.FunctionalCopycats.SAW;
 
+import com.copycatsplus.copycats.foundation.copycat.CopycatExternalContext;
 import com.copycatsplus.copycats.foundation.copycat.ICopycatBlock;
 import com.copycatsplus.copycats.utility.InteractionUtils;
 
@@ -143,10 +144,11 @@ public class CopycatSawBlock extends SawBlock implements ICopycatBlock {
     IPlacementHelper helper = PlacementHelpers.get(PLACEMENT_HELPER_ID);
 
     if (!player.isShiftKeyDown() && player.mayBuild() && helper.matchesItem(stack)) {
-      helper.getOffset(player, level, state, pos, hit)
-        .placeInWorld(level, (BlockItem) stack.getItem(), player, hand, hit);
-
-      return ItemInteractionResult.SUCCESS;
+      if (helper.getOffset(player, level, state, pos, hit)
+        .placeInWorld(level, (BlockItem) stack.getItem(), player, hand, hit)
+        .consumesAction()) {
+        return ItemInteractionResult.SUCCESS;
+      }
     }
 
     return super.useItemOn(stack, state, level, pos, player, hand, hit);
@@ -385,6 +387,15 @@ public class CopycatSawBlock extends SawBlock implements ICopycatBlock {
   ) {
     assert state != null;
     assert reader != null;
-    return !isCTEnabled(state, reader, fromPos);
+
+    if (CopycatExternalContext.isForBlockingLogic())
+      return false;
+
+    if (!isCTEnabled(state, reader, fromPos))
+      return true;
+
+    return ICopycatBlock.super.isIgnoredConnectivitySide(
+      reader, state, face, fromPos, toPos, toState
+    );
   }
 }
