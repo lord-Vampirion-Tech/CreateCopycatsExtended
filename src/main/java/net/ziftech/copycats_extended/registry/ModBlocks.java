@@ -3,7 +3,8 @@ package net.ziftech.copycats_extended.registry;
 import java.util.function.Function;
 
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.BlockBehaviour;\nimport net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -54,6 +55,14 @@ public class ModBlocks {
 
 
   public static final DeferredBlock<CopycatDrillBlock> COPYCAT_DRILL =
-    registerCopycatBlock(ModRegistryNames.COPYCAT_DRILL, CopycatDrillBlock::new);
+    BLOCKS.register(
+      ModRegistryNames.COPYCAT_DRILL,
+      () -> new CopycatDrillBlock(
+        BlockBehaviour.Properties.of()
+          .mapColor(MapColor.PODZOL)
+          .strength(1.5F, 6.0F)
+          .noOcclusion()
+      )
+    );
 
 }
