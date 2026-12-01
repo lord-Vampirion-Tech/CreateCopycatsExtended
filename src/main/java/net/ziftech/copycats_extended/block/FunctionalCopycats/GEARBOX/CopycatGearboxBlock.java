@@ -21,6 +21,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -63,6 +64,11 @@ public class CopycatGearboxBlock extends GearboxBlock implements ICopycatBlock {
     if (com.simibubi.create.AllBlocks.COPYCAT_BASE.has(material) || player != null && player.isShiftKeyDown())
       return super.getCloneItemStack(state, target, level, pos, player);
     return material.getCloneItemStack(target, level, pos, player);
+  }
+
+  @Override
+  public BlockState mirror(BlockState state, Mirror mirror) {
+    return super.mirror(state, mirror);
   }
 
   @Override
