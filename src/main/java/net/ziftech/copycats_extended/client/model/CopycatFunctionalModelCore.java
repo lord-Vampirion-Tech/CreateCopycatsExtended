@@ -89,8 +89,8 @@ public abstract class CopycatFunctionalModelCore extends CopycatModelCore {
     CopycatRenderContext context,
     AssemblyTransform transform,
     int cullFacing,
-    double posX, double posY, double posZ,
     double x, double y, double z,
+    double posX, double posY, double posZ,
     double sizeX, double sizeY, double sizeZ
   ) {
     context.assemblePiece(
