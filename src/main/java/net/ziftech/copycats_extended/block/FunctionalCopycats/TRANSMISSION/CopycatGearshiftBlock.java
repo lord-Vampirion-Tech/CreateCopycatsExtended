@@ -30,7 +30,7 @@ import net.neoforged.neoforge.common.world.AuxiliaryLightManager;
 import org.jetbrains.annotations.Nullable;
 import com.simibubi.create.content.kinetics.transmission.GearshiftBlock;
 import com.simibubi.create.content.kinetics.transmission.SplitShaftBlockEntity;
-import CopycatGearshiftBlockEntity;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.TRANSMISSION.CopycatGearshiftBlockEntity;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
 
 

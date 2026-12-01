@@ -30,7 +30,7 @@ import net.neoforged.neoforge.common.world.AuxiliaryLightManager;
 import org.jetbrains.annotations.Nullable;
 import com.simibubi.create.content.kinetics.chainDrive.ChainGearshiftBlock;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
-import CopycatChainGearshiftBlockEntity;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.CHAIN_DRIVE.CopycatChainGearshiftBlockEntity;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
 
 

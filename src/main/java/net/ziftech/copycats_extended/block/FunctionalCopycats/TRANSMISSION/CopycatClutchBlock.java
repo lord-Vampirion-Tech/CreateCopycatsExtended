@@ -30,7 +30,7 @@ import net.neoforged.neoforge.common.world.AuxiliaryLightManager;
 import org.jetbrains.annotations.Nullable;
 import com.simibubi.create.content.kinetics.transmission.ClutchBlock;
 import com.simibubi.create.content.kinetics.transmission.SplitShaftBlockEntity;
-import CopycatClutchBlockEntity;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.TRANSMISSION.CopycatClutchBlockEntity;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
 
 

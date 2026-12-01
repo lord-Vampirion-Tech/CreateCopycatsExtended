@@ -30,7 +30,7 @@ import net.neoforged.neoforge.common.world.AuxiliaryLightManager;
 import org.jetbrains.annotations.Nullable;
 import com.simibubi.create.content.kinetics.gearbox.GearboxBlock;
 import com.simibubi.create.content.kinetics.gearbox.GearboxBlockEntity;
-import CopycatGearboxBlockEntity;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.GEARBOX.CopycatGearboxBlockEntity;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
 import net.ziftech.copycats_extended.registry.ModItems;
 import net.minecraft.core.Direction.Axis;
@@ -55,8 +55,12 @@ public class CopycatGearboxBlock extends GearboxBlock implements ICopycatBlock {
   }
 
   @Override public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, @Nullable Player player) {
-    if (state.getValue(AXIS).isVertical()) return super.getCloneItemStack(state, target, level, pos, player);
-    return new ItemStack(ModItems.COPYCAT_VERTICAL_GEARBOX.get());
+    if (!state.getValue(AXIS).isVertical())
+      return new ItemStack(ModItems.COPYCAT_VERTICAL_GEARBOX.get());
+    BlockState material = ICopycatBlock.getMaterial(level, pos);
+    if (com.simibubi.create.AllBlocks.COPYCAT_BASE.has(material) || player != null && player.isShiftKeyDown())
+      return super.getCloneItemStack(state, target, level, pos, player);
+    return material.getCloneItemStack(target, level, pos, player);
   }
 
   @Override
@@ -99,13 +103,6 @@ public class CopycatGearboxBlock extends GearboxBlock implements ICopycatBlock {
 
   @Override public float getExplosionResistance(BlockState state, BlockGetter level, BlockPos pos, Explosion explosion) {
     return ICopycatBlock.getMaterial(level, pos).getExplosionResistance(level, pos, explosion);
-  }
-
-  @Override public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, @Nullable Player player) {
-    BlockState material = ICopycatBlock.getMaterial(level, pos);
-    if (com.simibubi.create.AllBlocks.COPYCAT_BASE.has(material) || player != null && player.isShiftKeyDown())
-      return super.getCloneItemStack(level, pos, state);
-    return material.getCloneItemStack(target, level, pos, player);
   }
 
   @Override public boolean addLandingEffects(BlockState state, ServerLevel level, BlockPos pos, BlockState state2,

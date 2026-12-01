@@ -11,6 +11,11 @@ import com.simibubi.create.content.kinetics.deployer.DeployerVisual;
 import com.simibubi.create.content.kinetics.drill.DrillRenderer;
 import com.simibubi.create.content.kinetics.saw.SawRenderer;
 import com.simibubi.create.content.kinetics.saw.SawVisual;
+import com.simibubi.create.content.kinetics.gearbox.GearboxRenderer;
+import com.simibubi.create.content.kinetics.gearbox.GearboxVisual;
+import com.simibubi.create.content.kinetics.transmission.SplitShaftRenderer;
+import com.simibubi.create.content.kinetics.transmission.SplitShaftVisual;
+import com.simibubi.create.content.kinetics.base.SingleAxisRotatingVisual;
 
 import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
 
@@ -98,6 +103,15 @@ public final class CopycatsExtendedClientEvents {
   @SubscribeEvent public static void registerDeployerRenderer(EntityRenderersEvent.RegisterRenderers event) {
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_DEPLOYER.get(), DeployerRenderer::new);
   }
+  @SubscribeEvent public static void registerGearboxRenderer(EntityRenderersEvent.RegisterRenderers event) {
+    event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_GEARBOX.get(), GearboxRenderer::new);
+  }
+  @SubscribeEvent public static void registerGearshiftRenderer(EntityRenderersEvent.RegisterRenderers event) {
+    event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_GEARSHIFT.get(), SplitShaftRenderer::new);
+  }
+  @SubscribeEvent public static void registerClutchRenderer(EntityRenderersEvent.RegisterRenderers event) {
+    event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_CLUTCH.get(), SplitShaftRenderer::new);
+  }
   @SubscribeEvent public static void registerDepotRenderer(EntityRenderersEvent.RegisterRenderers event) {
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_DEPOT.get(), CopycatDepotRenderer::new);
   }
@@ -128,7 +142,9 @@ public final class CopycatsExtendedClientEvents {
     event.register(ICopycatBlock.wrappedColor(),
       ModBlocks.COPYCAT_PYRAMID.get(), ModBlocks.COPYCAT_PYRAMID_LAYER.get(),
       ModBlocks.COPYCAT_DRILL.get(), ModBlocks.COPYCAT_SAW.get(),
-      ModBlocks.COPYCAT_DEPLOYER.get(), ModBlocks.COPYCAT_DEPOT.get());
+      ModBlocks.COPYCAT_DEPLOYER.get(), ModBlocks.COPYCAT_DEPOT.get(),
+      ModBlocks.COPYCAT_GEARBOX.get(), ModBlocks.COPYCAT_CLUTCH.get(), ModBlocks.COPYCAT_GEARSHIFT.get(),
+      ModBlocks.COPYCAT_CHAIN_DRIVE.get(), ModBlocks.COPYCAT_CHAIN_GEARSHIFT.get());
     event.register(IMultiStateCopycatBlock.wrappedColor(), ModBlocks.DOUBLE_BLOCK.get());
   }
 }
