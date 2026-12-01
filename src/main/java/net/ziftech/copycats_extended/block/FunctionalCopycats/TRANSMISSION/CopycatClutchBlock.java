@@ -21,6 +21,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -50,6 +51,11 @@ public class CopycatClutchBlock extends ClutchBlock implements ICopycatBlock {
     return (Class<SplitShaftBlockEntity>) (Class<?>) CopycatClutchBlockEntity.class;
   }
   @Override public BlockEntityType<? extends SplitShaftBlockEntity> getBlockEntityType() { return ModBlockEntities.COPYCAT_CLUTCH.get(); }
+
+  @Override
+  public BlockState mirror(BlockState state, Mirror mirror) {
+    return super.mirror(state, mirror);
+  }
 
   @Override
   public BlockState getAppearance(BlockState state, BlockAndTintGetter level, BlockPos pos, Direction side,
