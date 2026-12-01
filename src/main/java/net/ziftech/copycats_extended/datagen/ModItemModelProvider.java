@@ -28,16 +28,18 @@ public final class ModItemModelProvider extends ItemModelProvider {
     getBuilder("copycat_saw").parent(new ModelFile.UncheckedModelFile(ResourceLocation.fromNamespaceAndPath("create", "block/mechanical_saw/item")));
     getBuilder("copycat_deployer").parent(new ModelFile.UncheckedModelFile(ResourceLocation.fromNamespaceAndPath("create", "block/deployer/item")));
     getBuilder("copycat_depot").parent(new ModelFile.UncheckedModelFile(ResourceLocation.fromNamespaceAndPath("create", "block/depot/block")));
-    registerCopycatItem("copycat_gearbox");
-    registerCopycatItem("copycat_vertical_gearbox");
-    registerCopycatItem("copycat_clutch");
-    registerCopycatItem("copycat_gearshift");
-    registerCopycatItem("copycat_chain_drive");
-    registerCopycatItem("copycat_chain_gearshift");
+    registerCreateItem("copycat_gearbox", "gearbox");
+    registerCreateItem("copycat_vertical_gearbox", "vertical_gearbox");
+    registerCreateItem("copycat_clutch", "clutch");
+    registerCreateItem("copycat_gearshift", "gearshift");
+    registerCreateItem("copycat_chain_drive", "encased_chain_drive");
+    registerCreateItem("copycat_chain_gearshift", "adjustable_chain_gearshift");
   }
 
-  private void registerCopycatItem(String name) {
-    getBuilder(name).parent(new ModelFile.UncheckedModelFile(COPYCAT_BLOCK_MODEL));
+  private void registerCreateItem(String name, String createItemModel) {
+    getBuilder(name).parent(new ModelFile.UncheckedModelFile(
+      ResourceLocation.fromNamespaceAndPath("create", "item/" + createItemModel)
+    ));
   }
 
   private void registerBlockItem(Block block) {
