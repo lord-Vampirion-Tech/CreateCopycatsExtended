@@ -113,6 +113,13 @@ public class CopycatDepotBlock extends DepotBlock implements ICopycatBlock {
   @Override public boolean canEntityDestroy(BlockState state, BlockGetter level, BlockPos pos, net.minecraft.world.entity.Entity entity) {
     return ICopycatBlock.getMaterial(level, pos).canEntityDestroy(level, pos, entity);
   }
+  @Override public float getEnchantPowerBonus(BlockState state, LevelReader level, BlockPos pos) {
+    return ICopycatBlock.getMaterial(level, pos).getEnchantPowerBonus(level, pos);
+  }
+  @Override public void fallOn(Level level, BlockState state, BlockPos pos, net.minecraft.world.entity.Entity entity, float fallDistance) {
+    BlockState material = ICopycatBlock.getMaterial(level, pos);
+    material.getBlock().fallOn(level, material, pos, entity, fallDistance);
+  }
   @Override public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
     super.setPlacedBy(level, pos, state, placer, stack);
     ICopycatBlock.super.setPlacedBy(level, pos, state, placer, stack);
