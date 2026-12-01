@@ -6,6 +6,7 @@ import com.simibubi.create.api.behaviour.movement.MovementBehaviour;
 import com.simibubi.create.api.contraption.storage.item.MountedItemStorageType;
 import com.simibubi.create.api.stress.BlockStressValues;
 import com.simibubi.create.content.kinetics.deployer.DeployerMovementBehaviour;
+import com.simibubi.create.content.kinetics.deployer.DeployerMovingInteraction;
 import com.simibubi.create.content.kinetics.drill.DrillMovementBehaviour;
 import com.simibubi.create.content.kinetics.saw.SawMovementBehaviour;
 import com.simibubi.create.content.logistics.depot.MountedDepotInteractionBehaviour;
@@ -24,6 +25,10 @@ public final class ModMovementBehaviours {
       MovementBehaviour.REGISTRY.register(ModBlocks.COPYCAT_DEPLOYER.get(), new DeployerMovementBehaviour());
       BlockStressValues.IMPACTS.register(ModBlocks.COPYCAT_DEPLOYER.get(), () -> 4.0);
 
+      MovingInteractionBehaviour.REGISTRY.register(
+        ModBlocks.COPYCAT_DEPLOYER.get(),
+        new DeployerMovingInteraction()
+      );
       MountedItemStorageType.REGISTRY.register(ModBlocks.COPYCAT_DEPOT.get(), AllMountedStorageTypes.DEPOT.get());
       MovingInteractionBehaviour.REGISTRY.register(
         ModBlocks.COPYCAT_DEPOT.get(),

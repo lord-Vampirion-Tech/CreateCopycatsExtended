@@ -16,31 +16,36 @@ import net.neoforged.neoforge.registries.DeferredItem;
 
 import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.item.CopycatKeyItem;
+import net.ziftech.copycats_extended.item.CopycatDeployerItem;
 import net.ziftech.copycats_extended.registry.tooltip.CopycatSlopeTooltip;
 import net.ziftech.copycats_extended.registry.tooltip.ModCharacteristics;
 
 public final class ModItems {
   public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(CopycatsExtended.MOD_ID);
 
+  private static void registerCharacteristics(BlockItem item, Object... characteristics) {
+    List<CopycatCharacteristics> copycatCharacteristics = new ArrayList<>();
+    List<ModCharacteristics> modCharacteristics = new ArrayList<>();
+    for (Object characteristic : characteristics) {
+      if (characteristic instanceof CopycatCharacteristics copycat)
+        copycatCharacteristics.add(copycat);
+      else if (characteristic instanceof ModCharacteristics mod)
+        modCharacteristics.add(mod);
+      else
+        throw new IllegalArgumentException("Unsupported characteristic: " + characteristic);
+    }
+    if (!copycatCharacteristics.isEmpty() || !modCharacteristics.isEmpty()) {
+      if (!modCharacteristics.isEmpty())
+        ModCharacteristics.register(item, modCharacteristics.toArray(new ModCharacteristics[0]));
+      CopycatDescription.register(item, copycatCharacteristics.toArray(new CopycatCharacteristics[0]));
+      CopycatSlopeTooltip.register(item);
+    }
+  }
+
   private static DeferredItem<BlockItem> newItem(String name, Supplier<? extends Block> block, Object... characteristics) {
     return ITEMS.register(name, () -> {
       BlockItem item = new BlockItem(block.get(), new Item.Properties());
-      List<CopycatCharacteristics> copycatCharacteristics = new ArrayList<>();
-      List<ModCharacteristics> modCharacteristics = new ArrayList<>();
-      for (Object characteristic : characteristics) {
-        if (characteristic instanceof CopycatCharacteristics copycat)
-          copycatCharacteristics.add(copycat);
-        else if (characteristic instanceof ModCharacteristics mod)
-          modCharacteristics.add(mod);
-        else
-          throw new IllegalArgumentException("Unsupported characteristic: " + characteristic);
-      }
-      if (!copycatCharacteristics.isEmpty() || !modCharacteristics.isEmpty()) {
-        if (!modCharacteristics.isEmpty())
-          ModCharacteristics.register(item, modCharacteristics.toArray(new ModCharacteristics[0]));
-        CopycatDescription.register(item, copycatCharacteristics.toArray(new CopycatCharacteristics[0]));
-        CopycatSlopeTooltip.register(item);
-      }
+      registerCharacteristics(item, characteristics);
       return item;
     });
   }
@@ -56,8 +61,11 @@ public final class ModItems {
     CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
   public static final DeferredItem<BlockItem> COPYCAT_SAW = newItem(ModRegistryNames.COPYCAT_SAW, ModBlocks.COPYCAT_SAW,
     CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
-  public static final DeferredItem<BlockItem> COPYCAT_DEPLOYER = newItem(ModRegistryNames.COPYCAT_DEPLOYER, ModBlocks.COPYCAT_DEPLOYER,
-    CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
+  public static final DeferredItem<BlockItem> COPYCAT_DEPLOYER = ITEMS.register(ModRegistryNames.COPYCAT_DEPLOYER, () -> {
+    BlockItem item = new CopycatDeployerItem(ModBlocks.COPYCAT_DEPLOYER.get(), new Item.Properties());
+    registerCharacteristics(item, CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
+    return item;
+  });
   public static final DeferredItem<BlockItem> COPYCAT_DEPOT = newItem(ModRegistryNames.COPYCAT_DEPOT, ModBlocks.COPYCAT_DEPOT,
     CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
 
