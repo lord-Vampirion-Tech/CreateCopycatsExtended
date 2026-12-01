@@ -1,39 +1,38 @@
 package net.ziftech.copycats_extended.client.model;
 
-import java.util.List;
-
-import com.copycatsplus.copycats.foundation.copycat.model.CopycatModelCore;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.AssemblyTransform;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext;
+
 import com.simibubi.create.AllBlocks;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.world.level.block.state.BlockState;
 
-import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.*;
-
-public class CopycatDepotModelCore extends CopycatModelCore {
-  private static final String ORIGINAL_KEY = "original";
+public class CopycatDepotModelCore extends CopycatFunctionalModelCore {
 
   @Override
-  public void registerModels(List<ModelEntry> entries) {
-    entries.add(new ModelEntry(ORIGINAL_KEY,
-      (state, material) -> Minecraft.getInstance().getBlockRenderer()
-        .getBlockModel(AllBlocks.DEPOT.get().defaultBlockState()),
-      this, EntryType.STATIC));
-    entries.add(new ModelEntry(MATERIAL_KEY, ModelGetter.MATERIAL, this, EntryType.COPYCAT));
+  protected BlockState getOriginalState(BlockState state) {
+    return AllBlocks.DEPOT.get().defaultBlockState();
   }
 
   @Override
-  public void emitCopycatQuads(String key, BlockState state, CopycatRenderContext context, BlockState material) {
-    AssemblyTransform transform = t -> {};
-    if (ORIGINAL_KEY.equals(key)) {
-      context.assemblePiece(transform, vec3(0, 0, 0), aabb(16, 16, 16), cull(0));
-    } else if (MATERIAL_KEY.equals(key)) {
-      emitCopycat(context, transform);
-    }
+  protected AssemblyTransform getTransform(BlockState state) {
+    return t -> {};
   }
 
-  private void emitCopycat(CopycatRenderContext context, AssemblyTransform transform) {
+  @Override
+  protected void emitOriginal(
+    CopycatRenderContext context,
+    BlockState state,
+    AssemblyTransform transform
+  ) {
+    context.assemblePiece(transform, vec3(0, 0, 0), aabb(16, 16, 16), cull(0));
+  }
+
+  @Override
+  protected void emitCopycat(
+    CopycatRenderContext context,
+    BlockState state,
+    AssemblyTransform transform
+  ) {
   }
 }
