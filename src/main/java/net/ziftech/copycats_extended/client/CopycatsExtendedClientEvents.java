@@ -138,6 +138,24 @@ public final class CopycatsExtendedClientEvents {
   }
 
   @SubscribeEvent
+  public static void registerGearboxVisual(FMLClientSetupEvent event) {
+    event.enqueueWork(() -> SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_GEARBOX.get())
+      .factory(GearboxVisual::new).skipVanillaRender(be -> false).apply());
+  }
+
+  @SubscribeEvent
+  public static void registerTransmissionVisuals(FMLClientSetupEvent event) {
+    event.enqueueWork(() -> {
+      SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_GEARSHIFT.get())
+        .factory(SplitShaftVisual::new).skipVanillaRender(be -> false).apply();
+      SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_CLUTCH.get())
+        .factory(SplitShaftVisual::new).skipVanillaRender(be -> false).apply();
+      SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_CHAIN_GEARSHIFT.get())
+        .factory(SingleAxisRotatingVisual::shaft).skipVanillaRender(be -> false).apply();
+    });
+  }
+
+  @SubscribeEvent
   public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
     event.register(ICopycatBlock.wrappedColor(),
       ModBlocks.COPYCAT_PYRAMID.get(), ModBlocks.COPYCAT_PYRAMID_LAYER.get(),
