@@ -22,6 +22,8 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -71,6 +73,29 @@ public class CopycatDepotBlock extends DepotBlock implements ICopycatBlock {
       () -> ICopycatBlock.super.useItemOn(stack, state, level, pos, player, hand, hit),
       () -> super.useItemOn(stack, state, level, pos, player, hand, hit)
     );
+  }
+  @Override
+  public InteractionResult useWithoutItem(
+    BlockState state,
+    Level level,
+    BlockPos pos,
+    Player player,
+    BlockHitResult hit
+  ) {
+    return InteractionUtils.sequential(
+      () -> ICopycatBlock.super.useWithoutItem(state, level, pos, player, hit),
+      () -> super.useWithoutItem(state, level, pos, player, hit)
+    );
+  }
+
+  @Override
+  public BlockState mirror(BlockState state, Mirror mirror) {
+    return super.mirror(state, mirror);
+  }
+
+  @Override
+  public BlockState rotate(BlockState state, Rotation rotation) {
+    return super.rotate(state, rotation);
   }
 
   @Override public SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos, @Nullable net.minecraft.world.entity.Entity entity) {

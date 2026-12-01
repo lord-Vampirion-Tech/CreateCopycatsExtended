@@ -114,7 +114,9 @@ public final class CopycatsExtendedClientEvents {
   @SubscribeEvent
   public static void registerDeployerVisual(FMLClientSetupEvent event) {
     event.enqueueWork(() -> SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_DEPLOYER.get())
-      .factory(DeployerVisual::new).skipVanillaRender(be -> true).apply());
+      .factory(DeployerVisual::new)
+      .skipVanillaRender(be -> false)
+      .apply());
   }
 
   @SubscribeEvent

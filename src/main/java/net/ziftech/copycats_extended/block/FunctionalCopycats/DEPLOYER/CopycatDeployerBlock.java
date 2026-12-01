@@ -82,6 +82,20 @@ public class CopycatDeployerBlock extends DeployerBlock implements ICopycatBlock
     );
   }
 
+  @Override
+  public InteractionResult useWithoutItem(
+    BlockState state,
+    Level level,
+    BlockPos pos,
+    Player player,
+    BlockHitResult hit
+  ) {
+    return InteractionUtils.sequential(
+      () -> ICopycatBlock.super.useWithoutItem(state, level, pos, player, hit),
+      () -> super.useWithoutItem(state, level, pos, player, hit)
+    );
+  }
+
   private ItemInteractionResult useDeployerInteraction(ItemStack stack, BlockState state, Level level,
       BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
     ItemStack heldByPlayer = stack.copy();
