@@ -52,4 +52,15 @@ public final class ModBlockEntities {
     registerBlockEntity(ModRegistryNames.COPYCAT_DEPLOYER, CopycatDeployerBlockEntity::new, ModBlocks.COPYCAT_DEPLOYER);
   public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatDepotBlockEntity>> COPYCAT_DEPOT =
     registerBlockEntity(ModRegistryNames.COPYCAT_DEPOT, CopycatDepotBlockEntity::new, ModBlocks.COPYCAT_DEPOT);
+
+  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatGearboxBlockEntity>> COPYCAT_GEARBOX =
+    registerBlockEntity(ModRegistryNames.COPYCAT_GEARBOX, CopycatGearboxBlockEntity::new, ModBlocks.COPYCAT_GEARBOX);
+  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatClutchBlockEntity>> COPYCAT_CLUTCH =
+    registerBlockEntity(ModRegistryNames.COPYCAT_CLUTCH, CopycatClutchBlockEntity::new, ModBlocks.COPYCAT_CLUTCH);
+  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatGearshiftBlockEntity>> COPYCAT_GEARSHIFT =
+    registerBlockEntity(ModRegistryNames.COPYCAT_GEARSHIFT, CopycatGearshiftBlockEntity::new, ModBlocks.COPYCAT_GEARSHIFT);
+  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatChainDriveBlockEntity>> COPYCAT_CHAIN_DRIVE =
+    registerBlockEntity(ModRegistryNames.COPYCAT_CHAIN_DRIVE, CopycatChainDriveBlockEntity::new, ModBlocks.COPYCAT_CHAIN_DRIVE);
+  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatChainGearshiftBlockEntity>> COPYCAT_CHAIN_GEARSHIFT =
+    registerBlockEntity(ModRegistryNames.COPYCAT_CHAIN_GEARSHIFT, CopycatChainGearshiftBlockEntity::new, ModBlocks.COPYCAT_CHAIN_GEARSHIFT);
 }
