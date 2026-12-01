@@ -41,6 +41,8 @@ import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatDeployerMod
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatDepotModelCore;
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatDrillModelCore;
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatSawModelCore;
+import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatGearshiftModelCore;
+import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatClutchModelCore;
 import net.ziftech.copycats_extended.client.renderer.CopycatDepotRenderer;
 import net.ziftech.copycats_extended.registry.ModBlocks;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
@@ -57,6 +59,8 @@ public final class CopycatsExtendedClientEvents {
     registerModel(event, ModBlocks.COPYCAT_SAW.get(), new CopycatSawModelCore());
     registerModel(event, ModBlocks.COPYCAT_DEPLOYER.get(), new CopycatDeployerModelCore());
     registerModel(event, ModBlocks.COPYCAT_DEPOT.get(), new CopycatDepotModelCore());
+    registerModel(event, ModBlocks.COPYCAT_GEARSHIFT.get(), new CopycatGearshiftModelCore());
+    registerModel(event, ModBlocks.COPYCAT_CLUTCH.get(), new CopycatClutchModelCore());
   }
 
   private static void registerModel(ModelEvent.ModifyBakingResult event, Block block, CopycatModelCore modelCore) {
@@ -150,6 +154,8 @@ public final class CopycatsExtendedClientEvents {
         .factory(SplitShaftVisual::new).skipVanillaRender(be -> false).apply();
       SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_CLUTCH.get())
         .factory(SplitShaftVisual::new).skipVanillaRender(be -> false).apply();
+      SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_CHAIN_DRIVE.get())
+        .factory(SingleAxisRotatingVisual::shaft).skipVanillaRender(be -> false).apply();
       SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_CHAIN_GEARSHIFT.get())
         .factory(SingleAxisRotatingVisual::shaft).skipVanillaRender(be -> false).apply();
     });
