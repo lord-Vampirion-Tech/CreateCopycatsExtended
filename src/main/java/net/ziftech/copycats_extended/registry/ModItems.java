@@ -1,4 +1,3 @@
-
 package net.ziftech.copycats_extended.registry;
 
 import java.util.ArrayList;
@@ -21,111 +20,52 @@ import net.ziftech.copycats_extended.registry.tooltip.CopycatSlopeTooltip;
 import net.ziftech.copycats_extended.registry.tooltip.ModCharacteristics;
 
 public final class ModItems {
-
   public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(CopycatsExtended.MOD_ID);
 
-  // Item registration helper
-  private static DeferredItem<BlockItem> newItem(
-    String name,
-    Supplier<? extends Block> block,
-    Object... characteristics
-  ) {
+  private static DeferredItem<BlockItem> newItem(String name, Supplier<? extends Block> block, Object... characteristics) {
     return ITEMS.register(name, () -> {
-      BlockItem item = new BlockItem(
-        block.get(),
-        new Item.Properties()
-      );
-
+      BlockItem item = new BlockItem(block.get(), new Item.Properties());
       List<CopycatCharacteristics> copycatCharacteristics = new ArrayList<>();
       List<ModCharacteristics> modCharacteristics = new ArrayList<>();
-
       for (Object characteristic : characteristics) {
-        if (characteristic instanceof CopycatCharacteristics copycat) {
+        if (characteristic instanceof CopycatCharacteristics copycat)
           copycatCharacteristics.add(copycat);
-        } else if (characteristic instanceof ModCharacteristics mod) {
+        else if (characteristic instanceof ModCharacteristics mod)
           modCharacteristics.add(mod);
-        } else {
+        else
           throw new IllegalArgumentException("Unsupported characteristic: " + characteristic);
-        }
       }
-
-
       if (!copycatCharacteristics.isEmpty() || !modCharacteristics.isEmpty()) {
-        if (!modCharacteristics.isEmpty()) {
-          ModCharacteristics.register(
-            item,
-            modCharacteristics.toArray(new ModCharacteristics[0])
-          );
-        }
-
-        CopycatDescription.register(
-          item,
-          copycatCharacteristics.toArray(new CopycatCharacteristics[0])
-        );
-
+        if (!modCharacteristics.isEmpty())
+          ModCharacteristics.register(item, modCharacteristics.toArray(new ModCharacteristics[0]));
+        CopycatDescription.register(item, copycatCharacteristics.toArray(new CopycatCharacteristics[0]));
         CopycatSlopeTooltip.register(item);
       }
-
-
       return item;
     });
   }
 
-  // Items
   public static final DeferredItem<BlockItem> BASE_BLOCK = newItem(ModRegistryNames.BASE_BLOCK, ModBlocks.BASE_BLOCK);
+  public static final DeferredItem<BlockItem> COPYCAT_PYRAMID = newItem(ModRegistryNames.COPYCAT_PYRAMID, ModBlocks.COPYCAT_PYRAMID,
+    CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
+  public static final DeferredItem<BlockItem> COPYCAT_PYRAMID_LAYER = newItem(ModRegistryNames.COPYCAT_PYRAMID_LAYER, ModBlocks.COPYCAT_PYRAMID_LAYER,
+    CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE, CopycatCharacteristics.STACKABLE);
+  public static final DeferredItem<BlockItem> DOUBLE_COPYCAT = newItem(ModRegistryNames.DOUBLE_COPYCAT, ModBlocks.DOUBLE_BLOCK,
+    CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
+  public static final DeferredItem<BlockItem> COPYCAT_DRILL = newItem(ModRegistryNames.COPYCAT_DRILL, ModBlocks.COPYCAT_DRILL,
+    CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
+  public static final DeferredItem<BlockItem> COPYCAT_SAW = newItem(ModRegistryNames.COPYCAT_SAW, ModBlocks.COPYCAT_SAW,
+    CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
+  public static final DeferredItem<BlockItem> COPYCAT_DEPLOYER = newItem(ModRegistryNames.COPYCAT_DEPLOYER, ModBlocks.COPYCAT_DEPLOYER,
+    CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
+  public static final DeferredItem<BlockItem> COPYCAT_DEPOT = newItem(ModRegistryNames.COPYCAT_DEPOT, ModBlocks.COPYCAT_DEPOT,
+    CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
 
-  public static final DeferredItem<BlockItem> COPYCAT_PYRAMID =
-    newItem(
-      ModRegistryNames.COPYCAT_PYRAMID,
-      ModBlocks.COPYCAT_PYRAMID,
-      CopycatCharacteristics.COPYCAT,
-      CopycatCharacteristics.CT_TOGGLE
-    );
-
-  public static final DeferredItem<BlockItem> COPYCAT_PYRAMID_LAYER =
-    newItem(
-      ModRegistryNames.COPYCAT_PYRAMID_LAYER,
-      ModBlocks.COPYCAT_PYRAMID_LAYER,
-      CopycatCharacteristics.COPYCAT,
-      CopycatCharacteristics.CT_TOGGLE,
-      CopycatCharacteristics.STACKABLE
-    );
-
-  public static final DeferredItem<BlockItem> DOUBLE_COPYCAT =
-    newItem(
-      ModRegistryNames.DOUBLE_COPYCAT,
-      ModBlocks.DOUBLE_BLOCK,
-      CopycatCharacteristics.COPYCAT,
-      CopycatCharacteristics.CT_TOGGLE
-    );
-
-  public static final DeferredItem<BlockItem> COPYCAT_DRILL =
-    newItem(ModRegistryNames.COPYCAT_DRILL, ModBlocks.COPYCAT_DRILL,
-      CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
-
-  public static final DeferredItem<BlockItem> COPYCAT_SAW =
-    newItem(ModRegistryNames.COPYCAT_SAW, ModBlocks.COPYCAT_SAW,
-      CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
-
-  // ITEM'S
   public static final DeferredItem<CopycatKeyItem> COPYCAT_KEY =
-    ITEMS.register(
-      ModRegistryNames.COPYCAT_KEY,
-      () -> new CopycatKeyItem(new Item.Properties().stacksTo(1))
-    );
+    ITEMS.register(ModRegistryNames.COPYCAT_KEY, () -> new CopycatKeyItem(new Item.Properties().stacksTo(1)));
 
   public static List<Item> getCreativeTabItems() {
-    return List.of(
-      COPYCAT_KEY.get(),
-
-      BASE_BLOCK.get(),
-
-      COPYCAT_PYRAMID.get(),
-      COPYCAT_PYRAMID_LAYER.get(),
-
-      DOUBLE_COPYCAT.get(),
-      COPYCAT_DRILL.get(),
-      COPYCAT_SAW.get()
-    );
+    return List.of(COPYCAT_KEY.get(), BASE_BLOCK.get(), COPYCAT_PYRAMID.get(), COPYCAT_PYRAMID_LAYER.get(),
+      DOUBLE_COPYCAT.get(), COPYCAT_DRILL.get(), COPYCAT_SAW.get(), COPYCAT_DEPLOYER.get(), COPYCAT_DEPOT.get());
   }
 }

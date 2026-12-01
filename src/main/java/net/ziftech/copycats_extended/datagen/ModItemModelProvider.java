@@ -13,14 +13,9 @@ import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.registry.ModBlocks;
 
 public final class ModItemModelProvider extends ItemModelProvider {
+  private static final ResourceLocation COPYCAT_BLOCK_MODEL = ResourceLocation.fromNamespaceAndPath("copycats", "item/copycat_block");
 
-  private static final ResourceLocation COPYCAT_BLOCK_MODEL =
-    ResourceLocation.fromNamespaceAndPath("copycats", "item/copycat_block");
-
-  public ModItemModelProvider(
-    PackOutput output,
-    ExistingFileHelper existingFileHelper
-  ) {
+  public ModItemModelProvider(PackOutput output, ExistingFileHelper existingFileHelper) {
     super(output, CopycatsExtended.MOD_ID, existingFileHelper);
   }
 
@@ -29,22 +24,14 @@ public final class ModItemModelProvider extends ItemModelProvider {
     registerBlockItem(ModBlocks.COPYCAT_PYRAMID.get());
     registerBlockItem(ModBlocks.COPYCAT_PYRAMID_LAYER.get());
     registerBlockItem(ModBlocks.DOUBLE_BLOCK.get());
-    getBuilder("copycat_drill")
-      .parent(new ModelFile.UncheckedModelFile(
-        ResourceLocation.fromNamespaceAndPath("create", "block/mechanical_drill/item")
-      ));
-    getBuilder("copycat_saw")
-      .parent(new ModelFile.UncheckedModelFile(
-        ResourceLocation.fromNamespaceAndPath("create", "block/mechanical_saw/item")
-      ));
+    getBuilder("copycat_drill").parent(new ModelFile.UncheckedModelFile(ResourceLocation.fromNamespaceAndPath("create", "block/mechanical_drill/item")));
+    getBuilder("copycat_saw").parent(new ModelFile.UncheckedModelFile(ResourceLocation.fromNamespaceAndPath("create", "block/mechanical_saw/item")));
+    getBuilder("copycat_deployer").parent(new ModelFile.UncheckedModelFile(ResourceLocation.fromNamespaceAndPath("create", "block/deployer/item")));
+    getBuilder("copycat_depot").parent(new ModelFile.UncheckedModelFile(ResourceLocation.fromNamespaceAndPath("create", "block/depot/block")));
   }
 
   private void registerBlockItem(Block block) {
-    String name = BuiltInRegistries.BLOCK
-      .getKey(block)
-      .getPath();
-
-    getBuilder(name)
-      .parent(new ModelFile.UncheckedModelFile(COPYCAT_BLOCK_MODEL));
+    String name = BuiltInRegistries.BLOCK.getKey(block).getPath();
+    getBuilder(name).parent(new ModelFile.UncheckedModelFile(COPYCAT_BLOCK_MODEL));
   }
 }

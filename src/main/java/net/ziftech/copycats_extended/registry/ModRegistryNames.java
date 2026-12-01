@@ -1,12 +1,8 @@
 package net.ziftech.copycats_extended.registry;
 
 public class ModRegistryNames {
-
   public static final String MOD_NAME_MENU = "mod_name";
-
-  // Blocks
   public static final String BASE_BLOCK = "base_block";
-
   public static final String COPYCAT_PYRAMID = "copycat_pyramid";
   public static final String COPYCAT_PYRAMID_SIDE = "copycat_pyramid_side";
   public static final String COPYCAT_PYRAMID_CORNER = "copycat_pyramid_corner";
@@ -15,7 +11,6 @@ public class ModRegistryNames {
   public static final String COPYCAT_PYRAMID_QUAD = "copycat_pyramid_quad";
   public static final String COPYCAT_PYRAMID_TRIPLE = "copycat_pyramid_triple";
   public static final String COPYCAT_PYRAMID_DOUBLE_CORNER = "copycat_pyramid_double_corner";
-
   public static final String COPYCAT_PYRAMID_LAYER = "copycat_pyramid_layer";
   public static final String COPYCAT_PYRAMID_SIDE_LAYER = "copycat_pyramid_side_layer";
   public static final String COPYCAT_PYRAMID_CORNER_LAYER = "copycat_pyramid_corner_layer";
@@ -24,14 +19,10 @@ public class ModRegistryNames {
   public static final String COPYCAT_PYRAMID_QUAD_LAYER = "copycat_pyramid_quad_layer";
   public static final String COPYCAT_PYRAMID_TRIPLE_LAYER = "copycat_pyramid_triple_layer";
   public static final String COPYCAT_PYRAMID_DOUBLE_CORNER_LAYER = "copycat_pyramid_double_corner_layer";
-
-
   public static final String DOUBLE_COPYCAT = "double_copycat";
   public static final String COPYCAT_DRILL = "copycat_drill";
   public static final String COPYCAT_SAW = "copycat_saw";
-
-  // Items
+  public static final String COPYCAT_DEPLOYER = "copycat_deployer";
+  public static final String COPYCAT_DEPOT = "copycat_depot";
   public static final String COPYCAT_KEY = "copycat_key";
-
-
 }

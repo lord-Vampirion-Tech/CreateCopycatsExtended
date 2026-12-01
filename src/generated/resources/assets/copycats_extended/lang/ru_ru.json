@@ -6,5 +6,7 @@
   "item.copycats_extended.copycat_key": "Ключ Copycat",
   "itemGroup.copycats_extended.mod_name": "Copycat+ | Расширенный",
   "block.copycats_extended.copycat_drill": "Копикат-бур",
-  "block.copycats_extended.copycat_saw": "Копикат-пила"
+  "block.copycats_extended.copycat_saw": "Копикат-пила",
+  "block.copycats_extended.copycat_deployer": "Копикат-деплоер",
+  "block.copycats_extended.copycat_depot": "Копикат-депо"
 }

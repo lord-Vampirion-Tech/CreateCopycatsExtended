@@ -1,4 +1,3 @@
-
 package net.ziftech.copycats_extended.registry;
 
 import java.util.function.Supplier;
@@ -16,60 +15,36 @@ import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.block.DoubleBlock_Entity;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.DRILL.CopycatDrillBlockEntity;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.SAW.CopycatSawBlockEntity;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.DEPLOYER.CopycatDeployerBlockEntity;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.DEPOT.CopycatDepotBlockEntity;
 import net.ziftech.copycats_extended.block.Pyramids.CopycatPyramid_Entity;
 
-
 public final class ModBlockEntities {
-
   public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
     DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, CopycatsExtended.MOD_ID);
 
   @SafeVarargs
-  private static <T extends BlockEntity>
-  DeferredHolder<BlockEntityType<?>, BlockEntityType<T>> registerBlockEntity(
-    String name,
-    BlockEntitySupplier<T> factory,
-    Supplier<? extends Block>... validBlocks
-  ) {
-    return BLOCK_ENTITIES.register(
-      name,
-      () -> {
-        Block[] blocks = new Block[validBlocks.length];
-
-        for (int i = 0; i < validBlocks.length; i++) {
-          blocks[i] = validBlocks[i].get();
-        }
-
-        return BlockEntityType.Builder.of(factory, blocks).build(null);
-      }
-    );
+  private static <T extends BlockEntity> DeferredHolder<BlockEntityType<?>, BlockEntityType<T>> registerBlockEntity(
+      String name, BlockEntitySupplier<T> factory, Supplier<? extends Block>... validBlocks) {
+    return BLOCK_ENTITIES.register(name, () -> {
+      Block[] blocks = new Block[validBlocks.length];
+      for (int i = 0; i < validBlocks.length; i++)
+        blocks[i] = validBlocks[i].get();
+      return BlockEntityType.Builder.of(factory, blocks).build(null);
+    });
   }
 
-  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatPyramid_Entity>>
-    COPYCAT_PYRAMID = registerBlockEntity(
-    ModRegistryNames.COPYCAT_PYRAMID,
-    CopycatPyramid_Entity::new,
-    ModBlocks.COPYCAT_PYRAMID,
-    ModBlocks.COPYCAT_PYRAMID_LAYER
-  );
-
-  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DoubleBlock_Entity>>
-    DOUBLE_COPYCAT = registerBlockEntity(
-    ModRegistryNames.DOUBLE_COPYCAT,
-    DoubleBlock_Entity::new,
-    ModBlocks.DOUBLE_BLOCK
-  );
-
-  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatDrillBlockEntity>>
-    COPYCAT_DRILL = registerBlockEntity(
-    ModRegistryNames.COPYCAT_DRILL,
-    CopycatDrillBlockEntity::new,
-    ModBlocks.COPYCAT_DRILL
-  );
-  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatSawBlockEntity>>
-    COPYCAT_SAW = registerBlockEntity(
-    ModRegistryNames.COPYCAT_SAW,
-    CopycatSawBlockEntity::new,
-    ModBlocks.COPYCAT_SAW
-  );
+  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatPyramid_Entity>> COPYCAT_PYRAMID =
+    registerBlockEntity(ModRegistryNames.COPYCAT_PYRAMID, CopycatPyramid_Entity::new,
+      ModBlocks.COPYCAT_PYRAMID, ModBlocks.COPYCAT_PYRAMID_LAYER);
+  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DoubleBlock_Entity>> DOUBLE_COPYCAT =
+    registerBlockEntity(ModRegistryNames.DOUBLE_COPYCAT, DoubleBlock_Entity::new, ModBlocks.DOUBLE_BLOCK);
+  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatDrillBlockEntity>> COPYCAT_DRILL =
+    registerBlockEntity(ModRegistryNames.COPYCAT_DRILL, CopycatDrillBlockEntity::new, ModBlocks.COPYCAT_DRILL);
+  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatSawBlockEntity>> COPYCAT_SAW =
+    registerBlockEntity(ModRegistryNames.COPYCAT_SAW, CopycatSawBlockEntity::new, ModBlocks.COPYCAT_SAW);
+  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatDeployerBlockEntity>> COPYCAT_DEPLOYER =
+    registerBlockEntity(ModRegistryNames.COPYCAT_DEPLOYER, CopycatDeployerBlockEntity::new, ModBlocks.COPYCAT_DEPLOYER);
+  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatDepotBlockEntity>> COPYCAT_DEPOT =
+    registerBlockEntity(ModRegistryNames.COPYCAT_DEPOT, CopycatDepotBlockEntity::new, ModBlocks.COPYCAT_DEPOT);
 }

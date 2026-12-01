@@ -6,6 +6,8 @@ import com.copycatsplus.copycats.foundation.copycat.multistate.IMultiStateCopyca
 
 import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.content.kinetics.base.OrientedRotatingVisual;
+import com.simibubi.create.content.kinetics.deployer.DeployerRenderer;
+import com.simibubi.create.content.kinetics.deployer.DeployerVisual;
 import com.simibubi.create.content.kinetics.drill.DrillRenderer;
 import com.simibubi.create.content.kinetics.saw.SawRenderer;
 import com.simibubi.create.content.kinetics.saw.SawVisual;
@@ -30,64 +32,42 @@ import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 
 import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.client.model.*;
+import net.ziftech.copycats_extended.client.renderer.CopycatDepotRenderer;
 import net.ziftech.copycats_extended.registry.ModBlocks;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
 
-@EventBusSubscriber(
-  modid = CopycatsExtended.MOD_ID,
-  bus = EventBusSubscriber.Bus.MOD,
-  value = Dist.CLIENT
-)
+@EventBusSubscriber(modid = CopycatsExtended.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class CopycatsExtendedClientEvents {
-
   @SubscribeEvent
   public static void modifyBakingResult(ModelEvent.ModifyBakingResult event) {
     CopycatModelCore pyramidModel = new CopycatPyramid_ModelCore();
-
     registerModel(event, ModBlocks.COPYCAT_PYRAMID.get(), pyramidModel, true);
     registerModel(event, ModBlocks.COPYCAT_PYRAMID_LAYER.get(), pyramidModel, true);
-
     registerModel(event, ModBlocks.DOUBLE_BLOCK.get(), new DoubleBlock_ModelCore());
     registerModel(event, ModBlocks.COPYCAT_DRILL.get(), new CopycatDrillModelCore());
     registerModel(event, ModBlocks.COPYCAT_SAW.get(), new CopycatSawModelCore());
+    registerModel(event, ModBlocks.COPYCAT_DEPLOYER.get(), new CopycatDeployerModelCore());
+    registerModel(event, ModBlocks.COPYCAT_DEPOT.get(), new CopycatDepotModelCore());
   }
 
-  private static void registerModel(
-    ModelEvent.ModifyBakingResult event,
-    Block block,
-    CopycatModelCore modelCore
-  ) {
+  private static void registerModel(ModelEvent.ModifyBakingResult event, Block block, CopycatModelCore modelCore) {
     for (var state : block.getStateDefinition().getPossibleStates()) {
-      var modelLocation = BlockModelShaper.stateToModelLocation(state);
-
-      event.getModels().computeIfPresent(
-        modelLocation,
-        (location, originalModel) ->
-          CopycatModelCore.createModel(originalModel, modelCore)
-      );
+      var location = BlockModelShaper.stateToModelLocation(state);
+      event.getModels().computeIfPresent(location,
+        (modelLocation, originalModel) -> CopycatModelCore.createModel(originalModel, modelCore));
     }
   }
 
-  private static void registerModel(
-    ModelEvent.ModifyBakingResult event,
-    Block block,
-    CopycatModelCore modelCore,
-    boolean adjustSlopeAO
-  ) {
+  private static void registerModel(ModelEvent.ModifyBakingResult event, Block block,
+      CopycatModelCore modelCore, boolean adjustSlopeAO) {
     for (var state : block.getStateDefinition().getPossibleStates()) {
-      var modelLocation = BlockModelShaper.stateToModelLocation(state);
-
-      event.getModels().computeIfPresent(
-        modelLocation,
-        (location, originalModel) -> {
-          BakedModel model = CopycatModelCore.createModel(originalModel, modelCore);
-
-          if (adjustSlopeAO)
-            model = new PyramidAmbientOcclusionModel(model);
-
-          return model;
-        }
-      );
+      var location = BlockModelShaper.stateToModelLocation(state);
+      event.getModels().computeIfPresent(location, (modelLocation, originalModel) -> {
+        BakedModel model = CopycatModelCore.createModel(originalModel, modelCore);
+        if (adjustSlopeAO)
+          model = new PyramidAmbientOcclusionModel(model);
+        return model;
+      });
     }
   }
 
@@ -96,73 +76,53 @@ public final class CopycatsExtendedClientEvents {
     registerAdditionalModel(event, "block/mechanical_drill/block");
     registerAdditionalModel(event, "block/mechanical_saw/horizontal");
     registerAdditionalModel(event, "block/mechanical_saw/vertical");
+    registerAdditionalModel(event, "block/deployer/horizontal");
+    registerAdditionalModel(event, "block/deployer/vertical");
+    registerAdditionalModel(event, "block/depot/block");
   }
 
-  private static void registerAdditionalModel(
-    ModelEvent.RegisterAdditional event,
-    String path
-  ) {
-    event.register(
-      ModelResourceLocation.standalone(
-        ResourceLocation.fromNamespaceAndPath("create", path)
-      )
-    );
+  private static void registerAdditionalModel(ModelEvent.RegisterAdditional event, String path) {
+    event.register(ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath("create", path)));
   }
 
-  @SubscribeEvent
-  public static void registerDrillRenderer(EntityRenderersEvent.RegisterRenderers event) {
-    event.registerBlockEntityRenderer(
-      ModBlockEntities.COPYCAT_DRILL.get(),
-      DrillRenderer::new
-    );
+  @SubscribeEvent public static void registerDrillRenderer(EntityRenderersEvent.RegisterRenderers event) {
+    event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_DRILL.get(), DrillRenderer::new);
   }
-
-  @SubscribeEvent
-  public static void registerSawRenderer(EntityRenderersEvent.RegisterRenderers event) {
-    event.registerBlockEntityRenderer(
-      ModBlockEntities.COPYCAT_SAW.get(),
-      SawRenderer::new
-    );
+  @SubscribeEvent public static void registerSawRenderer(EntityRenderersEvent.RegisterRenderers event) {
+    event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_SAW.get(), SawRenderer::new);
+  }
+  @SubscribeEvent public static void registerDeployerRenderer(EntityRenderersEvent.RegisterRenderers event) {
+    event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_DEPLOYER.get(), DeployerRenderer::new);
+  }
+  @SubscribeEvent public static void registerDepotRenderer(EntityRenderersEvent.RegisterRenderers event) {
+    event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_DEPOT.get(), CopycatDepotRenderer::new);
   }
 
   @SubscribeEvent
   public static void registerDrillVisual(FMLClientSetupEvent event) {
-    event.enqueueWork(() ->
-      SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_DRILL.get())
-        .factory(OrientedRotatingVisual.of(AllPartialModels.DRILL_HEAD))
-        .skipVanillaRender(be -> true)
-        .apply()
-    );
+    event.enqueueWork(() -> SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_DRILL.get())
+      .factory(OrientedRotatingVisual.of(AllPartialModels.DRILL_HEAD)).skipVanillaRender(be -> true).apply());
   }
-
   @SubscribeEvent
   public static void registerSawVisual(FMLClientSetupEvent event) {
     event.enqueueWork(() -> {
-      ItemBlockRenderTypes.setRenderLayer(
-        ModBlocks.COPYCAT_SAW.get(),
-        RenderType.cutoutMipped()
-      );
-
+      ItemBlockRenderTypes.setRenderLayer(ModBlocks.COPYCAT_SAW.get(), RenderType.cutoutMipped());
       SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_SAW.get())
-        .factory(SawVisual::new)
-        .skipVanillaRender(be -> false)
-        .apply();
+        .factory(SawVisual::new).skipVanillaRender(be -> false).apply();
     });
+  }
+  @SubscribeEvent
+  public static void registerDeployerVisual(FMLClientSetupEvent event) {
+    event.enqueueWork(() -> SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_DEPLOYER.get())
+      .factory(DeployerVisual::new).skipVanillaRender(be -> true).apply());
   }
 
   @SubscribeEvent
   public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
-    event.register(
-      ICopycatBlock.wrappedColor(),
-      ModBlocks.COPYCAT_PYRAMID.get(),
-      ModBlocks.COPYCAT_PYRAMID_LAYER.get(),
-      ModBlocks.COPYCAT_DRILL.get(),
-      ModBlocks.COPYCAT_SAW.get()
-    );
-
-    event.register(
-      IMultiStateCopycatBlock.wrappedColor(),
-      ModBlocks.DOUBLE_BLOCK.get()
-    );
+    event.register(ICopycatBlock.wrappedColor(),
+      ModBlocks.COPYCAT_PYRAMID.get(), ModBlocks.COPYCAT_PYRAMID_LAYER.get(),
+      ModBlocks.COPYCAT_DRILL.get(), ModBlocks.COPYCAT_SAW.get(),
+      ModBlocks.COPYCAT_DEPLOYER.get(), ModBlocks.COPYCAT_DEPOT.get());
+    event.register(IMultiStateCopycatBlock.wrappedColor(), ModBlocks.DOUBLE_BLOCK.get());
   }
 }

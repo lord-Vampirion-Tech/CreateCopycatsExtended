@@ -4,6 +4,8 @@
     "copycats_extended:copycat_pyramid_layer",
     "copycats_extended:double_copycat",
     "copycats_extended:copycat_drill",
-    "copycats_extended:copycat_saw"
+    "copycats_extended:copycat_saw",
+    "copycats_extended:copycat_deployer",
+    "copycats_extended:copycat_depot"
   ]
 }
