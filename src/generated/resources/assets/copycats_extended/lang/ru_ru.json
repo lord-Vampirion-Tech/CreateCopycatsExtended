@@ -8,5 +8,11 @@
   "block.copycats_extended.copycat_drill": "Копикат-бур",
   "block.copycats_extended.copycat_saw": "Копикат-пила",
   "block.copycats_extended.copycat_deployer": "Копикат-деплоер",
-  "block.copycats_extended.copycat_depot": "Копикат-депо"
+  "block.copycats_extended.copycat_depot": "Копикат-депо",
+  "block.copycats_extended.copycat_gearbox": "Копикат-редуктор",
+  "item.copycats_extended.copycat_vertical_gearbox": "Копикат-вертикальный редуктор",
+  "block.copycats_extended.copycat_clutch": "Копикат-муфта",
+  "block.copycats_extended.copycat_gearshift": "Копикат-переключатель",
+  "block.copycats_extended.copycat_chain_drive": "Копикат-закрытый цепной привод",
+  "block.copycats_extended.copycat_chain_gearshift": "Копикат-регулируемый цепной редуктор"
 }
