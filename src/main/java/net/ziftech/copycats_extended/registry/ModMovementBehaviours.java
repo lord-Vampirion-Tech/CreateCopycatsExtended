@@ -1,6 +1,8 @@
 package net.ziftech.copycats_extended.registry;
 
+import com.simibubi.create.AllDisplaySources;
 import com.simibubi.create.AllMountedStorageTypes;
+import com.simibubi.create.api.behaviour.display.DisplaySource;
 import com.simibubi.create.api.behaviour.interaction.MovingInteractionBehaviour;
 import com.simibubi.create.api.behaviour.movement.MovementBehaviour;
 import com.simibubi.create.api.contraption.storage.item.MountedItemStorageType;
@@ -29,6 +31,8 @@ public final class ModMovementBehaviours {
         ModBlocks.COPYCAT_DEPLOYER.get(),
         new DeployerMovingInteraction()
       );
+
+      DisplaySource.BY_BLOCK.add(ModBlocks.COPYCAT_DEPOT.get(), AllDisplaySources.ITEM_NAMES.get());
       MountedItemStorageType.REGISTRY.register(ModBlocks.COPYCAT_DEPOT.get(), AllMountedStorageTypes.DEPOT.get());
       MovingInteractionBehaviour.REGISTRY.register(
         ModBlocks.COPYCAT_DEPOT.get(),
