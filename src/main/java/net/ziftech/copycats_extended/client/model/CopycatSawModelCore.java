@@ -18,6 +18,7 @@ import java.util.List;
 
 import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.*;
 import static com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableCullFace.*;
+import static net.ziftech.copycats_extended.utility.QuadTransformHelper.notFace;
 
 public class CopycatSawModelCore extends CopycatModelCore {
 
@@ -116,38 +117,39 @@ public class CopycatSawModelCore extends CopycatModelCore {
 
   private void emitHorizontal(CopycatRenderContext context, AssemblyTransform transform) {
     // Bottom [0, 0, 0] -> [16, 2, 12]
-    piece(context, transform, 0, 0, 0, 16, 2, 12);
+    piece(context, transform, 0, 0, 0, 0, 16, 2, 12);
 
     // Top [0, 14, 0] -> [16, 16, 12]
-    piece(context, transform, 0, 14, 0, 16, 16, 12);
+    piece(context, transform, 0, 0, 14, 0, 16, 2, 12);
 
     // Back [0, 2, 0] -> [2, 14, 2]
-    piece(context, transform, 0, 2, 0, 2, 14, 2);
+    piece(context, transform, 0, 0, 2, 0, 2, 12, 2);
 
     // Inner [0, 2, 2] -> [16, 14, 11.025]
-    piece(context, transform, 0, 2, 2, 16, 14, 11.025);
+    piece(context, transform, 0, 0, 2, 2, 16, 12, 9.025);
 
     // Back [14, 2, 0] -> [16, 14, 2]
-    piece(context, transform, 14, 2, 0, 16, 14, 2);
+    piece(context, transform, 0, 14, 2, 0, 2, 12, 2);
 
     // Back [2, 2, 0.95] -> [14, 14, 1.95]
-    piece(context, transform, 2, 2, 0.95, 14, 14, 1.95);
+    piece(context, transform, 0, 2, 2, 0.95, 12, 12, 1);
   }
+
   private void emitVertical(CopycatRenderContext context, AssemblyTransform transform) {
     // Bottom [0, 0, 0] -> [16, 2, 16]
-    piece(context, transform, 0, 0, 0, 16, 2, 16);
+    piece(context, transform, 0, 0, 0, 0, 16, 2, 16);
 
     // Inner [2, 2, 0.95] -> [14, 12, 15.05]
-    piece(context, transform, 2, 2, 0.95, 14, 12, 15.05);
+    piece(context, transform, (DOWN | EAST | WEST), 2, 2, 0.95, 12, 10, 14.1);
 
     // Side [0, 2, 0] -> [2, 12, 16]
-    piece(context, transform, 0, 2, 0, 2, 12, 16);
+    piece(context, transform, 0, 0, 2, 0, 2, 10, 16);
 
     // Side2 [14, 2, 0] -> [16, 12, 16]
-    piece(context, transform, 14, 2, 0, 16, 12, 16);
+    piece(context, transform, 0, 14, 2, 0, 2, 10, 16);
 
     // Top [0, 12, 1.95] -> [16, 13, 14.05]
-    piece(context, transform, 0, 12, 1.95, 16, 13, 14.05);
+    piece(context, transform, DOWN, 0, 12, 1.95, 16, 1, 12.1);
   }
 
   private void emitCopycat(
@@ -155,25 +157,47 @@ public class CopycatSawModelCore extends CopycatModelCore {
     BlockState state,
     AssemblyTransform transform
   ) {
-    // Copycat geometry will be added here.
+    if (SawBlock.isHorizontal(state)) {
+      emitHorizontalCopy(context, transform);
+    } else {
+      emitVerticalCopy(context, transform);
+    }
+  }
+
+  private void emitVerticalCopy(CopycatRenderContext context, AssemblyTransform transform) {
+  }
+
+  private void emitHorizontalCopy(CopycatRenderContext context, AssemblyTransform transform) {
   }
 
   private void piece(
     CopycatRenderContext context,
     AssemblyTransform transform,
-    double x1,
-    double y1,
-    double z1,
-    double x2,
-    double y2,
-    double z2
+    int cullFacing,
+    double x, double y, double z,
+    double sizeX, double sizeY, double sizeZ
+  ) {
+    piece(
+      context, transform, cullFacing,
+      x, y, z,
+      x, y, z,
+      sizeX, sizeY, sizeZ
+    );
+  }
+
+  private void piece(
+    CopycatRenderContext context,
+    AssemblyTransform transform,
+    int cullFacing,
+    double posX, double posY, double posZ,
+    double x, double y, double z,
+    double sizeX, double sizeY, double sizeZ
   ) {
     context.assemblePiece(
       transform,
-      vec3(x1, y1, z1),
-      aabb(x2 - x1, y2 - y1, z2 - z1)
-        .move(x1, y1, z1),
-      cull(0)
+      vec3(posX, posY, posZ),
+      aabb(sizeX, sizeY, sizeZ).move(x, y, z),
+      cull(cullFacing)
     );
   }
 }
