@@ -18,6 +18,11 @@ import net.ziftech.copycats_extended.block.FunctionalCopycats.SAW.CopycatSawBloc
 import net.ziftech.copycats_extended.block.FunctionalCopycats.DEPLOYER.CopycatDeployerBlockEntity;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.DEPOT.CopycatDepotBlockEntity;
 import net.ziftech.copycats_extended.block.Pyramids.CopycatPyramid_Entity;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.GEARBOX.CopycatGearboxBlockEntity;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.TRANSMISSION.CopycatClutchBlockEntity;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.TRANSMISSION.CopycatGearshiftBlockEntity;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.CHAIN_DRIVE.CopycatChainDriveBlockEntity;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.CHAIN_DRIVE.CopycatChainGearshiftBlockEntity;
 
 public final class ModBlockEntities {
   public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =

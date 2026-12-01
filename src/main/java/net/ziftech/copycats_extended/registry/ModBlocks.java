@@ -14,6 +14,11 @@ import net.ziftech.copycats_extended.block.FunctionalCopycats.DRILL.CopycatDrill
 import net.ziftech.copycats_extended.block.FunctionalCopycats.SAW.CopycatSawBlock;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.DEPLOYER.CopycatDeployerBlock;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.DEPOT.CopycatDepotBlock;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.GEARBOX.CopycatGearboxBlock;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.TRANSMISSION.CopycatClutchBlock;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.TRANSMISSION.CopycatGearshiftBlock;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.CHAIN_DRIVE.CopycatChainDriveBlock;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.CHAIN_DRIVE.CopycatChainGearshiftBlock;
 import net.ziftech.copycats_extended.block.Pyramids.*;
 import net.ziftech.copycats_extended.block.DoubleBlock;
 
