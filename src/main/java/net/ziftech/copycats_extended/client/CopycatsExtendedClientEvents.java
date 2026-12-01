@@ -32,6 +32,10 @@ import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 
 import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.client.model.*;
+import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatDeployerModelCore;
+import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatDepotModelCore;
+import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatDrillModelCore;
+import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatSawModelCore;
 import net.ziftech.copycats_extended.client.renderer.CopycatDepotRenderer;
 import net.ziftech.copycats_extended.registry.ModBlocks;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;

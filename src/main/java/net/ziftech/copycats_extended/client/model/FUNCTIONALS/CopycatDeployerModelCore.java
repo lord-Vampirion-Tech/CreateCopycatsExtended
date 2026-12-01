@@ -1,4 +1,4 @@
-package net.ziftech.copycats_extended.client.model;
+package net.ziftech.copycats_extended.client.model.FUNCTIONALS;
 
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.AssemblyTransform;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext;

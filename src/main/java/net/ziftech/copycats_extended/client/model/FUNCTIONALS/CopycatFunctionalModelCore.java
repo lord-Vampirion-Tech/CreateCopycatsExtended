@@ -1,4 +1,4 @@
-package net.ziftech.copycats_extended.client.model;
+package net.ziftech.copycats_extended.client.model.FUNCTIONALS;
 
 import java.util.List;
 
