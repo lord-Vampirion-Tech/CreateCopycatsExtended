@@ -57,4 +57,15 @@ public class ModBlocks {
     ModRegistryNames.COPYCAT_DEPOT,
     () -> new CopycatDepotBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).noOcclusion())
   );
+
+  public static final DeferredBlock<CopycatGearboxBlock> COPYCAT_GEARBOX =
+    registerCopycatBlock(ModRegistryNames.COPYCAT_GEARBOX, CopycatGearboxBlock::new);
+  public static final DeferredBlock<CopycatClutchBlock> COPYCAT_CLUTCH =
+    registerCopycatBlock(ModRegistryNames.COPYCAT_CLUTCH, CopycatClutchBlock::new);
+  public static final DeferredBlock<CopycatGearshiftBlock> COPYCAT_GEARSHIFT =
+    registerCopycatBlock(ModRegistryNames.COPYCAT_GEARSHIFT, CopycatGearshiftBlock::new);
+  public static final DeferredBlock<CopycatChainDriveBlock> COPYCAT_CHAIN_DRIVE =
+    registerCopycatBlock(ModRegistryNames.COPYCAT_CHAIN_DRIVE, CopycatChainDriveBlock::new);
+  public static final DeferredBlock<CopycatChainGearshiftBlock> COPYCAT_CHAIN_GEARSHIFT =
+    registerCopycatBlock(ModRegistryNames.COPYCAT_CHAIN_GEARSHIFT, CopycatChainGearshiftBlock::new);
 }
