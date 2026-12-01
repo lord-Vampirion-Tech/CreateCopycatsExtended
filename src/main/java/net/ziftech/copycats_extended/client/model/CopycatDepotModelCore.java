@@ -7,6 +7,8 @@ import com.simibubi.create.AllBlocks;
 
 import net.minecraft.world.level.block.state.BlockState;
 
+import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.*;
+
 public class CopycatDepotModelCore extends CopycatFunctionalModelCore {
 
   @Override
