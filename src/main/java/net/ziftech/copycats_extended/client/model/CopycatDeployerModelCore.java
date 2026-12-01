@@ -9,6 +9,8 @@ import com.simibubi.create.content.kinetics.deployer.DeployerBlock;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 
+import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.*;
+
 import net.ziftech.copycats_extended.block.FunctionalCopycats.DEPLOYER.CopycatDeployerBlock;
 
 public class CopycatDeployerModelCore extends CopycatFunctionalModelCore {
