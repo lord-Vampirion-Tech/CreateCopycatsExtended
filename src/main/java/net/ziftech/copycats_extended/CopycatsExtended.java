@@ -3,9 +3,7 @@ package net.ziftech.copycats_extended;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 
-import net.ziftech.copycats_extended.block.FunctionalCopycats.SAW.CopycatSawBlockEntity;
-import net.ziftech.copycats_extended.block.FunctionalCopycats.DEPLOYER.CopycatDeployerBlockEntity;
-import net.ziftech.copycats_extended.block.FunctionalCopycats.DEPOT.CopycatDepotBlockEntity;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.DRILL.CopycatDrillBlockEntity;
 import net.ziftech.copycats_extended.datagen.ModDataGenerators;
 import net.ziftech.copycats_extended.network.ModPayloads;
 import net.ziftech.copycats_extended.registry.*;
@@ -19,9 +17,7 @@ public final class CopycatsExtended {
     ModItems.ITEMS.register(modEventBus);
     ModCreativeModeTabs.TABS.register(modEventBus);
     ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
-    modEventBus.addListener(CopycatSawBlockEntity::registerCapabilities);
-    modEventBus.addListener(CopycatDeployerBlockEntity::registerCapabilities);
-    modEventBus.addListener(CopycatDepotBlockEntity::registerCapabilities);
+    modEventBus.addListener(CopycatDrillBlockEntity::registerCapabilities);
     ModRadialWrenchMenus.register();
     ModPayloads.register(modEventBus);
     modEventBus.addListener(ModMovementBehaviours::register);

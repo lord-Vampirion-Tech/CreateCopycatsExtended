@@ -16,8 +16,6 @@ import net.neoforged.neoforge.registries.DeferredItem;
 
 import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.item.CopycatKeyItem;
-import net.ziftech.copycats_extended.item.CopycatDeployerItem;
-import net.ziftech.copycats_extended.item.CopycatVerticalGearboxItem;
 import net.ziftech.copycats_extended.registry.tooltip.CopycatSlopeTooltip;
 import net.ziftech.copycats_extended.registry.tooltip.ModCharacteristics;
 
@@ -60,40 +58,12 @@ public final class ModItems {
     CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
   public static final DeferredItem<BlockItem> COPYCAT_DRILL = newItem(ModRegistryNames.COPYCAT_DRILL, ModBlocks.COPYCAT_DRILL,
     CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
-  public static final DeferredItem<BlockItem> COPYCAT_SAW = newItem(ModRegistryNames.COPYCAT_SAW, ModBlocks.COPYCAT_SAW,
-    CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
-  public static final DeferredItem<BlockItem> COPYCAT_DEPLOYER = ITEMS.register(ModRegistryNames.COPYCAT_DEPLOYER, () -> {
-    BlockItem item = new CopycatDeployerItem(ModBlocks.COPYCAT_DEPLOYER.get(), new Item.Properties());
-    registerCharacteristics(item, CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
-    return item;
-  });
-  public static final DeferredItem<BlockItem> COPYCAT_DEPOT = newItem(ModRegistryNames.COPYCAT_DEPOT, ModBlocks.COPYCAT_DEPOT,
-    CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
-
-
-  public static final DeferredItem<BlockItem> COPYCAT_GEARBOX = newItem(ModRegistryNames.COPYCAT_GEARBOX, ModBlocks.COPYCAT_GEARBOX,
-    CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
-  public static final DeferredItem<BlockItem> COPYCAT_VERTICAL_GEARBOX = ITEMS.register(ModRegistryNames.COPYCAT_VERTICAL_GEARBOX, () -> {
-    BlockItem item = new CopycatVerticalGearboxItem(new Item.Properties());
-    registerCharacteristics(item, CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
-    return item;
-  });
-  public static final DeferredItem<BlockItem> COPYCAT_CLUTCH = newItem(ModRegistryNames.COPYCAT_CLUTCH, ModBlocks.COPYCAT_CLUTCH,
-    CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
-  public static final DeferredItem<BlockItem> COPYCAT_GEARSHIFT = newItem(ModRegistryNames.COPYCAT_GEARSHIFT, ModBlocks.COPYCAT_GEARSHIFT,
-    CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
-  public static final DeferredItem<BlockItem> COPYCAT_CHAIN_DRIVE = newItem(ModRegistryNames.COPYCAT_CHAIN_DRIVE, ModBlocks.COPYCAT_CHAIN_DRIVE,
-    CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
-  public static final DeferredItem<BlockItem> COPYCAT_CHAIN_GEARSHIFT = newItem(ModRegistryNames.COPYCAT_CHAIN_GEARSHIFT, ModBlocks.COPYCAT_CHAIN_GEARSHIFT,
-    CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
 
   public static final DeferredItem<CopycatKeyItem> COPYCAT_KEY =
     ITEMS.register(ModRegistryNames.COPYCAT_KEY, () -> new CopycatKeyItem(new Item.Properties().stacksTo(1)));
 
   public static List<Item> getCreativeTabItems() {
     return List.of(COPYCAT_KEY.get(), BASE_BLOCK.get(), COPYCAT_PYRAMID.get(), COPYCAT_PYRAMID_LAYER.get(),
-      DOUBLE_COPYCAT.get(), COPYCAT_DRILL.get(), COPYCAT_SAW.get(), COPYCAT_DEPLOYER.get(), COPYCAT_DEPOT.get(),
-      COPYCAT_GEARBOX.get(), COPYCAT_VERTICAL_GEARBOX.get(), COPYCAT_CLUTCH.get(), COPYCAT_GEARSHIFT.get(),
-      COPYCAT_CHAIN_DRIVE.get(), COPYCAT_CHAIN_GEARSHIFT.get());
+      DOUBLE_COPYCAT.get(), COPYCAT_DRILL.get());
   }
 }

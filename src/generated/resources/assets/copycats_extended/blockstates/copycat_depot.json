@@ -1,6 +1,0 @@
-{
-  "variants": {
-    "waterlogged=false": { "model": "create:block/depot/block" },
-    "waterlogged=true": { "model": "create:block/depot/block" }
-  }
-}

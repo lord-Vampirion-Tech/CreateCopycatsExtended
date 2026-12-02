@@ -30,23 +30,12 @@ public final class ModLootTableProvider extends LootTableProvider {
       dropSelf(ModBlocks.COPYCAT_PYRAMID_LAYER.get());
       dropSelf(ModBlocks.DOUBLE_BLOCK.get());
       dropSelf(ModBlocks.COPYCAT_DRILL.get());
-      dropSelf(ModBlocks.COPYCAT_SAW.get());
-      dropSelf(ModBlocks.COPYCAT_DEPLOYER.get());
-      dropSelf(ModBlocks.COPYCAT_DEPOT.get());
-      dropSelf(ModBlocks.COPYCAT_GEARBOX.get());
-      dropSelf(ModBlocks.COPYCAT_CLUTCH.get());
-      dropSelf(ModBlocks.COPYCAT_GEARSHIFT.get());
-      dropSelf(ModBlocks.COPYCAT_CHAIN_DRIVE.get());
-      dropSelf(ModBlocks.COPYCAT_CHAIN_GEARSHIFT.get());
     }
 
     @Override
     protected @NotNull Iterable<Block> getKnownBlocks() {
       return List.of(ModBlocks.COPYCAT_PYRAMID.get(), ModBlocks.COPYCAT_PYRAMID_LAYER.get(),
-        ModBlocks.DOUBLE_BLOCK.get(), ModBlocks.COPYCAT_DRILL.get(), ModBlocks.COPYCAT_SAW.get(),
-        ModBlocks.COPYCAT_DEPLOYER.get(), ModBlocks.COPYCAT_DEPOT.get(), ModBlocks.COPYCAT_GEARBOX.get(),
-        ModBlocks.COPYCAT_CLUTCH.get(), ModBlocks.COPYCAT_GEARSHIFT.get(), ModBlocks.COPYCAT_CHAIN_DRIVE.get(),
-        ModBlocks.COPYCAT_CHAIN_GEARSHIFT.get());
+        ModBlocks.DOUBLE_BLOCK.get(), ModBlocks.COPYCAT_DRILL.get());
     }
   }
 }

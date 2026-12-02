@@ -21,14 +21,5 @@ public class ModRegistryNames {
   public static final String COPYCAT_PYRAMID_DOUBLE_CORNER_LAYER = "copycat_pyramid_double_corner_layer";
   public static final String DOUBLE_COPYCAT = "double_copycat";
   public static final String COPYCAT_DRILL = "copycat_drill";
-  public static final String COPYCAT_SAW = "copycat_saw";
-  public static final String COPYCAT_DEPLOYER = "copycat_deployer";
-  public static final String COPYCAT_DEPOT = "copycat_depot";
   public static final String COPYCAT_KEY = "copycat_key";
-  public static final String COPYCAT_GEARBOX = "copycat_gearbox";
-  public static final String COPYCAT_VERTICAL_GEARBOX = "copycat_vertical_gearbox";
-  public static final String COPYCAT_CLUTCH = "copycat_clutch";
-  public static final String COPYCAT_GEARSHIFT = "copycat_gearshift";
-  public static final String COPYCAT_CHAIN_DRIVE = "copycat_chain_drive";
-  public static final String COPYCAT_CHAIN_GEARSHIFT = "copycat_chain_gearshift";
 }
