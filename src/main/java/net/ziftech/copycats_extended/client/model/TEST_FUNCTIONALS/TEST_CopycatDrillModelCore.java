@@ -2,6 +2,7 @@ package net.ziftech.copycats_extended.client.model.TEST_FUNCTIONALS;
 
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.AssemblyTransform;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext;
+import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableVec3;
 
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
@@ -9,6 +10,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.DRILL.CopycatDrillBlock;
 
 import static com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableCullFace.*;
+import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.*;
 import static net.ziftech.copycats_extended.utility.QuadTransformHelper.notFace;
 
 public class TEST_CopycatDrillModelCore extends TEST_CopycatFunctionalModelCore {
@@ -44,10 +46,24 @@ public class TEST_CopycatDrillModelCore extends TEST_CopycatFunctionalModelCore 
   ) {
     context.assemblePiece(
       transform,
-      vec3(0, 0, 0),
+      getTransformOffset(transform),
       aabb(16, 16, 16),
       cull(0)
     );
+  }
+
+  private MutableVec3 getTransformOffset(AssemblyTransform transform) {
+    for (int x = 0; x <= 1; x++) {
+      for (int y = 0; y <= 1; y++) {
+        for (int z = 0; z <= 1; z++) {
+          MutableVec3 candidate = new MutableVec3(x, y, z);
+          transform.apply(candidate);
+          if (candidate.isZero())
+            return vec3(x * 16, y * 16, z * 16);
+        }
+      }
+    }
+    throw new IllegalStateException("TEST_ drill transform has no block-corner origin");
   }
 
   @Override
