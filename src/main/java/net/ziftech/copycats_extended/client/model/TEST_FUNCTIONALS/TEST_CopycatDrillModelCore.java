@@ -30,12 +30,31 @@ public class TEST_CopycatDrillModelCore extends TEST_CopycatFunctionalModelCore 
     BlockState state,
     AssemblyTransform transform
   ) {
+    AssemblyTransform facingTransform = getFacingTransform(state.getValue(CopycatDrillBlock.FACING));
+
     context.assemblePiece(
-      getFacingTransform(state.getValue(CopycatDrillBlock.FACING)),
-      vec3(0, 0, 0),
+      facingTransform,
+      getTransformOffset(facingTransform),
       aabb(16, 16, 16),
       cull(0)
     );
+  }
+
+  private static com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableVec3 getTransformOffset(
+    AssemblyTransform transform
+  ) {
+    for (int x = 0; x <= 1; x++) {
+      for (int y = 0; y <= 1; y++) {
+        for (int z = 0; z <= 1; z++) {
+          var candidate = new com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableVec3(x, y, z);
+          transform.apply(candidate);
+          if (candidate.isZero())
+            return vec3(x * 16, y * 16, z * 16);
+        }
+      }
+    }
+
+    throw new IllegalStateException("TEST_ drill transform has no block-corner origin");
   }
 
   @Override
