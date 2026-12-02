@@ -93,9 +93,12 @@ public final class BlockbenchGroupModel extends BakedModelWrapper<BakedModel> {
         JsonArray from = element.getAsJsonArray("from");
         JsonArray to = element.getAsJsonArray("to");
 
-        JsonObject rotation = element.getAsJsonObject("rotation");
-        if (rotation != null && Math.abs(rotation.get("angle").getAsDouble()) > EPSILON)
-          throw new IllegalStateException("Rotated Blockbench elements are not supported by group quad filtering");
+        JsonElement rotationElement = element.get("rotation");
+        if (rotationElement != null && !rotationElement.isJsonNull()) {
+          JsonObject rotation = rotationElement.getAsJsonObject();
+          if (Math.abs(rotation.get("angle").getAsDouble()) > EPSILON)
+            throw new IllegalStateException("Rotated Blockbench elements are not supported by group quad filtering");
+        }
 
         result.add(new AABB(
           from.get(0).getAsDouble() / 16.0,
