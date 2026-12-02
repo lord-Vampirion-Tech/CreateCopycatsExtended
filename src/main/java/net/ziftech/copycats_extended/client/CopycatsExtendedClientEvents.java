@@ -26,7 +26,8 @@ import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 
 import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.client.model.*;
-import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatDrillModelCore;
+import net.ziftech.copycats_extended.client.model.TEST_FUNCTIONALS.TEST_CopycatDrillModelCore;
+import net.ziftech.copycats_extended.client.model.TEST_FUNCTIONALS.TEST_CopycatFunctionalModelCore;
 import net.ziftech.copycats_extended.registry.ModBlocks;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
 
@@ -38,7 +39,7 @@ public final class CopycatsExtendedClientEvents {
     registerModel(event, ModBlocks.COPYCAT_PYRAMID.get(), pyramidModel, true);
     registerModel(event, ModBlocks.COPYCAT_PYRAMID_LAYER.get(), pyramidModel, true);
     registerModel(event, ModBlocks.DOUBLE_BLOCK.get(), new DoubleBlock_ModelCore());
-    registerModel(event, ModBlocks.COPYCAT_DRILL.get(), new CopycatDrillModelCore());
+    registerModel(event, ModBlocks.COPYCAT_DRILL.get(), new TEST_CopycatDrillModelCore());
   }
 
   private static void registerModel(ModelEvent.ModifyBakingResult event, Block block, CopycatModelCore modelCore) {
@@ -64,8 +65,7 @@ public final class CopycatsExtendedClientEvents {
 
   @SubscribeEvent
   public static void registerAdditionalModels(ModelEvent.RegisterAdditional event) {
-    event.register(ModelResourceLocation.standalone(
-      ResourceLocation.fromNamespaceAndPath("create", "block/mechanical_drill/block")));
+    event.register(TEST_CopycatFunctionalModelCore.TEST_ORIGINAL_MODEL);
   }
 
   @SubscribeEvent
