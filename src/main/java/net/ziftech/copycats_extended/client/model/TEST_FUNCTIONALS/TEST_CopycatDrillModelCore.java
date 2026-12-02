@@ -21,10 +21,10 @@ public class TEST_CopycatDrillModelCore extends TEST_CopycatFunctionalModelCore 
         return true;
       };
       case UP -> (quad, sprite) -> true;
-      case NORTH -> rotate(pivot(8, 8, 8), angle(90, 0, 0));
-      case SOUTH -> rotate(pivot(8, 8, 8), angle(-90, 0, 0));
-      case WEST -> rotate(pivot(8, 8, 8), angle(0, 0, -90));
-      case EAST -> rotate(pivot(8, 8, 8), angle(0, 0, 90));
+      case NORTH -> rotate(pivot(8, 8, 8), angle(-90, 0, 0));
+      case SOUTH -> rotate(pivot(8, 8, 8), angle(90, 0, 0));
+      case WEST -> rotate(pivot(8, 8, 8), angle(0, 0, 90));
+      case EAST -> rotate(pivot(8, 8, 8), angle(0, 0, -90));
     };
   }
 
