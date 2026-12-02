@@ -21,8 +21,6 @@ public abstract class TEST_CopycatFunctionalModelCore extends CopycatModelCore {
     ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "block/test_drill_original")
   );
 
-  protected abstract AssemblyTransform getTransform(BlockState state);
-
   protected abstract void emitOriginal(
     CopycatRenderContext context,
     BlockState state,
@@ -59,7 +57,7 @@ public abstract class TEST_CopycatFunctionalModelCore extends CopycatModelCore {
     CopycatRenderContext context,
     BlockState material
   ) {
-    AssemblyTransform transform = getTransform(state);
+    AssemblyTransform transform = t -> {};
 
     if ("TEST_original".equals(key)) {
       emitOriginal(context, state, transform);
