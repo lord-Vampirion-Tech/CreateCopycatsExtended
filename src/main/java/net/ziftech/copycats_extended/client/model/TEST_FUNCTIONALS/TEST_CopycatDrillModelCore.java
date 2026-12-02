@@ -17,8 +17,8 @@ public class TEST_CopycatDrillModelCore extends TEST_CopycatFunctionalModelCore 
     return switch (facing) {
       case DOWN -> t -> t.flipY(true);
       case UP -> t -> {};
-      case NORTH -> t -> t.rotateX(-90);
-      case SOUTH -> t -> t.rotateX(90);
+      case NORTH -> t -> t.rotateX(90);
+      case SOUTH -> t -> t.rotateX(-90);
       case WEST -> t -> t.rotateZ(-90);
       case EAST -> t -> t.rotateZ(90);
     };
