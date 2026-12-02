@@ -4,7 +4,6 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 
 import net.ziftech.copycats_extended.datagen.ModDataGenerators;
-import net.ziftech.copycats_extended.network.ModPayloads;
 import net.ziftech.copycats_extended.registry.*;
 
 @Mod(CopycatsExtended.MOD_ID)
@@ -17,7 +16,6 @@ public final class CopycatsExtended {
     ModCreativeModeTabs.TABS.register(modEventBus);
     ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
     ModRadialWrenchMenus.register();
-    ModPayloads.register(modEventBus);
     modEventBus.addListener(ModMovementBehaviours::register);
     modEventBus.addListener(ModDataGenerators::gatherData);
   }

@@ -39,7 +39,6 @@ public final class ModLanguageProvider extends LanguageProvider {
     add("block.copycats_extended." + COPYCAT_PYRAMID_LAYER, RU("Слоистая пирамида"), EN("Layer's Pyramid"));
     add("block.copycats_extended." + DOUBLE_COPYCAT, RU("Двойной Блок"), EN("Double Block"));
     add("block.copycats_extended." + COPYCAT_DRILL, RU("Копикат-бур"), EN("Copycat Drill"));
-    add("item.copycats_extended." + COPYCAT_KEY, RU("Ключ Copycat"), EN("Copycat Key"));
     add("itemGroup.copycats_extended." + MOD_NAME_MENU, RU("Copycat+ | Расширенный"), EN("Copycats+ | Extended"));
   }
 }

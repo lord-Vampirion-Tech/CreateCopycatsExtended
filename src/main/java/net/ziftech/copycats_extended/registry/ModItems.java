@@ -15,7 +15,6 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.DeferredItem;
 
 import net.ziftech.copycats_extended.CopycatsExtended;
-import net.ziftech.copycats_extended.item.CopycatKeyItem;
 import net.ziftech.copycats_extended.registry.tooltip.CopycatSlopeTooltip;
 import net.ziftech.copycats_extended.registry.tooltip.ModCharacteristics;
 
@@ -59,11 +58,8 @@ public final class ModItems {
   public static final DeferredItem<BlockItem> COPYCAT_DRILL = newItem(ModRegistryNames.COPYCAT_DRILL, ModBlocks.COPYCAT_DRILL,
     CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
 
-  public static final DeferredItem<CopycatKeyItem> COPYCAT_KEY =
-    ITEMS.register(ModRegistryNames.COPYCAT_KEY, () -> new CopycatKeyItem(new Item.Properties().stacksTo(1)));
-
   public static List<Item> getCreativeTabItems() {
-    return List.of(COPYCAT_KEY.get(), BASE_BLOCK.get(), COPYCAT_PYRAMID.get(), COPYCAT_PYRAMID_LAYER.get(),
+    return List.of(BASE_BLOCK.get(), COPYCAT_PYRAMID.get(), COPYCAT_PYRAMID_LAYER.get(),
       DOUBLE_COPYCAT.get(), COPYCAT_DRILL.get());
   }
 }

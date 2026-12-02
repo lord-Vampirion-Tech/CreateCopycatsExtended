@@ -23,7 +23,7 @@ public class ModCreativeModeTabs {
   public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN =
     TABS.register("main", () -> CreativeModeTab.builder()
       .title(Component.translatable("itemGroup.copycats_extended." + MOD_NAME_MENU))
-      .icon(() -> new ItemStack(ModItems.COPYCAT_KEY.get()))
+      .icon(() -> new ItemStack(ModItems.COPYCAT_DRILL.get()))
       .displayItems((parameters, output) -> {
         ModItems.getCreativeTabItems().forEach(output::accept);
       })
