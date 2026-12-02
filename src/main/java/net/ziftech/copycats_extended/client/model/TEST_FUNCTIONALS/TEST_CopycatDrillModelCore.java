@@ -2,7 +2,6 @@ package net.ziftech.copycats_extended.client.model.TEST_FUNCTIONALS;
 
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.AssemblyTransform;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext;
-import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableVec3;
 
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
@@ -14,23 +13,16 @@ import static com.copycatsplus.copycats.foundation.copycat.model.assembly.Copyca
 import static net.ziftech.copycats_extended.utility.QuadTransformHelper.notFace;
 
 public class TEST_CopycatDrillModelCore extends TEST_CopycatFunctionalModelCore {
-  private static final AssemblyTransform[] TRANSFORMS = {
-    t -> t.flipY(true),
-    t -> {},
-    t -> t.rotateX(90),
-    t -> {
-      t.rotateX(-90);
-      t.rotateZ(180);
-    },
-    t -> {
-      t.rotateZ(-90);
-      t.rotateX(90);
-    },
-    t -> {
-      t.rotateZ(90);
-      t.rotateX(90);
-    }
-  };
+  private static AssemblyTransform getFacingTransform(Direction facing) {
+    return switch (facing) {
+      case DOWN -> t -> t.flipY(true);
+      case UP -> t -> {};
+      case NORTH -> t -> t.rotateX(-90);
+      case SOUTH -> t -> t.rotateX(90);
+      case WEST -> t -> t.rotateZ(-90);
+      case EAST -> t -> t.rotateZ(90);
+    };
+  }
 
   @Override
   protected void emitOriginal(
@@ -38,28 +30,13 @@ public class TEST_CopycatDrillModelCore extends TEST_CopycatFunctionalModelCore 
     BlockState state,
     AssemblyTransform transform
   ) {
-    Direction facing = state.getValue(CopycatDrillBlock.FACING);
     context.assemblePiece(
-      TRANSFORMS[facing.ordinal()],
-      vec3(0,0,0),
+      getFacingTransform(state.getValue(CopycatDrillBlock.FACING)),
+      vec3(0, 0, 0),
       aabb(16, 16, 16),
       cull(0)
     );
   }
-
-//  private MutableVec3 getTransformOffset(AssemblyTransform transform) {
-//    for (int x = 0; x <= 1; x++) {
-//      for (int y = 0; y <= 1; y++) {
-//        for (int z = 0; z <= 1; z++) {
-//          MutableVec3 candidate = new MutableVec3(x, y, z);
-//          transform.apply(candidate);
-//          if (candidate.isZero())
-//            return vec3(x * 16, y * 16, z * 16);
-//        }
-//      }
-//    }
-//    throw new IllegalStateException("TEST_ drill transform has no block-corner origin");
-//  }
 
   @Override
   protected void emitCopycat(
@@ -67,8 +44,7 @@ public class TEST_CopycatDrillModelCore extends TEST_CopycatFunctionalModelCore 
     BlockState state,
     AssemblyTransform transform
   ) {
-    Direction facing = state.getValue(CopycatDrillBlock.FACING);
-    AssemblyTransform t = TRANSFORMS[facing.ordinal()];
+    AssemblyTransform t = getFacingTransform(state.getValue(CopycatDrillBlock.FACING));
 
     piece(context, t, notFace(NORTH, DOWN), 5, 0, 0, 6, 7, 4);
     piece(context, t, notFace(SOUTH, DOWN), 5, 0, 12, 6, 7, 4);
