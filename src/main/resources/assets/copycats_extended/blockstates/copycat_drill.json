@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "copycats_extended:block/copycat_drill"
+    },
+    "facing=up": {
+      "model": "copycats_extended:block/copycat_drill"
+    },
+    "facing=north": {
+      "model": "copycats_extended:block/copycat_drill"
+    },
+    "facing=south": {
+      "model": "copycats_extended:block/copycat_drill"
+    },
+    "facing=west": {
+      "model": "copycats_extended:block/copycat_drill"
+    },
+    "facing=east": {
+      "model": "copycats_extended:block/copycat_drill"
+    }
+  }
+}
