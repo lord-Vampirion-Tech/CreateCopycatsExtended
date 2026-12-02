@@ -18,7 +18,7 @@ import static com.copycatsplus.copycats.foundation.copycat.model.assembly.Copyca
 
 public abstract class TEST_CopycatFunctionalModelCore extends CopycatModelCore {
   public static final ModelResourceLocation TEST_ORIGINAL_MODEL = ModelResourceLocation.standalone(
-    ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "block/test_drill_original")
+    ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "block/copycat_drill")
   );
 
   protected abstract void emitOriginal(
