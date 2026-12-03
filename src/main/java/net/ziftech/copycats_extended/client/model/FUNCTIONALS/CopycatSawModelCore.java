@@ -5,7 +5,10 @@ import java.util.List;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.AssemblyTransform;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext;
 
+import com.simibubi.create.content.kinetics.saw.SawBlock;
+
 import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 
 import net.ziftech.copycats_extended.client.model.BlockbenchGroupModel;
@@ -36,6 +39,27 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
 
   @Override
   protected AssemblyTransform getTransform(BlockState state) {
+    Direction facing = state.getValue(SawBlock.FACING);
+
+    if (SawBlock.isHorizontal(state)) {
+      return switch (facing) {
+        case SOUTH -> AssemblyTransform.IDENTITY;
+        case NORTH -> t -> t.rotateY(180);
+        case EAST -> t -> t.rotateY(90);
+        case WEST -> t -> t.rotateY(-90);
+        default -> AssemblyTransform.IDENTITY;
+      };
+    }
+
+    boolean alongX = state.getValue(SawBlock.AXIS_ALONG_FIRST_COORDINATE);
+    boolean upsideDown = facing == Direction.DOWN;
+
+    if (upsideDown && alongX)
+      return t -> t.flipY(true).rotateY(90);
+    if (upsideDown)
+      return t -> t.flipY(true);
+    if (alongX)
+      return t -> t.rotateY(90);
     return AssemblyTransform.IDENTITY;
   }
 
@@ -46,7 +70,7 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
     AssemblyTransform transform
   ) {
     context.assemblePiece(
-      AssemblyTransform.IDENTITY,
+      transform,
       vec3(0, 0, 0),
       aabb(16, 16, 16),
       cull(0)
@@ -61,7 +85,7 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
   ) {
     for (BlockbenchGroupModel.Piece piece : copycatPieces) {
       context.assemblePiece(
-        AssemblyTransform.IDENTITY,
+        transform,
         vec3(piece.x(), piece.y(), piece.z()),
         aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ())
           .move(piece.x(), piece.y(), piece.z()),
