@@ -25,7 +25,6 @@ import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.client.model.*;
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatDrillModelCore;
-import net.ziftech.copycats_extended.client.model.BlockbenchGroupModel;
 import net.ziftech.copycats_extended.registry.ModBlocks;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
 
@@ -40,20 +39,19 @@ public final class CopycatsExtendedClientEvents {
     registerDrillModel(event);
   }
 
-
   private static void registerDrillModel(ModelEvent.ModifyBakingResult event) {
     var block = ModBlocks.COPYCAT_DRILL.get();
+    var copycatPieces = BlockbenchGroupModel.loadPieces("copycat");
 
     for (var state : block.getStateDefinition().getPossibleStates()) {
       var location = BlockModelShaper.stateToModelLocation(state);
 
       event.getModels().computeIfPresent(location, (modelLocation, originalModel) -> {
         BakedModel originalGroup = BlockbenchGroupModel.select(originalModel, "original");
-        BakedModel copycatGroup = BlockbenchGroupModel.selectMaterial(originalModel, "copycat");
 
         return CopycatModelCore.createModel(
           originalModel,
-          new CopycatDrillModelCore(originalGroup, copycatGroup)
+          new CopycatDrillModelCore(originalGroup, copycatPieces)
         );
       });
     }
