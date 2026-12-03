@@ -1,6 +1,6 @@
 {
   "credit": "Model generated using MrCrayfish's Model Creator (https://mrcrayfish.com/tools?id=mc)",
-  "parent": "create:block/saw_base",
+  "parent": "copycats_extended:block/saw_base",
   "textures": {
     "slit": "create:block/mechanical_saw_top_no_slot",
     "particle": "create:block/gearbox_top",

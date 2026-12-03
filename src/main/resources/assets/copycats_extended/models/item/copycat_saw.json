@@ -1,6 +1,6 @@
 {
   "credit": "Made with Blockbench",
-  "parent": "create:block/saw_base",
+  "parent": "copycats_extended:block/saw_base",
   "textures": {
     "slit": "create:block/mechanical_saw_top_no_slot",
     "stonecutter_saw": "create:block/static_saw",
