@@ -1,11 +1,11 @@
 {
   "credit": "Model generated using MrCrayfish's Model Creator (https://mrcrayfish.com/tools?id=mc)",
   "textures": {
-    "gearbox_top": "copycats_extended:block/saw/gearbox_top",
-    "gearbox": "copycats_extended:block/saw/gearbox",
-    "andesite_casing_short": "copycats_extended:block/saw/andesite_casing_short",
-    "particle": "copycats_extended:block/saw/mechanical_saw_top",
-    "mechanical_saw_top": "copycats_extended:block/saw/mechanical_saw_top"
+    "gearbox_top": "copycats_extended:block/gearbox_top",
+    "gearbox": "copycats_extended:block/gearbox",
+    "andesite_casing_short": "copycats_extended:block/andesite_casing_short",
+    "particle": "copycats_extended:block/mechanical_saw_top",
+    "mechanical_saw_top": "copycats_extended:block/mechanical_saw_top"
   },
   "elements": [
     {

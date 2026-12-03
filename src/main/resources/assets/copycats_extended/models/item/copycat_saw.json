@@ -2,13 +2,13 @@
   "credit": "Made with Blockbench",
   "parent": "copycats_extended:block/saw_base",
   "textures": {
-    "slit": "copycats_extended:block/saw/mechanical_saw_top_no_slot",
-    "stonecutter_saw": "copycats_extended:block/saw/static_saw",
-    "particle": "copycats_extended:block/saw/gearbox_top",
-    "gearbox_top": "copycats_extended:block/saw/gearbox_top",
-    "encased_belt": "copycats_extended:block/saw/encased_chain_drive",
-    "gearbox": "copycats_extended:block/saw/gearbox",
-    "andesite_casing_short": "copycats_extended:block/saw/andesite_casing_short"
+    "slit": "copycats_extended:block/mechanical_saw_top_no_slot",
+    "stonecutter_saw": "copycats_extended:block/static_saw",
+    "particle": "copycats_extended:block/gearbox_top",
+    "gearbox_top": "copycats_extended:block/gearbox_top",
+    "encased_belt": "copycats_extended:block/encased_chain_drive",
+    "gearbox": "copycats_extended:block/gearbox",
+    "andesite_casing_short": "copycats_extended:block/andesite_casing_short"
   },
   "elements": [
     {
