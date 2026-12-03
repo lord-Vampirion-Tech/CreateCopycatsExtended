@@ -10,7 +10,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.world.level.block.state.BlockState;
 
-import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.*;
 
 public abstract class CopycatFunctionalModelCore extends CopycatModelCore {
   protected static final String ORIGINAL_KEY = "original";
@@ -70,18 +69,4 @@ public abstract class CopycatFunctionalModelCore extends CopycatModelCore {
     }
   }
 
-  protected void piece(
-    CopycatRenderContext context,
-    AssemblyTransform transform,
-    int cullFacing,
-    double x, double y, double z,
-    double sizeX, double sizeY, double sizeZ
-  ) {
-    context.assemblePiece(
-      transform,
-      vec3(x, y, z),
-      aabb(sizeX, sizeY, sizeZ).move(x, y, z),
-      cull(cullFacing)
-    );
-  }
 }
