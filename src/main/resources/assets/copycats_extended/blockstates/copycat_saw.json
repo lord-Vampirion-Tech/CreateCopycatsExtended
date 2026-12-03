@@ -1,28 +1,28 @@
 {
   "variants": {
     "axis_along_first_coordinate=false,facing=down,flipped=false": {
-      "model": "copycats_extended:block/copycat_saw"
+      "model": "copycats_extended:block/copycat_saw_vertical"
     },
     "axis_along_first_coordinate=false,facing=down,flipped=true": {
-      "model": "copycats_extended:block/copycat_saw"
+      "model": "copycats_extended:block/copycat_saw_vertical"
     },
     "axis_along_first_coordinate=true,facing=down,flipped=false": {
-      "model": "copycats_extended:block/copycat_saw"
+      "model": "copycats_extended:block/copycat_saw_vertical"
     },
     "axis_along_first_coordinate=true,facing=down,flipped=true": {
-      "model": "copycats_extended:block/copycat_saw"
+      "model": "copycats_extended:block/copycat_saw_vertical"
     },
     "axis_along_first_coordinate=false,facing=up,flipped=false": {
-      "model": "copycats_extended:block/copycat_saw"
+      "model": "copycats_extended:block/copycat_saw_vertical"
     },
     "axis_along_first_coordinate=false,facing=up,flipped=true": {
-      "model": "copycats_extended:block/copycat_saw"
+      "model": "copycats_extended:block/copycat_saw_vertical"
     },
     "axis_along_first_coordinate=true,facing=up,flipped=false": {
-      "model": "copycats_extended:block/copycat_saw"
+      "model": "copycats_extended:block/copycat_saw_vertical"
     },
     "axis_along_first_coordinate=true,facing=up,flipped=true": {
-      "model": "copycats_extended:block/copycat_saw"
+      "model": "copycats_extended:block/copycat_saw_vertical"
     },
     "axis_along_first_coordinate=false,facing=north,flipped=false": {
       "model": "copycats_extended:block/copycat_saw"
