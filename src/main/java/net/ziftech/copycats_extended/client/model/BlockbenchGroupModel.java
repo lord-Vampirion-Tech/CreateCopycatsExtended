@@ -29,7 +29,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableCullFace.*;
+import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableCullFace;
 
 public final class BlockbenchGroupModel extends BakedModelWrapper<BakedModel> {
   private static final ResourceLocation MODEL_LOCATION = ResourceLocation.fromNamespaceAndPath(
@@ -116,7 +116,7 @@ public final class BlockbenchGroupModel extends BakedModelWrapper<BakedModel> {
         }
 
         JsonObject faces = element.getAsJsonObject("faces");
-        int cullMask = DOWN | UP | NORTH | SOUTH | WEST | EAST;
+        int cullMask = MutableCullFace.DOWN | MutableCullFace.UP | MutableCullFace.NORTH | MutableCullFace.SOUTH | MutableCullFace.WEST | MutableCullFace.EAST;
         Map<Direction, Direction> cullFaces = new HashMap<>();
 
         for (Direction direction : Direction.values()) {
@@ -155,12 +155,12 @@ public final class BlockbenchGroupModel extends BakedModelWrapper<BakedModel> {
 
   private static int faceFlag(Direction direction) {
     return switch (direction) {
-      case DOWN -> DOWN;
-      case UP -> UP;
-      case NORTH -> NORTH;
-      case SOUTH -> SOUTH;
-      case WEST -> WEST;
-      case EAST -> EAST;
+      case DOWN -> MutableCullFace.DOWN;
+      case UP -> MutableCullFace.UP;
+      case NORTH -> MutableCullFace.NORTH;
+      case SOUTH -> MutableCullFace.SOUTH;
+      case WEST -> MutableCullFace.WEST;
+      case EAST -> MutableCullFace.EAST;
     };
   }
 
