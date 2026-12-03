@@ -110,29 +110,29 @@ public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
         default -> direction;
       };
       case NORTH -> switch (direction) {
-        case UP -> Direction.SOUTH;
-        case DOWN -> Direction.NORTH;
-        case NORTH -> Direction.UP;
-        case SOUTH -> Direction.DOWN;
-        default -> direction;
-      };
-      case SOUTH -> switch (direction) {
         case UP -> Direction.NORTH;
         case DOWN -> Direction.SOUTH;
         case NORTH -> Direction.DOWN;
         case SOUTH -> Direction.UP;
         default -> direction;
       };
+      case SOUTH -> switch (direction) {
+        case UP -> Direction.SOUTH;
+        case DOWN -> Direction.NORTH;
+        case NORTH -> Direction.UP;
+        case SOUTH -> Direction.DOWN;
+        default -> direction;
+      };
       case WEST -> switch (direction) {
-        case UP -> Direction.EAST;
-        case DOWN -> Direction.WEST;
+        case UP -> Direction.WEST;
+        case DOWN -> Direction.EAST;
         case EAST -> Direction.UP;
         case WEST -> Direction.DOWN;
         default -> direction;
       };
       case EAST -> switch (direction) {
-        case UP -> Direction.WEST;
-        case DOWN -> Direction.EAST;
+        case UP -> Direction.EAST;
+        case DOWN -> Direction.WEST;
         case EAST -> Direction.DOWN;
         case WEST -> Direction.UP;
         default -> direction;
