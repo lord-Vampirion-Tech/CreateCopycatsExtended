@@ -49,7 +49,7 @@ public final class CopycatsExtendedClientEvents {
 
       event.getModels().computeIfPresent(location, (modelLocation, originalModel) -> {
         BakedModel originalGroup = BlockbenchGroupModel.select(originalModel, "original");
-        BakedModel copycatGroup = BlockbenchGroupModel.select(originalModel, "copycat");
+        BakedModel copycatGroup = BlockbenchGroupModel.selectMaterial(originalModel, "copycat");
 
         return CopycatModelCore.createModel(
           originalModel,
