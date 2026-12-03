@@ -92,7 +92,7 @@ public final class BlockbenchGroupModel extends BakedModelWrapper<BakedModel> {
       }
 
       if (selectedGroup == null)
-        throw new IllegalStateException("Missing Blockbench group '" + groupName + "' in " + MODEL_LOCATION);
+        throw new IllegalStateException("Missing Blockbench group '" + groupName + "' in " + modelLocation);
 
       List<Piece> result = new ArrayList<>();
       collectPieces(selectedGroup.getAsJsonArray("children"), elements, result);
