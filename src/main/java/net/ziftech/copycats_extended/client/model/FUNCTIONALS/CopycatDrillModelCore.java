@@ -48,7 +48,7 @@ public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
     AssemblyTransform transform
   ) {
     context.assemblePiece(
-      transform,
+      getTransform( state),
       vec3(0, 0, 0),
       aabb(16, 16, 16),
       cull(0)
