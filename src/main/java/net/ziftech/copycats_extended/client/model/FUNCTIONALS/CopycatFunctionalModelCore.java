@@ -48,7 +48,7 @@ public abstract class CopycatFunctionalModelCore extends CopycatModelCore {
     ));
   }
 
-  private BakedModel getOriginalModel(BlockState state) {
+  protected BakedModel getOriginalModel(BlockState state) {
     return Minecraft.getInstance()
       .getBlockRenderer()
       .getBlockModel(getOriginalState(state));
@@ -77,25 +77,9 @@ public abstract class CopycatFunctionalModelCore extends CopycatModelCore {
     double x, double y, double z,
     double sizeX, double sizeY, double sizeZ
   ) {
-    piece(
-      context, transform, cullFacing,
-      x, y, z,
-      x, y, z,
-      sizeX, sizeY, sizeZ
-    );
-  }
-
-  protected void piece(
-    CopycatRenderContext context,
-    AssemblyTransform transform,
-    int cullFacing,
-    double x, double y, double z,
-    double posX, double posY, double posZ,
-    double sizeX, double sizeY, double sizeZ
-  ) {
     context.assemblePiece(
       transform,
-      vec3(posX, posY, posZ),
+      vec3(x, y, z),
       aabb(sizeX, sizeY, sizeZ).move(x, y, z),
       cull(cullFacing)
     );
