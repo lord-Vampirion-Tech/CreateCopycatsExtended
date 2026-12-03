@@ -7,11 +7,13 @@ import com.copycatsplus.copycats.foundation.copycat.multistate.IMultiStateCopyca
 import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.content.kinetics.base.OrientedRotatingVisual;
 import com.simibubi.create.content.kinetics.drill.DrillRenderer;
+import com.simibubi.create.content.kinetics.saw.SawBlock;
 
 import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
 
 import net.minecraft.client.renderer.block.BlockModelShaper;
 import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 
 import net.neoforged.api.distmarker.Dist;
@@ -25,6 +27,7 @@ import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.client.model.*;
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatDrillModelCore;
+import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatSawModelCore;
 import net.ziftech.copycats_extended.registry.ModBlocks;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
 
@@ -37,6 +40,7 @@ public final class CopycatsExtendedClientEvents {
     registerModel(event, ModBlocks.COPYCAT_PYRAMID_LAYER.get(), pyramidModel, true);
     registerModel(event, ModBlocks.DOUBLE_BLOCK.get(), new DoubleBlock_ModelCore());
     registerDrillModel(event);
+    registerSawModel(event);
   }
 
   private static void registerDrillModel(ModelEvent.ModifyBakingResult event) {
@@ -52,6 +56,30 @@ public final class CopycatsExtendedClientEvents {
         return CopycatModelCore.createModel(
           originalModel,
           new CopycatDrillModelCore(originalGroup, copycatPieces)
+        );
+      });
+    }
+  }
+
+  private static void registerSawModel(ModelEvent.ModifyBakingResult event) {
+    var block = ModBlocks.COPYCAT_SAW.get();
+    ResourceLocation horizontalModel = ResourceLocation.fromNamespaceAndPath(
+      CopycatsExtended.MOD_ID, "models/block/copycat_saw.json"
+    );
+    ResourceLocation verticalModel = ResourceLocation.fromNamespaceAndPath(
+      CopycatsExtended.MOD_ID, "models/block/copycat_saw_vertical.json"
+    );
+
+    for (var state : block.getStateDefinition().getPossibleStates()) {
+      ResourceLocation modelResource = SawBlock.isHorizontal(state) ? horizontalModel : verticalModel;
+      var copycatPieces = BlockbenchGroupModel.loadPieces(modelResource, "copycat");
+      var location = BlockModelShaper.stateToModelLocation(state);
+
+      event.getModels().computeIfPresent(location, (modelLocation, originalModel) -> {
+        BakedModel originalGroup = BlockbenchGroupModel.select(originalModel, modelResource, "original");
+        return CopycatModelCore.createModel(
+          originalModel,
+          new CopycatSawModelCore(originalGroup, copycatPieces)
         );
       });
     }
