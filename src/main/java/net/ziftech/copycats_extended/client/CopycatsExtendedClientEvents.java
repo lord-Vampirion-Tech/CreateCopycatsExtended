@@ -8,6 +8,8 @@ import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.content.kinetics.base.OrientedRotatingVisual;
 import com.simibubi.create.content.kinetics.drill.DrillRenderer;
 import com.simibubi.create.content.kinetics.saw.SawBlock;
+import com.simibubi.create.content.kinetics.saw.SawRenderer;
+import com.simibubi.create.content.kinetics.saw.SawVisual;
 
 import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
 
@@ -109,6 +111,15 @@ public final class CopycatsExtendedClientEvents {
   @SubscribeEvent
   public static void registerDrillRenderer(EntityRenderersEvent.RegisterRenderers event) {
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_DRILL.get(), DrillRenderer::new);
+    event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_SAW.get(), SawRenderer::new);
+  }
+
+  @SubscribeEvent
+  public static void registerSawVisual(FMLClientSetupEvent event) {
+    event.enqueueWork(() -> SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_SAW.get())
+      .factory(SawVisual::new)
+      .skipVanillaRender(be -> false)
+      .apply());
   }
 
   @SubscribeEvent
