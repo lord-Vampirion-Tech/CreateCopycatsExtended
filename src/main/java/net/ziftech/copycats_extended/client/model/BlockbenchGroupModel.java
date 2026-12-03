@@ -1,6 +1,7 @@
 package net.ziftech.copycats_extended.client.model;
 
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.copycatsplus.copycats.foundation.copycat.model.CopycatModelCore;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -9,6 +10,7 @@ import com.google.gson.JsonParser;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
@@ -37,14 +39,20 @@ public final class BlockbenchGroupModel extends BakedModelWrapper<BakedModel> {
   private static final double EPSILON = 0.0001;
 
   private final List<AABB> bounds;
+  private final boolean useMaterialTexture;
 
-  private BlockbenchGroupModel(BakedModel originalModel, List<AABB> bounds) {
+  private BlockbenchGroupModel(BakedModel originalModel, List<AABB> bounds, boolean useMaterialTexture) {
     super(originalModel);
     this.bounds = bounds;
+    this.useMaterialTexture = useMaterialTexture;
   }
 
   public static BakedModel select(BakedModel originalModel, String groupName) {
-    return new BlockbenchGroupModel(originalModel, loadGroupBounds(groupName));
+    return new BlockbenchGroupModel(originalModel, loadGroupBounds(groupName), false);
+  }
+
+  public static BakedModel selectMaterial(BakedModel originalModel, String groupName) {
+    return new BlockbenchGroupModel(originalModel, loadGroupBounds(groupName), true);
   }
 
   private static List<AABB> loadGroupBounds(String groupName) {
@@ -122,7 +130,14 @@ public final class BlockbenchGroupModel extends BakedModelWrapper<BakedModel> {
     @Nullable Direction side,
     RandomSource random
   ) {
-    return filter(super.getQuads(state, side, random));
+    return retexture(
+      filter(super.getQuads(state, side, random)),
+      state,
+      side,
+      random,
+      ModelData.EMPTY,
+      null
+    );
   }
 
   @Override
@@ -133,7 +148,14 @@ public final class BlockbenchGroupModel extends BakedModelWrapper<BakedModel> {
     ModelData data,
     @Nullable RenderType renderType
   ) {
-    return filter(super.getQuads(state, side, random, data, renderType));
+    return retexture(
+      filter(super.getQuads(state, side, random, data, renderType)),
+      state,
+      side,
+      random,
+      data,
+      renderType
+    );
   }
 
   private List<BakedQuad> filter(List<BakedQuad> quads) {
@@ -142,6 +164,52 @@ public final class BlockbenchGroupModel extends BakedModelWrapper<BakedModel> {
       if (belongsToGroup(quad))
         result.add(quad);
     }
+    return result;
+  }
+
+
+  private List<BakedQuad> retexture(
+    List<BakedQuad> quads,
+    @Nullable BlockState material,
+    @Nullable Direction side,
+    RandomSource random,
+    ModelData data,
+    @Nullable RenderType renderType
+  ) {
+    if (!useMaterialTexture || material == null || quads.isEmpty())
+      return quads;
+
+    BakedModel materialModel = CopycatModelCore.getModelOf(material);
+    List<BakedQuad> result = new ArrayList<>(quads.size());
+
+    for (BakedQuad quad : quads) {
+      Direction face = side != null ? side : quad.getDirection();
+      List<BakedQuad> materialQuads = materialModel.getQuads(
+        material,
+        face,
+        random,
+        data,
+        renderType
+      );
+
+      BakedQuad materialQuad = materialQuads.isEmpty() ? null : materialQuads.get(0);
+      TextureAtlasSprite sprite = materialQuad != null
+        ? materialQuad.getSprite()
+        : materialModel.getParticleIcon(data);
+      int tintIndex = materialQuad != null
+        ? materialQuad.getTintIndex()
+        : quad.getTintIndex();
+
+      result.add(new BakedQuad(
+        quad.getVertices(),
+        tintIndex,
+        quad.getDirection(),
+        sprite,
+        quad.isShade(),
+        false
+      ));
+    }
+
     return result;
   }
 
