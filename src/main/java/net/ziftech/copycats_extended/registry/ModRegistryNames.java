@@ -21,4 +21,5 @@ public class ModRegistryNames {
   public static final String COPYCAT_PYRAMID_DOUBLE_CORNER_LAYER = "copycat_pyramid_double_corner_layer";
   public static final String DOUBLE_COPYCAT = "double_copycat";
   public static final String COPYCAT_DRILL = "copycat_drill";
+  public static final String COPYCAT_SAW = "copycat_saw";
 }

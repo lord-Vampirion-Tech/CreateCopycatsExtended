@@ -1,0 +1,14 @@
+{
+  "parent": "create:block/mechanical_saw/item",
+  "textures": {
+    "slit": "create:block/mechanical_saw_top_no_slot",
+    "stonecutter_saw": "minecraft:block/stonecutter_saw",
+    "particle": "create:block/gearbox_top",
+    "gearbox_top": "create:block/gearbox_top",
+    "encased_belt": "create:block/encased_chain_drive",
+    "gearbox": "create:block/gearbox",
+    "andesite_casing_short": "create:block/andesite_casing_short",
+    "mechanical_saw_top": "create:block/mechanical_saw_top",
+    "copycat": "copycats_extended:block/copycat"
+  }
+}

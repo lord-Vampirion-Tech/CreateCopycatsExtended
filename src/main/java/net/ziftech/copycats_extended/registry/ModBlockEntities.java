@@ -14,6 +14,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.block.DoubleBlock_Entity;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.DRILL.CopycatDrillBlockEntity;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.SAW.CopycatSawBlockEntity;
 import net.ziftech.copycats_extended.block.Pyramids.CopycatPyramid_Entity;
 
 public final class ModBlockEntities {
@@ -38,4 +39,6 @@ public final class ModBlockEntities {
     registerBlockEntity(ModRegistryNames.DOUBLE_COPYCAT, DoubleBlock_Entity::new, ModBlocks.DOUBLE_BLOCK);
   public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatDrillBlockEntity>> COPYCAT_DRILL =
     registerBlockEntity(ModRegistryNames.COPYCAT_DRILL, CopycatDrillBlockEntity::new, ModBlocks.COPYCAT_DRILL);
+  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatSawBlockEntity>> COPYCAT_SAW =
+    registerBlockEntity(ModRegistryNames.COPYCAT_SAW, CopycatSawBlockEntity::new, ModBlocks.COPYCAT_SAW);
 }
