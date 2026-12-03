@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.AssemblyTransform;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext;
+import com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadTransform;
 
 import com.simibubi.create.content.kinetics.saw.SawBlock;
 
@@ -52,18 +53,19 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
     }
 
     boolean alongX = state.getValue(SawBlock.AXIS_ALONG_FIRST_COORDINATE);
+    boolean flipped = state.getValue(SawBlock.FLIPPED);
     boolean upsideDown = facing == Direction.DOWN;
 
-    if (upsideDown && alongX)
-      return t -> {
+    return t -> {
+      if (upsideDown)
         t.flipY(true);
+      if (!alongX && !flipped)
+        t.flipX(true);
+      if (alongX)
         t.rotateY(90);
-      };
-    if (upsideDown)
-      return t -> t.flipY(true);
-    if (alongX)
-      return t -> t.rotateY(90);
-    return AssemblyTransform.IDENTITY;
+      if (flipped)
+        t.rotateY(180);
+    };
   }
 
   @Override
@@ -73,11 +75,48 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
     AssemblyTransform transform
   ) {
     context.assemblePiece(
-      transform,
+      AssemblyTransform.IDENTITY,
       vec3(0, 0, 0),
       aabb(16, 16, 16),
-      cull(0)
+      cull(0),
+      getOriginalQuadTransform(state)
     );
+  }
+
+  private static QuadTransform getOriginalQuadTransform(BlockState state) {
+    Direction facing = state.getValue(SawBlock.FACING);
+    int rotateY;
+
+    if (SawBlock.isHorizontal(state)) {
+      rotateY = switch (facing) {
+        case SOUTH -> 0;
+        case NORTH -> 180;
+        case EAST -> 90;
+        case WEST -> 270;
+        default -> 0;
+      };
+    } else {
+      boolean alongX = state.getValue(SawBlock.AXIS_ALONG_FIRST_COORDINATE);
+      boolean flipped = state.getValue(SawBlock.FLIPPED);
+      rotateY = (alongX ? 90 : 0) + (flipped ? 180 : 0);
+    }
+
+    QuadTransform rotation = rotateY == 0
+      ? (quad, sprite) -> true
+      : rotate(pivot(8, 8, 8), angle(0, rotateY, 0));
+
+    boolean flipX = !SawBlock.isHorizontal(state)
+      && !state.getValue(SawBlock.AXIS_ALONG_FIRST_COORDINATE)
+      && !state.getValue(SawBlock.FLIPPED);
+    boolean flipY = !SawBlock.isHorizontal(state) && facing == Direction.DOWN;
+
+    return (quad, sprite) -> {
+      if (flipX)
+        quad.flipX(true);
+      if (flipY)
+        quad.flipY(true);
+      return rotation.transformQuad(quad, sprite);
+    };
   }
 
   @Override
