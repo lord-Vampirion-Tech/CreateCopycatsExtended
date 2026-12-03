@@ -55,7 +55,10 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
     boolean upsideDown = facing == Direction.DOWN;
 
     if (upsideDown && alongX)
-      return t -> t.flipY(true).rotateY(90);
+      return t -> {
+        t.flipY(true);
+        t.rotateY(90);
+      };
     if (upsideDown)
       return t -> t.flipY(true);
     if (alongX)
