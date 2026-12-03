@@ -14,8 +14,6 @@ import net.ziftech.copycats_extended.block.FunctionalCopycats.DRILL.CopycatDrill
 import net.ziftech.copycats_extended.client.model.BlockbenchGroupModel;
 
 import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.*;
-import static com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableCullFace.*;
-
 public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
   private final BakedModel originalGroup;
   private final List<BlockbenchGroupModel.Piece> copycatPieces;
