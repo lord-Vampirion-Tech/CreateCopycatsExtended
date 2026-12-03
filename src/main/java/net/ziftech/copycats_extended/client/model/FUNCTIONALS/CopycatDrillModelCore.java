@@ -62,10 +62,11 @@ public class CopycatDrillModelCore extends CopycatModelCore {
       );
     } else if (MATERIAL_KEY.equals(key)) {
       context.assemblePiece(
-        getFacingAssemblyTransform(facing),
+        AssemblyTransform.IDENTITY,
         vec3(0, 0, 0),
         aabb(16, 16, 16),
-        cull(0)
+        cull(0),
+        getFacingTransform(facing)
       );
     }
   }
@@ -84,14 +85,5 @@ public class CopycatDrillModelCore extends CopycatModelCore {
     };
   }
 
-  private static AssemblyTransform getFacingAssemblyTransform(Direction facing) {
-    return switch (facing) {
-      case DOWN -> transform -> transform.flipY(true);
-      case UP -> transform -> {};
-      case NORTH -> transform -> transform.rotateX(90);
-      case SOUTH -> transform -> transform.rotateX(-90);
-      case WEST -> transform -> transform.rotateZ(-90);
-      case EAST -> transform -> transform.rotateZ(90);
-    };
-  }
+
 }
