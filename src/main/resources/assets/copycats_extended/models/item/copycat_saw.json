@@ -1,7 +1,7 @@
 {
 	"format_version": "1.9.0",
 	"credit": "Made with Blockbench",
-	"parent": "copycats_extended:block/saw_base",
+	"parent": "minecraft:block/block",
 	"textures": {
 		"7": "copycats_extended:block/copycat",
 		"slit": "create:block/mechanical_saw_top_no_slot",
