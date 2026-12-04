@@ -1,6 +1,7 @@
 package net.ziftech.copycats_extended.client.model.FUNCTIONALS;
 
 import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.AssemblyTransform;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext;
@@ -13,6 +14,7 @@ import net.ziftech.copycats_extended.client.model.BlockbenchGroupModel;
 import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.*;
 
 public class CopycatSawModelCore extends CopycatFunctionalModelCore {
+  private static final AtomicBoolean ORIGINAL_EMIT_LOGGED = new AtomicBoolean();
   private final BakedModel originalGroup;
   private final List<BlockbenchGroupModel.Piece> copycatPieces;
 
@@ -45,6 +47,12 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
     BlockState state,
     AssemblyTransform transform
   ) {
+    if (ORIGINAL_EMIT_LOGGED.compareAndSet(false, true)) {
+      System.out.println("[CCE][SAW] emitOriginal called"
+        + " | state=" + state
+        + " | originalGroup=" + originalGroup.getClass().getName());
+    }
+
     context.assemblePiece(
       AssemblyTransform.IDENTITY,
       vec3(0, 0, 0),
