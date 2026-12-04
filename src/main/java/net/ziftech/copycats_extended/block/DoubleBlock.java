@@ -367,8 +367,6 @@ public class DoubleBlock extends MultiStateCopycatBlock {
     @NotNull Player player,
     @NotNull BlockHitResult hitResult
   ) {
-    System.out.println("[DoubleBlock] useWithoutItem called");
-    System.out.println("[DoubleBlock] Shift: " + player.isShiftKeyDown());
 
     return super.useWithoutItem(state, level, pos, player, hitResult);
   }
@@ -383,9 +381,6 @@ public class DoubleBlock extends MultiStateCopycatBlock {
     @NotNull InteractionHand hand,
     @NotNull BlockHitResult hitResult
   ) {
-    System.out.println("[DoubleBlock] useItemOn called");
-    System.out.println("[DoubleBlock] Item: " + stack.getItem());
-    System.out.println("[DoubleBlock] Shift: " + player.isShiftKeyDown());
 
     if (!stack.is(com.simibubi.create.AllItems.ZINC_NUGGET.get())) {
       return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
@@ -395,7 +390,6 @@ public class DoubleBlock extends MultiStateCopycatBlock {
       boolean oldValue = state.getValue(CONNECT_HALF);
       boolean newValue = !oldValue;
 
-      System.out.println("[DoubleBlock] Toggle CONNECT_HALF: " + oldValue + " -> " + newValue);
 
       if (!level.isClientSide) {
         boolean result = level.setBlock(
@@ -404,7 +398,6 @@ public class DoubleBlock extends MultiStateCopycatBlock {
           3
         );
 
-        System.out.println("[DoubleBlock] setBlock: " + result);
       }
 
       return ItemInteractionResult.SUCCESS;
@@ -423,8 +416,6 @@ public class DoubleBlock extends MultiStateCopycatBlock {
       ? Math.min(7, oldValue + 1)
       : Math.max(1, oldValue - 1);
 
-    System.out.println("[DoubleBlock] Part: " + part);
-    System.out.println("[DoubleBlock] SLICE_Y: " + oldValue + " -> " + newValue);
 
     if (!level.isClientSide) {
       boolean result = level.setBlock(
@@ -433,7 +424,6 @@ public class DoubleBlock extends MultiStateCopycatBlock {
         3
       );
 
-      System.out.println("[DoubleBlock] setBlock: " + result);
     }
 
     return ItemInteractionResult.SUCCESS;
