@@ -196,6 +196,11 @@ public class CopycatDrillBlock extends DrillBlock implements ICopycatBlock {
   }
 
   @Override
+  public boolean canToggleCT(BlockState state, BlockAndTintGetter level, BlockPos pos) {
+    return false;
+  }
+
+  @Override
   public boolean isIgnoredConnectivitySide(
     @Nullable BlockAndTintGetter reader,
     @Nullable BlockState state,
@@ -204,9 +209,7 @@ public class CopycatDrillBlock extends DrillBlock implements ICopycatBlock {
     @Nullable BlockPos toPos,
     @Nullable BlockState toState
   ) {
-    assert state != null;
-    assert reader != null;
-    return !isCTEnabled(state, reader, fromPos);
+    return true;
   }
 
 
