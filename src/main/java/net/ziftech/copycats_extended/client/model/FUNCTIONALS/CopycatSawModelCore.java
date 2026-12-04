@@ -82,7 +82,13 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
     Direction facing = state.getValue(SawBlock.FACING);
     boolean extraRotation = needsExtraRotation(state, facing);
 
+    System.out.println("[CCE][UV-TEST][SAW] facing=" + facing
+      + " pieces=" + copycatPieces.size() + " model=" + state);
     for (Blockbench_GroupModel.Piece piece : copycatPieces) {
+      System.out.println("[CCE][UV-TEST][SAW][PIECE] origin=("
+        + piece.x() + "," + piece.y() + "," + piece.z() + ") size=("
+        + piece.sizeX() + "," + piece.sizeY() + "," + piece.sizeZ()
+        + ") jsonFaces=" + piece.uvFaces());
       context.assemblePiece(
         transform,
         vec3(piece.x(), piece.y(), piece.z()),
