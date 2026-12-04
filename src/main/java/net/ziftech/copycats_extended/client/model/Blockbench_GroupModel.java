@@ -242,20 +242,24 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
 
   @Override
   public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, RandomSource random) {
-    return filter(super.getQuads(state, side, random));
+    return filter(super.getQuads(state, side, random), side);
   }
 
   @Override
   public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, RandomSource random, ModelData data, @Nullable RenderType renderType) {
-    return filter(super.getQuads(state, side, random, data, renderType));
+    return filter(super.getQuads(state, side, random, data, renderType), side);
   }
 
-  private List<BakedQuad> filter(List<BakedQuad> quads) {
+  private List<BakedQuad> filter(List<BakedQuad> quads, @Nullable Direction side) {
     List<BakedQuad> result = new ArrayList<>();
     for (BakedQuad quad : quads) {
       if (belongsToGroup(quad))
         result.add(quad);
     }
+    System.out.println("[CCE][MODEL-TRACE][ORIGINAL-SOURCE] side=" + side
+      + " inputQuads=" + quads.size()
+      + " selectedQuads=" + result.size()
+      + " groupBounds=" + bounds.size());
     return result;
   }
 
