@@ -4,7 +4,6 @@ import java.util.List;
 
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.AssemblyTransform;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext;
-import com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadTransform;
 
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
@@ -73,13 +72,12 @@ public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
         aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ())
           .move(piece.x(), piece.y(), piece.z()),
         cull(piece.cullMask()),
-        getCullTransform(piece, facing),
-        piece.uvTransform()
+        getCullTransform(piece, facing)
       );
     }
   }
 
-  private static QuadTransform getFacingQuadTransform(Direction facing) {
+  private static com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadTransform getFacingQuadTransform(Direction facing) {
     return switch (facing) {
       case DOWN -> (quad, sprite) -> {
         quad.flipY(true);
@@ -104,7 +102,7 @@ public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
     };
   }
 
-  private static QuadTransform getCullTransform(
+  private static com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadTransform getCullTransform(
     Blockbench_GroupModel.Piece piece,
     Direction facing
   ) {
