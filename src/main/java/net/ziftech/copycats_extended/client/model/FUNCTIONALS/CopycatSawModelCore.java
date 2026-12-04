@@ -101,7 +101,7 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
           }
           return null;
         }),
-        piece.uvTransform()
+        piece.uvTransformTopFace()
       );
     }
   }
