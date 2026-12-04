@@ -393,22 +393,24 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
             v = (vertex.uv.v - minInputV) / inputVRange;
           }
 
-          switch (face.rotation()) {
-            case 90 -> {
-              double oldU = u;
-              u = v;
-              v = 1 - oldU;
-            }
-            case 180 -> {
-              u = 1 - u;
-              v = 1 - v;
-            }
-            case 270 -> {
-              double oldU = u;
-              u = 1 - v;
-              v = oldU;
-            }
-            default -> {
+          if (!usePositionMapping) {
+            switch (face.rotation()) {
+              case 90 -> {
+                double oldU = u;
+                u = v;
+                v = 1 - oldU;
+              }
+              case 180 -> {
+                u = 1 - u;
+                v = 1 - v;
+              }
+              case 270 -> {
+                double oldU = u;
+                u = 1 - v;
+                v = oldU;
+              }
+              default -> {
+              }
             }
           }
 
