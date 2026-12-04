@@ -10,6 +10,7 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.renderer.block.model.BlockFaceUV;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
@@ -315,40 +316,15 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
         if (face == null)
           return true;
 
-        float uRange = sprite.getU1() - sprite.getU0();
-        float vRange = sprite.getV1() - sprite.getV0();
-        if (Math.abs(uRange) < 1.0E-8f || Math.abs(vRange) < 1.0E-8f)
-          return true;
+        BlockFaceUV blockFaceUV = new BlockFaceUV(
+          new float[] {face.u1(), face.v1(), face.u2(), face.v2()},
+          face.rotation()
+        );
 
         for (int vertex = 0; vertex < 4; vertex++) {
           var current = quad.vertices.get(vertex);
-          double u = (current.uv.u - sprite.getU0()) / uRange;
-          double v = (current.uv.v - sprite.getV0()) / vRange;
-
-          switch (face.rotation()) {
-            case 90 -> {
-              double oldU = u;
-              u = v;
-              v = 1 - oldU;
-            }
-            case 180 -> {
-              u = 1 - u;
-              v = 1 - v;
-            }
-            case 270 -> {
-              double oldU = u;
-              u = 1 - v;
-              v = oldU;
-            }
-            default -> {
-            }
-          }
-
-          float uvU = (float) (face.u1() + (face.u2() - face.u1()) * u);
-          float uvV = (float) (face.v1() + (face.v2() - face.v1()) * v);
-
-          current.uv.u = sprite.getU(uvU / 16f);
-          current.uv.v = sprite.getV(uvV / 16f);
+          current.uv.u = sprite.getU(blockFaceUV.getU(vertex) / 16f);
+          current.uv.v = sprite.getV(blockFaceUV.getV(vertex) / 16f);
         }
 
         return true;
