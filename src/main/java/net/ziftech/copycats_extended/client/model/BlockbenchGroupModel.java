@@ -28,7 +28,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableCullFace;
 
@@ -46,7 +47,7 @@ public final class BlockbenchGroupModel extends BakedModelWrapper<BakedModel> {
 
   private final List<AABB> bounds;
   private final String debugName;
-  private final AtomicBoolean debugLogged = new AtomicBoolean();
+  private final Set<String> debugLogged = ConcurrentHashMap.newKeySet();
 
   private BlockbenchGroupModel(BakedModel originalModel, List<Piece> elements,
       ResourceLocation modelLocation, String groupName) {
@@ -216,7 +217,7 @@ public final class BlockbenchGroupModel extends BakedModelWrapper<BakedModel> {
     @Nullable Direction side,
     RandomSource random
   ) {
-    return filter(super.getQuads(state, side, random));
+    return filter(super.getQuads(state, side, random), state, side, null);
   }
 
   @Override
@@ -227,18 +228,23 @@ public final class BlockbenchGroupModel extends BakedModelWrapper<BakedModel> {
     ModelData data,
     @Nullable RenderType renderType
   ) {
-    return filter(super.getQuads(state, side, random, data, renderType));
+    return filter(super.getQuads(state, side, random, data, renderType), state, side, renderType);
   }
 
-  private List<BakedQuad> filter(List<BakedQuad> quads) {
+  private List<BakedQuad> filter(List<BakedQuad> quads, @Nullable BlockState state,
+      @Nullable Direction side, @Nullable RenderType renderType) {
     List<BakedQuad> result = new ArrayList<>();
     for (BakedQuad quad : quads) {
       if (belongsToGroup(quad))
         result.add(quad);
     }
 
-    if (debugLogged.compareAndSet(false, true)) {
+    String queryKey = (side == null ? "unculled" : side.getName())
+      + "|" + (renderType == null ? "default" : renderType.toString());
+    if (debugLogged.add(queryKey)) {
       System.out.println("[CCE][MODEL] Quads " + debugName
+        + " | state=" + state
+        + " | side=" + queryKey
         + " | source=" + original.getClass().getName()
         + " | bounds=" + bounds.size()
         + " | raw=" + quads.size()
