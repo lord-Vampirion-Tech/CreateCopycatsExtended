@@ -44,6 +44,7 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
 
   private static final double EPSILON = 0.0001;
   private static final Map<GroupKey, List<Piece>> GROUP_CACHE = new HashMap<>();
+  private static final java.util.Set<String> UV_TRANSFORM_LOGGED = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
   private final List<AABB> bounds;
 
@@ -281,6 +282,17 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
       result.add(new UvVertex(x, y, z, u, v));
     }
 
+    System.out.printf(
+      "[CCE][UV][SOURCE] face=%s sprite=%s atlasU=[%.6f, %.6f] atlasV=[%.6f, %.6f] local=%s%n",
+      quad.getDirection(),
+      sourceSprite,
+      sourceSprite.getU0(), sourceSprite.getU1(),
+      sourceSprite.getV0(), sourceSprite.getV1(),
+      result.stream().map(vertex -> String.format(
+        java.util.Locale.ROOT, "(%.3f,%.3f)", vertex.u(), vertex.v()
+      )).toList()
+    );
+
     return new UvFace(List.copyOf(result));
   }
 
@@ -422,6 +434,8 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
           return true;
 
         UvFace face = candidates.get(0);
+        String diagnosticKey = bounds + "|" + quad.computeLightFace() + "|" + sprite;
+        boolean logTransform = UV_TRANSFORM_LOGGED.add(diagnosticKey);
         List<UvVertex> reference = face.vertices();
         UvVertex p0 = reference.get(0);
         UvVertex p1 = reference.get(1);
@@ -465,8 +479,18 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
               + p3.v() * u * (1 - v)
           );
 
-          current.uv.u = sprite.getU(uvU);
-          current.uv.v = sprite.getV(uvV);
+          float targetU = sprite.getU(uvU);
+          float targetV = sprite.getV(uvV);
+
+          if (logTransform) {
+            System.out.printf(
+              "[CCE][UV][TARGET] bounds=%s face=%s targetSprite=%s local=(%.3f,%.3f) atlas=(%.6f,%.6f)%n",
+              bounds, quad.computeLightFace(), sprite, uvU, uvV, targetU, targetV
+            );
+          }
+
+          current.uv.u = targetU;
+          current.uv.v = targetV;
         }
 
         return true;
