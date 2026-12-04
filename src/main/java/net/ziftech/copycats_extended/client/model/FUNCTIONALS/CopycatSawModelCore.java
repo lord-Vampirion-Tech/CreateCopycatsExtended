@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.AssemblyTransform;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext;
+import com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadTransform;
 
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
@@ -39,7 +40,22 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
 
   @Override
   protected AssemblyTransform getTransform(BlockState state) {
-    return getFacingTransform(state.getValue(SawBlock.FACING));
+    Direction facing = state.getValue(SawBlock.FACING);
+    boolean extraRotation = needsExtraRotation(state, facing);
+
+    return switch (facing) {
+      case DOWN -> extraRotation
+        ? t -> {
+            t.flipY(true);
+            t.rotateY(90);
+          }
+        : t -> t.flipY(true);
+      case UP -> extraRotation ? t -> t.rotateY(90) : AssemblyTransform.IDENTITY;
+      case SOUTH -> AssemblyTransform.IDENTITY;
+      case NORTH -> t -> t.rotateY(180);
+      case WEST -> t -> t.rotateY(90);
+      case EAST -> t -> t.rotateY(270);
+    };
   }
 
   @Override
@@ -49,11 +65,11 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
     AssemblyTransform transform
   ) {
     context.assemblePiece(
-      transform,
+      AssemblyTransform.IDENTITY,
       vec3(0, 0, 0),
       aabb(16, 16, 16),
       cull(0),
-      (quad, sprite) -> true
+      getFacingQuadTransform(state)
     );
   }
 
@@ -83,13 +99,36 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
     }
   }
 
-  private static AssemblyTransform getFacingTransform(Direction facing) {
+  private static boolean needsExtraRotation(BlockState state, Direction facing) {
+    return state.getValue(SawBlock.AXIS_ALONG_FIRST_COORDINATE)
+      && (facing == Direction.UP || facing == Direction.DOWN)
+      && state.getValue(SawBlock.FLIPPED);
+  }
+
+  private static QuadTransform getFacingQuadTransform(BlockState state) {
+    Direction facing = state.getValue(SawBlock.FACING);
+    boolean extraRotation = needsExtraRotation(state, facing);
+
     return switch (facing) {
-      case DOWN -> t -> t.flipY(true);
-      case UP, SOUTH -> AssemblyTransform.IDENTITY;
-      case NORTH -> t -> t.rotateY(180);
-      case WEST -> t -> t.rotateY(90);
-      case EAST -> t -> t.rotateY(270);
+      case DOWN -> {
+        if (!extraRotation)
+          yield (quad, sprite) -> {
+            quad.flipY(true);
+            return true;
+          };
+        QuadTransform rotation = rotate(pivot(8, 8, 8), angle(0, 90, 0));
+        yield (quad, sprite) -> {
+          quad.flipY(true);
+          return rotation.transform(quad, sprite);
+        };
+      }
+      case UP -> extraRotation
+        ? rotate(pivot(8, 8, 8), angle(0, 90, 0))
+        : (quad, sprite) -> true;
+      case SOUTH -> (quad, sprite) -> true;
+      case NORTH -> rotate(pivot(8, 8, 8), angle(0, 180, 0));
+      case WEST -> rotate(pivot(8, 8, 8), angle(0, 90, 0));
+      case EAST -> rotate(pivot(8, 8, 8), angle(0, 270, 0));
     };
   }
 
