@@ -65,7 +65,13 @@ public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
   ) {
     Direction facing = state.getValue(CopycatDrillBlock.FACING);
 
+    System.out.println("[CCE][UV-TEST][DRILL] facing=" + facing
+      + " pieces=" + copycatPieces.size() + " model=" + state);
     for (Blockbench_GroupModel.Piece piece : copycatPieces) {
+      System.out.println("[CCE][UV-TEST][DRILL][PIECE] origin=("
+        + piece.x() + "," + piece.y() + "," + piece.z() + ") size=("
+        + piece.sizeX() + "," + piece.sizeY() + "," + piece.sizeZ()
+        + ") jsonFaces=" + piece.uvFaces());
       context.assemblePiece(
         transform,
         vec3(piece.x(), piece.y(), piece.z()),
