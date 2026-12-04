@@ -30,7 +30,6 @@ import java.util.List;
 import java.util.Map;
 
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableCullFace;
-import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableQuad;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadTransform;
 
 public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
