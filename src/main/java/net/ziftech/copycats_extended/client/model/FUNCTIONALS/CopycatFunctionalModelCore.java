@@ -10,7 +10,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.world.level.block.state.BlockState;
 
-
 public abstract class CopycatFunctionalModelCore extends CopycatModelCore {
   protected static final String ORIGINAL_KEY = "original";
 
@@ -47,73 +46,6 @@ public abstract class CopycatFunctionalModelCore extends CopycatModelCore {
     ));
   }
 
-  protected final AssemblyTransform traceTransform(String part, AssemblyTransform transform) {
-    return target -> {
-      System.out.println("[CCE][MODEL-TRACE][APPLY] part=" + part
-        + " target=" + target.getClass().getName());
-      transform.apply(new TransformTraceTarget(part, target));
-    };
-  }
-
-  private static final class TransformTraceTarget
-    implements AssemblyTransform.Transformable<TransformTraceTarget> {
-    private final String part;
-    private final AssemblyTransform.Transformable<?> target;
-
-    private TransformTraceTarget(String part, AssemblyTransform.Transformable<?> target) {
-      this.part = part;
-      this.target = target;
-    }
-
-    private void log(String operation) {
-      System.out.println("[CCE][MODEL-TRACE][OP] part=" + part
-        + " target=" + target.getClass().getSimpleName()
-        + " operation=" + operation);
-    }
-
-    @Override
-    public TransformTraceTarget rotateX(int angle) {
-      log("rotateX(" + angle + ")");
-      target.rotateX(angle);
-      return this;
-    }
-
-    @Override
-    public TransformTraceTarget rotateY(int angle) {
-      log("rotateY(" + angle + ")");
-      target.rotateY(angle);
-      return this;
-    }
-
-    @Override
-    public TransformTraceTarget rotateZ(int angle) {
-      log("rotateZ(" + angle + ")");
-      target.rotateZ(angle);
-      return this;
-    }
-
-    @Override
-    public TransformTraceTarget flipX(boolean flip) {
-      log("flipX(" + flip + ")");
-      target.flipX(flip);
-      return this;
-    }
-
-    @Override
-    public TransformTraceTarget flipY(boolean flip) {
-      log("flipY(" + flip + ")");
-      target.flipY(flip);
-      return this;
-    }
-
-    @Override
-    public TransformTraceTarget flipZ(boolean flip) {
-      log("flipZ(" + flip + ")");
-      target.flipZ(flip);
-      return this;
-    }
-  }
-
   protected BakedModel getOriginalModel(BlockState state) {
     return Minecraft.getInstance()
       .getBlockRenderer()
@@ -128,11 +60,6 @@ public abstract class CopycatFunctionalModelCore extends CopycatModelCore {
     BlockState material
   ) {
     AssemblyTransform transform = getTransform(state);
-    System.out.println("[CCE][MODEL-TRACE][ENTRY] key=" + key
-      + " state=" + state
-      + " context=" + context.getClass().getName()
-      + " transform=" + transform.getClass().getName()
-      + " transformId=" + System.identityHashCode(transform));
 
     if (ORIGINAL_KEY.equals(key)) {
       emitOriginal(context, state, transform);
@@ -140,5 +67,4 @@ public abstract class CopycatFunctionalModelCore extends CopycatModelCore {
       emitCopycat(context, state, transform);
     }
   }
-
 }
