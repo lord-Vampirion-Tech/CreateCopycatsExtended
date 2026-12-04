@@ -421,7 +421,10 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
         if (candidates == null || candidates.isEmpty())
           return true;
 
-        UvFace face = candidates.get(0);
+        UvFace face = findMatchingFace(candidates, quad);
+        if (face == null)
+          return true;
+
         List<UvVertex> reference = face.vertices();
         UvVertex p0 = reference.get(0);
         UvVertex p1 = reference.get(1);
@@ -458,6 +461,53 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
         return true;
       };
     }
+  }
+
+  private static UvFace findMatchingFace(List<UvFace> candidates, com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableQuad quad) {
+    UvFace bestFace = null;
+    double bestDistance = Double.POSITIVE_INFINITY;
+    int[] bestOrder = null;
+
+    int[][] permutations = {
+      {0, 1, 2, 3}, {0, 1, 3, 2}, {0, 2, 1, 3}, {0, 2, 3, 1},
+      {0, 3, 1, 2}, {0, 3, 2, 1}, {1, 0, 2, 3}, {1, 0, 3, 2},
+      {1, 2, 0, 3}, {1, 2, 3, 0}, {1, 3, 0, 2}, {1, 3, 2, 0},
+      {2, 0, 1, 3}, {2, 0, 3, 1}, {2, 1, 0, 3}, {2, 1, 3, 0},
+      {2, 3, 0, 1}, {2, 3, 1, 0}, {3, 0, 1, 2}, {3, 0, 2, 1},
+      {3, 1, 0, 2}, {3, 1, 2, 0}, {3, 2, 0, 1}, {3, 2, 1, 0}
+    };
+
+    for (UvFace candidate : candidates) {
+      List<UvVertex> vertices = candidate.vertices();
+
+      for (int[] order : permutations) {
+        double distance = 0;
+
+        for (int i = 0; i < 4; i++) {
+          var position = quad.vertices.get(i).xyz;
+          UvVertex reference = vertices.get(order[i]);
+          double dx = position.x - reference.x();
+          double dy = position.y - reference.y();
+          double dz = position.z - reference.z();
+          distance += dx * dx + dy * dy + dz * dz;
+        }
+
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          bestFace = candidate;
+          bestOrder = order;
+        }
+      }
+    }
+
+    if (bestFace == null || bestDistance > 1.0E-6)
+      return null;
+
+    List<UvVertex> ordered = new ArrayList<>(4);
+    for (int index : bestOrder)
+      ordered.add(bestFace.vertices().get(index));
+
+    return new UvFace(List.copyOf(ordered));
   }
 
   public record UvFace(List<UvVertex> vertices) {
