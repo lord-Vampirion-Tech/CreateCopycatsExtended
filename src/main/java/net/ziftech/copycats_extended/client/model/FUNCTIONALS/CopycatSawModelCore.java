@@ -49,7 +49,8 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
       AssemblyTransform.IDENTITY,
       vec3(0, 0, 0),
       aabb(16, 16, 16),
-      cull(0)
+      cull(0),
+      (quad, sprite) -> true
     );
   }
 
