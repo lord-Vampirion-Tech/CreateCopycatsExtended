@@ -1,7 +1,8 @@
 package net.ziftech.copycats_extended.client.model.FUNCTIONALS;
 
 import java.util.List;
-import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.AssemblyTransform;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext;
@@ -9,12 +10,14 @@ import com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRender
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.world.level.block.state.BlockState;
 
+import com.simibubi.create.content.kinetics.saw.SawBlock;
+
 import net.ziftech.copycats_extended.client.model.BlockbenchGroupModel;
 
 import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.*;
 
 public class CopycatSawModelCore extends CopycatFunctionalModelCore {
-  private static final AtomicBoolean ORIGINAL_EMIT_LOGGED = new AtomicBoolean();
+  private static final Set<String> ORIGINAL_EMIT_LOGGED = ConcurrentHashMap.newKeySet();
   private final BakedModel originalGroup;
   private final List<BlockbenchGroupModel.Piece> copycatPieces;
 
@@ -47,8 +50,10 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
     BlockState state,
     AssemblyTransform transform
   ) {
-    if (ORIGINAL_EMIT_LOGGED.compareAndSet(false, true)) {
+    String orientation = SawBlock.isHorizontal(state) ? "HORIZONTAL" : "VERTICAL";
+    if (ORIGINAL_EMIT_LOGGED.add(orientation)) {
       System.out.println("[CCE][SAW] emitOriginal called"
+        + " | orientation=" + orientation
         + " | state=" + state
         + " | originalGroup=" + originalGroup.getClass().getName());
     }
