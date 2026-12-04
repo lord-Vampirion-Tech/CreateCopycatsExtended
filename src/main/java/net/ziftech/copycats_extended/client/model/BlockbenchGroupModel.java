@@ -28,6 +28,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableCullFace;
 
@@ -44,10 +45,17 @@ public final class BlockbenchGroupModel extends BakedModelWrapper<BakedModel> {
   private static final Map<GroupKey, List<Piece>> GROUP_CACHE = new HashMap<>();
 
   private final List<AABB> bounds;
+  private final String debugName;
+  private final AtomicBoolean debugLogged = new AtomicBoolean();
 
-  private BlockbenchGroupModel(BakedModel originalModel, List<Piece> elements) {
+  private BlockbenchGroupModel(BakedModel originalModel, List<Piece> elements,
+      ResourceLocation modelLocation, String groupName) {
     super(originalModel);
     this.bounds = elements.stream().map(Piece::bounds).toList();
+    this.debugName = modelLocation + "#" + groupName;
+    System.out.println("[CCE][MODEL] Selected " + debugName
+      + " | source=" + originalModel.getClass().getName()
+      + " | elements=" + elements.size());
   }
 
   public static BakedModel select(BakedModel originalModel, String groupName) {
@@ -55,7 +63,7 @@ public final class BlockbenchGroupModel extends BakedModelWrapper<BakedModel> {
   }
 
   public static BakedModel select(BakedModel originalModel, ResourceLocation modelLocation, String groupName) {
-    return new BlockbenchGroupModel(originalModel, loadGroup(modelLocation, groupName));
+    return new BlockbenchGroupModel(originalModel, loadGroup(modelLocation, groupName), modelLocation, groupName);
   }
 
   public static List<Piece> loadPieces(String groupName) {
@@ -228,6 +236,16 @@ public final class BlockbenchGroupModel extends BakedModelWrapper<BakedModel> {
       if (belongsToGroup(quad))
         result.add(quad);
     }
+
+    if (debugLogged.compareAndSet(false, true)) {
+      System.out.println("[CCE][MODEL] Quads " + debugName
+        + " | source=" + original.getClass().getName()
+        + " | bounds=" + bounds.size()
+        + " | raw=" + quads.size()
+        + " | accepted=" + result.size()
+        + " | rejected=" + (quads.size() - result.size()));
+    }
+
     return result;
   }
 
