@@ -122,8 +122,14 @@ public class CopycatSawBlock extends SawBlock implements ICopycatBlock {
     return state;
   }
 
-  @Override public boolean isIgnoredConnectivitySide(BlockAndTintGetter reader, BlockState state, Direction face,
+  @Override
+  public boolean canToggleCT(BlockState state, BlockAndTintGetter level, BlockPos pos) {
+    return false;
+  }
+
+  @Override
+  public boolean isIgnoredConnectivitySide(BlockAndTintGetter reader, BlockState state, Direction face,
       BlockPos fromPos, BlockPos toPos, BlockState toState) {
-    return !isCTEnabled(state, reader, fromPos);
+    return true;
   }
 }
