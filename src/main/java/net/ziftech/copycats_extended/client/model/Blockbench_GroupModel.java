@@ -69,10 +69,7 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
   }
 
   public static List<Piece> loadPieces(ResourceLocation modelLocation, String groupName, BakedModel referenceModel) {
-    List<BakedQuad> referenceQuads = collectQuads(referenceModel);
-    return loadGroup(modelLocation, groupName).stream()
-      .map(piece -> attachUvFaces(piece, referenceQuads))
-      .toList();
+    return loadGroup(modelLocation, groupName);
   }
 
   public static List<Piece> loadPieces(ResourceLocation modelLocation, String groupName) {
@@ -135,6 +132,7 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
         JsonObject faces = element.getAsJsonObject("faces");
         int cullMask = MutableCullFace.DOWN | MutableCullFace.UP | MutableCullFace.NORTH | MutableCullFace.SOUTH | MutableCullFace.WEST | MutableCullFace.EAST;
         Map<Direction, Direction> cullFaces = new HashMap<>();
+        Map<Direction, UvRect> uvFaces = new HashMap<>();
 
         for (Direction direction : Direction.values()) {
           String faceName = direction.getName();
@@ -146,6 +144,18 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
               Direction cullFace = Direction.byName(face.get("cullface").getAsString());
               if (cullFace != null)
                 cullFaces.put(direction, cullFace);
+            }
+
+            JsonArray uv = face.getAsJsonArray("uv");
+            if (uv != null) {
+              int rotation = face.has("rotation") ? face.get("rotation").getAsInt() : 0;
+              uvFaces.put(direction, new UvRect(
+                uv.get(0).getAsFloat(),
+                uv.get(1).getAsFloat(),
+                uv.get(2).getAsFloat(),
+                uv.get(3).getAsFloat(),
+                rotation
+              ));
             }
           }
         }
@@ -161,7 +171,8 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
           to.get(2).getAsDouble() - z,
           cullMask,
           Map.copyOf(cullFaces),
-          bounds
+          bounds,
+          Map.copyOf(uvFaces)
         ));
       } else if (child.isJsonObject()) {
         JsonArray nested = child.getAsJsonObject().getAsJsonArray("children");
@@ -169,119 +180,6 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
           collectPieces(nested, elements, result);
       }
     }
-  }
-
-  private static Piece attachUvFaces(Piece piece, List<BakedQuad> referenceQuads) {
-    Map<Direction, List<UvFace>> uvFaces = new HashMap<>();
-    Map<Direction, List<UvFace>> fallbackFaces = new HashMap<>();
-
-    for (BakedQuad quad : referenceQuads) {
-      if (!belongsToBounds(quad, piece.bounds()))
-        continue;
-
-      UvFace uvFace = readUvFace(quad);
-      Direction direction = quad.getDirection();
-      fallbackFaces.computeIfAbsent(direction, ignored -> new ArrayList<>()).add(uvFace);
-
-      if (liesOnPieceFace(quad, piece.bounds(), direction))
-        uvFaces.computeIfAbsent(direction, ignored -> new ArrayList<>()).add(uvFace);
-    }
-
-    fallbackFaces.forEach((direction, faces) ->
-      uvFaces.putIfAbsent(direction, faces));
-
-    Map<Direction, List<UvFace>> immutableFaces = new HashMap<>();
-    uvFaces.forEach((direction, faces) -> immutableFaces.put(direction, List.copyOf(faces)));
-    return piece.withUvFaces(Map.copyOf(immutableFaces));
-  }
-
-  private static boolean liesOnPieceFace(BakedQuad quad, AABB box, Direction direction) {
-    double boundary = switch (direction) {
-      case DOWN -> box.minY;
-      case UP -> box.maxY;
-      case NORTH -> box.minZ;
-      case SOUTH -> box.maxZ;
-      case WEST -> box.minX;
-      case EAST -> box.maxX;
-    };
-    int axis = switch (direction.getAxis()) {
-      case X -> 0;
-      case Y -> 1;
-      case Z -> 2;
-    };
-    int[] vertices = quad.getVertices();
-
-    for (int vertex = 0; vertex < 4; vertex++) {
-      int offset = vertex * VERTEX_STRIDE + axis;
-      double coordinate = Float.intBitsToFloat(vertices[offset]);
-      if (Math.abs(coordinate - boundary) > EPSILON)
-        return false;
-    }
-
-    return true;
-  }
-
-  private static List<BakedQuad> collectQuads(BakedModel model) {
-    List<BakedQuad> result = new ArrayList<>();
-    java.util.Set<BakedQuad> seen = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
-
-    collectQuads(model, null, result, seen);
-    for (Direction direction : Direction.values())
-      collectQuads(model, direction, result, seen);
-
-    return List.copyOf(result);
-  }
-
-  private static void collectQuads(
-    BakedModel model,
-    @Nullable Direction side,
-    List<BakedQuad> result,
-    java.util.Set<BakedQuad> seen
-  ) {
-    for (BakedQuad quad : model.getQuads(null, side, RandomSource.create(42L))) {
-      if (seen.add(quad))
-        result.add(quad);
-    }
-  }
-
-  private static boolean belongsToBounds(BakedQuad quad, AABB box) {
-    int[] vertices = quad.getVertices();
-
-    for (int vertex = 0; vertex < 4; vertex++) {
-      int offset = vertex * VERTEX_STRIDE;
-      double x = Float.intBitsToFloat(vertices[offset]);
-      double y = Float.intBitsToFloat(vertices[offset + 1]);
-      double z = Float.intBitsToFloat(vertices[offset + 2]);
-
-      if (x < box.minX - EPSILON || x > box.maxX + EPSILON
-        || y < box.minY - EPSILON || y > box.maxY + EPSILON
-        || z < box.minZ - EPSILON || z > box.maxZ + EPSILON)
-        return false;
-    }
-
-    return true;
-  }
-
-  private static UvFace readUvFace(BakedQuad quad) {
-    int[] vertices = quad.getVertices();
-    var sourceSprite = quad.getSprite();
-    float uRange = sourceSprite.getU1() - sourceSprite.getU0();
-    float vRange = sourceSprite.getV1() - sourceSprite.getV0();
-    List<UvVertex> result = new ArrayList<>(4);
-
-    for (int vertex = 0; vertex < 4; vertex++) {
-      int offset = vertex * VERTEX_STRIDE;
-      double x = Float.intBitsToFloat(vertices[offset]);
-      double y = Float.intBitsToFloat(vertices[offset + 1]);
-      double z = Float.intBitsToFloat(vertices[offset + 2]);
-      float atlasU = Float.intBitsToFloat(vertices[offset + 4]);
-      float atlasV = Float.intBitsToFloat(vertices[offset + 5]);
-      float u = (atlasU - sourceSprite.getU0()) / uRange * 16;
-      float v = (atlasV - sourceSprite.getV0()) / vRange * 16;
-      result.add(new UvVertex(x, y, z, u, v));
-    }
-
-    return new UvFace(List.copyOf(result));
   }
 
   private static AABB getElementBounds(JsonObject element, JsonArray from, JsonArray to) {
@@ -400,7 +298,7 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
     int cullMask,
     Map<Direction, Direction> cullFaces,
     AABB bounds,
-    Map<Direction, List<UvFace>> uvFaces
+    Map<Direction, UvRect> uvFaces
   ) {
     public Piece(double x, double y, double z, double sizeX, double sizeY, double sizeZ, int cullMask, Map<Direction, Direction> cullFaces, AABB bounds) {
       this(x, y, z, sizeX, sizeY, sizeZ, cullMask, cullFaces, bounds, Map.of());
@@ -411,25 +309,11 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
         new AABB(x / 16, y / 16, z / 16, (x + sizeX) / 16, (y + sizeY) / 16, (z + sizeZ) / 16), Map.of());
     }
 
-    public Piece withUvFaces(Map<Direction, List<UvFace>> uvFaces) {
-      return new Piece(x, y, z, sizeX, sizeY, sizeZ, cullMask, cullFaces, bounds, uvFaces);
-    }
-
     public QuadTransform uvTransform() {
       return (quad, sprite) -> {
-        List<UvFace> candidates = uvFaces.get(quad.computeLightFace());
-        if (candidates == null || candidates.isEmpty())
-          return true;
-
-        UvFace face = findMatchingFace(candidates, quad);
+        UvRect face = uvFaces.get(quad.computeLightFace());
         if (face == null)
           return true;
-
-        List<UvVertex> reference = face.vertices();
-        UvVertex p0 = reference.get(0);
-        UvVertex p1 = reference.get(1);
-        UvVertex p2 = reference.get(2);
-        UvVertex p3 = reference.get(3);
 
         float uRange = sprite.getU1() - sprite.getU0();
         float vRange = sprite.getV1() - sprite.getV0();
@@ -441,18 +325,27 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
           double u = (current.uv.u - sprite.getU0()) / uRange;
           double v = (current.uv.v - sprite.getV0()) / vRange;
 
-          float uvU = (float) (
-            p0.u() * (1 - u) * (1 - v)
-              + p1.u() * (1 - u) * v
-              + p2.u() * u * v
-              + p3.u() * u * (1 - v)
-          );
-          float uvV = (float) (
-            p0.v() * (1 - u) * (1 - v)
-              + p1.v() * (1 - u) * v
-              + p2.v() * u * v
-              + p3.v() * u * (1 - v)
-          );
+          switch (face.rotation()) {
+            case 90 -> {
+              double oldU = u;
+              u = v;
+              v = 1 - oldU;
+            }
+            case 180 -> {
+              u = 1 - u;
+              v = 1 - v;
+            }
+            case 270 -> {
+              double oldU = u;
+              u = 1 - v;
+              v = oldU;
+            }
+            default -> {
+            }
+          }
+
+          float uvU = (float) (face.u1() + (face.u2() - face.u1()) * u);
+          float uvV = (float) (face.v1() + (face.v2() - face.v1()) * v);
 
           current.uv.u = sprite.getU(uvU / 16f);
           current.uv.v = sprite.getV(uvV / 16f);
@@ -463,56 +356,6 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
     }
   }
 
-  private static UvFace findMatchingFace(List<UvFace> candidates, com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableQuad quad) {
-    UvFace bestFace = null;
-    double bestDistance = Double.POSITIVE_INFINITY;
-    int[] bestOrder = null;
-
-    int[][] permutations = {
-      {0, 1, 2, 3}, {0, 1, 3, 2}, {0, 2, 1, 3}, {0, 2, 3, 1},
-      {0, 3, 1, 2}, {0, 3, 2, 1}, {1, 0, 2, 3}, {1, 0, 3, 2},
-      {1, 2, 0, 3}, {1, 2, 3, 0}, {1, 3, 0, 2}, {1, 3, 2, 0},
-      {2, 0, 1, 3}, {2, 0, 3, 1}, {2, 1, 0, 3}, {2, 1, 3, 0},
-      {2, 3, 0, 1}, {2, 3, 1, 0}, {3, 0, 1, 2}, {3, 0, 2, 1},
-      {3, 1, 0, 2}, {3, 1, 2, 0}, {3, 2, 0, 1}, {3, 2, 1, 0}
-    };
-
-    for (UvFace candidate : candidates) {
-      List<UvVertex> vertices = candidate.vertices();
-
-      for (int[] order : permutations) {
-        double distance = 0;
-
-        for (int i = 0; i < 4; i++) {
-          var position = quad.vertices.get(i).xyz;
-          UvVertex reference = vertices.get(order[i]);
-          double dx = position.x - reference.x();
-          double dy = position.y - reference.y();
-          double dz = position.z - reference.z();
-          distance += dx * dx + dy * dy + dz * dz;
-        }
-
-        if (distance < bestDistance) {
-          bestDistance = distance;
-          bestFace = candidate;
-          bestOrder = order;
-        }
-      }
-    }
-
-    if (bestFace == null || bestDistance > 1.0E-6)
-      return null;
-
-    List<UvVertex> ordered = new ArrayList<>(4);
-    for (int index : bestOrder)
-      ordered.add(bestFace.vertices().get(index));
-
-    return new UvFace(List.copyOf(ordered));
-  }
-
-  public record UvFace(List<UvVertex> vertices) {
-  }
-
-  public record UvVertex(double x, double y, double z, float u, float v) {
+  public record UvRect(float u1, float v1, float u2, float v2, int rotation) {
   }
 }
