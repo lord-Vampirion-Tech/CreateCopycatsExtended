@@ -80,6 +80,7 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
     AssemblyTransform transform
   ) {
     Direction facing = state.getValue(SawBlock.FACING);
+    boolean extraRotation = needsExtraRotation(state, facing);
 
     for (Blockbench_GroupModel.Piece piece : copycatPieces) {
       context.assemblePiece(
@@ -90,8 +91,8 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
         cull(piece.cullMask()),
         manualCull((lightFace, previousCullFace) -> {
           for (var entry : piece.cullFaces().entrySet()) {
-            if (transformDirection(entry.getKey(), facing) == lightFace)
-              return transformDirection(entry.getValue(), facing);
+            if (transformDirection(entry.getKey(), facing, extraRotation) == lightFace)
+              return transformDirection(entry.getValue(), facing, extraRotation);
           }
           return null;
         })
@@ -132,8 +133,12 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
     };
   }
 
-  private static Direction transformDirection(Direction direction, Direction facing) {
-    return switch (facing) {
+  private static Direction transformDirection(
+    Direction direction,
+    Direction facing,
+    boolean extraRotation
+  ) {
+    Direction transformed = switch (facing) {
       case DOWN -> switch (direction) {
         case UP -> Direction.DOWN;
         case DOWN -> Direction.UP;
@@ -162,5 +167,17 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
         default -> direction;
       };
     };
+
+    if (extraRotation) {
+      transformed = switch (transformed) {
+        case NORTH -> Direction.EAST;
+        case EAST -> Direction.SOUTH;
+        case SOUTH -> Direction.WEST;
+        case WEST -> Direction.NORTH;
+        default -> transformed;
+      };
+    }
+
+    return transformed;
   }
 }
