@@ -120,7 +120,7 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
         QuadTransform rotation = rotate(pivot(8, 8, 8), angle(0, 90, 0));
         yield (quad, sprite) -> {
           quad.flipY(true);
-          return rotation.transform(quad, sprite);
+          return rotation.transformQuad(quad, sprite);
         };
       }
       case UP -> extraRotation
