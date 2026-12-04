@@ -70,8 +70,9 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
   }
 
   public static List<Piece> loadPieces(ResourceLocation modelLocation, String groupName, BakedModel referenceModel) {
+    List<BakedQuad> referenceQuads = collectQuads(referenceModel);
     return loadGroup(modelLocation, groupName).stream()
-      .map(piece -> attachUvFaces(piece, referenceModel))
+      .map(piece -> attachUvFaces(piece, referenceQuads))
       .toList();
   }
 
@@ -171,16 +172,10 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
     }
   }
 
-  private static Piece attachUvFaces(Piece piece, BakedModel referenceModel) {
+  private static Piece attachUvFaces(Piece piece, List<BakedQuad> referenceQuads) {
     Map<Direction, List<UvFace>> uvFaces = new HashMap<>();
-    List<BakedQuad> quads = new ArrayList<>();
-    java.util.Set<BakedQuad> seen = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
 
-    collectQuads(referenceModel, null, quads, seen);
-    for (Direction direction : Direction.values())
-      collectQuads(referenceModel, direction, quads, seen);
-
-    for (BakedQuad quad : quads) {
+    for (BakedQuad quad : referenceQuads) {
       if (!belongsToBounds(quad, piece.bounds()))
         continue;
 
@@ -191,6 +186,17 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
     Map<Direction, List<UvFace>> immutableFaces = new HashMap<>();
     uvFaces.forEach((direction, faces) -> immutableFaces.put(direction, List.copyOf(faces)));
     return piece.withUvFaces(Map.copyOf(immutableFaces));
+  }
+
+  private static List<BakedQuad> collectQuads(BakedModel model) {
+    List<BakedQuad> result = new ArrayList<>();
+    java.util.Set<BakedQuad> seen = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+
+    collectQuads(model, null, result, seen);
+    for (Direction direction : Direction.values())
+      collectQuads(model, direction, result, seen);
+
+    return List.copyOf(result);
   }
 
   private static void collectQuads(
