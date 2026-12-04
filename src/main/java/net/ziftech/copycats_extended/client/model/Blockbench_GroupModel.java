@@ -353,11 +353,11 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
 
         float inputURange = maxInputU - minInputU;
         float inputVRange = maxInputV - minInputV;
-        if (inputURange < 1.0E-8f || inputVRange < 1.0E-8f) {
-          System.out.println("[CCE][UV-TEST][INVALID_INPUT_RANGE] face=" + lightFace
-            + " inputU=" + inputURange + " inputV=" + inputVRange);
-          return true;
-        }
+//        if (inputURange < 1.0E-8f || inputVRange < 1.0E-8f) {
+//          System.out.println("[CCE][UV-TEST][INVALID_INPUT_RANGE] face=" + lightFace
+//            + " inputU=" + inputURange + " inputV=" + inputVRange);
+//          return true;
+//        }
 
         for (var vertex : quad.vertices) {
           double u = (vertex.uv.u - minInputU) / inputURange;
