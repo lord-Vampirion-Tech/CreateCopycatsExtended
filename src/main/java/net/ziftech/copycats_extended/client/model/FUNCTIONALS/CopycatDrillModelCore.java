@@ -46,14 +46,11 @@ public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
     BlockState state,
     AssemblyTransform transform
   ) {
-    Direction facing = state.getValue(CopycatDrillBlock.FACING);
-
     context.assemblePiece(
-      AssemblyTransform.IDENTITY,
+      transform,
       vec3(0, 0, 0),
       aabb(16, 16, 16),
-      cull(0),
-      getFacingQuadTransform(facing)
+      cull(0)
     );
   }
 
@@ -84,19 +81,6 @@ public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
     }
   }
 
-  private static com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadTransform getFacingQuadTransform(Direction facing) {
-    return switch (facing) {
-      case DOWN -> (quad, sprite) -> {
-        quad.flipY(true);
-        return true;
-      };
-      case UP -> (quad, sprite) -> true;
-      case NORTH -> rotate(pivot(8, 8, 8), angle(-90, 0, 0));
-      case SOUTH -> rotate(pivot(8, 8, 8), angle(90, 0, 0));
-      case WEST -> rotate(pivot(8, 8, 8), angle(0, 0, 90));
-      case EAST -> rotate(pivot(8, 8, 8), angle(0, 0, -90));
-    };
-  }
 
   private static AssemblyTransform getFacingTransform(Direction facing) {
     return switch (facing) {
