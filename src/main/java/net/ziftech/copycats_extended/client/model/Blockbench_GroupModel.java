@@ -28,7 +28,6 @@ import java.util.List;
 import java.util.Map;
 
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableCullFace;
-import com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadTransform;
 
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 
@@ -37,7 +36,6 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
     "copycats_extended",
     "models/block/copycat_drill.json"
   );
-
 
   private static final int VERTEX_STRIDE = DefaultVertexFormat.BLOCK.getVertexSize() / Integer.BYTES;
   private static final double EPSILON = 0.0001;
@@ -60,14 +58,6 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
 
   public static List<Piece> loadPieces(String groupName) {
     return loadPieces(DRILL_MODEL_LOCATION, groupName);
-  }
-
-  public static List<Piece> loadPieces(String groupName, BakedModel referenceModel) {
-    return loadPieces(DRILL_MODEL_LOCATION, groupName);
-  }
-
-  public static List<Piece> loadPieces(ResourceLocation modelLocation, String groupName, BakedModel referenceModel) {
-    return loadPieces(modelLocation, groupName);
   }
 
   public static List<Piece> loadPieces(ResourceLocation modelLocation, String groupName) {
@@ -124,37 +114,15 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
         JsonObject element = elements.get(index).getAsJsonObject();
         JsonArray from = element.getAsJsonArray("from");
         JsonArray to = element.getAsJsonArray("to");
-
         AABB bounds = getElementBounds(element, from, to);
 
         JsonObject faces = element.getAsJsonObject("faces");
-        int cullMask = MutableCullFace.DOWN | MutableCullFace.UP | MutableCullFace.NORTH | MutableCullFace.SOUTH | MutableCullFace.WEST | MutableCullFace.EAST;
-        Map<Direction, Direction> cullFaces = new HashMap<>();
-        Map<Direction, UvRect> uvFaces = new HashMap<>();
+        int cullMask = MutableCullFace.DOWN | MutableCullFace.UP | MutableCullFace.NORTH
+          | MutableCullFace.SOUTH | MutableCullFace.WEST | MutableCullFace.EAST;
 
         for (Direction direction : Direction.values()) {
-          String faceName = direction.getName();
-          if (faces.has(faceName)) {
+          if (faces.has(direction.getName()))
             cullMask &= ~faceFlag(direction);
-
-            JsonObject face = faces.getAsJsonObject(faceName);
-            if (face.has("cullface")) {
-              Direction cullFace = Direction.byName(face.get("cullface").getAsString());
-              if (cullFace != null)
-                cullFaces.put(direction, cullFace);
-            }
-
-            JsonArray uv = face.getAsJsonArray("uv");
-            if (uv != null) {
-              uvFaces.put(direction, new UvRect(
-                uv.get(0).getAsFloat(),
-                uv.get(1).getAsFloat(),
-                uv.get(2).getAsFloat(),
-                uv.get(3).getAsFloat(),
-                face.has("rotation") ? face.get("rotation").getAsInt() : 0
-              ));
-            }
-          }
         }
 
         double x = from.get(0).getAsDouble();
@@ -167,9 +135,7 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
           to.get(1).getAsDouble() - y,
           to.get(2).getAsDouble() - z,
           cullMask,
-          Map.copyOf(cullFaces),
-          bounds,
-          Map.copyOf(uvFaces)
+          bounds
         ));
       } else if (child.isJsonObject()) {
         JsonArray nested = child.getAsJsonObject().getAsJsonArray("children");
@@ -185,6 +151,7 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
     JsonElement rotationElement = element.get("rotation");
     if (rotationElement == null || rotationElement.isJsonNull())
       return new AABB(minX / 16, minY / 16, minZ / 16, maxX / 16, maxY / 16, maxZ / 16);
+
     JsonObject rotation = rotationElement.getAsJsonObject();
     double angle = Math.toRadians(rotation.get("angle").getAsDouble());
     if (Math.abs(angle) < EPSILON)
@@ -226,6 +193,7 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
           hy = Math.max(hy, ry);
           hz = Math.max(hz, rz);
         }
+
     return new AABB(lx / 16, ly / 16, lz / 16, hx / 16, hy / 16, hz / 16);
   }
 
@@ -242,24 +210,20 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
 
   @Override
   public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, RandomSource random) {
-    return filter(super.getQuads(state, side, random), side);
+    return filter(super.getQuads(state, side, random));
   }
 
   @Override
   public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, RandomSource random, ModelData data, @Nullable RenderType renderType) {
-    return filter(super.getQuads(state, side, random, data, renderType), side);
+    return filter(super.getQuads(state, side, random, data, renderType));
   }
 
-  private List<BakedQuad> filter(List<BakedQuad> quads, @Nullable Direction side) {
+  private List<BakedQuad> filter(List<BakedQuad> quads) {
     List<BakedQuad> result = new ArrayList<>();
     for (BakedQuad quad : quads) {
       if (belongsToGroup(quad))
         result.add(quad);
     }
-    System.out.println("[CCE][MODEL-TRACE][ORIGINAL-SOURCE] side=" + side
-      + " inputQuads=" + quads.size()
-      + " selectedQuads=" + result.size()
-      + " groupBounds=" + bounds.size());
     return result;
   }
 
@@ -294,104 +258,14 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
   }
 
   public record Piece(
-    double x, double y, double z,
-    double sizeX, double sizeY, double sizeZ,
+    double x,
+    double y,
+    double z,
+    double sizeX,
+    double sizeY,
+    double sizeZ,
     int cullMask,
-    Map<Direction, Direction> cullFaces,
-    AABB bounds,
-    Map<Direction, UvRect> uvFaces
+    AABB bounds
   ) {
-    public Piece(double x, double y, double z, double sizeX, double sizeY, double sizeZ, int cullMask, Map<Direction, Direction> cullFaces, AABB bounds) {
-      this(x, y, z, sizeX, sizeY, sizeZ, cullMask, cullFaces, bounds, Map.of());
-    }
-
-    public Piece(double x, double y, double z, double sizeX, double sizeY, double sizeZ, int cullMask, Map<Direction, Direction> cullFaces) {
-      this(x, y, z, sizeX, sizeY, sizeZ, cullMask, cullFaces,
-        new AABB(x / 16, y / 16, z / 16, (x + sizeX) / 16, (y + sizeY) / 16, (z + sizeZ) / 16), Map.of());
-    }
-
-    public QuadTransform uvTransform() {
-      return createUvTransform(false);
-    }
-
-    public QuadTransform uvTransformTopFace() {
-      return createUvTransform(true);
-    }
-
-    private QuadTransform createUvTransform(boolean mapTopFaceFromPosition) {
-      return (quad, sprite) -> {
-        Direction lightFace = quad.computeLightFace();
-        UvRect face = uvFaces.get(lightFace);
-        if (face == null) return true;
-
-        float uRange = sprite.getU1() - sprite.getU0();
-        float vRange = sprite.getV1() - sprite.getV0();
-        if (Math.abs(uRange) < 1.0E-8f || Math.abs(vRange) < 1.0E-8f) return true;
-
-        float minInputU = Float.POSITIVE_INFINITY;
-        float maxInputU = Float.NEGATIVE_INFINITY;
-        float minInputV = Float.POSITIVE_INFINITY;
-        float maxInputV = Float.NEGATIVE_INFINITY;
-
-        for (var vertex : quad.vertices) {
-          minInputU = Math.min(minInputU, vertex.uv.u);
-          maxInputU = Math.max(maxInputU, vertex.uv.u);
-          minInputV = Math.min(minInputV, vertex.uv.v);
-          maxInputV = Math.max(maxInputV, vertex.uv.v);
-        }
-
-        float inputURange = maxInputU - minInputU;
-        float inputVRange = maxInputV - minInputV;
-        boolean usePositionMapping = mapTopFaceFromPosition && lightFace == Direction.UP;
-        if (!usePositionMapping && (inputURange < 1.0E-8f || inputVRange < 1.0E-8f)) return true;
-
-        for (int vertexIndex = 0; vertexIndex < quad.vertices.size(); vertexIndex++) {
-          var vertex = quad.vertices.get(vertexIndex);
-          double u;
-          double v;
-
-          if (usePositionMapping) {
-            double localX = vertex.xyz.x - x / 16.0;
-            double localZ = vertex.xyz.z - z / 16.0;
-            u = localX / (sizeX / 16.0);
-            v = localZ / (sizeZ / 16.0);
-          } else {
-            u = (vertex.uv.u - minInputU) / inputURange;
-            v = (vertex.uv.v - minInputV) / inputVRange;
-          }
-
-          if (!usePositionMapping) {
-            switch (face.rotation()) {
-              case 90 -> {
-                double oldU = u;
-                u = v;
-                v = 1 - oldU;
-              }
-              case 180 -> {
-                u = 1 - u;
-                v = 1 - v;
-              }
-              case 270 -> {
-                double oldU = u;
-                u = 1 - v;
-                v = oldU;
-              }
-              default -> {
-              }
-            }
-          }
-
-          float uvU = (float) (face.u1() + (face.u2() - face.u1()) * u);
-          float uvV = (float) (face.v1() + (face.v2() - face.v1()) * v);
-          vertex.uv.u = sprite.getU(uvU / 16f);
-          vertex.uv.v = sprite.getV(uvV / 16f);
-        }
-
-        return true;
-      };
-    }
-  }
-
-  public record UvRect(float u1, float v1, float u2, float v2, int rotation) {
   }
 }
