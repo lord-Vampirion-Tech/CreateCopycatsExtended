@@ -379,6 +379,7 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
         return true;
       };
     }
+  }
 
   public record UvRect(float u1, float v1, float u2, float v2, int rotation) {
   }
