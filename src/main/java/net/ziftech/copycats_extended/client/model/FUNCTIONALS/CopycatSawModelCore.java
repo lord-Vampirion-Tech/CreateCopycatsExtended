@@ -86,8 +86,7 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
       context.assemblePiece(
         transform,
         vec3(piece.x(), piece.y(), piece.z()),
-        aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ())
-          .move(piece.x(), piece.y(), piece.z()),
+        aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ()).move(piece.x(), piece.y(), piece.z()),
         cull(piece.cullMask()),
         manualCull((lightFace, previousCullFace) -> {
           for (var entry : piece.cullFaces().entrySet()) {
