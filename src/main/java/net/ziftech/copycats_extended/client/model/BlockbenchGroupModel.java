@@ -39,6 +39,7 @@ public final class BlockbenchGroupModel extends BakedModelWrapper<BakedModel> {
     "models/block/copycat_drill.json"
   );
 
+
   private static final int VERTEX_STRIDE =
     DefaultVertexFormat.BLOCK.getVertexSize() / Integer.BYTES;
 
@@ -48,14 +49,16 @@ public final class BlockbenchGroupModel extends BakedModelWrapper<BakedModel> {
   private final List<AABB> bounds;
   private final String debugName;
   private final Set<String> debugLogged = ConcurrentHashMap.newKeySet();
+  private final BakedModel sourceModel;
 
   private BlockbenchGroupModel(BakedModel originalModel, List<Piece> elements,
       ResourceLocation modelLocation, String groupName) {
     super(originalModel);
     this.bounds = elements.stream().map(Piece::bounds).toList();
     this.debugName = modelLocation + "#" + groupName;
+    this.sourceModel = originalModel;
     System.out.println("[CCE][MODEL] Selected " + debugName
-      + " | source=" + originalModel.getClass().getName()
+      + " | source=" + sourceModel.getClass().getName()
       + " | elements=" + elements.size());
   }
 
@@ -235,6 +238,19 @@ public final class BlockbenchGroupModel extends BakedModelWrapper<BakedModel> {
       @Nullable Direction side, @Nullable RenderType renderType) {
     List<BakedQuad> result = new ArrayList<>();
     for (BakedQuad quad : quads) {
+      int[] vertices = quad.getVertices();
+
+      System.out.println("[CCE][MODEL] Quad vertices:");
+      for (int vertex = 0; vertex < 4; vertex++) {
+        int offset = vertex * VERTEX_STRIDE;
+
+        double x = Float.intBitsToFloat(vertices[offset]);
+        double y = Float.intBitsToFloat(vertices[offset + 1]);
+        double z = Float.intBitsToFloat(vertices[offset + 2]);
+
+        System.out.println("  [" + vertex + "] " + x + ", " + y + ", " + z);
+      }
+
       if (belongsToGroup(quad))
         result.add(quad);
     }
@@ -245,7 +261,7 @@ public final class BlockbenchGroupModel extends BakedModelWrapper<BakedModel> {
       System.out.println("[CCE][MODEL] Quads " + debugName
         + " | state=" + state
         + " | side=" + queryKey
-        + " | source=" + original.getClass().getName()
+        + " | source=" + sourceModel.getClass().getName()
         + " | bounds=" + bounds.size()
         + " | raw=" + quads.size()
         + " | accepted=" + result.size()

@@ -4,10 +4,10 @@
 	"parent": "minecraft:block/block",
 	"textures": {
 		"7": "copycats_extended:block/copycat",
+		"particle": "copycats_extended:block/copycat",
 		"slit": "create:block/mechanical_saw_top_no_slot",
 		"gearbox": "create:block/gearbox",
-		"andesite_casing_short": "create:block/andesite_casing_short",
-		"particle": "copycats_extended:block/copycat"
+		"andesite_casing_short": "create:block/andesite_casing_short"
 	},
 	"elements": [
 		{
@@ -219,9 +219,9 @@
 			"to": [5, 11, 10],
 			"rotation": {"angle": 0, "axis": "y", "origin": [4, 6, 22]},
 			"faces": {
-				"west": {"uv": [1, 7, 10, 13], "texture": "#andesite_casing_short"},
-				"up": {"uv": [1, 7, 10, 8], "rotation": 90, "texture": "#andesite_casing_short"},
-				"down": {"uv": [10, 12, 1, 13], "rotation": 90, "texture": "#andesite_casing_short"}
+				"west": {"uv": [1, 13, 10, 7], "texture": "#andesite_casing_short"},
+				"up": {"uv": [1, 12, 10, 13], "rotation": 90, "texture": "#andesite_casing_short"},
+				"down": {"uv": [10, 7, 1, 8], "rotation": 90, "texture": "#andesite_casing_short"}
 			}
 		},
 		{
@@ -235,13 +235,13 @@
 			}
 		},
 		{
-			"from": [5, 4, 1],
-			"to": [11, 5, 10],
-			"rotation": {"angle": -180, "axis": "z", "origin": [8, 8, 8]},
+			"from": [5, 11, 1],
+			"to": [11, 12, 10],
+			"rotation": {"angle": 0, "axis": "z", "origin": [8, 15, 8]},
 			"faces": {
-				"east": {"uv": [15, 7, 6, 8], "rotation": 180, "texture": "#andesite_casing_short"},
-				"west": {"uv": [6, 12, 15, 13], "rotation": 180, "texture": "#andesite_casing_short"},
-				"down": {"uv": [6, 7, 15, 13], "rotation": 90, "texture": "#andesite_casing_short"}
+				"east": {"uv": [10, 7, 1, 8], "texture": "#andesite_casing_short"},
+				"west": {"uv": [1, 12, 10, 13], "texture": "#andesite_casing_short"},
+				"up": {"uv": [1, 7, 10, 13], "rotation": 90, "texture": "#andesite_casing_short"}
 			}
 		},
 		{
