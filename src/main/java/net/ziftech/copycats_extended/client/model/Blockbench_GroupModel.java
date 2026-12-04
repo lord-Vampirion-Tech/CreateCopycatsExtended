@@ -479,8 +479,8 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
               + p3.v() * u * (1 - v)
           );
 
-          float targetU = sprite.getU(uvU);
-          float targetV = sprite.getV(uvV);
+          float targetU = sprite.getU(uvU / 16f);
+          float targetV = sprite.getV(uvV / 16f);
 
           if (logTransform) {
             System.out.printf(
