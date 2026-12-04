@@ -6,13 +6,12 @@ import com.copycatsplus.copycats.foundation.copycat.model.assembly.AssemblyTrans
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext;
 
 import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 
-import net.ziftech.copycats_extended.block.FunctionalCopycats.DRILL.CopycatDrillBlock;
 import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel;
 
 import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.*;
+
 public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
   private final BakedModel originalGroup;
   private final List<Blockbench_GroupModel.Piece> copycatPieces;
@@ -37,7 +36,7 @@ public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
 
   @Override
   protected AssemblyTransform getTransform(BlockState state) {
-    return getFacingTransform(state.getValue(CopycatDrillBlock.FACING));
+    return AssemblyTransform.IDENTITY;
   }
 
   @Override
@@ -46,11 +45,8 @@ public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
     BlockState state,
     AssemblyTransform transform
   ) {
-    System.out.println("[CCE][MODEL-TRACE][ORIGINAL] state=" + state
-      + " model=" + originalGroup.getClass().getName()
-      + " transformId=" + System.identityHashCode(transform));
     context.assemblePiece(
-      traceTransform("original", transform),
+      transform,
       vec3(0, 0, 0),
       aabb(16, 16, 16),
       cull(0)
@@ -63,82 +59,14 @@ public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
     BlockState state,
     AssemblyTransform transform
   ) {
-    Direction facing = state.getValue(CopycatDrillBlock.FACING);
-
     for (Blockbench_GroupModel.Piece piece : copycatPieces) {
       context.assemblePiece(
-        traceTransform("copycat", transform),
+        transform,
         vec3(piece.x(), piece.y(), piece.z()),
         aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ())
           .move(piece.x(), piece.y(), piece.z()),
-        cull(piece.cullMask()),
-        getCullTransform(piece, facing),
-        piece.uvTransform()
+        cull(piece.cullMask())
       );
     }
-  }
-
-
-  private static AssemblyTransform getFacingTransform(Direction facing) {
-    return switch (facing) {
-      case DOWN -> t -> t.flipY(true);
-      case UP -> AssemblyTransform.IDENTITY;
-      case NORTH -> t -> t.rotateX(90);
-      case SOUTH -> t -> t.rotateX(-90);
-      case WEST -> t -> t.rotateZ(-90);
-      case EAST -> t -> t.rotateZ(90);
-    };
-  }
-
-  private static com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadTransform getCullTransform(
-    Blockbench_GroupModel.Piece piece,
-    Direction facing
-  ) {
-    return manualCull((lightFace, previousCullFace) -> {
-      for (var entry : piece.cullFaces().entrySet()) {
-        if (transformDirection(entry.getKey(), facing) == lightFace)
-          return transformDirection(entry.getValue(), facing);
-      }
-      return null;
-    });
-  }
-
-  private static Direction transformDirection(Direction direction, Direction facing) {
-    return switch (facing) {
-      case UP -> direction;
-      case DOWN -> switch (direction) {
-        case UP -> Direction.DOWN;
-        case DOWN -> Direction.UP;
-        default -> direction;
-      };
-      case NORTH -> switch (direction) {
-        case UP -> Direction.NORTH;
-        case DOWN -> Direction.SOUTH;
-        case NORTH -> Direction.DOWN;
-        case SOUTH -> Direction.UP;
-        default -> direction;
-      };
-      case SOUTH -> switch (direction) {
-        case UP -> Direction.SOUTH;
-        case DOWN -> Direction.NORTH;
-        case NORTH -> Direction.UP;
-        case SOUTH -> Direction.DOWN;
-        default -> direction;
-      };
-      case WEST -> switch (direction) {
-        case UP -> Direction.WEST;
-        case DOWN -> Direction.EAST;
-        case EAST -> Direction.UP;
-        case WEST -> Direction.DOWN;
-        default -> direction;
-      };
-      case EAST -> switch (direction) {
-        case UP -> Direction.EAST;
-        case DOWN -> Direction.WEST;
-        case EAST -> Direction.DOWN;
-        case WEST -> Direction.UP;
-        default -> direction;
-      };
-    };
   }
 }
