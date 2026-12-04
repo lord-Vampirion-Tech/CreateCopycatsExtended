@@ -174,18 +174,48 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
 
   private static Piece attachUvFaces(Piece piece, List<BakedQuad> referenceQuads) {
     Map<Direction, List<UvFace>> uvFaces = new HashMap<>();
+    Map<Direction, List<UvFace>> fallbackFaces = new HashMap<>();
 
     for (BakedQuad quad : referenceQuads) {
       if (!belongsToBounds(quad, piece.bounds()))
         continue;
 
       UvFace uvFace = readUvFace(quad);
-      uvFaces.computeIfAbsent(quad.getDirection(), ignored -> new ArrayList<>()).add(uvFace);
+      Direction direction = quad.getDirection();
+      fallbackFaces.computeIfAbsent(direction, ignored -> new ArrayList<>()).add(uvFace);
+
+      if (liesOnPieceFace(quad, piece.bounds(), direction))
+        uvFaces.computeIfAbsent(direction, ignored -> new ArrayList<>()).add(uvFace);
     }
+
+    fallbackFaces.forEach((direction, faces) ->
+      uvFaces.putIfAbsent(direction, faces));
 
     Map<Direction, List<UvFace>> immutableFaces = new HashMap<>();
     uvFaces.forEach((direction, faces) -> immutableFaces.put(direction, List.copyOf(faces)));
     return piece.withUvFaces(Map.copyOf(immutableFaces));
+  }
+
+  private static boolean liesOnPieceFace(BakedQuad quad, AABB box, Direction direction) {
+    double boundary = switch (direction) {
+      case DOWN -> box.minY;
+      case UP -> box.maxY;
+      case NORTH -> box.minZ;
+      case SOUTH -> box.maxZ;
+      case WEST -> box.minX;
+      case EAST -> box.maxX;
+    };
+    int axis = direction.getAxis().ordinal();
+    int[] vertices = quad.getVertices();
+
+    for (int vertex = 0; vertex < 4; vertex++) {
+      int offset = vertex * VERTEX_STRIDE + axis;
+      double coordinate = Float.intBitsToFloat(vertices[offset]);
+      if (Math.abs(coordinate - boundary) > EPSILON)
+        return false;
+    }
+
+    return true;
   }
 
   private static List<BakedQuad> collectQuads(BakedModel model) {
