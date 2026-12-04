@@ -89,7 +89,6 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
         aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ())
           .move(piece.x(), piece.y(), piece.z()),
         cull(piece.cullMask()),
-        piece.uvTransform(),
         manualCull((lightFace, previousCullFace) -> {
           for (var entry : piece.cullFaces().entrySet()) {
             if (transformDirection(entry.getKey(), facing, extraRotation) == lightFace)
