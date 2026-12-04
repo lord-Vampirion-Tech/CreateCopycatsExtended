@@ -205,7 +205,11 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
       case WEST -> box.minX;
       case EAST -> box.maxX;
     };
-    int axis = direction.getAxis().ordinal();
+    int axis = switch (direction.getAxis()) {
+      case X -> 0;
+      case Y -> 1;
+      case Z -> 2;
+    };
     int[] vertices = quad.getVertices();
 
     for (int vertex = 0; vertex < 4; vertex++) {
