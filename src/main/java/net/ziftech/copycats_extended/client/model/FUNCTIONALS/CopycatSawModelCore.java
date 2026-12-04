@@ -95,7 +95,8 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
               return transformDirection(entry.getValue(), facing, extraRotation);
           }
           return null;
-        })
+        }),
+        piece.uvTransform()
       );
     }
   }
