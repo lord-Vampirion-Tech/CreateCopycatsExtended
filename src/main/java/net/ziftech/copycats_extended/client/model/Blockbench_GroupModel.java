@@ -26,6 +26,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Locale;
 
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableCullFace;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadTransform;
@@ -338,9 +339,29 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
           return true;
         }
 
+        float minInputU = Float.POSITIVE_INFINITY;
+        float maxInputU = Float.NEGATIVE_INFINITY;
+        float minInputV = Float.POSITIVE_INFINITY;
+        float maxInputV = Float.NEGATIVE_INFINITY;
+
         for (var vertex : quad.vertices) {
-          double u = (vertex.uv.u - sprite.getU0()) / uRange;
-          double v = (vertex.uv.v - sprite.getV0()) / vRange;
+          minInputU = Math.min(minInputU, vertex.uv.u);
+          maxInputU = Math.max(maxInputU, vertex.uv.u);
+          minInputV = Math.min(minInputV, vertex.uv.v);
+          maxInputV = Math.max(maxInputV, vertex.uv.v);
+        }
+
+        float inputURange = maxInputU - minInputU;
+        float inputVRange = maxInputV - minInputV;
+        if (inputURange < 1.0E-8f || inputVRange < 1.0E-8f) {
+          System.out.println("[CCE][UV-TEST][INVALID_INPUT_RANGE] face=" + lightFace
+            + " inputU=" + inputURange + " inputV=" + inputVRange);
+          return true;
+        }
+
+        for (var vertex : quad.vertices) {
+          double u = (vertex.uv.u - minInputU) / inputURange;
+          double v = (vertex.uv.v - minInputV) / inputVRange;
 
           switch (face.rotation()) {
             case 90 -> {
@@ -366,6 +387,33 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
           vertex.uv.u = sprite.getU(uvU / 16f);
           vertex.uv.v = sprite.getV(uvV / 16f);
         }
+
+        float minOutputU = Float.POSITIVE_INFINITY;
+        float maxOutputU = Float.NEGATIVE_INFINITY;
+        float minOutputV = Float.POSITIVE_INFINITY;
+        float maxOutputV = Float.NEGATIVE_INFINITY;
+        for (var vertex : quad.vertices) {
+          minOutputU = Math.min(minOutputU, vertex.uv.u);
+          maxOutputU = Math.max(maxOutputU, vertex.uv.u);
+          minOutputV = Math.min(minOutputV, vertex.uv.v);
+          maxOutputV = Math.max(maxOutputV, vertex.uv.v);
+        }
+
+        float actualURange = maxOutputU - minOutputU;
+        float actualVRange = maxOutputV - minOutputV;
+        float expectedURange = Math.abs(face.u2() - face.u1()) / 16f
+          * (sprite.getU1() - sprite.getU0());
+        float expectedVRange = Math.abs(face.v2() - face.v1()) / 16f
+          * (sprite.getV1() - sprite.getV0());
+        boolean uPass = Math.abs(actualURange - expectedURange) <= Math.max(1.0E-6f, expectedURange * 0.02f);
+        boolean vPass = Math.abs(actualVRange - expectedVRange) <= Math.max(1.0E-6f, expectedVRange * 0.02f);
+
+        System.out.println(String.format(Locale.ROOT,
+          "[CCE][UV-TEST][RANGE] face=%s input=(%.6f..%.6f, %.6f..%.6f) json=(%.2f..%.2f, %.2f..%.2f) output=(%.7f, %.7f) expected=(%.7f, %.7f) result=%s",
+          lightFace, minInputU, maxInputU, minInputV, maxInputV,
+          face.u1(), face.u2(), face.v1(), face.v2(),
+          actualURange, actualVRange, expectedURange, expectedVRange,
+          uPass && vPass ? "PASS" : "FAIL"));
 
         StringBuilder after = new StringBuilder();
         for (int i = 0; i < quad.vertices.size(); i++) {
