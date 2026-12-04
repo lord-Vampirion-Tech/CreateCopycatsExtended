@@ -4,7 +4,6 @@ import java.util.List;
 
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.AssemblyTransform;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext;
-import com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadTransform;
 
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
@@ -65,11 +64,10 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
     AssemblyTransform transform
   ) {
     context.assemblePiece(
-      AssemblyTransform.IDENTITY,
+      transform,
       vec3(0, 0, 0),
       aabb(16, 16, 16),
-      cull(0),
-      getFacingQuadTransform(state)
+      cull(0)
     );
   }
 
@@ -111,32 +109,6 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
       && (facing == Direction.UP || facing == Direction.DOWN);
   }
 
-  private static QuadTransform getFacingQuadTransform(BlockState state) {
-    Direction facing = state.getValue(SawBlock.FACING);
-    boolean extraRotation = needsExtraRotation(state, facing);
-
-    return switch (facing) {
-      case DOWN -> {
-        if (!extraRotation)
-          yield (quad, sprite) -> {
-            quad.flipY(true);
-            return true;
-          };
-        QuadTransform rotation = rotate(pivot(8, 8, 8), angle(0, 90, 0));
-        yield (quad, sprite) -> {
-          quad.flipY(true);
-          return rotation.transformQuad(quad, sprite);
-        };
-      }
-      case UP -> extraRotation
-        ? rotate(pivot(8, 8, 8), angle(0, 90, 0))
-        : (quad, sprite) -> true;
-      case SOUTH -> (quad, sprite) -> true;
-      case NORTH -> rotate(pivot(8, 8, 8), angle(0, 180, 0));
-      case WEST -> rotate(pivot(8, 8, 8), angle(0, 270, 0));
-      case EAST -> rotate(pivot(8, 8, 8), angle(0, 90, 0));
-    };
-  }
 
   private static Direction transformDirection(
     Direction direction,
