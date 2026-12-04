@@ -457,7 +457,8 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
 
         return true;
       };
-    }  }
+    }
+  }
 
   public record UvFace(List<UvVertex> vertices) {
   }
