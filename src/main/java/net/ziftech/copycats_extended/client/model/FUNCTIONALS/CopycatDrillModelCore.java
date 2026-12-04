@@ -46,8 +46,11 @@ public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
     BlockState state,
     AssemblyTransform transform
   ) {
+    System.out.println("[CCE][MODEL-TRACE][ORIGINAL] state=" + state
+      + " model=" + originalGroup.getClass().getName()
+      + " transformId=" + System.identityHashCode(transform));
     context.assemblePiece(
-      transform,
+      traceTransform("original", transform),
       vec3(0, 0, 0),
       aabb(16, 16, 16),
       cull(0)
@@ -62,15 +65,8 @@ public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
   ) {
     Direction facing = state.getValue(CopycatDrillBlock.FACING);
 
-    System.out.println("[CCE][UV-TEST][DRILL] facing=" + facing
-      + " pieces=" + copycatPieces.size() + " model=" + state);
-    for (Blockbench_GroupModel.Piece piece : copycatPieces) {
-      System.out.println("[CCE][UV-TEST][DRILL][PIECE] origin=("
-        + piece.x() + "," + piece.y() + "," + piece.z() + ") size=("
-        + piece.sizeX() + "," + piece.sizeY() + "," + piece.sizeZ()
-        + ") jsonFaces=" + piece.uvFaces());
       context.assemblePiece(
-        transform,
+        traceTransform("copycat", transform),
         vec3(piece.x(), piece.y(), piece.z()),
         aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ())
           .move(piece.x(), piece.y(), piece.z()),
