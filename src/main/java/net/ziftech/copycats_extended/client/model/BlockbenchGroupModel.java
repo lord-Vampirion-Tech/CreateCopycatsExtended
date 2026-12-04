@@ -28,8 +28,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
 
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableCullFace;
 
@@ -47,19 +45,11 @@ public final class BlockbenchGroupModel extends BakedModelWrapper<BakedModel> {
   private static final Map<GroupKey, List<Piece>> GROUP_CACHE = new HashMap<>();
 
   private final List<AABB> bounds;
-  private final String debugName;
-  private final Set<String> debugLogged = ConcurrentHashMap.newKeySet();
-  private final BakedModel sourceModel;
 
   private BlockbenchGroupModel(BakedModel originalModel, List<Piece> elements,
       ResourceLocation modelLocation, String groupName) {
     super(originalModel);
     this.bounds = elements.stream().map(Piece::bounds).toList();
-    this.debugName = modelLocation + "#" + groupName;
-    this.sourceModel = originalModel;
-    System.out.println("[CCE][MODEL] Selected " + debugName
-      + " | source=" + sourceModel.getClass().getName()
-      + " | elements=" + elements.size());
   }
 
   public static BakedModel select(BakedModel originalModel, String groupName) {
@@ -240,32 +230,8 @@ public final class BlockbenchGroupModel extends BakedModelWrapper<BakedModel> {
     for (BakedQuad quad : quads) {
       int[] vertices = quad.getVertices();
 
-      System.out.println("[CCE][MODEL] Quad vertices:");
-      for (int vertex = 0; vertex < 4; vertex++) {
-        int offset = vertex * VERTEX_STRIDE;
-
-        double x = Float.intBitsToFloat(vertices[offset]);
-        double y = Float.intBitsToFloat(vertices[offset + 1]);
-        double z = Float.intBitsToFloat(vertices[offset + 2]);
-
-        System.out.println("  [" + vertex + "] " + x + ", " + y + ", " + z);
-      }
-
       if (belongsToGroup(quad))
         result.add(quad);
-    }
-
-    String queryKey = (side == null ? "unculled" : side.getName())
-      + "|" + (renderType == null ? "default" : renderType.toString());
-    if (debugLogged.add(queryKey)) {
-      System.out.println("[CCE][MODEL] Quads " + debugName
-        + " | state=" + state
-        + " | side=" + queryKey
-        + " | source=" + sourceModel.getClass().getName()
-        + " | bounds=" + bounds.size()
-        + " | raw=" + quads.size()
-        + " | accepted=" + result.size()
-        + " | rejected=" + (quads.size() - result.size()));
     }
 
     return result;
