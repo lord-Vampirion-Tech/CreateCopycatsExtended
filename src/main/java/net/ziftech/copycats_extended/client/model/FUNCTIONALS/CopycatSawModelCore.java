@@ -6,10 +6,7 @@ import com.copycatsplus.copycats.foundation.copycat.model.assembly.AssemblyTrans
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext;
 
 import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
-
-import com.simibubi.create.content.kinetics.saw.SawBlock;
 
 import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel;
 
@@ -39,22 +36,7 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
 
   @Override
   protected AssemblyTransform getTransform(BlockState state) {
-    Direction facing = state.getValue(SawBlock.FACING);
-    boolean extraRotation = needsExtraRotation(state, facing);
-
-    return switch (facing) {
-      case DOWN -> extraRotation
-        ? t -> {
-            t.flipY(true);
-            t.rotateY(90);
-          }
-        : t -> t.flipY(true);
-      case UP -> extraRotation ? t -> t.rotateY(90) : AssemblyTransform.IDENTITY;
-      case SOUTH -> AssemblyTransform.IDENTITY;
-      case NORTH -> t -> t.rotateY(180);
-      case WEST -> t -> t.rotateY(90);
-      case EAST -> t -> t.rotateY(-90);
-    };
+    return AssemblyTransform.IDENTITY;
   }
 
   @Override
@@ -63,11 +45,8 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
     BlockState state,
     AssemblyTransform transform
   ) {
-    System.out.println("[CCE][MODEL-TRACE][ORIGINAL] state=" + state
-      + " model=" + originalGroup.getClass().getName()
-      + " transformId=" + System.identityHashCode(transform));
     context.assemblePiece(
-      traceTransform("original", transform),
+      transform,
       vec3(0, 0, 0),
       aabb(16, 16, 16),
       cull(0)
@@ -80,72 +59,14 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
     BlockState state,
     AssemblyTransform transform
   ) {
-    Direction facing = state.getValue(SawBlock.FACING);
-    boolean extraRotation = needsExtraRotation(state, facing);
-
     for (Blockbench_GroupModel.Piece piece : copycatPieces) {
       context.assemblePiece(
-        traceTransform("copycat", transform),
+        transform,
         vec3(piece.x(), piece.y(), piece.z()),
-        aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ()).move(piece.x(), piece.y(), piece.z()),
-        cull(piece.cullMask()),
-        manualCull((lightFace, previousCullFace) -> {
-          for (var entry : piece.cullFaces().entrySet()) {
-            if (transformDirection(entry.getKey(), facing, extraRotation) == lightFace)
-              return transformDirection(entry.getValue(), facing, extraRotation);
-          }
-          return null;
-        }),
-        piece.uvTransformTopFace()
+        aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ())
+          .move(piece.x(), piece.y(), piece.z()),
+        cull(piece.cullMask())
       );
     }
-  }
-
-  private static boolean needsExtraRotation(BlockState state, Direction facing) {
-    return state.getValue(SawBlock.AXIS_ALONG_FIRST_COORDINATE)
-      && (facing == Direction.UP || facing == Direction.DOWN);
-  }
-
-
-  private static Direction transformDirection(
-    Direction direction,
-    Direction facing,
-    boolean extraRotation
-  ) {
-    Direction transformed = switch (facing) {
-      case DOWN -> switch (direction) {
-        case UP -> Direction.DOWN;
-        case DOWN -> Direction.UP;
-        default -> direction;
-      };
-      case UP, SOUTH -> direction;
-      case NORTH -> switch (direction) {
-        case NORTH -> Direction.SOUTH;
-        case SOUTH -> Direction.NORTH;
-        case EAST -> Direction.WEST;
-        case WEST -> Direction.EAST;
-        default -> direction;
-      };
-      case WEST -> switch (direction) {
-        case NORTH -> Direction.SOUTH;
-        case SOUTH -> Direction.NORTH;
-        case EAST -> Direction.WEST;
-        case WEST -> Direction.EAST;
-        default -> direction;
-      };
-      case EAST -> direction;
-    };
-
-    if (extraRotation) {
-      transformed = switch (transformed) {
-        case NORTH -> Direction.EAST;
-        case EAST -> Direction.SOUTH;
-        case SOUTH -> Direction.WEST;
-        case WEST -> Direction.NORTH;
-        default -> transformed;
-      };
-    }
-
-    return transformed;
   }
 }
