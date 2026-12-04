@@ -73,7 +73,8 @@ public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
         aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ())
           .move(piece.x(), piece.y(), piece.z()),
         cull(piece.cullMask()),
-        getCullTransform(piece, facing)
+        getCullTransform(piece, facing),
+        piece.uvTransform()
       );
     }
   }
