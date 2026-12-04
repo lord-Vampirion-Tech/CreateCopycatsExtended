@@ -308,14 +308,35 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
 
     public QuadTransform uvTransform() {
       return (quad, sprite) -> {
-        UvRect face = uvFaces.get(quad.computeLightFace());
-        if (face == null)
+        Direction lightFace = quad.computeLightFace();
+        UvRect face = uvFaces.get(lightFace);
+        StringBuilder before = new StringBuilder();
+        for (int i = 0; i < quad.vertices.size(); i++) {
+          var vertex = quad.vertices.get(i);
+          before.append(String.format(
+            " v%d pos=(%.4f,%.4f,%.4f) uv=(%.5f,%.5f)",
+            i, vertex.xyz.x, vertex.xyz.y, vertex.xyz.z, vertex.uv.u, vertex.uv.v
+          ));
+        }
+
+        System.out.println("[CCE][UV-TEST] face=" + lightFace
+          + " jsonFaces=" + uvFaces.keySet()
+          + " selected=" + face
+          + " sprite=(" + sprite.getU0() + "," + sprite.getV0()
+          + " -> " + sprite.getU1() + "," + sprite.getV1() + ")"
+          + before);
+
+        if (face == null) {
+          System.out.println("[CCE][UV-TEST][NO_MATCH] face=" + lightFace);
           return true;
+        }
 
         float uRange = sprite.getU1() - sprite.getU0();
         float vRange = sprite.getV1() - sprite.getV0();
-        if (Math.abs(uRange) < 1.0E-8f || Math.abs(vRange) < 1.0E-8f)
+        if (Math.abs(uRange) < 1.0E-8f || Math.abs(vRange) < 1.0E-8f) {
+          System.out.println("[CCE][UV-TEST][INVALID_SPRITE_RANGE]");
           return true;
+        }
 
         for (var vertex : quad.vertices) {
           double u = (vertex.uv.u - sprite.getU0()) / uRange;
@@ -346,10 +367,18 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
           vertex.uv.v = sprite.getV(uvV / 16f);
         }
 
+        StringBuilder after = new StringBuilder();
+        for (int i = 0; i < quad.vertices.size(); i++) {
+          var vertex = quad.vertices.get(i);
+          after.append(String.format(
+            " v%d pos=(%.4f,%.4f,%.4f) uv=(%.5f,%.5f)",
+            i, vertex.xyz.x, vertex.xyz.y, vertex.xyz.z, vertex.uv.u, vertex.uv.v
+          ));
+        }
+        System.out.println("[CCE][UV-TEST][AFTER] face=" + lightFace + after);
         return true;
       };
     }
-  }
 
   public record UvRect(float u1, float v1, float u2, float v2, int rotation) {
   }
