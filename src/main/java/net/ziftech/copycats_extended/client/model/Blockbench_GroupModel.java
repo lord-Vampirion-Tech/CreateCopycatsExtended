@@ -31,7 +31,7 @@ import java.util.Map;
 
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableCullFace;
 
-public final class BlockbenchGroupModel extends BakedModelWrapper<BakedModel> {
+public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
   private static final ResourceLocation DRILL_MODEL_LOCATION = ResourceLocation.fromNamespaceAndPath(
     "copycats_extended",
     "models/block/copycat_drill.json"
@@ -46,8 +46,7 @@ public final class BlockbenchGroupModel extends BakedModelWrapper<BakedModel> {
 
   private final List<AABB> bounds;
 
-  private BlockbenchGroupModel(BakedModel originalModel, List<Piece> elements,
-      ResourceLocation modelLocation, String groupName) {
+  private Blockbench_GroupModel(BakedModel originalModel, List<Piece> elements) {
     super(originalModel);
     this.bounds = elements.stream().map(Piece::bounds).toList();
   }
@@ -57,7 +56,7 @@ public final class BlockbenchGroupModel extends BakedModelWrapper<BakedModel> {
   }
 
   public static BakedModel select(BakedModel originalModel, ResourceLocation modelLocation, String groupName) {
-    return new BlockbenchGroupModel(originalModel, loadGroup(modelLocation, groupName), modelLocation, groupName);
+    return new Blockbench_GroupModel(originalModel, loadGroup(modelLocation, groupName));
   }
 
   public static List<Piece> loadPieces(String groupName) {
@@ -75,9 +74,9 @@ public final class BlockbenchGroupModel extends BakedModelWrapper<BakedModel> {
 
   private static List<Piece> readGroup(ResourceLocation modelLocation, String groupName) {
     try (var resource = Minecraft.getInstance().getResourceManager()
-           .getResource(modelLocation)
-           .orElseThrow(() -> new IllegalStateException("Missing model resource: " + modelLocation))
-           .open();
+      .getResource(modelLocation)
+      .orElseThrow(() -> new IllegalStateException("Missing model resource: " + modelLocation))
+      .open();
          var reader = new InputStreamReader(resource, StandardCharsets.UTF_8)) {
 
       JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
@@ -177,19 +176,36 @@ public final class BlockbenchGroupModel extends BakedModelWrapper<BakedModel> {
     double lx = Double.POSITIVE_INFINITY, ly = Double.POSITIVE_INFINITY, lz = Double.POSITIVE_INFINITY;
     double hx = Double.NEGATIVE_INFINITY, hy = Double.NEGATIVE_INFINITY, hz = Double.NEGATIVE_INFINITY;
 
-    for (int x = 0; x < 2; x++) for (int y = 0; y < 2; y++) for (int z = 0; z < 2; z++) {
-      double px = (x == 0 ? minX : maxX) - ox, py = (y == 0 ? minY : maxY) - oy, pz = (z == 0 ? minZ : maxZ) - oz;
-      double rx = px, ry = py, rz = pz;
-      switch (axis) {
-        case "x" -> { ry = py * Math.cos(angle) - pz * Math.sin(angle); rz = py * Math.sin(angle) + pz * Math.cos(angle); }
-        case "y" -> { rx = px * Math.cos(angle) + pz * Math.sin(angle); rz = -px * Math.sin(angle) + pz * Math.cos(angle); }
-        case "z" -> { rx = px * Math.cos(angle) - py * Math.sin(angle); ry = px * Math.sin(angle) + py * Math.cos(angle); }
-        default -> throw new IllegalStateException("Unknown Blockbench rotation axis: " + axis);
-      }
-      rx += ox; ry += oy; rz += oz;
-      lx = Math.min(lx, rx); ly = Math.min(ly, ry); lz = Math.min(lz, rz);
-      hx = Math.max(hx, rx); hy = Math.max(hy, ry); hz = Math.max(hz, rz);
-    }
+    for (int x = 0; x < 2; x++)
+      for (int y = 0; y < 2; y++)
+        for (int z = 0; z < 2; z++) {
+          double px = (x == 0 ? minX : maxX) - ox, py = (y == 0 ? minY : maxY) - oy, pz = (z == 0 ? minZ : maxZ) - oz;
+          double rx = px, ry = py, rz = pz;
+          switch (axis) {
+            case "x" -> {
+              ry = py * Math.cos(angle) - pz * Math.sin(angle);
+              rz = py * Math.sin(angle) + pz * Math.cos(angle);
+            }
+            case "y" -> {
+              rx = px * Math.cos(angle) + pz * Math.sin(angle);
+              rz = -px * Math.sin(angle) + pz * Math.cos(angle);
+            }
+            case "z" -> {
+              rx = px * Math.cos(angle) - py * Math.sin(angle);
+              ry = px * Math.sin(angle) + py * Math.cos(angle);
+            }
+            default -> throw new IllegalStateException("Unknown Blockbench rotation axis: " + axis);
+          }
+          rx += ox;
+          ry += oy;
+          rz += oz;
+          lx = Math.min(lx, rx);
+          ly = Math.min(ly, ry);
+          lz = Math.min(lz, rz);
+          hx = Math.max(hx, rx);
+          hy = Math.max(hy, ry);
+          hz = Math.max(hz, rz);
+        }
     return new AABB(lx / 16, ly / 16, lz / 16, hx / 16, hy / 16, hz / 16);
   }
 
@@ -205,35 +221,21 @@ public final class BlockbenchGroupModel extends BakedModelWrapper<BakedModel> {
   }
 
   @Override
-  public List<BakedQuad> getQuads(
-    @Nullable BlockState state,
-    @Nullable Direction side,
-    RandomSource random
-  ) {
-    return filter(super.getQuads(state, side, random), state, side, null);
+  public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, RandomSource random) {
+    return filter(super.getQuads(state, side, random));
   }
 
   @Override
-  public List<BakedQuad> getQuads(
-    @Nullable BlockState state,
-    @Nullable Direction side,
-    RandomSource random,
-    ModelData data,
-    @Nullable RenderType renderType
-  ) {
-    return filter(super.getQuads(state, side, random, data, renderType), state, side, renderType);
+  public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, RandomSource random, ModelData data, @Nullable RenderType renderType) {
+    return filter(super.getQuads(state, side, random, data, renderType));
   }
 
-  private List<BakedQuad> filter(List<BakedQuad> quads, @Nullable BlockState state,
-      @Nullable Direction side, @Nullable RenderType renderType) {
+  private List<BakedQuad> filter(List<BakedQuad> quads) {
     List<BakedQuad> result = new ArrayList<>();
     for (BakedQuad quad : quads) {
-      int[] vertices = quad.getVertices();
-
       if (belongsToGroup(quad))
         result.add(quad);
     }
-
     return result;
   }
 
@@ -264,7 +266,8 @@ public final class BlockbenchGroupModel extends BakedModelWrapper<BakedModel> {
     return false;
   }
 
-  private record GroupKey(ResourceLocation modelLocation, String groupName) {}
+  private record GroupKey(ResourceLocation modelLocation, String groupName) {
+  }
 
   public record Piece(
     double x, double y, double z,
@@ -273,8 +276,7 @@ public final class BlockbenchGroupModel extends BakedModelWrapper<BakedModel> {
     Map<Direction, Direction> cullFaces,
     AABB bounds
   ) {
-    public Piece(double x, double y, double z, double sizeX, double sizeY, double sizeZ,
-        int cullMask, Map<Direction, Direction> cullFaces) {
+    public Piece(double x, double y, double z, double sizeX, double sizeY, double sizeZ, int cullMask, Map<Direction, Direction> cullFaces) {
       this(x, y, z, sizeX, sizeY, sizeZ, cullMask, cullFaces,
         new AABB(x / 16, y / 16, z / 16, (x + sizeX) / 16, (y + sizeY) / 16, (z + sizeZ) / 16));
     }

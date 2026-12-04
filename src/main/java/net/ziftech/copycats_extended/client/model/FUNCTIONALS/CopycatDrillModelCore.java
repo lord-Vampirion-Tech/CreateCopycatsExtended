@@ -11,16 +11,16 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 
 import net.ziftech.copycats_extended.block.FunctionalCopycats.DRILL.CopycatDrillBlock;
-import net.ziftech.copycats_extended.client.model.BlockbenchGroupModel;
+import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel;
 
 import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.*;
 public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
   private final BakedModel originalGroup;
-  private final List<BlockbenchGroupModel.Piece> copycatPieces;
+  private final List<Blockbench_GroupModel.Piece> copycatPieces;
 
   public CopycatDrillModelCore(
     BakedModel originalGroup,
-    List<BlockbenchGroupModel.Piece> copycatPieces
+    List<Blockbench_GroupModel.Piece> copycatPieces
   ) {
     this.originalGroup = originalGroup;
     this.copycatPieces = copycatPieces;
@@ -66,7 +66,7 @@ public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
   ) {
     Direction facing = state.getValue(CopycatDrillBlock.FACING);
 
-    for (BlockbenchGroupModel.Piece piece : copycatPieces) {
+    for (Blockbench_GroupModel.Piece piece : copycatPieces) {
       context.assemblePiece(
         transform,
         vec3(piece.x(), piece.y(), piece.z()),
@@ -104,7 +104,7 @@ public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
   }
 
   private static QuadTransform getCullTransform(
-    BlockbenchGroupModel.Piece piece,
+    Blockbench_GroupModel.Piece piece,
     Direction facing
   ) {
     return manualCull((lightFace, previousCullFace) -> {

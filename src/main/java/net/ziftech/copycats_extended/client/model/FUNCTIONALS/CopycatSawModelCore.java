@@ -11,17 +11,17 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import com.simibubi.create.content.kinetics.saw.SawBlock;
 
-import net.ziftech.copycats_extended.client.model.BlockbenchGroupModel;
+import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel;
 
 import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.*;
 
 public class CopycatSawModelCore extends CopycatFunctionalModelCore {
   private final BakedModel originalGroup;
-  private final List<BlockbenchGroupModel.Piece> copycatPieces;
+  private final List<Blockbench_GroupModel.Piece> copycatPieces;
 
   public CopycatSawModelCore(
     BakedModel originalGroup,
-    List<BlockbenchGroupModel.Piece> copycatPieces
+    List<Blockbench_GroupModel.Piece> copycatPieces
   ) {
     this.originalGroup = originalGroup;
     this.copycatPieces = copycatPieces;
@@ -65,7 +65,7 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
   ) {
     Direction facing = state.getValue(SawBlock.FACING);
 
-    for (BlockbenchGroupModel.Piece piece : copycatPieces) {
+    for (Blockbench_GroupModel.Piece piece : copycatPieces) {
       context.assemblePiece(
         transform,
         vec3(piece.x(), piece.y(), piece.z()),

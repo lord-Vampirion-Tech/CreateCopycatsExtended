@@ -47,13 +47,13 @@ public final class CopycatsExtendedClientEvents {
 
   private static void registerDrillModel(ModelEvent.ModifyBakingResult event) {
     var block = ModBlocks.COPYCAT_DRILL.get();
-    var copycatPieces = BlockbenchGroupModel.loadPieces("copycat");
+    var copycatPieces = Blockbench_GroupModel.loadPieces("copycat");
 
     for (var state : block.getStateDefinition().getPossibleStates()) {
       var location = BlockModelShaper.stateToModelLocation(state);
 
       event.getModels().computeIfPresent(location, (modelLocation, originalModel) -> {
-        BakedModel originalGroup = BlockbenchGroupModel.select(originalModel, "original");
+        BakedModel originalGroup = Blockbench_GroupModel.select(originalModel, "original");
 
         return CopycatModelCore.createModel(
           originalModel,
@@ -74,11 +74,11 @@ public final class CopycatsExtendedClientEvents {
 
     for (var state : block.getStateDefinition().getPossibleStates()) {
       ResourceLocation modelResource = SawBlock.isHorizontal(state) ? horizontalModel : verticalModel;
-      var copycatPieces = BlockbenchGroupModel.loadPieces(modelResource, "copycat");
+      var copycatPieces = Blockbench_GroupModel.loadPieces(modelResource, "copycat");
       var location = BlockModelShaper.stateToModelLocation(state);
 
       event.getModels().computeIfPresent(location, (modelLocation, originalModel) -> {
-        BakedModel originalGroup = BlockbenchGroupModel.select(originalModel, modelResource, "original");
+        BakedModel originalGroup = Blockbench_GroupModel.select(originalModel, modelResource, "original");
         return CopycatModelCore.createModel(
           originalModel,
           new CopycatSawModelCore(originalGroup, copycatPieces)
