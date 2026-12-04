@@ -30,6 +30,8 @@ import java.util.Map;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableCullFace;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadTransform;
 
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+
 public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
   private static final ResourceLocation DRILL_MODEL_LOCATION = ResourceLocation.fromNamespaceAndPath(
     "copycats_extended",
@@ -37,6 +39,7 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
   );
 
 
+  private static final int VERTEX_STRIDE = DefaultVertexFormat.BLOCK.getVertexSize() / Integer.BYTES;
   private static final double EPSILON = 0.0001;
   private static final Map<GroupKey, List<Piece>> GROUP_CACHE = new HashMap<>();
 
