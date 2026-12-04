@@ -308,6 +308,14 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
     }
 
     public QuadTransform uvTransform() {
+      return createUvTransform(false);
+    }
+
+    public QuadTransform uvTransformTopFace() {
+      return createUvTransform(true);
+    }
+
+    private QuadTransform createUvTransform(boolean mapTopFaceFromPosition) {
       return (quad, sprite) -> {
         Direction lightFace = quad.computeLightFace();
         UvRect face = uvFaces.get(lightFace);
@@ -359,9 +367,31 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
 //          return true;
 //        }
 
-        for (var vertex : quad.vertices) {
-          double u = (vertex.uv.u - minInputU) / inputURange;
-          double v = (vertex.uv.v - minInputV) / inputVRange;
+        boolean usePositionMapping = mapTopFaceFromPosition && lightFace == Direction.UP;
+        if (!usePositionMapping && (inputURange < 1.0E-8f || inputVRange < 1.0E-8f)) {
+          System.out.println("[CCE][UV-TEST][INVALID_INPUT_RANGE] face=" + lightFace
+            + " inputU=" + inputURange + " inputV=" + inputVRange);
+          return true;
+        }
+
+        for (int vertexIndex = 0; vertexIndex < quad.vertices.size(); vertexIndex++) {
+          var vertex = quad.vertices.get(vertexIndex);
+          double u;
+          double v;
+
+          if (usePositionMapping) {
+            double localX = vertex.xyz.x - x / 16.0;
+            double localZ = vertex.xyz.z - z / 16.0;
+            u = localX / (sizeX / 16.0);
+            v = localZ / (sizeZ / 16.0);
+            System.out.println(String.format(Locale.ROOT,
+              "[CCE][UV-TEST][TOP_VERTEX] face=%s vertex=%d pos=(%.5f,%.5f,%.5f) local=(%.5f,%.5f) normalized=(%.5f,%.5f)",
+              lightFace, vertexIndex, vertex.xyz.x, vertex.xyz.y, vertex.xyz.z,
+              localX, localZ, u, v));
+          } else {
+            u = (vertex.uv.u - minInputU) / inputURange;
+            v = (vertex.uv.v - minInputV) / inputVRange;
+          }
 
           switch (face.rotation()) {
             case 90 -> {
