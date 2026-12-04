@@ -53,7 +53,8 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
       case UP -> extraRotation ? t -> t.rotateY(90) : AssemblyTransform.IDENTITY;
       case SOUTH -> AssemblyTransform.IDENTITY;
       case NORTH -> t -> t.rotateY(180);
-      case WEST, EAST -> t -> t.rotateY(180);
+      case WEST -> t -> t.rotateY(180);
+      case EAST -> AssemblyTransform.IDENTITY;
     };
   }
 
@@ -126,7 +127,8 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
         : (quad, sprite) -> true;
       case SOUTH -> (quad, sprite) -> true;
       case NORTH -> rotate(pivot(8, 8, 8), angle(0, 180, 0));
-      case WEST, EAST -> rotate(pivot(8, 8, 8), angle(0, 180, 0));
+      case WEST -> rotate(pivot(8, 8, 8), angle(0, 180, 0));
+      case EAST -> (quad, sprite) -> true;
     };
   }
 
@@ -149,13 +151,14 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
         case WEST -> Direction.EAST;
         default -> direction;
       };
-      case WEST, EAST -> switch (direction) {
+      case WEST -> switch (direction) {
         case NORTH -> Direction.SOUTH;
         case SOUTH -> Direction.NORTH;
         case EAST -> Direction.WEST;
         case WEST -> Direction.EAST;
         default -> direction;
       };
+      case EAST -> direction;
     };
 
     if (extraRotation) {
