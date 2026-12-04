@@ -428,29 +428,15 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
         UvVertex p2 = reference.get(2);
         UvVertex p3 = reference.get(3);
 
-        double ax = p3.x() - p0.x();
-        double ay = p3.y() - p0.y();
-        double az = p3.z() - p0.z();
-        double bx = p1.x() - p0.x();
-        double by = p1.y() - p0.y();
-        double bz = p1.z() - p0.z();
-        double aa = ax * ax + ay * ay + az * az;
-        double ab = ax * bx + ay * by + az * bz;
-        double bb = bx * bx + by * by + bz * bz;
-        double determinant = aa * bb - ab * ab;
-
-        if (Math.abs(determinant) < 1.0E-12)
+        float uRange = sprite.getU1() - sprite.getU0();
+        float vRange = sprite.getV1() - sprite.getV0();
+        if (Math.abs(uRange) < 1.0E-8f || Math.abs(vRange) < 1.0E-8f)
           return true;
 
         for (int vertex = 0; vertex < 4; vertex++) {
           var current = quad.vertices.get(vertex);
-          double dx = current.xyz.x - p0.x();
-          double dy = current.xyz.y - p0.y();
-          double dz = current.xyz.z - p0.z();
-          double da = dx * ax + dy * ay + dz * az;
-          double db = dx * bx + dy * by + dz * bz;
-          double u = (da * bb - db * ab) / determinant;
-          double v = (db * aa - da * ab) / determinant;
+          double u = (current.uv.u - sprite.getU0()) / uRange;
+          double v = (current.uv.v - sprite.getV0()) / vRange;
 
           float uvU = (float) (
             p0.u() * (1 - u) * (1 - v)
@@ -465,17 +451,13 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
               + p3.v() * u * (1 - v)
           );
 
-          float targetU = sprite.getU(uvU / 16f);
-          float targetV = sprite.getV(uvV / 16f);
-
-          current.uv.u = targetU;
-          current.uv.v = targetV;
+          current.uv.u = sprite.getU(uvU / 16f);
+          current.uv.v = sprite.getV(uvV / 16f);
         }
 
         return true;
       };
-    }
-  }
+    }  }
 
   public record UvFace(List<UvVertex> vertices) {
   }
