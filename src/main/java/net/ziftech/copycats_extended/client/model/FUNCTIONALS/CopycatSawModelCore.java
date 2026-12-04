@@ -53,8 +53,7 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
       case UP -> extraRotation ? t -> t.rotateY(90) : AssemblyTransform.IDENTITY;
       case SOUTH -> AssemblyTransform.IDENTITY;
       case NORTH -> t -> t.rotateY(180);
-      case WEST -> t -> t.rotateY(90);
-      case EAST -> t -> t.rotateY(270);
+      case WEST, EAST -> t -> t.rotateY(180);
     };
   }
 
@@ -102,8 +101,7 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
 
   private static boolean needsExtraRotation(BlockState state, Direction facing) {
     return state.getValue(SawBlock.AXIS_ALONG_FIRST_COORDINATE)
-      && (facing == Direction.UP || facing == Direction.DOWN)
-      && state.getValue(SawBlock.FLIPPED);
+      && (facing == Direction.UP || facing == Direction.DOWN);
   }
 
   private static QuadTransform getFacingQuadTransform(BlockState state) {
@@ -128,8 +126,7 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
         : (quad, sprite) -> true;
       case SOUTH -> (quad, sprite) -> true;
       case NORTH -> rotate(pivot(8, 8, 8), angle(0, 180, 0));
-      case WEST -> rotate(pivot(8, 8, 8), angle(0, 90, 0));
-      case EAST -> rotate(pivot(8, 8, 8), angle(0, 270, 0));
+      case WEST, EAST -> rotate(pivot(8, 8, 8), angle(0, 180, 0));
     };
   }
 
@@ -152,18 +149,11 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
         case WEST -> Direction.EAST;
         default -> direction;
       };
-      case WEST -> switch (direction) {
-        case NORTH -> Direction.EAST;
-        case EAST -> Direction.SOUTH;
-        case SOUTH -> Direction.WEST;
-        case WEST -> Direction.NORTH;
-        default -> direction;
-      };
-      case EAST -> switch (direction) {
-        case NORTH -> Direction.WEST;
-        case WEST -> Direction.SOUTH;
-        case SOUTH -> Direction.EAST;
-        case EAST -> Direction.NORTH;
+      case WEST, EAST -> switch (direction) {
+        case NORTH -> Direction.SOUTH;
+        case SOUTH -> Direction.NORTH;
+        case EAST -> Direction.WEST;
+        case WEST -> Direction.EAST;
         default -> direction;
       };
     };
