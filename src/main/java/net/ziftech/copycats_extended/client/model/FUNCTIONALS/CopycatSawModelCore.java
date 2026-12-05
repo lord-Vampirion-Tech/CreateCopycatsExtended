@@ -57,10 +57,6 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
     return originalGroup;
   }
 
-  @Override
-  protected AssemblyTransform getTransform(BlockState state) {
-    return AssemblyTransform.IDENTITY;
-  }
 
   @Override
   protected void emitOriginal(
