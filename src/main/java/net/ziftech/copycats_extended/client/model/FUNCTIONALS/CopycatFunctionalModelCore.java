@@ -14,9 +14,6 @@ public abstract class CopycatFunctionalModelCore extends CopycatModelCore {
   protected static final String ORIGINAL_KEY = "original";
 
   protected abstract BlockState getOriginalState(BlockState state);
-
-  protected abstract AssemblyTransform getTransform(BlockState state);
-
   protected abstract void emitOriginal(
     CopycatRenderContext context,
     BlockState state
@@ -57,7 +54,6 @@ public abstract class CopycatFunctionalModelCore extends CopycatModelCore {
     CopycatRenderContext context,
     BlockState material
   ) {
-    AssemblyTransform transform = getTransform(state);
 
     if (ORIGINAL_KEY.equals(key)) {
       emitOriginal(context, state);
