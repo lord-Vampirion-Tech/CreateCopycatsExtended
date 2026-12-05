@@ -12,7 +12,6 @@ import net.minecraft.client.renderer.block.model.BlockFaceUV;
 import net.minecraft.client.renderer.block.model.FaceBakery;
 import net.minecraft.client.renderer.block.model.ItemOverrides;
 import net.minecraft.client.renderer.block.model.ItemTransforms;
-import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BlockModelRotation;
 import net.minecraft.client.resources.model.BakedModel;
@@ -34,6 +33,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Function;
 
 public final class Blockbench_GroupModel {
   private static final ResourceLocation DRILL_MODEL_LOCATION = ResourceLocation.fromNamespaceAndPath(
@@ -163,7 +163,7 @@ public final class Blockbench_GroupModel {
   ) {
     JsonObject textures = root.getAsJsonObject("textures");
     Minecraft minecraft = Minecraft.getInstance();
-    TextureAtlas atlas = minecraft.getTextureAtlas(InventoryMenu.BLOCK_ATLAS);
+    Function<ResourceLocation, TextureAtlasSprite> atlas = minecraft.getTextureAtlas(InventoryMenu.BLOCK_ATLAS);
     FaceBakery bakery = new FaceBakery();
 
     SimpleBakedModel.Builder builder = new SimpleBakedModel.Builder(
