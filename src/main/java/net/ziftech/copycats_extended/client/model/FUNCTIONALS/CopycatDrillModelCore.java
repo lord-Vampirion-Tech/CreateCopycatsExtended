@@ -19,7 +19,7 @@ import static com.copycatsplus.copycats.foundation.copycat.model.assembly.Copyca
 
 public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
   private final BakedModel originalGroup;
-  private final int originalCullMask;
+  private final List<Blockbench_GroupModel.Piece> originalPieces;
   private final List<Blockbench_GroupModel.Piece> copycatPieces;
 
   private static final AssemblyTransform[] TRANSFORMS = {
@@ -47,9 +47,7 @@ public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
     List<Blockbench_GroupModel.Piece> copycatPieces
   ) {
     this.originalGroup = originalGroup;
-    this.originalCullMask = originalPieces.stream()
-      .mapToInt(Blockbench_GroupModel.Piece::cullMask)
-      .reduce(-1, (a, b) -> a & b);
+    this.originalPieces = originalPieces;
     this.copycatPieces = copycatPieces;
   }
 
@@ -71,13 +69,16 @@ public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
     Direction facing = state.getValue(CopycatDrillBlock.FACING);
     AssemblyTransform facingTransform = TRANSFORMS[facing.ordinal()];
 
-    context.assemblePiece(
-      facingTransform,
-      vec3(0, 0, 0),
-      aabb(1, 1, 1),
-      cull(originalCullMask),
-      (quad, sprite) -> updateOriginalUV(quad, sprite, facingTransform)
-    );
+    for (Blockbench_GroupModel.Piece piece : originalPieces) {
+      context.assemblePiece(
+        facingTransform,
+        vec3(piece.x(), piece.y(), piece.z()),
+        aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ())
+          .move(piece.x(), piece.y(), piece.z()),
+        cull(piece.cullMask()),
+        (quad, sprite) -> updateOriginalUV(quad, sprite, facingTransform)
+      );
+    }
   }
 
   private static boolean updateOriginalUV(
