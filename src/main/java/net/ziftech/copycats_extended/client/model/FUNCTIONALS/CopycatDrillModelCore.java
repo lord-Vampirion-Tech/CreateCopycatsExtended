@@ -6,8 +6,11 @@ import com.copycatsplus.copycats.foundation.copycat.model.assembly.AssemblyTrans
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext;
 
 import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 
+import net.ziftech.copycats_extended.block.FunctionalCopycats.DRILL.CopycatDrillBlock;
+import net.ziftech.copycats_extended.block.Pyramids.BASE_CopycatPyramidBlock;
 import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel;
 
 import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.*;
@@ -15,6 +18,26 @@ import static com.copycatsplus.copycats.foundation.copycat.model.assembly.Copyca
 public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
   private final BakedModel originalGroup;
   private final List<Blockbench_GroupModel.Piece> copycatPieces;
+
+  private static final AssemblyTransform[] TRANSFORMS = {
+    t -> t.flipY(true), // DOWN
+    t -> {
+    }, // UP
+    t -> t.rotateX(90), // NORTH
+    t -> {
+      t.rotateX(-90);
+      t.rotateZ(180);
+    }, // SOUTH
+    t -> {
+      t.rotateZ(-90);
+      t.rotateX(90);
+
+    }, // WEST
+    t -> {
+      t.rotateZ(90);
+      t.rotateX(90);
+    } // EAST
+  };
 
   public CopycatDrillModelCore(
     BakedModel originalGroup,
@@ -45,8 +68,10 @@ public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
     BlockState state,
     AssemblyTransform transform
   ) {
+    Direction facing = state.getValue(CopycatDrillBlock.FACING);
+
     context.assemblePiece(
-      transform,
+      TRANSFORMS[facing.ordinal()],
       vec3(0, 0, 0),
       aabb(16, 16, 16),
       cull(0)
@@ -59,9 +84,10 @@ public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
     BlockState state,
     AssemblyTransform transform
   ) {
+    Direction facing = state.getValue(CopycatDrillBlock.FACING);
     for (Blockbench_GroupModel.Piece piece : copycatPieces) {
       context.assemblePiece(
-        transform,
+        TRANSFORMS[facing.ordinal()],
         vec3(piece.x(), piece.y(), piece.z()),
         aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ())
           .move(piece.x(), piece.y(), piece.z()),
