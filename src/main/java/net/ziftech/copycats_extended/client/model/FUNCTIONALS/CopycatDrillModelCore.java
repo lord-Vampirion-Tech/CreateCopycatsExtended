@@ -84,10 +84,9 @@ public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
     BlockState state
   ) {
     Direction facing = state.getValue(CopycatDrillBlock.FACING);
-    AssemblyTransform facingTransform = TRANSFORMS[facing.ordinal()];
 
     context.assemblePiece(
-      facingTransform,
+      AssemblyTransform.IDENTITY,
       vec3(0, 0, 0),
       aabb(16, 16, 16),
       cull(originalCullMask),
