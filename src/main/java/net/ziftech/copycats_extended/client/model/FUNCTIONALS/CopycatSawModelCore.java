@@ -85,14 +85,7 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
 
   @Override
   protected void emitCopycat(CopycatRenderContext context, BlockState state) {
-    Direction facing = state.getValue(CopycatSawBlock.FACING);
-    int xRotation = facing == Direction.DOWN ? 180 : 0;
-    int yRotation = getYRotation(state);
-
-    AssemblyTransform facingTransform = transform -> {
-      transform.rotateX(xRotation);
-      transform.rotateY(yRotation);
-    };
+    AssemblyTransform facingTransform = AssemblyTransform.IDENTITY;
 
     for (Blockbench_GroupModel.Piece piece : copycatPieces) {
       var offset = vec3(piece.x(), piece.y(), piece.z());
@@ -106,9 +99,9 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
           "[CCE][COPYCAT-WORLD] state=%s element=%d facing=%s rotation=(x=%d,y=%d) jsonMin=(%.3f, %.3f, %.3f) jsonSize=(%.3f, %.3f, %.3f) offset=(%.3f, %.3f, %.3f) selectionMin=(%.3f, %.3f, %.3f) selectionMax=(%.3f, %.3f, %.3f) cullMask=%d%n",
           state,
           piece.elementIndex(),
-          facing,
-          xRotation,
-          yRotation,
+          state.getValue(CopycatSawBlock.FACING),
+          0,
+          0,
           piece.x(), piece.y(), piece.z(),
           piece.sizeX(), piece.sizeY(), piece.sizeZ(),
           piece.x() / 16.0, piece.y() / 16.0, piece.z() / 16.0,
