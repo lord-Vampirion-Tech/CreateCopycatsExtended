@@ -22,12 +22,15 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
 import net.ziftech.copycats_extended.registry.ModBlocks;
 import net.ziftech.copycats_extended.registry.ModItems;
+import org.jetbrains.annotations.Nullable;
 
 public class CopycatSawBlock extends SawBlock implements ICopycatBlock {
   private static final int PLACEMENT_HELPER_ID = PlacementHelpers.register(new PlacementHelper());
@@ -110,6 +113,15 @@ public class CopycatSawBlock extends SawBlock implements ICopycatBlock {
       net.minecraft.world.entity.LivingEntity placer, ItemStack stack) {
     super.setPlacedBy(level, pos, state, placer, stack);
     ICopycatBlock.super.setPlacedBy(level, pos, state, placer, stack);
+  }
+
+  @Override
+  public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos,
+      @Nullable Player player) {
+    BlockState material = ICopycatBlock.getMaterial(level, pos);
+    if (com.simibubi.create.AllBlocks.COPYCAT_BASE.has(material) || player != null && player.isShiftKeyDown())
+      return super.getCloneItemStack(level, pos, state);
+    return material.getCloneItemStack(target, level, pos, player);
   }
 
   @Override public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
