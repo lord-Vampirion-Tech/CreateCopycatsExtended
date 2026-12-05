@@ -131,7 +131,7 @@ public final class Blockbench_GroupModel {
     }
   }
 
-  private static List<Piece> createPieces(List<Integer> indices, JsonArray elements) {
+  private static List<Piece> createPieces(List<Integer> indices, JsonArray elements, boolean copycatGroup) {
     List<Piece> result = new ArrayList<>(indices.size());
     for (int index : indices) {
       JsonObject element = elements.get(index).getAsJsonObject();
@@ -150,13 +150,34 @@ public final class Blockbench_GroupModel {
       double y = from.get(1).getAsDouble();
       double z = from.get(2).getAsDouble();
 
+      double sizeX = to.get(0).getAsDouble() - x;
+      double sizeY = to.get(1).getAsDouble() - y;
+      double sizeZ = to.get(2).getAsDouble() - z;
+
+      if (indices == null)
+        throw new IllegalStateException("Missing Blockbench indices");
+
       result.add(new Piece(
+        index,
         x, y, z,
-        to.get(0).getAsDouble() - x,
-        to.get(1).getAsDouble() - y,
-        to.get(2).getAsDouble() - z,
+        sizeX, sizeY, sizeZ,
         cullMask
       ));
+
+      if (copycatGroup) {
+        System.out.printf(
+          Locale.ROOT,
+          "[CCE][COPYCAT-JSON] element=%d from=(%.3f, %.3f, %.3f) to=(%.3f, %.3f, %.3f) size=(%.3f, %.3f, %.3f) rotation=%s origin=%s%n",
+          index,
+          x, y, z,
+          x + sizeX, y + sizeY, z + sizeZ,
+          sizeX, sizeY, sizeZ,
+          element.has("rotation") ? element.get("rotation") : "none",
+          element.has("rotation") && element.getAsJsonObject("rotation").has("origin")
+            ? element.getAsJsonObject("rotation").get("origin")
+            : "none"
+        );
+      }
     }
     return List.copyOf(result);
   }
@@ -302,6 +323,7 @@ public final class Blockbench_GroupModel {
   }
 
   public record Piece(
+    int elementIndex,
     double x,
     double y,
     double z,
