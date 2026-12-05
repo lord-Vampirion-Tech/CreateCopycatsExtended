@@ -14,6 +14,7 @@ import net.minecraft.client.renderer.block.model.ItemOverrides;
 import net.minecraft.client.renderer.block.model.ItemTransforms;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BlockModelRotation;
+import net.minecraft.client.resources.model.Material;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.SimpleBakedModel;
 import net.minecraft.core.Direction;
@@ -27,11 +28,9 @@ import org.joml.Vector3f;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
-import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
 
@@ -41,20 +40,26 @@ public final class Blockbench_GroupModel {
     "models/block/copycat_drill.json"
   );
 
-  private static final Map<ResourceLocation, GroupModel> MODEL_CACHE = new HashMap<>();
-
   private Blockbench_GroupModel() {
   }
 
-  public static GroupModel loadModel() {
-    return loadModel(DRILL_MODEL_LOCATION);
+  public static GroupModel loadModel(
+    Function<Material, TextureAtlasSprite> textureGetter
+  ) {
+    return readModel(DRILL_MODEL_LOCATION, textureGetter);
   }
 
-  public static GroupModel loadModel(ResourceLocation modelLocation) {
-    return MODEL_CACHE.computeIfAbsent(modelLocation, Blockbench_GroupModel::readModel);
+  public static GroupModel loadModel(
+    ResourceLocation modelLocation,
+    Function<Material, TextureAtlasSprite> textureGetter
+  ) {
+    return readModel(modelLocation, textureGetter);
   }
 
-  private static GroupModel readModel(ResourceLocation modelLocation) {
+  private static GroupModel readModel(
+    ResourceLocation modelLocation,
+    Function<Material, TextureAtlasSprite> textureGetter
+  ) {
     try (var resource = Minecraft.getInstance().getResourceManager()
       .getResource(modelLocation)
       .orElseThrow(() -> new IllegalStateException("Missing model resource: " + modelLocation))
@@ -70,7 +75,7 @@ public final class Blockbench_GroupModel {
 
       List<Piece> originalPieces = createPieces(originalIndices, elements);
       List<Piece> copycatPieces = createPieces(copycatIndices, elements);
-      BakedModel originalModel = bakeGroup(root, elements, originalIndices, modelLocation);
+      BakedModel originalModel = bakeGroup(root, elements, originalIndices, modelLocation, textureGetter);
 
       return new GroupModel(originalModel, originalPieces, copycatPieces);
     } catch (Exception exception) {
@@ -159,11 +164,10 @@ public final class Blockbench_GroupModel {
     JsonObject root,
     JsonArray elements,
     List<Integer> indices,
-    ResourceLocation modelLocation
+    ResourceLocation modelLocation,
+    Function<Material, TextureAtlasSprite> textureGetter
   ) {
     JsonObject textures = root.getAsJsonObject("textures");
-    Minecraft minecraft = Minecraft.getInstance();
-    Function<ResourceLocation, TextureAtlasSprite> atlas = minecraft.getTextureAtlas(InventoryMenu.BLOCK_ATLAS);
     FaceBakery bakery = new FaceBakery();
 
     SimpleBakedModel.Builder builder = new SimpleBakedModel.Builder(
@@ -176,7 +180,7 @@ public final class Blockbench_GroupModel {
 
     TextureAtlasSprite particle = null;
     if (textures != null && textures.has("particle"))
-      particle = atlas.apply(resolveTexture(textures, "particle"));
+      particle = textureGetter.apply(new Material(InventoryMenu.BLOCK_ATLAS, resolveTexture(textures, "particle")));
 
     for (int index : indices) {
       JsonObject element = elements.get(index).getAsJsonObject();
@@ -196,7 +200,7 @@ public final class Blockbench_GroupModel {
         JsonObject faceJson = entry.getValue().getAsJsonObject();
         String texture = faceJson.get("texture").getAsString();
         ResourceLocation textureLocation = resolveTexture(textures, texture);
-        TextureAtlasSprite sprite = atlas.apply(textureLocation);
+        TextureAtlasSprite sprite = textureGetter.apply(new Material(InventoryMenu.BLOCK_ATLAS, textureLocation));
         if (particle == null)
           particle = sprite;
 
