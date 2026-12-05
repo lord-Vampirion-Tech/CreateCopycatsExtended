@@ -53,11 +53,12 @@ public final class CopycatsExtendedClientEvents {
 
       event.getModels().computeIfPresent(location, (modelLocation, originalModel) -> {
         BakedModel originalGroup = Blockbench_GroupModel.select(originalModel, "original");
+        var originalPieces = Blockbench_GroupModel.loadPieces("original");
         var copycatPieces = Blockbench_GroupModel.loadPieces("copycat");
 
         return CopycatModelCore.createModel(
           originalModel,
-          new CopycatDrillModelCore(originalGroup, copycatPieces)
+          new CopycatDrillModelCore(originalGroup, originalPieces, copycatPieces)
         );
       });
     }
