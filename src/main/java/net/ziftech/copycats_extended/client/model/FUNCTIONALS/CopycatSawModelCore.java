@@ -1,6 +1,9 @@
 package net.ziftech.copycats_extended.client.model.FUNCTIONALS;
 
-import java.util.List;\nimport java.util.Set;\nimport java.util.concurrent.ConcurrentHashMap;\nimport java.util.Locale;
+import java.util.List;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.Locale;
 
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.AssemblyTransform;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext;
@@ -16,7 +19,8 @@ import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel;
 
 import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.*;
 
-public class CopycatSawModelCore extends CopycatFunctionalModelCore {\n  private static final Set<String> COPYCAT_TRACE = ConcurrentHashMap.newKeySet();
+public class CopycatSawModelCore extends CopycatFunctionalModelCore {
+  private static final Set<String> COPYCAT_TRACE = ConcurrentHashMap.newKeySet();
   private final BakedModel originalGroup;
   private final int originalCullMask;
   private final List<Blockbench_GroupModel.Piece> copycatPieces;
