@@ -5,6 +5,7 @@ import java.util.List;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.AssemblyTransform;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableVec3;
+import com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadTransform;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadUVUpdate;
 
 import net.minecraft.client.resources.model.BakedModel;
@@ -63,6 +64,20 @@ public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
     return originalGroup;
   }
 
+  private static QuadTransform getFacingQuadTransform(Direction facing) {
+    return switch (facing) {
+      case DOWN -> (quad, sprite) -> {
+        quad.flipY(true);
+        return true;
+      };
+      case UP -> (quad, sprite) -> true;
+      case NORTH -> rotate(pivot(8, 8, 8), angle(-90, 0, 0));
+      case SOUTH -> rotate(pivot(8, 8, 8), angle(-90, 180, 0));
+      case WEST -> rotate(pivot(8, 8, 8), angle(-90, 90, 0));
+      case EAST -> rotate(pivot(8, 8, 8), angle(-90, -90, 0));
+    };
+  }
+
   @Override
   protected void emitOriginal(
     CopycatRenderContext context,
@@ -74,33 +89,10 @@ public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
     context.assemblePiece(
       facingTransform,
       vec3(0, 0, 0),
-      aabb(1, 1, 1),
+      aabb(16, 16, 16),
       cull(originalCullMask),
-      (quad, sprite) -> updateOriginalUV(quad, sprite, facingTransform)
+      getFacingQuadTransform(facing)
     );
-  }
-
-  private static boolean updateOriginalUV(
-    com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableQuad quad,
-    TextureAtlasSprite sprite,
-    AssemblyTransform transform
-  ) {
-    List<MutableVec3> originalPositions = quad.vertices.stream()
-      .map(vertex -> vertex.xyz.copy())
-      .toList();
-
-    for (var vertex : quad.vertices) {
-      transform.apply(vertex.xyz);
-    }
-
-    QuadUVUpdate.updateUV(quad, sprite, originalPositions);
-
-    for (int i = 0; i < quad.vertices.size(); i++) {
-      MutableVec3 original = originalPositions.get(i);
-      quad.vertices.get(i).xyz.set(original.x, original.y, original.z);
-    }
-
-    return true;
   }
 
   @Override
