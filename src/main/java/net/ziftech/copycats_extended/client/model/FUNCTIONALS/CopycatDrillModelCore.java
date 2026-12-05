@@ -49,6 +49,11 @@ public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
   }
 
   @Override
+  protected AssemblyTransform getTransform(BlockState state) {
+    return AssemblyTransform.IDENTITY;
+  }
+
+  @Override
   protected BlockState getOriginalState(BlockState state) {
     return state;
   }
