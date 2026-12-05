@@ -4,6 +4,9 @@ import java.util.List;
 
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.AssemblyTransform;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext;
+import com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadTransform;
+
+import com.simibubi.create.content.kinetics.saw.SawBlock;
 
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
@@ -19,27 +22,9 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
   private final List<Blockbench_GroupModel.Piece> originalPieces;
   private final List<Blockbench_GroupModel.Piece> copycatPieces;
 
-  private static final AssemblyTransform[] TRANSFORMS = {
-    t -> t.flipY(true), // DOWN
-    t -> {
-    }, // UP
-    t -> t.rotateX(90), // NORTH
-    t -> {
-      t.rotateX(-90);
-      t.rotateZ(180);
-    }, // SOUTH
-    t -> {
-      t.rotateZ(-90);
-      t.rotateX(90);
-    }, // WEST
-    t -> {
-      t.rotateZ(90);
-      t.rotateX(90);
-    } // EAST
-  };
-
   public CopycatSawModelCore(
-    BakedModel originalGroup, List<Blockbench_GroupModel.Piece> originalPieces,
+    BakedModel originalGroup,
+    List<Blockbench_GroupModel.Piece> originalPieces,
     List<Blockbench_GroupModel.Piece> copycatPieces
   ) {
     this.originalGroup = originalGroup;
@@ -57,22 +42,54 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
     return originalGroup;
   }
 
+  private static int getXRotation(BlockState state) {
+    return state.getValue(CopycatSawBlock.FACING) == Direction.DOWN ? 180 : 0;
+  }
+
+  private static int getYRotation(BlockState state) {
+    Direction facing = state.getValue(CopycatSawBlock.FACING);
+
+    if (facing.getAxis().isVertical()) {
+      boolean alongFirst = state.getValue(CopycatSawBlock.AXIS_ALONG_FIRST_COORDINATE);
+      boolean flipped = state.getValue(SawBlock.FLIPPED);
+      return (alongFirst ? 270 : 0) + (flipped ? 180 : 0);
+    }
+
+    return (int) facing.toYRot();
+  }
+
+  private static AssemblyTransform getFacingAssemblyTransform(BlockState state) {
+    int xRotation = getXRotation(state);
+    int yRotation = getYRotation(state);
+
+    return transform -> {
+      transform.rotateX(xRotation);
+      transform.rotateY(yRotation);
+    };
+  }
+
+  private static QuadTransform getFacingQuadTransform(BlockState state) {
+    return rotate(
+      pivot(8, 8, 8),
+      angle(getXRotation(state), getYRotation(state), 0)
+    );
+  }
 
   @Override
   protected void emitOriginal(
     CopycatRenderContext context,
     BlockState state
   ) {
-    Direction facing = state.getValue(CopycatSawBlock.FACING);
-    AssemblyTransform facingTransform = TRANSFORMS[facing.ordinal()];
+    QuadTransform facingTransform = getFacingQuadTransform(state);
 
     for (Blockbench_GroupModel.Piece piece : originalPieces) {
       context.assemblePiece(
-        facingTransform,
+        AssemblyTransform.IDENTITY,
         vec3(piece.x(), piece.y(), piece.z()),
         aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ())
           .move(piece.x(), piece.y(), piece.z()),
-        cull(piece.cullMask())
+        cull(piece.cullMask()),
+        facingTransform
       );
     }
   }
@@ -82,8 +99,7 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
     CopycatRenderContext context,
     BlockState state
   ) {
-    Direction facing = state.getValue(CopycatSawBlock.FACING);
-    AssemblyTransform facingTransform = TRANSFORMS[facing.ordinal()];
+    AssemblyTransform facingTransform = getFacingAssemblyTransform(state);
 
     for (Blockbench_GroupModel.Piece piece : copycatPieces) {
       context.assemblePiece(
