@@ -37,19 +37,6 @@ import net.ziftech.copycats_extended.registry.ModBlockEntities;
 @EventBusSubscriber(modid = CopycatsExtended.MOD_ID, value = Dist.CLIENT)
 public final class CopycatsExtendedClientEvents {
   @SubscribeEvent
-  public static void registerAdditionalModels(ModelEvent.RegisterAdditional event) {
-    event.register(ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(
-      CopycatsExtended.MOD_ID, "block/copycat_drill_original"
-    )));
-    event.register(ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(
-      CopycatsExtended.MOD_ID, "block/copycat_saw_original"
-    )));
-    event.register(ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(
-      CopycatsExtended.MOD_ID, "block/copycat_saw_vertical_original"
-    )));
-  }
-
-  @SubscribeEvent
   public static void modifyBakingResult(ModelEvent.ModifyBakingResult event) {
     CopycatModelCore pyramidModel = new CopycatPyramid_ModelCore();
     registerModel(event, ModBlocks.COPYCAT_PYRAMID.get(), pyramidModel, true);
@@ -61,20 +48,21 @@ public final class CopycatsExtendedClientEvents {
 
   private static void registerDrillModel(ModelEvent.ModifyBakingResult event) {
     var block = ModBlocks.COPYCAT_DRILL.get();
+    var groups = Blockbench_GroupModel.loadModel();
 
     for (var state : block.getStateDefinition().getPossibleStates()) {
       var location = BlockModelShaper.stateToModelLocation(state);
 
-      event.getModels().computeIfPresent(location, (modelLocation, originalModel) -> {
-        BakedModel originalGroup = getAdditionalModel(event, "block/copycat_drill_original");
-        var originalPieces = Blockbench_GroupModel.loadPieces("original");
-        var copycatPieces = Blockbench_GroupModel.loadPieces("copycat");
-
-        return CopycatModelCore.createModel(
+      event.getModels().computeIfPresent(location, (modelLocation, originalModel) ->
+        CopycatModelCore.createModel(
           originalModel,
-          new CopycatDrillModelCore(originalGroup, originalPieces, copycatPieces)
-        );
-      });
+          new CopycatDrillModelCore(
+            groups.originalModel(),
+            groups.originalPieces(),
+            groups.copycatPieces()
+          )
+        )
+      );
     }
   }
 
@@ -87,34 +75,24 @@ public final class CopycatsExtendedClientEvents {
       CopycatsExtended.MOD_ID, "models/block/copycat_saw_vertical.json"
     );
 
+    var horizontalGroups = Blockbench_GroupModel.loadModel(horizontalModel);
+    var verticalGroups = Blockbench_GroupModel.loadModel(verticalModel);
+
     for (var state : block.getStateDefinition().getPossibleStates()) {
-      boolean horizontal = SawBlock.isHorizontal(state);
-      ResourceLocation modelResource = horizontal ? horizontalModel : verticalModel;
-      String originalModelName = horizontal
-        ? "block/copycat_saw_original"
-        : "block/copycat_saw_vertical_original";
+      var groups = SawBlock.isHorizontal(state) ? horizontalGroups : verticalGroups;
       var location = BlockModelShaper.stateToModelLocation(state);
 
-      event.getModels().computeIfPresent(location, (modelLocation, originalModel) -> {
-        BakedModel originalGroup = getAdditionalModel(event, originalModelName);
-        var originalPieces = Blockbench_GroupModel.loadPieces(modelResource, "original");
-        var copycatPieces = Blockbench_GroupModel.loadPieces(modelResource, "copycat");
-        return CopycatModelCore.createModel(
+      event.getModels().computeIfPresent(location, (modelLocation, originalModel) ->
+        CopycatModelCore.createModel(
           originalModel,
-          new CopycatSawModelCore(originalGroup, originalPieces, copycatPieces)
-        );
-      });
+          new CopycatSawModelCore(
+            groups.originalModel(),
+            groups.originalPieces(),
+            groups.copycatPieces()
+          )
+        )
+      );
     }
-  }
-
-  private static BakedModel getAdditionalModel(ModelEvent.ModifyBakingResult event, String path) {
-    var location = ModelResourceLocation.standalone(
-      ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, path)
-    );
-    BakedModel model = event.getModels().get(location);
-    if (model == null)
-      throw new IllegalStateException("Missing standalone model: " + location);
-    return model;
   }
 
   private static void registerModel(ModelEvent.ModifyBakingResult event, Block block, CopycatModelCore modelCore) {
