@@ -41,11 +41,11 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
   private static final double EPSILON = 0.0001;
   private static final Map<GroupKey, List<Piece>> GROUP_CACHE = new HashMap<>();
 
-  private final List<AABB> bounds;
+  private final List<Piece> pieces;
 
-  private Blockbench_GroupModel(BakedModel originalModel, List<Piece> elements) {
+  private Blockbench_GroupModel(BakedModel originalModel, List<Piece> pieces) {
     super(originalModel);
-    this.bounds = elements.stream().map(Piece::bounds).toList();
+    this.pieces = pieces;
   }
 
   public static BakedModel select(BakedModel originalModel, String groupName) {
@@ -229,8 +229,13 @@ public final class Blockbench_GroupModel extends BakedModelWrapper<BakedModel> {
 
   private boolean belongsToGroup(BakedQuad quad) {
     int[] vertices = quad.getVertices();
+    int face = faceFlag(quad.getDirection());
 
-    for (AABB box : bounds) {
+    for (Piece piece : pieces) {
+      if ((piece.cullMask() & face) != 0)
+        continue;
+
+      AABB box = piece.bounds();
       boolean inside = true;
 
       for (int vertex = 0; vertex < 4; vertex++) {
