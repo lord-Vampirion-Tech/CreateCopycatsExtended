@@ -10,13 +10,13 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 
 import net.ziftech.copycats_extended.block.FunctionalCopycats.DRILL.CopycatDrillBlock;
-import net.ziftech.copycats_extended.block.Pyramids.BASE_CopycatPyramidBlock;
 import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel;
 
 import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.*;
 
 public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
   private final BakedModel originalGroup;
+  private final List<Blockbench_GroupModel.Piece> originalPieces;
   private final List<Blockbench_GroupModel.Piece> copycatPieces;
 
   private static final AssemblyTransform[] TRANSFORMS = {
@@ -31,7 +31,6 @@ public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
     t -> {
       t.rotateZ(-90);
       t.rotateX(90);
-
     }, // WEST
     t -> {
       t.rotateZ(90);
@@ -41,9 +40,11 @@ public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
 
   public CopycatDrillModelCore(
     BakedModel originalGroup,
+    List<Blockbench_GroupModel.Piece> originalPieces,
     List<Blockbench_GroupModel.Piece> copycatPieces
   ) {
     this.originalGroup = originalGroup;
+    this.originalPieces = originalPieces;
     this.copycatPieces = copycatPieces;
   }
 
@@ -69,13 +70,17 @@ public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
     AssemblyTransform transform
   ) {
     Direction facing = state.getValue(CopycatDrillBlock.FACING);
+    AssemblyTransform facingTransform = TRANSFORMS[facing.ordinal()];
 
-    context.assemblePiece(
-      TRANSFORMS[facing.ordinal()],
-      vec3(0, 0, 0),
-      aabb(16, 16, 16),
-      cull(0)
-    );
+    for (Blockbench_GroupModel.Piece piece : originalPieces) {
+      context.assemblePiece(
+        facingTransform,
+        vec3(piece.x(), piece.y(), piece.z()),
+        aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ())
+          .move(piece.x(), piece.y(), piece.z()),
+        cull(piece.cullMask())
+      );
+    }
   }
 
   @Override
@@ -85,9 +90,11 @@ public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
     AssemblyTransform transform
   ) {
     Direction facing = state.getValue(CopycatDrillBlock.FACING);
+    AssemblyTransform facingTransform = TRANSFORMS[facing.ordinal()];
+
     for (Blockbench_GroupModel.Piece piece : copycatPieces) {
       context.assemblePiece(
-        TRANSFORMS[facing.ordinal()],
+        facingTransform,
         vec3(piece.x(), piece.y(), piece.z()),
         aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ())
           .move(piece.x(), piece.y(), piece.z()),
