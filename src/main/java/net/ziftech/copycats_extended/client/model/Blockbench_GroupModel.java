@@ -5,18 +5,37 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
-import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableCullFace;
-
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.block.model.BlockElementFace;
+import net.minecraft.client.renderer.block.model.BlockElementRotation;
+import net.minecraft.client.renderer.block.model.BlockFaceUV;
+import net.minecraft.client.renderer.block.model.FaceBakery;
+import net.minecraft.client.renderer.block.model.ItemOverrides;
+import net.minecraft.client.renderer.block.model.ItemTransforms;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.renderer.block.model.BlockModelRotation;
+import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.resources.model.SimpleBakedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.inventory.InventoryMenu;
+
+import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableCullFace;
+
+import org.joml.Vector3f;
 
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 public final class Blockbench_GroupModel {
   private static final ResourceLocation DRILL_MODEL_LOCATION = ResourceLocation.fromNamespaceAndPath(
@@ -24,21 +43,20 @@ public final class Blockbench_GroupModel {
     "models/block/copycat_drill.json"
   );
 
-  private static final Map<GroupKey, List<Piece>> GROUP_CACHE = new HashMap<>();
+  private static final Map<ResourceLocation, GroupModel> MODEL_CACHE = new HashMap<>();
 
   private Blockbench_GroupModel() {
   }
 
-  public static List<Piece> loadPieces(String groupName) {
-    return loadPieces(DRILL_MODEL_LOCATION, groupName);
+  public static GroupModel loadModel() {
+    return loadModel(DRILL_MODEL_LOCATION);
   }
 
-  public static List<Piece> loadPieces(ResourceLocation modelLocation, String groupName) {
-    GroupKey key = new GroupKey(modelLocation, groupName);
-    return GROUP_CACHE.computeIfAbsent(key, ignored -> readGroup(modelLocation, groupName));
+  public static GroupModel loadModel(ResourceLocation modelLocation) {
+    return MODEL_CACHE.computeIfAbsent(modelLocation, Blockbench_GroupModel::readModel);
   }
 
-  private static List<Piece> readGroup(ResourceLocation modelLocation, String groupName) {
+  private static GroupModel readModel(ResourceLocation modelLocation) {
     try (var resource = Minecraft.getInstance().getResourceManager()
       .getResource(modelLocation)
       .orElseThrow(() -> new IllegalStateException("Missing model resource: " + modelLocation))
@@ -49,66 +67,217 @@ public final class Blockbench_GroupModel {
       JsonArray elements = root.getAsJsonArray("elements");
       JsonArray groups = root.getAsJsonArray("groups");
 
-      JsonObject selectedGroup = null;
-      for (JsonElement element : groups) {
-        JsonObject group = element.getAsJsonObject();
-        if (groupName.equals(group.get("name").getAsString())) {
-          selectedGroup = group;
-          break;
-        }
-      }
+      List<Integer> originalIndices = readGroupIndices(groups, "original", elements.size(), modelLocation);
+      List<Integer> copycatIndices = readGroupIndices(groups, "copycat", elements.size(), modelLocation);
 
-      if (selectedGroup == null)
-        throw new IllegalStateException("Missing Blockbench group '" + groupName + "' in " + modelLocation);
+      List<Piece> originalPieces = createPieces(originalIndices, elements);
+      List<Piece> copycatPieces = createPieces(copycatIndices, elements);
+      BakedModel originalModel = bakeGroup(root, elements, originalIndices, modelLocation);
 
-      List<Piece> result = new ArrayList<>();
-      collectPieces(selectedGroup.getAsJsonArray("children"), elements, result);
-
-      if (result.isEmpty())
-        throw new IllegalStateException("Blockbench group '" + groupName + "' has no elements");
-
-      return List.copyOf(result);
+      return new GroupModel(originalModel, originalPieces, copycatPieces);
     } catch (Exception exception) {
-      throw new IllegalStateException("Failed to load Blockbench group '" + groupName + "'", exception);
+      throw new IllegalStateException("Failed to load Blockbench model " + modelLocation, exception);
     }
   }
 
-  private static void collectPieces(JsonArray children, JsonArray elements, List<Piece> result) {
+  private static List<Integer> readGroupIndices(
+    JsonArray groups,
+    String groupName,
+    int elementCount,
+    ResourceLocation modelLocation
+  ) {
+    JsonObject selectedGroup = null;
+    for (JsonElement element : groups) {
+      JsonObject group = element.getAsJsonObject();
+      if (groupName.equals(group.get("name").getAsString())) {
+        selectedGroup = group;
+        break;
+      }
+    }
+
+    if (selectedGroup == null)
+      throw new IllegalStateException("Missing Blockbench group '" + groupName + "' in " + modelLocation);
+
+    List<Integer> indices = new ArrayList<>();
+    collectIndices(selectedGroup.getAsJsonArray("children"), indices);
+
+    if (indices.isEmpty())
+      throw new IllegalStateException("Blockbench group '" + groupName + "' has no elements");
+
+    Set<Integer> unique = new HashSet<>();
+    for (int index : indices) {
+      if (index < 0 || index >= elementCount)
+        throw new IllegalStateException("Blockbench element index out of bounds: " + index);
+      if (!unique.add(index))
+        throw new IllegalStateException("Duplicate Blockbench element index " + index + " in group '" + groupName + "'");
+    }
+
+    return List.copyOf(indices);
+  }
+
+  private static void collectIndices(JsonArray children, List<Integer> result) {
     for (JsonElement child : children) {
       if (child.isJsonPrimitive() && child.getAsJsonPrimitive().isNumber()) {
-        int index = child.getAsInt();
-        if (index < 0 || index >= elements.size())
-          throw new IllegalStateException("Blockbench element index out of bounds: " + index);
-
-        JsonObject element = elements.get(index).getAsJsonObject();
-        JsonArray from = element.getAsJsonArray("from");
-        JsonArray to = element.getAsJsonArray("to");
-        JsonObject faces = element.getAsJsonObject("faces");
-        int cullMask = MutableCullFace.DOWN | MutableCullFace.UP | MutableCullFace.NORTH
-          | MutableCullFace.SOUTH | MutableCullFace.WEST | MutableCullFace.EAST;
-
-        for (Direction direction : Direction.values()) {
-          if (faces.has(direction.getName()))
-            cullMask &= ~faceFlag(direction);
-        }
-
-        double x = from.get(0).getAsDouble();
-        double y = from.get(1).getAsDouble();
-        double z = from.get(2).getAsDouble();
-
-        result.add(new Piece(
-          x, y, z,
-          to.get(0).getAsDouble() - x,
-          to.get(1).getAsDouble() - y,
-          to.get(2).getAsDouble() - z,
-          cullMask
-        ));
+        result.add(child.getAsInt());
       } else if (child.isJsonObject()) {
         JsonArray nested = child.getAsJsonObject().getAsJsonArray("children");
         if (nested != null)
-          collectPieces(nested, elements, result);
+          collectIndices(nested, result);
       }
     }
+  }
+
+  private static List<Piece> createPieces(List<Integer> indices, JsonArray elements) {
+    List<Piece> result = new ArrayList<>(indices.size());
+    for (int index : indices) {
+      JsonObject element = elements.get(index).getAsJsonObject();
+      JsonObject faces = element.getAsJsonObject("faces");
+      int cullMask = MutableCullFace.DOWN | MutableCullFace.UP | MutableCullFace.NORTH
+        | MutableCullFace.SOUTH | MutableCullFace.WEST | MutableCullFace.EAST;
+
+      for (Direction direction : Direction.values()) {
+        if (faces.has(direction.getName()))
+          cullMask &= ~faceFlag(direction);
+      }
+
+      JsonArray from = element.getAsJsonArray("from");
+      JsonArray to = element.getAsJsonArray("to");
+      double x = from.get(0).getAsDouble();
+      double y = from.get(1).getAsDouble();
+      double z = from.get(2).getAsDouble();
+
+      result.add(new Piece(
+        x, y, z,
+        to.get(0).getAsDouble() - x,
+        to.get(1).getAsDouble() - y,
+        to.get(2).getAsDouble() - z,
+        cullMask
+      ));
+    }
+    return List.copyOf(result);
+  }
+
+  private static BakedModel bakeGroup(
+    JsonObject root,
+    JsonArray elements,
+    List<Integer> indices,
+    ResourceLocation modelLocation
+  ) {
+    JsonObject textures = root.getAsJsonObject("textures");
+    Minecraft minecraft = Minecraft.getInstance();
+    TextureAtlas atlas = minecraft.getTextureAtlas(InventoryMenu.BLOCK_ATLAS);
+    FaceBakery bakery = new FaceBakery();
+
+    SimpleBakedModel.Builder builder = new SimpleBakedModel.Builder(
+      true,
+      true,
+      true,
+      ItemTransforms.NO_TRANSFORMS,
+      ItemOverrides.EMPTY
+    );
+
+    TextureAtlasSprite particle = null;
+    if (textures != null && textures.has("particle"))
+      particle = atlas.apply(resolveTexture(textures, "particle"));
+
+    for (int index : indices) {
+      JsonObject element = elements.get(index).getAsJsonObject();
+      JsonArray fromJson = element.getAsJsonArray("from");
+      JsonArray toJson = element.getAsJsonArray("to");
+      Vector3f from = vector(fromJson);
+      Vector3f to = vector(toJson);
+      BlockElementRotation rotation = readRotation(element.getAsJsonObject("rotation"));
+      boolean shade = !element.has("shade") || element.get("shade").getAsBoolean();
+      JsonObject faces = element.getAsJsonObject("faces");
+
+      for (Map.Entry<String, JsonElement> entry : faces.entrySet()) {
+        Direction direction = Direction.byName(entry.getKey());
+        if (direction == null)
+          throw new IllegalStateException("Unknown face '" + entry.getKey() + "' in " + modelLocation);
+
+        JsonObject faceJson = entry.getValue().getAsJsonObject();
+        String texture = faceJson.get("texture").getAsString();
+        ResourceLocation textureLocation = resolveTexture(textures, texture);
+        TextureAtlasSprite sprite = atlas.apply(textureLocation);
+        if (particle == null)
+          particle = sprite;
+
+        JsonArray uvJson = faceJson.getAsJsonArray("uv");
+        float[] uv = {
+          uvJson.get(0).getAsFloat(),
+          uvJson.get(1).getAsFloat(),
+          uvJson.get(2).getAsFloat(),
+          uvJson.get(3).getAsFloat()
+        };
+        int uvRotation = faceJson.has("rotation") ? faceJson.get("rotation").getAsInt() : 0;
+        Direction cullFace = faceJson.has("cullface")
+          ? Direction.byName(faceJson.get("cullface").getAsString())
+          : null;
+        int tintIndex = faceJson.has("tintindex")
+          ? faceJson.get("tintindex").getAsInt()
+          : BlockElementFace.NO_TINT;
+
+        BlockElementFace face = new BlockElementFace(
+          cullFace,
+          tintIndex,
+          texture,
+          new BlockFaceUV(uv, uvRotation)
+        );
+        var quad = bakery.bakeQuad(
+          from,
+          to,
+          face,
+          sprite,
+          direction,
+          BlockModelRotation.X0_Y0,
+          rotation,
+          shade
+        );
+
+        if (cullFace == null)
+          builder.addUnculledFace(quad);
+        else
+          builder.addCulledFace(cullFace, quad);
+      }
+    }
+
+    if (particle == null)
+      throw new IllegalStateException("Blockbench group has no textured faces: " + modelLocation);
+
+    return builder.particle(particle).build();
+  }
+
+  private static ResourceLocation resolveTexture(JsonObject textures, String texture) {
+    String resolved = texture;
+    for (int depth = 0; resolved.startsWith("#"); depth++) {
+      if (depth > 16)
+        throw new IllegalStateException("Texture reference loop: " + texture);
+      String key = resolved.substring(1);
+      if (textures == null || !textures.has(key))
+        throw new IllegalStateException("Missing texture reference: " + resolved);
+      resolved = textures.get(key).getAsString();
+    }
+    return ResourceLocation.parse(resolved);
+  }
+
+  private static Vector3f vector(JsonArray values) {
+    return new Vector3f(
+      values.get(0).getAsFloat(),
+      values.get(1).getAsFloat(),
+      values.get(2).getAsFloat()
+    );
+  }
+
+  private static BlockElementRotation readRotation(JsonObject rotation) {
+    if (rotation == null)
+      return null;
+
+    return new BlockElementRotation(
+      vector(rotation.getAsJsonArray("origin")),
+      Direction.Axis.valueOf(rotation.get("axis").getAsString().toUpperCase(Locale.ROOT)),
+      rotation.get("angle").getAsFloat(),
+      rotation.has("rescale") && rotation.get("rescale").getAsBoolean()
+    );
   }
 
   private static int faceFlag(Direction direction) {
@@ -122,7 +291,11 @@ public final class Blockbench_GroupModel {
     };
   }
 
-  private record GroupKey(ResourceLocation modelLocation, String groupName) {
+  public record GroupModel(
+    BakedModel originalModel,
+    List<Piece> originalPieces,
+    List<Piece> copycatPieces
+  ) {
   }
 
   public record Piece(
