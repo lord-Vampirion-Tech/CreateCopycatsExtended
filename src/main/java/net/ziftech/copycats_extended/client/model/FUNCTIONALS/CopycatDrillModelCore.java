@@ -4,8 +4,11 @@ import java.util.List;
 
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.AssemblyTransform;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext;
+import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableVec3;
+import com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadUVUpdate;
 
 import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -72,9 +75,33 @@ public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
         vec3(piece.x(), piece.y(), piece.z()),
         aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ())
           .move(piece.x(), piece.y(), piece.z()),
-        cull(piece.cullMask())
+        cull(piece.cullMask()),
+        (quad, sprite) -> updateOriginalUV(quad, sprite, facingTransform)
       );
     }
+  }
+
+  private static boolean updateOriginalUV(
+    com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableQuad quad,
+    TextureAtlasSprite sprite,
+    AssemblyTransform transform
+  ) {
+    List<MutableVec3> originalPositions = quad.vertices.stream()
+      .map(vertex -> vertex.xyz.copy())
+      .toList();
+
+    for (var vertex : quad.vertices) {
+      transform.apply(vertex.xyz);
+    }
+
+    QuadUVUpdate.updateUV(quad, sprite, originalPositions);
+
+    for (int i = 0; i < quad.vertices.size(); i++) {
+      MutableVec3 original = originalPositions.get(i);
+      quad.vertices.get(i).xyz.set(original.x, original.y, original.z);
+    }
+
+    return true;
   }
 
   @Override
