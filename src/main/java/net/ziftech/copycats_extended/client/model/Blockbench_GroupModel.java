@@ -74,8 +74,8 @@ public final class Blockbench_GroupModel {
       List<Integer> originalIndices = readGroupIndices(groups, "original", elements.size(), modelLocation);
       List<Integer> copycatIndices = readGroupIndices(groups, "copycat", elements.size(), modelLocation);
 
-      List<Piece> originalPieces = createPieces(originalIndices, elements);
-      List<Piece> copycatPieces = createPieces(copycatIndices, elements);
+      List<Piece> originalPieces = createPieces(originalIndices, elements, false);
+      List<Piece> copycatPieces = createPieces(copycatIndices, elements, true);
       BakedModel originalModel = bakeGroup(root, elements, originalIndices, modelLocation, textureGetter);
 
       return new GroupModel(originalModel, originalPieces, copycatPieces);
@@ -153,9 +153,6 @@ public final class Blockbench_GroupModel {
       double sizeX = to.get(0).getAsDouble() - x;
       double sizeY = to.get(1).getAsDouble() - y;
       double sizeZ = to.get(2).getAsDouble() - z;
-
-      if (indices == null)
-        throw new IllegalStateException("Missing Blockbench indices");
 
       result.add(new Piece(
         index,
