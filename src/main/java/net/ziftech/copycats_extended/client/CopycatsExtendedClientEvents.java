@@ -47,7 +47,7 @@ public final class CopycatsExtendedClientEvents {
 
   private static void registerDrillModel(ModelEvent.ModifyBakingResult event) {
     var block = ModBlocks.COPYCAT_DRILL.get();
-    var groups = Blockbench_GroupModel.loadModel();
+    var groups = Blockbench_GroupModel.loadModel(event.getTextureGetter());
 
     for (var state : block.getStateDefinition().getPossibleStates()) {
       var location = BlockModelShaper.stateToModelLocation(state);
@@ -74,8 +74,8 @@ public final class CopycatsExtendedClientEvents {
       CopycatsExtended.MOD_ID, "models/block/copycat_saw_vertical.json"
     );
 
-    var horizontalGroups = Blockbench_GroupModel.loadModel(horizontalModel);
-    var verticalGroups = Blockbench_GroupModel.loadModel(verticalModel);
+    var horizontalGroups = Blockbench_GroupModel.loadModel(horizontalModel, event.getTextureGetter());
+    var verticalGroups = Blockbench_GroupModel.loadModel(verticalModel, event.getTextureGetter());
 
     for (var state : block.getStateDefinition().getPossibleStates()) {
       var groups = SawBlock.isHorizontal(state) ? horizontalGroups : verticalGroups;
