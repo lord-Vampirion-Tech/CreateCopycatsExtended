@@ -15,6 +15,7 @@ import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
 
 import net.minecraft.client.renderer.block.BlockModelShaper;
 import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 
@@ -52,7 +53,7 @@ public final class CopycatsExtendedClientEvents {
       var location = BlockModelShaper.stateToModelLocation(state);
 
       event.getModels().computeIfPresent(location, (modelLocation, originalModel) -> {
-        BakedModel originalGroup = Blockbench_GroupModel.select(originalModel, "original");
+        BakedModel originalGroup = getAdditionalModel(event, "block/copycat_drill_original");
         var originalPieces = Blockbench_GroupModel.loadPieces("original");
         var copycatPieces = Blockbench_GroupModel.loadPieces("copycat");
 
@@ -78,7 +79,7 @@ public final class CopycatsExtendedClientEvents {
       var location = BlockModelShaper.stateToModelLocation(state);
 
       event.getModels().computeIfPresent(location, (modelLocation, originalModel) -> {
-        BakedModel originalGroup = Blockbench_GroupModel.select(originalModel, modelResource, "original");
+        String originalModelName = SawBlock.isHorizontal(state)\n          ? "block/copycat_saw_original"\n          : "block/copycat_saw_vertical_original";\n        BakedModel originalGroup = getAdditionalModel(event, originalModelName);
         var originalPieces = Blockbench_GroupModel.loadPieces(modelResource, "original");
         var copycatPieces = Blockbench_GroupModel.loadPieces(modelResource, "copycat");
         return CopycatModelCore.createModel(
@@ -89,7 +90,7 @@ public final class CopycatsExtendedClientEvents {
     }
   }
 
-  private static void registerModel(ModelEvent.ModifyBakingResult event, Block block, CopycatModelCore modelCore) {
+  private static BakedModel getAdditionalModel(ModelEvent.ModifyBakingResult event, String path) {\n    var location = ModelResourceLocation.standalone(\n      ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, path)\n    );\n    BakedModel model = event.getModels().get(location);\n    if (model == null)\n      throw new IllegalStateException("Missing standalone model: " + location);\n    return model;\n  }\n\n  private static void registerModel(ModelEvent.ModifyBakingResult event, Block block, CopycatModelCore modelCore) {
     for (var state : block.getStateDefinition().getPossibleStates()) {
       var location = BlockModelShaper.stateToModelLocation(state);
       event.getModels().computeIfPresent(location,
