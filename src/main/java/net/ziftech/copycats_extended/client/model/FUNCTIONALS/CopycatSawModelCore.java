@@ -41,18 +41,18 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
     Direction facing = state.getValue(CopycatSawBlock.FACING);
 
     return facing.getAxis().isVertical()
-      ? (state.getValue(CopycatSawBlock.AXIS_ALONG_FIRST_COORDINATE) ? 270 : 0)
+      ? (state.getValue(CopycatSawBlock.AXIS_ALONG_FIRST_COORDINATE) ? 0 : 270)
         + (state.getValue(SawBlock.FLIPPED) ? 0 : 180)
       : (int) facing.toYRot();
   }
 
   private static QuadTransform getFacingQuadTransform(BlockState state) {
     Direction facing = state.getValue(CopycatSawBlock.FACING);
-    int yRotation = getYRotation(state) + 180;
+    int yRotation = getYRotation(state) ;
 
     if (facing.getAxis() == Direction.Axis.Z
       || (facing.getAxis().isVertical()
-        && state.getValue(CopycatSawBlock.AXIS_ALONG_FIRST_COORDINATE))) {
+        && !state.getValue(CopycatSawBlock.AXIS_ALONG_FIRST_COORDINATE))) {
       yRotation += 180;
     }
 
