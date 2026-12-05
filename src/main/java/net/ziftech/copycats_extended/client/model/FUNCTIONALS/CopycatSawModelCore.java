@@ -33,40 +33,29 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
     this.copycatPieces = copycatPieces;
   }
 
-  private static int getXRotation(BlockState state) {
-    return state.getValue(CopycatSawBlock.FACING) == Direction.DOWN ? 180 : 0;
-  }
-
   private static int getYRotation(BlockState state) {
     Direction facing = state.getValue(CopycatSawBlock.FACING);
 
-    if (!facing.getAxis().isVertical())
-      return (int) facing.toYRot();
-
-    return (state.getValue(CopycatSawBlock.AXIS_ALONG_FIRST_COORDINATE) ? 270 : 0)
-      + (state.getValue(SawBlock.FLIPPED) ? 180 : 0);
+    return facing.getAxis().isVertical()
+      ? (state.getValue(CopycatSawBlock.AXIS_ALONG_FIRST_COORDINATE) ? 270 : 0)
+        + (state.getValue(SawBlock.FLIPPED) ? 0 : 180)
+      : (int) facing.toYRot();
   }
 
   private static QuadTransform getFacingQuadTransform(BlockState state) {
     Direction facing = state.getValue(CopycatSawBlock.FACING);
-    boolean rotateY180 = facing.getAxis() == Direction.Axis.Z
+    int yRotation = getYRotation(state) + 180;
+
+    if (facing.getAxis() == Direction.Axis.Z
       || (facing.getAxis().isVertical()
-        && state.getValue(CopycatSawBlock.AXIS_ALONG_FIRST_COORDINATE));
+        && state.getValue(CopycatSawBlock.AXIS_ALONG_FIRST_COORDINATE))) {
+      yRotation += 180;
+    }
 
     return rotate(
       pivot(8, 8, 8),
-      angle(getXRotation(state), getYRotation(state) + 180 + (rotateY180 ? 180 : 0), 0)
+      angle(facing == Direction.DOWN ? 180 : 0, yRotation, 0)
     );
-  }
-
-  private static AssemblyTransform getFacingAssemblyTransform(BlockState state) {
-    int xRotation = getXRotation(state);
-    int yRotation = getYRotation(state);
-
-    return transform -> {
-      transform.rotateX(xRotation);
-      transform.rotateY(yRotation);
-    };
   }
 
   @Override
@@ -92,7 +81,14 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
 
   @Override
   protected void emitCopycat(CopycatRenderContext context, BlockState state) {
-    AssemblyTransform facingTransform = getFacingAssemblyTransform(state);
+    Direction facing = state.getValue(CopycatSawBlock.FACING);
+    int xRotation = facing == Direction.DOWN ? 180 : 0;
+    int yRotation = getYRotation(state);
+
+    AssemblyTransform facingTransform = transform -> {
+      transform.rotateX(xRotation);
+      transform.rotateY(yRotation);
+    };
 
     for (Blockbench_GroupModel.Piece piece : copycatPieces) {
       context.assemblePiece(
