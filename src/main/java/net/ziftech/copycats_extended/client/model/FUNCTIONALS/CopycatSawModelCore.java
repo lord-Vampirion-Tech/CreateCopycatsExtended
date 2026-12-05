@@ -26,6 +26,7 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
   }
 
   private static int getYRotation(BlockState state) {
+    Direction facing = state.getValue(CopycatSawBlock.FACING);
 
     if (facing.getAxis().isVertical()) {
       boolean alongFirst = state.getValue(CopycatSawBlock.AXIS_ALONG_FIRST_COORDINATE);
