@@ -37,29 +37,52 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
     this.copycatPieces = copycatPieces;
   }
 
-  private static int getYRotation(BlockState state) {
-    Direction facing = state.getValue(CopycatSawBlock.FACING);
+  private record RotationKey(Direction facing, boolean axisAlongFirst, boolean flipped) {}
 
-    return facing.getAxis().isVertical()
-      ? (state.getValue(CopycatSawBlock.AXIS_ALONG_FIRST_COORDINATE) ? 0 : 270)
-        + (state.getValue(SawBlock.FLIPPED) ? 0 : 180)
-      : (int) facing.toYRot();
-  }
+  private record Rotation(
+    int originalX,
+    int originalY,
+    int originalZ,
+    int copycatX,
+    int copycatY
+  ) {}
 
-  private static QuadTransform getFacingQuadTransform(BlockState state) {
-    Direction facing = state.getValue(CopycatSawBlock.FACING);
-    int yRotation = getYRotation(state) ;
+  private static final Rotation ZERO = new Rotation(0, 0, 0, 0, 0);
 
-    if (facing.getAxis() == Direction.Axis.Z
-      || (facing.getAxis().isVertical()
-        && !state.getValue(CopycatSawBlock.AXIS_ALONG_FIRST_COORDINATE))) {
-      yRotation += 180;
-    }
+  // Edit these values independently for each block-state combination.
+  private static final java.util.Map<RotationKey, Rotation> ROTATIONS = java.util.Map.ofEntries(
+    java.util.Map.entry(new RotationKey(Direction.DOWN,  false, false), ZERO),
+    java.util.Map.entry(new RotationKey(Direction.DOWN,  false, true),  ZERO),
+    java.util.Map.entry(new RotationKey(Direction.DOWN,  true,  false), ZERO),
+    java.util.Map.entry(new RotationKey(Direction.DOWN,  true,  true),  ZERO),
+    java.util.Map.entry(new RotationKey(Direction.UP,    false, false), ZERO),
+    java.util.Map.entry(new RotationKey(Direction.UP,    false, true),  ZERO),
+    java.util.Map.entry(new RotationKey(Direction.UP,    true,  false), ZERO),
+    java.util.Map.entry(new RotationKey(Direction.UP,    true,  true),  ZERO),
+    java.util.Map.entry(new RotationKey(Direction.NORTH, false, false), ZERO),
+    java.util.Map.entry(new RotationKey(Direction.NORTH, false, true),  ZERO),
+    java.util.Map.entry(new RotationKey(Direction.NORTH, true,  false), ZERO),
+    java.util.Map.entry(new RotationKey(Direction.NORTH, true,  true),  ZERO),
+    java.util.Map.entry(new RotationKey(Direction.SOUTH, false, false), ZERO),
+    java.util.Map.entry(new RotationKey(Direction.SOUTH, false, true),  ZERO),
+    java.util.Map.entry(new RotationKey(Direction.SOUTH, true,  false), ZERO),
+    java.util.Map.entry(new RotationKey(Direction.SOUTH, true,  true),  ZERO),
+    java.util.Map.entry(new RotationKey(Direction.WEST,  false, false), ZERO),
+    java.util.Map.entry(new RotationKey(Direction.WEST,  false, true),  ZERO),
+    java.util.Map.entry(new RotationKey(Direction.WEST,  true,  false), ZERO),
+    java.util.Map.entry(new RotationKey(Direction.WEST,  true,  true),  ZERO),
+    java.util.Map.entry(new RotationKey(Direction.EAST,  false, false), ZERO),
+    java.util.Map.entry(new RotationKey(Direction.EAST,  false, true),  ZERO),
+    java.util.Map.entry(new RotationKey(Direction.EAST,  true,  false), ZERO),
+    java.util.Map.entry(new RotationKey(Direction.EAST,  true,  true),  ZERO)
+  );
 
-    return rotate(
-      pivot(8, 8, 8),
-      angle(facing == Direction.DOWN ? 180 : 0, yRotation, 0)
-    );
+  private static Rotation getRotation(BlockState state) {
+    return ROTATIONS.get(new RotationKey(
+      state.getValue(CopycatSawBlock.FACING),
+      state.getValue(CopycatSawBlock.AXIS_ALONG_FIRST_COORDINATE),
+      state.getValue(SawBlock.FLIPPED)
+    ));
   }
 
   @Override
@@ -74,18 +97,26 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
 
   @Override
   protected void emitOriginal(CopycatRenderContext context, BlockState state) {
+    Rotation rotation = getRotation(state);
     context.assemblePiece(
       AssemblyTransform.IDENTITY,
       vec3(0, 0, 0),
       aabb(16, 16, 16),
       cull(originalCullMask),
-      getFacingQuadTransform(state)
+      rotate(
+        pivot(8, 8, 8),
+        angle(rotation.originalX(), rotation.originalY(), rotation.originalZ())
+      )
     );
   }
 
   @Override
   protected void emitCopycat(CopycatRenderContext context, BlockState state) {
-    AssemblyTransform facingTransform = AssemblyTransform.IDENTITY;
+    Rotation rotation = getRotation(state);
+    AssemblyTransform facingTransform = transform -> {
+      transform.rotateX(rotation.copycatX());
+      transform.rotateY(rotation.copycatY());
+    };
 
     for (Blockbench_GroupModel.Piece piece : copycatPieces) {
       var offset = vec3(piece.x(), piece.y(), piece.z());
