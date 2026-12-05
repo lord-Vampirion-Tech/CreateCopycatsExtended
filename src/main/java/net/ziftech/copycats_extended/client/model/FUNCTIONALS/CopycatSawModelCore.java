@@ -9,7 +9,6 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 
-import net.ziftech.copycats_extended.block.FunctionalCopycats.DRILL.CopycatDrillBlock;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.SAW.CopycatSawBlock;
 import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel;
 
@@ -87,7 +86,7 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
     CopycatRenderContext context,
     BlockState state
   ) {
-    Direction facing = state.getValue(CopycatDrillBlock.FACING);
+    Direction facing = state.getValue(CopycatSawBlock.FACING);
     AssemblyTransform facingTransform = TRANSFORMS[facing.ordinal()];
 
     for (Blockbench_GroupModel.Piece piece : copycatPieces) {
