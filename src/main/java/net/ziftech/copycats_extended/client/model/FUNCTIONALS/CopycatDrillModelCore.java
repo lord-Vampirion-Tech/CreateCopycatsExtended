@@ -59,15 +59,9 @@ public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
   }
 
   @Override
-  protected AssemblyTransform getTransform(BlockState state) {
-    return AssemblyTransform.IDENTITY;
-  }
-
-  @Override
   protected void emitOriginal(
     CopycatRenderContext context,
-    BlockState state,
-    AssemblyTransform transform
+    BlockState state
   ) {
     Direction facing = state.getValue(CopycatDrillBlock.FACING);
     AssemblyTransform facingTransform = TRANSFORMS[facing.ordinal()];
@@ -86,8 +80,7 @@ public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
   @Override
   protected void emitCopycat(
     CopycatRenderContext context,
-    BlockState state,
-    AssemblyTransform transform
+    BlockState state
   ) {
     Direction facing = state.getValue(CopycatDrillBlock.FACING);
     AssemblyTransform facingTransform = TRANSFORMS[facing.ordinal()];

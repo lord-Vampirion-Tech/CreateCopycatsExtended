@@ -82,7 +82,7 @@ public final class CopycatsExtendedClientEvents {
         var copycatPieces = Blockbench_GroupModel.loadPieces(modelResource, "copycat");
         return CopycatModelCore.createModel(
           originalModel,
-          new CopycatSawModelCore(originalGroup, copycatPieces)
+          new CopycatSawModelCore(originalGroup, nil, copycatPieces)
         );
       });
     }

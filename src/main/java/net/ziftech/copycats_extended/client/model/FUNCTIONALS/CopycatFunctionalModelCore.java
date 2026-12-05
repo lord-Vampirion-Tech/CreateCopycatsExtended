@@ -19,14 +19,12 @@ public abstract class CopycatFunctionalModelCore extends CopycatModelCore {
 
   protected abstract void emitOriginal(
     CopycatRenderContext context,
-    BlockState state,
-    AssemblyTransform transform
+    BlockState state
   );
 
   protected abstract void emitCopycat(
     CopycatRenderContext context,
-    BlockState state,
-    AssemblyTransform transform
+    BlockState state
   );
 
   @Override
@@ -62,9 +60,9 @@ public abstract class CopycatFunctionalModelCore extends CopycatModelCore {
     AssemblyTransform transform = getTransform(state);
 
     if (ORIGINAL_KEY.equals(key)) {
-      emitOriginal(context, state, transform);
+      emitOriginal(context, state);
     } else if (MATERIAL_KEY.equals(key)) {
-      emitCopycat(context, state, transform);
+      emitCopycat(context, state);
     }
   }
 }
