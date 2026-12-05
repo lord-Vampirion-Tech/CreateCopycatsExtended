@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.AssemblyTransform;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext;
+import com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadTransform;
 
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
@@ -18,7 +19,7 @@ import static com.copycatsplus.copycats.foundation.copycat.model.assembly.Copyca
 
 public class CopycatSawModelCore extends CopycatFunctionalModelCore {
   private final BakedModel originalGroup;
-  private final List<Blockbench_GroupModel.Piece> originalPieces;
+  private final int originalCullMask;
   private final List<Blockbench_GroupModel.Piece> copycatPieces;
 
   private static int getXRotation(BlockState state) {
@@ -37,6 +38,13 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
     return (int) facing.toYRot();
   }
 
+  private static QuadTransform getFacingQuadTransform(BlockState state) {
+    return rotate(
+      pivot(8, 8, 8),
+      angle(getXRotation(state), getYRotation(state), 0)
+    );
+  }
+
   private static AssemblyTransform getFacingAssemblyTransform(BlockState state) {
     int xRotation = getXRotation(state);
     int yRotation = getYRotation(state);
@@ -52,7 +60,9 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
     List<Blockbench_GroupModel.Piece> copycatPieces
   ) {
     this.originalGroup = originalGroup;
-    this.originalPieces = originalPieces;
+    this.originalCullMask = originalPieces.stream()
+      .mapToInt(Blockbench_GroupModel.Piece::cullMask)
+      .reduce(-1, (a, b) -> a & b);
     this.copycatPieces = copycatPieces;
   }
 
@@ -72,17 +82,13 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
     CopycatRenderContext context,
     BlockState state
   ) {
-    AssemblyTransform facingTransform = getFacingAssemblyTransform(state);
-
-    for (Blockbench_GroupModel.Piece piece : originalPieces) {
-      context.assemblePiece(
-        facingTransform,
-        vec3(piece.x(), piece.y(), piece.z()),
-        aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ())
-          .move(piece.x(), piece.y(), piece.z()),
-        cull(piece.cullMask())
-      );
-    }
+    context.assemblePiece(
+      AssemblyTransform.IDENTITY,
+      vec3(0, 0, 0),
+      aabb(16, 16, 16),
+      cull(originalCullMask),
+      getFacingQuadTransform(state)
+    );
   }
 
   @Override
