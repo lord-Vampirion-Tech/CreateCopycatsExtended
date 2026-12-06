@@ -215,7 +215,7 @@ public class CopycatGearboxBlock extends GearboxBlock implements ICopycatBlock {
 
   @Override
   public boolean canOcclude(BlockGetter level, BlockState state, BlockPos pos) {
-    return ICopycatBlock.super.canOcclude(level, state, pos);
+    return false;
   }
 
   @Override
