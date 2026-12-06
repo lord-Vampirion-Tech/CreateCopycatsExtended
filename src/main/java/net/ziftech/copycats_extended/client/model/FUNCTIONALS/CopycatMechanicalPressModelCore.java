@@ -6,9 +6,9 @@ import com.copycatsplus.copycats.foundation.copycat.model.assembly.AssemblyTrans
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadTransform;
 
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.core.Direction;
 import com.simibubi.create.content.kinetics.base.HorizontalKineticBlock;
+
+import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.world.level.block.state.BlockState;
 
 import net.ziftech.copycats_extended.block.FunctionalCopycats.MECHANICAL_PRESS.CopycatMechanicalPressBlock;
