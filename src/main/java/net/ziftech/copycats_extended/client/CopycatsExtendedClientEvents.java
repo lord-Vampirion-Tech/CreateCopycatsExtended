@@ -9,6 +9,10 @@ import com.simibubi.create.content.kinetics.base.OrientedRotatingVisual;
 import com.simibubi.create.content.kinetics.drill.DrillRenderer;
 import com.simibubi.create.content.kinetics.gearbox.GearboxRenderer;
 import com.simibubi.create.content.kinetics.gearbox.GearboxVisual;
+import com.simibubi.create.content.kinetics.press.MechanicalPressRenderer;
+import com.simibubi.create.content.kinetics.press.PressVisual;
+import com.simibubi.create.content.kinetics.mixer.MechanicalMixerRenderer;
+import com.simibubi.create.content.kinetics.mixer.MixerVisual;
 import com.simibubi.create.content.kinetics.saw.SawBlock;
 import com.simibubi.create.content.kinetics.saw.SawVisual;
 
@@ -31,6 +35,8 @@ import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.client.model.*;
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatDrillModelCore;
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatGearboxModelCore;
+import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatMechanicalPressModelCore;
+import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatMechanicalMixerModelCore;
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatSawModelCore;
 import net.ziftech.copycats_extended.registry.ModBlocks;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
@@ -46,6 +52,8 @@ public final class CopycatsExtendedClientEvents {
     registerDrillModel(event);
     registerSawModel(event);
     registerGearboxModel(event);
+    registerMechanicalPressModel(event);
+    registerMechanicalMixerModel(event);
   }
 
   private static void registerDrillModel(ModelEvent.ModifyBakingResult event) {
@@ -123,6 +131,50 @@ public final class CopycatsExtendedClientEvents {
     }
   }
 
+  private static void registerMechanicalPressModel(ModelEvent.ModifyBakingResult event) {
+    var block = ModBlocks.COPYCAT_MECHANICAL_PRESS.get();
+    ResourceLocation model = ResourceLocation.fromNamespaceAndPath(
+      CopycatsExtended.MOD_ID, "models/block/mechanical_press/block.json"
+    );
+    var groups = Blockbench_GroupModel.loadModel(model, event.getTextureGetter());
+
+    for (var state : block.getStateDefinition().getPossibleStates()) {
+      var location = BlockModelShaper.stateToModelLocation(state);
+      event.getModels().computeIfPresent(location, (modelLocation, originalModel) ->
+        CopycatModelCore.createModel(
+          originalModel,
+          new CopycatMechanicalPressModelCore(
+            groups.originalModel(),
+            groups.originalPieces(),
+            groups.copycatPieces()
+          )
+        )
+      );
+    }
+  }
+
+  private static void registerMechanicalMixerModel(ModelEvent.ModifyBakingResult event) {
+    var block = ModBlocks.COPYCAT_MECHANICAL_MIXER.get();
+    ResourceLocation model = ResourceLocation.fromNamespaceAndPath(
+      CopycatsExtended.MOD_ID, "models/block/mechanical_mixer/block.json"
+    );
+    var groups = Blockbench_GroupModel.loadModel(model, event.getTextureGetter());
+
+    for (var state : block.getStateDefinition().getPossibleStates()) {
+      var location = BlockModelShaper.stateToModelLocation(state);
+      event.getModels().computeIfPresent(location, (modelLocation, originalModel) ->
+        CopycatModelCore.createModel(
+          originalModel,
+          new CopycatMechanicalMixerModelCore(
+            groups.originalModel(),
+            groups.originalPieces(),
+            groups.copycatPieces()
+          )
+        )
+      );
+    }
+  }
+
   private static void registerModel(ModelEvent.ModifyBakingResult event, Block block, CopycatModelCore modelCore) {
     for (var state : block.getStateDefinition().getPossibleStates()) {
       var location = BlockModelShaper.stateToModelLocation(state);
@@ -149,6 +201,8 @@ public final class CopycatsExtendedClientEvents {
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_DRILL.get(), DrillRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_SAW.get(), CopycatSawRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_GEARBOX.get(), GearboxRenderer::new);
+    event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_MECHANICAL_PRESS.get(), MechanicalPressRenderer::new);
+    event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_MECHANICAL_MIXER.get(), MechanicalMixerRenderer::new);
   }
 
   @SubscribeEvent
@@ -174,10 +228,27 @@ public final class CopycatsExtendedClientEvents {
   }
 
   @SubscribeEvent
+  public static void registerMechanicalPressVisual(FMLClientSetupEvent event) {
+    event.enqueueWork(() -> SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_MECHANICAL_PRESS.get())
+      .factory(PressVisual::new)
+      .skipVanillaRender(be -> true)
+      .apply());
+  }
+
+  @SubscribeEvent
+  public static void registerMechanicalMixerVisual(FMLClientSetupEvent event) {
+    event.enqueueWork(() -> SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_MECHANICAL_MIXER.get())
+      .factory(MixerVisual::new)
+      .skipVanillaRender(be -> true)
+      .apply());
+  }
+
+  @SubscribeEvent
   public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
     event.register(ICopycatBlock.wrappedColor(),
       ModBlocks.COPYCAT_PYRAMID.get(), ModBlocks.COPYCAT_PYRAMID_LAYER.get(), ModBlocks.COPYCAT_DRILL.get(),
-      ModBlocks.COPYCAT_SAW.get(), ModBlocks.COPYCAT_GEARBOX.get());
+      ModBlocks.COPYCAT_SAW.get(), ModBlocks.COPYCAT_GEARBOX.get(),
+      ModBlocks.COPYCAT_MECHANICAL_PRESS.get(), ModBlocks.COPYCAT_MECHANICAL_MIXER.get());
     event.register(IMultiStateCopycatBlock.wrappedColor(), ModBlocks.DOUBLE_BLOCK.get());
   }
 }
