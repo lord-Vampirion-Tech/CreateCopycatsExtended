@@ -34,7 +34,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.FunctionalCopycatProperties;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.neoforged.neoforge.common.world.AuxiliaryLightManager;
@@ -43,7 +43,7 @@ import net.ziftech.copycats_extended.registry.ModBlockEntities;
 import org.jetbrains.annotations.Nullable;
 
 public class CopycatDrillBlock extends DrillBlock implements ICopycatBlock {
-  public static final BooleanProperty TRUE_UV = BooleanProperty.create("true_uv");
+  public static final FunctionalCopycatProperties.TRUE_UV;
   private static final int PLACEMENT_HELPER_ID = PlacementHelpers.register(new PlacementHelper());
 
   public CopycatDrillBlock(Properties properties) {
