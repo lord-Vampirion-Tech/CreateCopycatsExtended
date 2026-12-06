@@ -1,8 +1,10 @@
 package net.ziftech.copycats_extended.block.FunctionalCopycats.DRILL;
+
 import com.copycatsplus.copycats.foundation.copycat.ICopycatBlockEntity;
 import com.copycatsplus.copycats.foundation.copycat.model.neoforge.CopycatModelNeoForge;
 import com.simibubi.create.content.kinetics.drill.DrillBlockEntity;
 import com.simibubi.create.content.schematics.requirement.ItemRequirement;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
@@ -18,10 +20,12 @@ public class CopycatDrillBlockEntity extends DrillBlockEntity implements ICopyca
   protected BlockState material;
   protected ItemStack consumedItem;
   protected boolean enableCT;
+
   public CopycatDrillBlockEntity(BlockPos pos, BlockState state) {
     super(ModBlockEntities.COPYCAT_DRILL.get(), pos, state);
     ICopycatBlockEntity.super.init();
   }
+
   @Override public Level getLevel() { return super.getLevel(); }
   @Override public BlockPos getBlockPos() { return super.getBlockPos(); }
   @Override public BlockState getBlockState() { return super.getBlockState(); }
@@ -30,7 +34,7 @@ public class CopycatDrillBlockEntity extends DrillBlockEntity implements ICopyca
   @Override public void setLevel(Level level) { super.setLevel(level); }
   @Override public BlockState getMaterial() { return material; }
   @Override public ItemStack getConsumedItem() { return consumedItem; }
-  @Override public boolean isCTEnabled() { return enableCT; }
+  @Override public boolean isCTEnabled() { return false; }
   @Override public void setMaterialInternal(BlockState value) { material = value; }
   @Override public void setConsumedItemInternal(ItemStack value) { consumedItem = value; }
   @Override public void setCTEnabledInternal(boolean value) { enableCT = value; }
