@@ -34,7 +34,7 @@ public class CopycatSawBlockEntity extends SawBlockEntity implements ICopycatBlo
   @Override public void setLevel(Level level) { super.setLevel(level); }
   @Override public BlockState getMaterial() { return material; }
   @Override public ItemStack getConsumedItem() { return consumedItem; }
-  @Override public boolean isCTEnabled() { return enableCT; }
+  @Override public boolean isCTEnabled() { return false; }
   @Override public void setMaterialInternal(BlockState value) { material = value; }
   @Override public void setConsumedItemInternal(ItemStack value) { consumedItem = value; }
   @Override public void setCTEnabledInternal(boolean value) { enableCT = value; }
