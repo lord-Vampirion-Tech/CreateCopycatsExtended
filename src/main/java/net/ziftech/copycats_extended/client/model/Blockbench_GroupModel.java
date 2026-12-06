@@ -19,7 +19,6 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.SimpleBakedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.inventory.InventoryMenu;
 
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableCullFace;
@@ -37,26 +36,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Locale;
 import java.util.Set;
+import java.util.Arrays;
 import java.util.function.Function;
-import java.util.function.Predicate;
 
 public final class Blockbench_GroupModel {
-  public static final List<UVRule> UV_ADJUSTMENTS = List.of(
-    UVRule.byIndex(
-      ResourceLocation.fromNamespaceAndPath("copycats_extended", "models/block/copycat_saw"),
-      0,
-      Direction.UP,
-      state -> true,
-      new UVAdjustment(90, false, false, 0, 0, 1, 1)
-    )
-    // UVRule.byName(
-    //   ResourceLocation.fromNamespaceAndPath("copycats_extended", "models/block/copycat_saw"),
-    //   "Cube",
-    //   Direction.UP,
-    //   new UVAdjustment(90, false, false, 0, 0, 1, 1)
-    // )
-  );
-
   private Blockbench_GroupModel() {
   }
 
@@ -172,11 +155,11 @@ public final class Blockbench_GroupModel {
       double sizeY = to.get(1).getAsDouble() - y;
       double sizeZ = to.get(2).getAsDouble() - z;
 
+      String elementName = element.has("name") ? element.get("name").getAsString() : null;
       Map<Direction, FaceUV> faceUVs = copycatGroup
-        ? readCopycatFaceUVs(element, textures, modelLocation, textureGetter)
+        ? readCopycatFaceUVs(element, index, elementName, textures, modelLocation, textureGetter)
         : Map.of();
 
-      String elementName = element.has("name") ? element.get("name").getAsString() : null;
       result.add(new Piece(modelLocation, index, elementName, x, y, z, sizeX, sizeY, sizeZ, cullMask, faceUVs));
     }
     return List.copyOf(result);
@@ -184,6 +167,8 @@ public final class Blockbench_GroupModel {
 
   private static Map<Direction, FaceUV> readCopycatFaceUVs(
     JsonObject element,
+    int elementIndex,
+    String elementName,
     JsonObject textures,
     ResourceLocation modelLocation,
     Function<Material, TextureAtlasSprite> textureGetter
@@ -246,6 +231,19 @@ public final class Blockbench_GroupModel {
           (BakedQuadHelper.getU(vertices, vertex) - sprite.getU0()) / uRange * 16;
         normalizedUV[vertex * 2 + 1] =
           (BakedQuadHelper.getV(vertices, vertex) - sprite.getV0()) / vRange * 16;
+      }
+
+      if ("Top_1".equals(elementName)) {
+        System.out.printf(
+          Locale.ROOT,
+          "[CCE][UV-TRACE][JSON] model=%s element=%s index=%d face=%s positions=%s uv=%s%n",
+          modelLocation,
+          elementName,
+          elementIndex,
+          direction,
+          Arrays.toString(positions),
+          Arrays.toString(normalizedUV)
+        );
       }
 
       result.put(direction, new FaceUV(positions, normalizedUV));
@@ -407,79 +405,63 @@ public final class Blockbench_GroupModel {
     int cullMask,
     Map<Direction, FaceUV> faceUVs
   ) {
-    public QuadTransform uvTransform(BlockState state) {
+    public QuadTransform uvTransform() {
       return (quad, sprite) -> {
         Direction face = quad.computeLightFace();
         FaceUV faceUV = faceUVs.get(face);
+
+        if ("Top_1".equals(elementName)) {
+          System.out.printf(
+            Locale.ROOT,
+            "[CCE][UV-TRACE][CALLBACK-IN] model=%s element=%s index=%d face=%s quad=%s%n",
+            modelLocation,
+            elementName,
+            elementIndex,
+            face,
+            describeQuad(quad)
+          );
+        }
+
         if (faceUV != null) {
-          UVAdjustment adjustment = UV_ADJUSTMENTS.stream()
-            .filter(rule -> rule.matches(modelLocation, elementIndex, elementName, face, state))
-            .map(UVRule::adjustment)
-            .findFirst()
-            .orElse(UVAdjustment.IDENTITY);
-          faceUV.apply(quad, sprite, adjustment);
+          faceUV.apply(quad, sprite, modelLocation, elementIndex, elementName, face);
+        } else if ("Top_1".equals(elementName)) {
+          System.out.printf(
+            Locale.ROOT,
+            "[CCE][UV-TRACE][NO-FACE-UV] model=%s element=%s index=%d transformedFace=%s availableFaces=%s%n",
+            modelLocation,
+            elementName,
+            elementIndex,
+            face,
+            faceUVs.keySet()
+          );
         }
         return true;
       };
     }
   }
 
-  public record UVRule(
-    ResourceLocation modelLocation,
-    Integer elementIndex,
-    String elementName,
-    Direction face,
-    Predicate<BlockState> stateCondition,
-    UVAdjustment adjustment
-  ) {
-    public static UVRule byIndex(
+  public record FaceUV(float[] positions, float[] uv) {
+    public void apply(
+      MutableQuad quad,
+      TextureAtlasSprite sprite,
       ResourceLocation modelLocation,
       int elementIndex,
-      Direction face,
-      Predicate<BlockState> stateCondition,
-      UVAdjustment adjustment
-    ) {
-      return new UVRule(modelLocation, elementIndex, null, face, stateCondition, adjustment);
-    }
-
-    public static UVRule byName(
-      ResourceLocation modelLocation,
       String elementName,
-      Direction face,
-      Predicate<BlockState> stateCondition,
-      UVAdjustment adjustment
+      Direction face
     ) {
-      return new UVRule(modelLocation, null, elementName, face, stateCondition, adjustment);
-    }
-
-    public boolean matches(
-      ResourceLocation model,
-      int index,
-      String name,
-      Direction direction,
-      BlockState state
-    ) {
-      return modelLocation.equals(model)
-        && face == direction
-        && (elementName != null ? elementName.equals(name) : elementIndex != null && elementIndex == index)
-        && stateCondition.test(state);
-    }
-  }
-
-  public record UVAdjustment(
-    int rotation,
-    boolean flipU,
-    boolean flipV,
-    float offsetU,
-    float offsetV,
-    float scaleU,
-    float scaleV
-  ) {
-    public static final UVAdjustment IDENTITY = new UVAdjustment(0, false, false, 0, 0, 1, 1);
-  }
-
-  public record FaceUV(float[] positions, float[] uv) {
-    public void apply(MutableQuad quad, TextureAtlasSprite sprite, UVAdjustment adjustment) {
+      if ("Top_1".equals(elementName)) {
+        System.out.printf(
+          Locale.ROOT,
+          "[CCE][UV-TRACE][APPLY-IN] model=%s element=%s index=%d face=%s sourcePositions=%s sourceUV=%s quad=%s%n",
+          modelLocation,
+          elementName,
+          elementIndex,
+          face,
+          Arrays.toString(positions),
+          Arrays.toString(uv),
+          describeQuad(quad)
+        );
+      }
       double x0 = positions[0];
       double y0 = positions[1];
       double z0 = positions[2];
@@ -512,38 +494,44 @@ public final class Blockbench_GroupModel {
         double a = (da * bb - db * ab) / determinant;
         double b = (db * aa - da * ab) / determinant;
 
-        double mappedA = a;
-        double mappedB = b;
-        switch (Math.floorMod(adjustment.rotation(), 360)) {
-          case 90 -> {
-            mappedA = b;
-            mappedB = 1 - a;
-          }
-          case 180 -> {
-            mappedA = 1 - a;
-            mappedB = 1 - b;
-          }
-          case 270 -> {
-            mappedA = 1 - b;
-            mappedB = a;
-          }
-          default -> {
-          }
-        }
-
-        if (adjustment.flipU())
-          mappedA = 1 - mappedA;
-        if (adjustment.flipV())
-          mappedB = 1 - mappedB;
-
-        float mappedU = u0 + (float) mappedA * duA + (float) mappedB * duB;
-        float mappedV = v0 + (float) mappedA * dvA + (float) mappedB * dvB;
-        mappedU = u0 + (mappedU - u0) * adjustment.scaleU() + adjustment.offsetU();
-        mappedV = v0 + (mappedV - v0) * adjustment.scaleV() + adjustment.offsetV();
+        float mappedU = u0 + (float) a * duA + (float) b * duB;
+        float mappedV = v0 + (float) a * dvA + (float) b * dvB;
 
         vertex.uv.u = sprite.getU(mappedU / 16);
         vertex.uv.v = sprite.getV(mappedV / 16);
       }
+
+      if ("Top_1".equals(elementName)) {
+        System.out.printf(
+          Locale.ROOT,
+          "[CCE][UV-TRACE][APPLY-OUT] model=%s element=%s index=%d face=%s quad=%s%n",
+          modelLocation,
+          elementName,
+          elementIndex,
+          face,
+          describeQuad(quad)
+        );
+      }
+    }
+
+    private static String describeQuad(MutableQuad quad) {
+      StringBuilder result = new StringBuilder();
+      for (int i = 0; i < 4; i++) {
+        var vertex = quad.vertices[i];
+        if (i > 0)
+          result.append(" | ");
+        result.append(String.format(
+          Locale.ROOT,
+          "v%d pos=(%.3f,%.3f,%.3f) uv=(%.3f,%.3f)",
+          i,
+          vertex.xyz.x,
+          vertex.xyz.y,
+          vertex.xyz.z,
+          vertex.uv.u,
+          vertex.uv.v
+        ));
+      }
+      return result.toString();
     }
   }
 }
