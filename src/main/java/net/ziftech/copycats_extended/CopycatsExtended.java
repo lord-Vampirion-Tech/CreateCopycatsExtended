@@ -2,6 +2,8 @@ package net.ziftech.copycats_extended;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
 import net.ziftech.copycats_extended.datagen.ModDataGenerators;
 import net.ziftech.copycats_extended.registry.*;
@@ -17,6 +19,15 @@ public final class CopycatsExtended {
     ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
     ModRadialWrenchMenus.register();
     modEventBus.addListener(ModMovementBehaviours::register);
+    modEventBus.addListener(this::registerCapabilities);
     modEventBus.addListener(ModDataGenerators::gatherData);
+  }
+
+  private void registerCapabilities(RegisterCapabilitiesEvent event) {
+    event.registerBlockEntity(
+      Capabilities.ItemHandler.BLOCK,
+      ModBlockEntities.COPYCAT_SAW.get(),
+      (be, context) -> context != net.minecraft.core.Direction.DOWN ? be.inventory : null
+    );
   }
 }
