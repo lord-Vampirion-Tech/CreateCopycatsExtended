@@ -15,6 +15,8 @@ import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.block.DoubleBlock_Entity;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.DRILL.CopycatDrillBlockEntity;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.GEARBOX.CopycatGearboxBlockEntity;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.MECHANICAL_PRESS.CopycatMechanicalPressBlockEntity;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.MECHANICAL_MIXER.CopycatMechanicalMixerBlockEntity;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.SAW.CopycatSawBlockEntity;
 import net.ziftech.copycats_extended.block.Pyramids.CopycatPyramid_Entity;
 
@@ -44,4 +46,8 @@ public final class ModBlockEntities {
     registerBlockEntity(ModRegistryNames.COPYCAT_SAW, CopycatSawBlockEntity::new, ModBlocks.COPYCAT_SAW);
   public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatGearboxBlockEntity>> COPYCAT_GEARBOX =
     registerBlockEntity(ModRegistryNames.COPYCAT_GEARBOX, CopycatGearboxBlockEntity::new, ModBlocks.COPYCAT_GEARBOX);
+  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatMechanicalPressBlockEntity>> COPYCAT_MECHANICAL_PRESS =
+    registerBlockEntity(ModRegistryNames.COPYCAT_MECHANICAL_PRESS, CopycatMechanicalPressBlockEntity::new, ModBlocks.COPYCAT_MECHANICAL_PRESS);
+  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatMechanicalMixerBlockEntity>> COPYCAT_MECHANICAL_MIXER =
+    registerBlockEntity(ModRegistryNames.COPYCAT_MECHANICAL_MIXER, CopycatMechanicalMixerBlockEntity::new, ModBlocks.COPYCAT_MECHANICAL_MIXER);
 }
