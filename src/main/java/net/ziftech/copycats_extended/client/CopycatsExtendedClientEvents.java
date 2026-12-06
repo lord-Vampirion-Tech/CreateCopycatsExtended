@@ -33,12 +33,17 @@ import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatDrillModelC
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatGearboxModelCore;
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatMechanicalPressModelCore;
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatMechanicalMixerModelCore;
+import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatMechanicalPartialModels;
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatSawModelCore;
 import net.ziftech.copycats_extended.registry.ModBlocks;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
 
 @EventBusSubscriber(modid = CopycatsExtended.MOD_ID, value = Dist.CLIENT)
 public final class CopycatsExtendedClientEvents {
+  static {
+    CopycatMechanicalPartialModels.init();
+  }
+
   @SubscribeEvent
   public static void modifyBakingResult(ModelEvent.ModifyBakingResult event) {
     CopycatModelCore pyramidModel = new CopycatPyramid_ModelCore();
