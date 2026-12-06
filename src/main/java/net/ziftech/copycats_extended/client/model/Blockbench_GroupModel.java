@@ -418,7 +418,7 @@ public final class Blockbench_GroupModel {
             elementName,
             elementIndex,
             face,
-            describeQuad(quad)
+            FaceUV.describeQuad(quad)
           );
         }
 
