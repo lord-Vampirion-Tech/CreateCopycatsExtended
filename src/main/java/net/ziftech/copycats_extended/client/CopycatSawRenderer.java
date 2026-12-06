@@ -15,7 +15,7 @@ public class CopycatSawRenderer extends SawRenderer {
   private static final ResourceLocation SAW_TEXTURE =
     ResourceLocation.withDefaultNamespace("block/stonecutter_saw");
 
-  private boolean diagnosticsLogged;
+  private String lastDiagnosticsKey;
 
   public CopycatSawRenderer(BlockEntityRendererProvider.Context context) {
     super(context);
@@ -23,7 +23,7 @@ public class CopycatSawRenderer extends SawRenderer {
 
   @Override
   protected void renderBlade(SawBlockEntity be, PoseStack ms, MultiBufferSource buffer, int light) {
-    if (!diagnosticsLogged) {
+    {
       var state = be.getBlockState();
       var atlas = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS);
       var sprite = atlas.getSprite(SAW_TEXTURE);
@@ -41,7 +41,9 @@ public class CopycatSawRenderer extends SawRenderer {
           : speed < 0 ? "vertical_reversed" : "vertical_inactive";
       }
 
-      System.out.printf(
+      String diagnosticsKey = bladeModel + ":" + texturePresent + ":" + contents.name() + ":" + uniqueFrames;
+      if (!diagnosticsKey.equals(lastDiagnosticsKey)) {
+        System.out.printf(
         "[CCE][SAW-ANIMATION] pos=%s speed=%.3f facing=%s axisAlongFirst=%s flipped=%s model=%s texture=%s texturePresent=%s sprite=%s uniqueFrames=%d atlas=%s%n",
         be.getBlockPos(),
         speed,
@@ -55,7 +57,8 @@ public class CopycatSawRenderer extends SawRenderer {
         uniqueFrames,
         atlas.location()
       );
-      diagnosticsLogged = true;
+        lastDiagnosticsKey = diagnosticsKey;
+      }
     }
 
     super.renderBlade(be, ms, buffer, light);
