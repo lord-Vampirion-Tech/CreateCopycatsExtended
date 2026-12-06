@@ -7,6 +7,7 @@ import java.util.Locale;
 
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.AssemblyTransform;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext;
+import com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadTransform;
 import com.simibubi.create.content.kinetics.saw.SawBlock;
 
 import net.minecraft.client.resources.model.BakedModel;
@@ -43,7 +44,7 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
 
     if (facing.getAxis().isVertical()) {
       if (!axisAlongFirst)
-        return (facing == Direction.DOWN ? 180 : 0) + (flipped ? 180 : 0);
+        return flipped ? (facing == Direction.DOWN ? 0 : 180) : (facing == Direction.DOWN ? 180 : 0);
 
       int rotation = facing == Direction.DOWN ? -90 : 90;
       return flipped ? -rotation : rotation;
@@ -65,7 +66,7 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
 
     if (facing.getAxis().isVertical()) {
       if (!axisAlongFirst)
-        return (facing == Direction.DOWN ? 180 : 0) + (flipped ? 180 : 0);
+        return flipped ? (facing == Direction.DOWN ? 0 : 180) : (facing == Direction.DOWN ? 180 : 0);
 
       int rotation = facing == Direction.DOWN ? 90 : -90;
       return flipped ? -rotation : rotation;
