@@ -429,8 +429,8 @@ public final class Blockbench_GroupModel {
         double db = dx * bx + dy * by + dz * bz;
         double a = (da * bb - db * ab) / determinant;
         double b = (db * aa - da * ab) / determinant;
-        vertex.uv.u = sprite.getU(u0 + (float) a * duA + (float) b * duB);
-        vertex.uv.v = sprite.getV(v0 + (float) a * dvA + (float) b * dvB);
+        vertex.uv.u = sprite.getU((u0 + (float) a * duA + (float) b * duB) / 16);
+        vertex.uv.v = sprite.getV((v0 + (float) a * dvA + (float) b * dvB) / 16);
       }
     }
   }
