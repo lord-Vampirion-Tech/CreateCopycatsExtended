@@ -109,7 +109,7 @@ public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
         .move(piece.x(), piece.y(), piece.z());
 
       if (trueUv) {
-        context.assemblePiece(facingTransform, offset, selection, cull(piece.cullMask()), piece.uvTransform(state));
+        context.assemblePiece(facingTransform, offset, selection, cull(piece.cullMask()), piece.uvTransform());
       } else {
         context.assemblePiece(facingTransform, offset, selection, cull(piece.cullMask()));
       }
