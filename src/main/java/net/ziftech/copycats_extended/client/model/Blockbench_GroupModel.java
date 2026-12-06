@@ -162,7 +162,7 @@ public final class Blockbench_GroupModel {
         ? readCopycatFaceUVs(element, textures, modelLocation, textureGetter)
         : Map.of();
 
-      result.add(new Piece(index, x, y, z, sizeX, sizeY, sizeZ, cullMask, faceUVs));
+      result.add(new Piece(modelLocation, index, x, y, z, sizeX, sizeY, sizeZ, cullMask, faceUVs));
     }
     return List.copyOf(result);
   }
@@ -380,6 +380,7 @@ public final class Blockbench_GroupModel {
   }
 
   public record Piece(
+    ResourceLocation modelLocation,
     int elementIndex,
     double x,
     double y,
@@ -396,7 +397,7 @@ public final class Blockbench_GroupModel {
         FaceUV faceUV = faceUVs.get(face);
         if (faceUV != null) {
           UVAdjustment adjustment = UV_ADJUSTMENTS.getOrDefault(
-            new FaceKey(elementIndex, face),
+            new FaceKey(modelLocation, elementIndex, face),
             UVAdjustment.IDENTITY
           );
           faceUV.apply(quad, sprite, adjustment);
@@ -406,7 +407,7 @@ public final class Blockbench_GroupModel {
     }
   }
 
-  public record FaceKey(int elementIndex, Direction face) {
+  public record FaceKey(ResourceLocation modelLocation, int elementIndex, Direction face) {
   }
 
   public record UVAdjustment(
