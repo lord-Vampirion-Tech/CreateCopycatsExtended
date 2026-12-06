@@ -5,7 +5,6 @@ import java.util.Locale;
 
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.AssemblyTransform;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext;
-import com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadTransform;
 import com.simibubi.create.content.kinetics.saw.SawBlock;
 
 import net.minecraft.client.resources.model.BakedModel;
@@ -117,37 +116,21 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
     );
   }
 
-  private static QuadTransform traceFinalUv(Blockbench_GroupModel.Piece piece, Direction facing) {
-    return (quad, sprite) -> {
-      if ("Top_1".equals(piece.elementName())) {
-        StringBuilder vertices = new StringBuilder();
-        for (int i = 0; i < quad.vertices.size(); i++) {
-          var vertex = quad.vertices.get(i);
-          if (i > 0)
-            vertices.append(" | ");
-          vertices.append(String.format(
-            Locale.ROOT,
-            "v%d pos=(%.3f,%.3f,%.3f) uv=(%.3f,%.3f)",
-            i,
-            vertex.xyz.x,
-            vertex.xyz.y,
-            vertex.xyz.z,
-            vertex.uv.u,
-            vertex.uv.v
-          ));
-        }
-        System.out.printf(
-          Locale.ROOT,
-          "[CCE][UV-TRACE][FINAL] element=%s index=%d facing=%s face=%s quad=%s%n",
-          piece.elementName(),
-          piece.elementIndex(),
-          facing,
-          quad.computeLightFace(),
-          vertices
-        );
-      }
-      return true;
-    };
+
+  private static void assembleTrueUvPiece(
+    CopycatRenderContext context,
+    AssemblyTransform transform,
+    Blockbench_GroupModel.Piece piece
+  ) {
+    var offset = vec3(piece.x(), piece.y(), piece.z());
+    var selection = aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ());
+
+    context.assemblePiece(
+      transform,
+      offset,
+      selection,
+      cull(piece.cullMask())
+    );
   }
 
   @Override
@@ -179,13 +162,7 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
             piece.sizeZ()
           );
         }
-        context.assemblePiece(
-          facingTransform,
-          offset,
-          selection,
-          cull(piece.cullMask()),
-          traceFinalUv(piece, facing)
-        );
+        assembleTrueUvPiece(context, facingTransform, piece);
       } else {
         context.assemblePiece(
           facingTransform,
