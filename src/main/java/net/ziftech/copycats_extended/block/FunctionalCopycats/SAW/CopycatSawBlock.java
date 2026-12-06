@@ -26,7 +26,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.FunctionalCopycatProperties;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
@@ -35,7 +35,7 @@ import net.ziftech.copycats_extended.registry.ModItems;
 import org.jetbrains.annotations.Nullable;
 
 public class CopycatSawBlock extends SawBlock implements ICopycatBlock {
-  public static final BooleanProperty TRUE_UV = BooleanProperty.create("true_uv");
+  public static final FunctionalCopycatProperties.TRUE_UV;
   private static final int PLACEMENT_HELPER_ID = PlacementHelpers.register(new PlacementHelper());
 
   public CopycatSawBlock(Properties properties) {
