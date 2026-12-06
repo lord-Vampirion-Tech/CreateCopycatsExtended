@@ -6,6 +6,7 @@ import java.util.function.Supplier;
 
 import com.copycatsplus.copycats.foundation.tooltip.CopycatCharacteristics;
 import com.copycatsplus.copycats.foundation.tooltip.CopycatDescription;
+import com.simibubi.create.content.processing.AssemblyOperatorBlockItem;
 
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.item.BlockItem;
@@ -70,10 +71,26 @@ public final class ModItems {
       return item;
     }
   );
+  public static final DeferredItem<AssemblyOperatorBlockItem> COPYCAT_MECHANICAL_PRESS = ITEMS.register(
+    ModRegistryNames.COPYCAT_MECHANICAL_PRESS,
+    () -> {
+      AssemblyOperatorBlockItem item = new AssemblyOperatorBlockItem(ModBlocks.COPYCAT_MECHANICAL_PRESS.get(), new Item.Properties());
+      registerCharacteristics(item, CopycatCharacteristics.COPYCAT, CopycatCharacteristics.FUNCTIONAL);
+      return item;
+    }
+  );
+  public static final DeferredItem<AssemblyOperatorBlockItem> COPYCAT_MECHANICAL_MIXER = ITEMS.register(
+    ModRegistryNames.COPYCAT_MECHANICAL_MIXER,
+    () -> {
+      AssemblyOperatorBlockItem item = new AssemblyOperatorBlockItem(ModBlocks.COPYCAT_MECHANICAL_MIXER.get(), new Item.Properties());
+      registerCharacteristics(item, CopycatCharacteristics.COPYCAT, CopycatCharacteristics.FUNCTIONAL);
+      return item;
+    }
+  );
 
   public static List<Item> getCreativeTabItems() {
     return List.of(BASE_BLOCK.get(), COPYCAT_PYRAMID.get(), COPYCAT_PYRAMID_LAYER.get(),
       DOUBLE_COPYCAT.get(), COPYCAT_DRILL.get(), COPYCAT_SAW.get(), COPYCAT_GEARBOX.get(),
-      VERTICAL_COPYCAT_GEARBOX.get());
+      VERTICAL_COPYCAT_GEARBOX.get(), COPYCAT_MECHANICAL_PRESS.get(), COPYCAT_MECHANICAL_MIXER.get());
   }
 }
