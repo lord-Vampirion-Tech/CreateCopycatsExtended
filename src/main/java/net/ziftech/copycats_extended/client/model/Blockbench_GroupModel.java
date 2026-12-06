@@ -23,7 +23,6 @@ import net.minecraft.world.inventory.InventoryMenu;
 
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableCullFace;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableQuad;
-import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableVec3;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadTransform;
 import com.simibubi.create.foundation.model.BakedQuadHelper;
 
