@@ -1,0 +1,65 @@
+{
+  "format_version": "1.9.0",
+  "credit": "Create Gearbox model adapted for Copycats Extended",
+  "parent": "minecraft:block/block",
+  "textures": {
+    "copycat": "copycats_extended:block/copycat",
+    "gearbox": "create:block/gearbox",
+    "particle": "create:block/andesite_casing"
+  },
+  "elements": [
+    {
+      "name": "Bottom",
+      "from": [0, 0, 0],
+      "to": [16, 2, 16],
+      "faces": {
+        "north": {"uv": [0, 14, 16, 16], "texture": "#copycat"},
+        "east": {"uv": [0, 14, 16, 16], "texture": "#copycat"},
+        "south": {"uv": [0, 14, 16, 16], "texture": "#copycat"},
+        "west": {"uv": [0, 14, 16, 16], "texture": "#copycat"},
+        "up": {"uv": [0, 0, 16, 16], "texture": "#copycat"},
+        "down": {"uv": [0, 0, 16, 16], "texture": "#copycat"}
+      }
+    },
+    {
+      "name": "Core",
+      "from": [0.95, 2, 0.95],
+      "to": [15.05, 14, 15.05],
+      "faces": {
+        "north": {"uv": [1, 2, 15, 14], "texture": "#gearbox"},
+        "east": {"uv": [1, 2, 15, 14], "texture": "#gearbox"},
+        "south": {"uv": [1, 2, 15, 14], "texture": "#gearbox"},
+        "west": {"uv": [1, 2, 15, 14], "texture": "#gearbox"}
+      }
+    },
+    {
+      "name": "Top",
+      "from": [0, 14, 0],
+      "to": [16, 16, 16],
+      "faces": {
+        "north": {"uv": [0, 0, 16, 2], "texture": "#copycat"},
+        "east": {"uv": [0, 0, 16, 2], "texture": "#copycat"},
+        "south": {"uv": [0, 0, 16, 2], "texture": "#copycat"},
+        "west": {"uv": [0, 0, 16, 2], "texture": "#copycat"},
+        "up": {"uv": [0, 0, 16, 16], "texture": "#copycat"},
+        "down": {"uv": [0, 0, 16, 16], "texture": "#copycat"}
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "copycat",
+      "origin": [8, 8, 8],
+      "scope": 0,
+      "color": 0,
+      "children": [0, 2]
+    },
+    {
+      "name": "original",
+      "origin": [8, 8, 8],
+      "scope": 0,
+      "color": 0,
+      "children": [1]
+    }
+  ]
+}
