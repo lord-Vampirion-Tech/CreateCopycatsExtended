@@ -13,5 +13,7 @@ public final class CopycatMechanicalPartialModels {
     return PartialModel.of(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "block/" + path));
   }
 
+  public static void init() {}
+
   private CopycatMechanicalPartialModels() {}
 }
