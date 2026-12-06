@@ -22,6 +22,15 @@ public abstract class CopycatFunctionalModelCore extends CopycatModelCore {
     AssemblyTransform transform,
     Blockbench_GroupModel.Piece piece
   ) {
+    assembleTrueUvPiece(context, transform, piece, piece.cullMask());
+  }
+
+  protected static void assembleTrueUvPiece(
+    CopycatRenderContext context,
+    AssemblyTransform transform,
+    Blockbench_GroupModel.Piece piece,
+    int cullMask
+  ) {
     var offset = vec3(piece.x(), piece.y(), piece.z());
     var selection = aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ())
       .move(piece.originX(), piece.originY(), piece.originZ());
@@ -49,7 +58,7 @@ public abstract class CopycatFunctionalModelCore extends CopycatModelCore {
       transform,
       offset,
       selection,
-      cull(piece.cullMask())
+      cull(cullMask)
     );
   }
 
