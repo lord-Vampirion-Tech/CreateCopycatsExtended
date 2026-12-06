@@ -8,6 +8,7 @@ import com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadTran
 
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
+import com.simibubi.create.content.kinetics.base.HorizontalKineticBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 import net.ziftech.copycats_extended.block.FunctionalCopycats.MECHANICAL_PRESS.CopycatMechanicalPressBlock;
@@ -33,7 +34,7 @@ public class CopycatMechanicalPressModelCore extends CopycatFunctionalModelCore 
   }
 
   private static int getYRotation(BlockState state) {
-    return switch (state.getValue(CopycatMechanicalPressBlock.FACING)) {
+    return switch (state.getValue(HorizontalKineticBlock.HORIZONTAL_FACING)) {
       case EAST -> 90;
       case SOUTH -> 180;
       case WEST -> 270;
