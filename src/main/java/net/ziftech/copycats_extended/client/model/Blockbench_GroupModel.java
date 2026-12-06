@@ -40,7 +40,9 @@ import java.util.function.Function;
 
 public final class Blockbench_GroupModel {
   public static final Map<FaceKey, UVAdjustment> UV_ADJUSTMENTS = Map.of(
-    // Example: new FaceKey(0, Direction.UP), new UVAdjustment(90, false, false, 0, 0, 1, 1)
+    // Example:
+    // new FaceKey(ResourceLocation.fromNamespaceAndPath("copycats_extended", "models/block/copycat_saw_vertical"), 2, Direction.UP),
+    // new UVAdjustment(90, false, false, 0, 0, 1, 1)
   );
 
   private Blockbench_GroupModel() {
