@@ -101,15 +101,18 @@ public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
   ) {
     Direction facing = state.getValue(CopycatDrillBlock.FACING);
     AssemblyTransform facingTransform = TRANSFORMS[facing.ordinal()];
+    boolean trueUv = state.getValue(CopycatDrillBlock.TRUE_UV);
 
     for (Blockbench_GroupModel.Piece piece : copycatPieces) {
-      context.assemblePiece(
-        facingTransform,
-        vec3(piece.x(), piece.y(), piece.z()),
-        aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ())
-          .move(piece.x(), piece.y(), piece.z()),
-        cull(piece.cullMask())
-      );
+      var offset = vec3(piece.x(), piece.y(), piece.z());
+      var selection = aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ())
+        .move(piece.x(), piece.y(), piece.z());
+
+      if (trueUv) {
+        context.assemblePiece(facingTransform, offset, selection, cull(piece.cullMask()), piece.uvTransform());
+      } else {
+        context.assemblePiece(facingTransform, offset, selection, cull(piece.cullMask()));
+      }
     }
   }
 }
