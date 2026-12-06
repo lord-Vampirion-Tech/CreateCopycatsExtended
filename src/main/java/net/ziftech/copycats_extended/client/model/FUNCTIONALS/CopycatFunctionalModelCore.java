@@ -22,10 +22,31 @@ public abstract class CopycatFunctionalModelCore extends CopycatModelCore {
     AssemblyTransform transform,
     Blockbench_GroupModel.Piece piece
   ) {
+    var offset = vec3(piece.x(), piece.y(), piece.z());
+    var selection = aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ());
+
+    if ("Top_1".equals(piece.elementName())) {
+      System.out.printf(
+        java.util.Locale.ROOT,
+        "[CCE][UV-TRACE][TRUE-UV-MOVE] element=%s index=%d sourceAABB=(0,0,0 -> %.3f,%.3f,%.3f) destination=(%.3f,%.3f,%.3f) expectedMove=(%.3f,%.3f,%.3f)%n",
+        piece.elementName(),
+        piece.elementIndex(),
+        piece.sizeX(),
+        piece.sizeY(),
+        piece.sizeZ(),
+        piece.x() / 16.0,
+        piece.y() / 16.0,
+        piece.z() / 16.0,
+        piece.x() / 16.0,
+        piece.y() / 16.0,
+        piece.z() / 16.0
+      );
+    }
+
     context.assemblePiece(
       transform,
-      vec3(piece.x(), piece.y(), piece.z()),
-      aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ()),
+      offset,
+      selection,
       cull(piece.cullMask())
     );
   }
