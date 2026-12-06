@@ -19,6 +19,7 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.SimpleBakedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.inventory.InventoryMenu;
 
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableCullFace;
@@ -37,6 +38,7 @@ import java.util.Map;
 import java.util.Locale;
 import java.util.Set;
 import java.util.function.Function;
+import java.util.function.Predicate;
 
 public final class Blockbench_GroupModel {
   public static final List<UVRule> UV_ADJUSTMENTS = List.of(
@@ -44,6 +46,7 @@ public final class Blockbench_GroupModel {
       ResourceLocation.fromNamespaceAndPath("copycats_extended", "models/block/copycat_saw"),
       0,
       Direction.UP,
+      state -> true,
       new UVAdjustment(90, false, false, 0, 0, 1, 1)
     )
     // UVRule.byName(
@@ -404,13 +407,13 @@ public final class Blockbench_GroupModel {
     int cullMask,
     Map<Direction, FaceUV> faceUVs
   ) {
-    public QuadTransform uvTransform() {
+    public QuadTransform uvTransform(BlockState state) {
       return (quad, sprite) -> {
         Direction face = quad.computeLightFace();
         FaceUV faceUV = faceUVs.get(face);
         if (faceUV != null) {
           UVAdjustment adjustment = UV_ADJUSTMENTS.stream()
-            .filter(rule -> rule.matches(modelLocation, elementIndex, elementName, face))
+            .filter(rule -> rule.matches(modelLocation, elementIndex, elementName, face, state))
             .map(UVRule::adjustment)
             .findFirst()
             .orElse(UVAdjustment.IDENTITY);
@@ -426,30 +429,40 @@ public final class Blockbench_GroupModel {
     Integer elementIndex,
     String elementName,
     Direction face,
+    Predicate<BlockState> stateCondition,
     UVAdjustment adjustment
   ) {
     public static UVRule byIndex(
       ResourceLocation modelLocation,
       int elementIndex,
       Direction face,
+      Predicate<BlockState> stateCondition,
       UVAdjustment adjustment
     ) {
-      return new UVRule(modelLocation, elementIndex, null, face, adjustment);
+      return new UVRule(modelLocation, elementIndex, null, face, stateCondition, adjustment);
     }
 
     public static UVRule byName(
       ResourceLocation modelLocation,
       String elementName,
       Direction face,
+      Predicate<BlockState> stateCondition,
       UVAdjustment adjustment
     ) {
-      return new UVRule(modelLocation, null, elementName, face, adjustment);
+      return new UVRule(modelLocation, null, elementName, face, stateCondition, adjustment);
     }
 
-    public boolean matches(ResourceLocation model, int index, String name, Direction direction) {
+    public boolean matches(
+      ResourceLocation model,
+      int index,
+      String name,
+      Direction direction,
+      BlockState state
+    ) {
       return modelLocation.equals(model)
         && face == direction
-        && (elementName != null ? elementName.equals(name) : elementIndex != null && elementIndex == index);
+        && (elementName != null ? elementName.equals(name) : elementIndex != null && elementIndex == index)
+        && stateCondition.test(state);
     }
   }
 
