@@ -154,8 +154,7 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
           facingTransform,
           offset,
           selection,
-          cull(piece.cullMask()),
-          piece.uvTransform()
+          cull(piece.cullMask())
         );
       }
     }
