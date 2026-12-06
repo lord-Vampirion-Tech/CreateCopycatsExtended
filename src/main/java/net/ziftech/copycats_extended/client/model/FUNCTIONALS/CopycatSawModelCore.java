@@ -118,21 +118,6 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
   }
 
 
-  private static void assembleTrueUvPiece(
-    CopycatRenderContext context,
-    AssemblyTransform transform,
-    Blockbench_GroupModel.Piece piece
-  ) {
-    var offset = vec3(piece.x(), piece.y(), piece.z());
-    var selection = aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ());
-
-    context.assemblePiece(
-      transform,
-      offset,
-      selection,
-      cull(piece.cullMask())
-    );
-  }
 
   @Override
   protected void emitCopycat(CopycatRenderContext context, BlockState state) {
@@ -163,7 +148,7 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
             piece.sizeZ()
           );
         }
-        assembleTrueUvPiece(context, facingTransform, piece);
+        CopycatFunctionalModelCore.assembleTrueUvPiece(context, facingTransform, piece);
       } else {
         context.assemblePiece(
           facingTransform,
