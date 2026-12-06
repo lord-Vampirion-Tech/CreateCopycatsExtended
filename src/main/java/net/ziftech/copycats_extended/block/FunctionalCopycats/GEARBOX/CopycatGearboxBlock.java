@@ -159,8 +159,40 @@ public class CopycatGearboxBlock extends GearboxBlock implements ICopycatBlock {
   }
 
   @Override
+  public boolean canHarvestBlock(BlockState state, BlockGetter level, BlockPos pos, Player player) {
+    return ICopycatBlock.getMaterial(level, pos).canHarvestBlock(level, pos, player);
+  }
+
+  @Override
+  public float getFriction(BlockState state, LevelReader level, BlockPos pos,
+      net.minecraft.world.entity.Entity entity) {
+    return ICopycatBlock.getMaterial(level, pos).getFriction(level, pos, entity);
+  }
+
+  @Override
   public boolean addLandingEffects(BlockState state, ServerLevel level, BlockPos pos, BlockState state2,
       LivingEntity entity, int numberOfParticles) {
     return ICopycatBlock.getMaterial(level, pos).addLandingEffects(level, pos, state2, entity, numberOfParticles);
+  }
+
+  @Override
+  public boolean addRunningEffects(BlockState state, Level level, BlockPos pos, net.minecraft.world.entity.Entity entity) {
+    return ICopycatBlock.getMaterial(level, pos).addRunningEffects(level, pos, entity);
+  }
+
+  @Override
+  public float getEnchantPowerBonus(BlockState state, LevelReader level, BlockPos pos) {
+    return ICopycatBlock.getMaterial(level, pos).getEnchantPowerBonus(level, pos);
+  }
+
+  @Override
+  public boolean canEntityDestroy(BlockState state, BlockGetter level, BlockPos pos, net.minecraft.world.entity.Entity entity) {
+    return ICopycatBlock.getMaterial(level, pos).canEntityDestroy(level, pos, entity);
+  }
+
+  @Override
+  public void fallOn(Level level, BlockState state, BlockPos pos, net.minecraft.world.entity.Entity entity, float fallDistance) {
+    BlockState material = ICopycatBlock.getMaterial(level, pos);
+    material.getBlock().fallOn(level, material, pos, entity, fallDistance);
   }
 }
