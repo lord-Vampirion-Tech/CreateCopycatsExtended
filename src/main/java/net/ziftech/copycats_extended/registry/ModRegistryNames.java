@@ -22,4 +22,5 @@ public class ModRegistryNames {
   public static final String DOUBLE_COPYCAT = "double_copycat";
   public static final String COPYCAT_DRILL = "copycat_drill";
   public static final String COPYCAT_SAW = "copycat_saw";
+  public static final String COPYCAT_GEARBOX = "copycat_gearbox";
 }
