@@ -132,6 +132,11 @@ public class CopycatMechanicalPressBlock extends MechanicalPressBlock implements
   }
 
   @Override
+  public boolean canOcclude(BlockGetter level, BlockState state, BlockPos pos) {
+    return false;
+  }
+
+  @Override
   public SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos,
       @Nullable net.minecraft.world.entity.Entity entity) {
     return ICopycatBlock.getMaterial(level, pos).getSoundType();
