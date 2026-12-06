@@ -1,9 +1,6 @@
 package net.ziftech.copycats_extended.client.model.FUNCTIONALS;
 
 import java.util.List;
-import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.Locale;
 
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.AssemblyTransform;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext;
@@ -20,7 +17,6 @@ import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel;
 import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.*;
 
 public class CopycatSawModelCore extends CopycatFunctionalModelCore {
-  private static final Set<String> COPYCAT_TRACE = ConcurrentHashMap.newKeySet();
   private final BakedModel originalGroup;
   private final int originalCullMask;
   private final List<Blockbench_GroupModel.Piece> copycatPieces;
@@ -128,27 +124,6 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
       var offset = vec3(piece.x(), piece.y(), piece.z());
       var selection = aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ())
         .move(piece.x(), piece.y(), piece.z());
-
-      String traceKey = state + ":" + piece.elementIndex();
-      if (COPYCAT_TRACE.add(traceKey)) {
-        System.out.printf(
-          Locale.ROOT,
-          "[CCE][COPYCAT-WORLD] state=%s element=%d facing=%s rotation=(x=%d,y=%d) jsonMin=(%.3f, %.3f, %.3f) jsonSize=(%.3f, %.3f, %.3f) offset=(%.3f, %.3f, %.3f) selectionMin=(%.3f, %.3f, %.3f) selectionMax=(%.3f, %.3f, %.3f) cullMask=%d%n",
-          state,
-          piece.elementIndex(),
-          state.getValue(CopycatSawBlock.FACING),
-          state.getValue(CopycatSawBlock.FACING) == Direction.DOWN ? 180 : 0,
-          getCopycatYRotation(state),
-          piece.x(), piece.y(), piece.z(),
-          piece.sizeX(), piece.sizeY(), piece.sizeZ(),
-          piece.x() / 16.0, piece.y() / 16.0, piece.z() / 16.0,
-          piece.x() / 16.0, piece.y() / 16.0, piece.z() / 16.0,
-          (piece.x() + piece.sizeX()) / 16.0,
-          (piece.y() + piece.sizeY()) / 16.0,
-          (piece.z() + piece.sizeZ()) / 16.0,
-          piece.cullMask()
-        );
-      }
 
       context.assemblePiece(
         facingTransform,
