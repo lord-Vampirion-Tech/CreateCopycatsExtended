@@ -39,16 +39,19 @@ import java.util.Set;
 import java.util.function.Function;
 
 public final class Blockbench_GroupModel {
-  public static final Map<FaceKey, UVAdjustment> UV_ADJUSTMENTS = Map.of(
-    new FaceKey(
-      ResourceLocation.fromNamespaceAndPath(
-        "copycats_extended",
-        "models/block/copycat_saw"
-      ),
+  public static final List<UVRule> UV_ADJUSTMENTS = List.of(
+    UVRule.byIndex(
+      ResourceLocation.fromNamespaceAndPath("copycats_extended", "models/block/copycat_saw"),
       0,
-      Direction.UP
-    ),
-    new UVAdjustment(90, false, false, 0, 0, 1, 1)
+      Direction.UP,
+      new UVAdjustment(90, false, false, 0, 0, 1, 1)
+    )
+    // UVRule.byName(
+    //   ResourceLocation.fromNamespaceAndPath("copycats_extended", "models/block/copycat_saw"),
+    //   "Cube",
+    //   Direction.UP,
+    //   new UVAdjustment(90, false, false, 0, 0, 1, 1)
+    // )
   );
 
   private Blockbench_GroupModel() {
@@ -170,7 +173,8 @@ public final class Blockbench_GroupModel {
         ? readCopycatFaceUVs(element, textures, modelLocation, textureGetter)
         : Map.of();
 
-      result.add(new Piece(modelLocation, index, x, y, z, sizeX, sizeY, sizeZ, cullMask, faceUVs));
+      String elementName = element.has("name") ? element.get("name").getAsString() : null;
+      result.add(new Piece(modelLocation, index, elementName, x, y, z, sizeX, sizeY, sizeZ, cullMask, faceUVs));
     }
     return List.copyOf(result);
   }
@@ -390,6 +394,7 @@ public final class Blockbench_GroupModel {
   public record Piece(
     ResourceLocation modelLocation,
     int elementIndex,
+    String elementName,
     double x,
     double y,
     double z,
@@ -404,10 +409,11 @@ public final class Blockbench_GroupModel {
         Direction face = quad.computeLightFace();
         FaceUV faceUV = faceUVs.get(face);
         if (faceUV != null) {
-          UVAdjustment adjustment = UV_ADJUSTMENTS.getOrDefault(
-            new FaceKey(modelLocation, elementIndex, face),
-            UVAdjustment.IDENTITY
-          );
+          UVAdjustment adjustment = UV_ADJUSTMENTS.stream()
+            .filter(rule -> rule.matches(modelLocation, elementIndex, elementName, face))
+            .map(UVRule::adjustment)
+            .findFirst()
+            .orElse(UVAdjustment.IDENTITY);
           faceUV.apply(quad, sprite, adjustment);
         }
         return true;
@@ -415,7 +421,36 @@ public final class Blockbench_GroupModel {
     }
   }
 
-  public record FaceKey(ResourceLocation modelLocation, int elementIndex, Direction face) {
+  public record UVRule(
+    ResourceLocation modelLocation,
+    Integer elementIndex,
+    String elementName,
+    Direction face,
+    UVAdjustment adjustment
+  ) {
+    public static UVRule byIndex(
+      ResourceLocation modelLocation,
+      int elementIndex,
+      Direction face,
+      UVAdjustment adjustment
+    ) {
+      return new UVRule(modelLocation, elementIndex, null, face, adjustment);
+    }
+
+    public static UVRule byName(
+      ResourceLocation modelLocation,
+      String elementName,
+      Direction face,
+      UVAdjustment adjustment
+    ) {
+      return new UVRule(modelLocation, null, elementName, face, adjustment);
+    }
+
+    public boolean matches(ResourceLocation model, int index, String name, Direction direction) {
+      return modelLocation.equals(model)
+        && face == direction
+        && (elementName != null ? elementName.equals(name) : elementIndex != null && elementIndex == index);
+    }
   }
 
   public record UVAdjustment(
