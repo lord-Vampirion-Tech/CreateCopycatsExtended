@@ -22,8 +22,9 @@ public abstract class CopycatFunctionalModelCore extends CopycatModelCore {
     AssemblyTransform transform,
     Blockbench_GroupModel.Piece piece
   ) {
-    var offset = vec3(piece.originX(), piece.originY(), piece.originZ());
-    var selection = aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ());
+    var offset = vec3(piece.x(), piece.y(), piece.z());
+    var selection = aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ())
+      .move(piece.originX(), piece.originY(), piece.originZ());
 
     System.out.printf(
       java.util.Locale.ROOT,
