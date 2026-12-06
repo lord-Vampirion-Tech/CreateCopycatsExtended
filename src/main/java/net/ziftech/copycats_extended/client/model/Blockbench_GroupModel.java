@@ -36,18 +36,7 @@ import java.util.Set;
 import java.util.function.Function;
 
 public final class Blockbench_GroupModel {
-  private static final ResourceLocation DRILL_MODEL_LOCATION = ResourceLocation.fromNamespaceAndPath(
-    "copycats_extended",
-    "models/block/copycat_drill.json"
-  );
-
   private Blockbench_GroupModel() {
-  }
-
-  public static GroupModel loadModel(
-    Function<Material, TextureAtlasSprite> textureGetter
-  ) {
-    return readModel(DRILL_MODEL_LOCATION, textureGetter);
   }
 
   public static GroupModel loadModel(
