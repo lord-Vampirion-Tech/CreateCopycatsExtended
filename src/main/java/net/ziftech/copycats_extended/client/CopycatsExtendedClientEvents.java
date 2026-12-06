@@ -9,10 +9,6 @@ import com.simibubi.create.content.kinetics.base.OrientedRotatingVisual;
 import com.simibubi.create.content.kinetics.drill.DrillRenderer;
 import com.simibubi.create.content.kinetics.gearbox.GearboxRenderer;
 import com.simibubi.create.content.kinetics.gearbox.GearboxVisual;
-import com.simibubi.create.content.kinetics.press.MechanicalPressRenderer;
-import com.simibubi.create.content.kinetics.press.PressVisual;
-import com.simibubi.create.content.kinetics.mixer.MechanicalMixerRenderer;
-import com.simibubi.create.content.kinetics.mixer.MixerVisual;
 import com.simibubi.create.content.kinetics.saw.SawBlock;
 import com.simibubi.create.content.kinetics.saw.SawVisual;
 
@@ -201,8 +197,8 @@ public final class CopycatsExtendedClientEvents {
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_DRILL.get(), DrillRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_SAW.get(), CopycatSawRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_GEARBOX.get(), GearboxRenderer::new);
-    event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_MECHANICAL_PRESS.get(), MechanicalPressRenderer::new);
-    event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_MECHANICAL_MIXER.get(), MechanicalMixerRenderer::new);
+    event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_MECHANICAL_PRESS.get(), CopycatMechanicalPressRenderer::new);
+    event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_MECHANICAL_MIXER.get(), CopycatMechanicalMixerRenderer::new);
   }
 
   @SubscribeEvent
@@ -230,7 +226,7 @@ public final class CopycatsExtendedClientEvents {
   @SubscribeEvent
   public static void registerMechanicalPressVisual(FMLClientSetupEvent event) {
     event.enqueueWork(() -> SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_MECHANICAL_PRESS.get())
-      .factory(PressVisual::new)
+      .factory(CopycatMechanicalPressVisual::new)
       .skipVanillaRender(be -> true)
       .apply());
   }
@@ -238,7 +234,7 @@ public final class CopycatsExtendedClientEvents {
   @SubscribeEvent
   public static void registerMechanicalMixerVisual(FMLClientSetupEvent event) {
     event.enqueueWork(() -> SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_MECHANICAL_MIXER.get())
-      .factory(MixerVisual::new)
+      .factory(CopycatMechanicalMixerVisual::new)
       .skipVanillaRender(be -> true)
       .apply());
   }
