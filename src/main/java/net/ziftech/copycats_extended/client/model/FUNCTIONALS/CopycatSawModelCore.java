@@ -119,18 +119,18 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
   @Override
   protected void emitCopycat(CopycatRenderContext context, BlockState state) {
     AssemblyTransform facingTransform = getCopycatRotation(state);
+    boolean trueUv = state.getValue(CopycatSawBlock.TRUE_UV);
 
     for (Blockbench_GroupModel.Piece piece : copycatPieces) {
       var offset = vec3(piece.x(), piece.y(), piece.z());
       var selection = aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ())
         .move(piece.x(), piece.y(), piece.z());
 
-      context.assemblePiece(
-        facingTransform,
-        offset,
-        selection,
-        cull(piece.cullMask())
-      );
+      if (trueUv) {
+        context.assemblePiece(facingTransform, offset, selection, cull(piece.cullMask()), piece.uvTransform());
+      } else {
+        context.assemblePiece(facingTransform, offset, selection, cull(piece.cullMask()));
+      }
     }
   }
 }
