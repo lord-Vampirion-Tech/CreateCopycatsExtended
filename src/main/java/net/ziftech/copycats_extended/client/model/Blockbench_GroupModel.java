@@ -22,6 +22,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.InventoryMenu;
 
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableCullFace;
+import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableQuad;
+import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableVec3;
+import com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadTransform;
+import com.simibubi.create.foundation.model.BakedQuadHelper;
 
 import org.joml.Vector3f;
 
@@ -63,8 +67,9 @@ public final class Blockbench_GroupModel {
       List<Integer> originalIndices = readGroupIndices(groups, "original", elements.size(), modelLocation);
       List<Integer> copycatIndices = readGroupIndices(groups, "copycat", elements.size(), modelLocation);
 
-      List<Piece> originalPieces = createPieces(originalIndices, elements, false);
-      List<Piece> copycatPieces = createPieces(copycatIndices, elements, true);
+      JsonObject textures = root.getAsJsonObject("textures");
+      List<Piece> originalPieces = createPieces(originalIndices, elements, false, textures, modelLocation, textureGetter);
+      List<Piece> copycatPieces = createPieces(copycatIndices, elements, true, textures, modelLocation, textureGetter);
       BakedModel originalModel = bakeGroup(root, elements, originalIndices, modelLocation, textureGetter);
 
       return new GroupModel(originalModel, originalPieces, copycatPieces);
@@ -120,7 +125,14 @@ public final class Blockbench_GroupModel {
     }
   }
 
-  private static List<Piece> createPieces(List<Integer> indices, JsonArray elements, boolean copycatGroup) {
+  private static List<Piece> createPieces(
+    List<Integer> indices,
+    JsonArray elements,
+    boolean copycatGroup,
+    JsonObject textures,
+    ResourceLocation modelLocation,
+    Function<Material, TextureAtlasSprite> textureGetter
+  ) {
     List<Piece> result = new ArrayList<>(indices.size());
     for (int index : indices) {
       JsonObject element = elements.get(index).getAsJsonObject();
@@ -143,15 +155,85 @@ public final class Blockbench_GroupModel {
       double sizeY = to.get(1).getAsDouble() - y;
       double sizeZ = to.get(2).getAsDouble() - z;
 
-      result.add(new Piece(
-        index,
-        x, y, z,
-        sizeX, sizeY, sizeZ,
-        cullMask
-      ));
+      Map<Direction, FaceUV> faceUVs = copycatGroup
+        ? readCopycatFaceUVs(element, textures, modelLocation, textureGetter)
+        : Map.of();
 
+      result.add(new Piece(index, x, y, z, sizeX, sizeY, sizeZ, cullMask, faceUVs));
     }
     return List.copyOf(result);
+  }
+
+  private static Map<Direction, FaceUV> readCopycatFaceUVs(
+    JsonObject element,
+    JsonObject textures,
+    ResourceLocation modelLocation,
+    Function<Material, TextureAtlasSprite> textureGetter
+  ) {
+    JsonObject faces = element.getAsJsonObject("faces");
+    Map<Direction, FaceUV> result = new java.util.EnumMap<>(Direction.class);
+    FaceBakery bakery = new FaceBakery();
+    Vector3f from = vector(element.getAsJsonArray("from"));
+    Vector3f to = vector(element.getAsJsonArray("to"));
+    BlockElementRotation rotation = readRotation(element.getAsJsonObject("rotation"));
+    boolean shade = !element.has("shade") || element.get("shade").getAsBoolean();
+    ResourceLocation copycatTexture = ResourceLocation.parse("copycats_extended:block/copycat");
+
+    for (Map.Entry<String, JsonElement> entry : faces.entrySet()) {
+      Direction direction = Direction.byName(entry.getKey());
+      if (direction == null)
+        continue;
+
+      JsonObject faceJson = entry.getValue().getAsJsonObject();
+      ResourceLocation textureLocation = resolveTexture(textures, faceJson.get("texture").getAsString());
+      if (!copycatTexture.equals(textureLocation))
+        continue;
+
+      TextureAtlasSprite sprite = textureGetter.apply(new Material(InventoryMenu.BLOCK_ATLAS, textureLocation));
+      JsonArray uvJson = faceJson.getAsJsonArray("uv");
+      float[] uv = {
+        uvJson.get(0).getAsFloat(),
+        uvJson.get(1).getAsFloat(),
+        uvJson.get(2).getAsFloat(),
+        uvJson.get(3).getAsFloat()
+      };
+      int uvRotation = faceJson.has("rotation") ? faceJson.get("rotation").getAsInt() : 0;
+      Direction cullFace = faceJson.has("cullface")
+        ? Direction.byName(faceJson.get("cullface").getAsString())
+        : null;
+
+      BlockElementFace face = new BlockElementFace(
+        cullFace,
+        BlockElementFace.NO_TINT,
+        faceJson.get("texture").getAsString(),
+        new BlockFaceUV(uv, uvRotation)
+      );
+      var quad = bakery.bakeQuad(
+        from, to, face, sprite, direction,
+        BlockModelRotation.X0_Y0, rotation, shade
+      );
+
+      int[] vertices = quad.getVertices();
+      float[] positions = new float[12];
+      float[] normalizedUV = new float[8];
+      float uRange = sprite.getU1() - sprite.getU0();
+      float vRange = sprite.getV1() - sprite.getV0();
+
+      for (int vertex = 0; vertex < 4; vertex++) {
+        var position = BakedQuadHelper.getXYZ(vertices, vertex);
+        positions[vertex * 3] = (float) position.x;
+        positions[vertex * 3 + 1] = (float) position.y;
+        positions[vertex * 3 + 2] = (float) position.z;
+        normalizedUV[vertex * 2] =
+          (BakedQuadHelper.getU(vertices, vertex) - sprite.getU0()) / uRange * 16;
+        normalizedUV[vertex * 2 + 1] =
+          (BakedQuadHelper.getV(vertices, vertex) - sprite.getV0()) / vRange * 16;
+      }
+
+      result.put(direction, new FaceUV(positions, normalizedUV));
+    }
+
+    return Map.copyOf(result);
   }
 
   private static BakedModel bakeGroup(
@@ -302,7 +384,55 @@ public final class Blockbench_GroupModel {
     double sizeX,
     double sizeY,
     double sizeZ,
-    int cullMask
+    int cullMask,
+    Map<Direction, FaceUV> faceUVs
   ) {
+    public QuadTransform uvTransform() {
+      return (quad, sprite) -> {
+        FaceUV faceUV = faceUVs.get(quad.computeLightFace());
+        if (faceUV != null)
+          faceUV.apply(quad, sprite);
+        return true;
+      };
+    }
+  }
+
+  public record FaceUV(float[] positions, float[] uv) {
+    public void apply(MutableQuad quad, TextureAtlasSprite sprite) {
+      double x0 = positions[0];
+      double y0 = positions[1];
+      double z0 = positions[2];
+      double ax = positions[3] - x0;
+      double ay = positions[4] - y0;
+      double az = positions[5] - z0;
+      double bx = positions[9] - x0;
+      double by = positions[10] - y0;
+      double bz = positions[11] - z0;
+      double aa = ax * ax + ay * ay + az * az;
+      double ab = ax * bx + ay * by + az * bz;
+      double bb = bx * bx + by * by + bz * bz;
+      double determinant = aa * bb - ab * ab;
+      if (Math.abs(determinant) < 1.0e-8)
+        return;
+
+      float u0 = uv[0];
+      float v0 = uv[1];
+      float duA = uv[2] - u0;
+      float dvA = uv[3] - v0;
+      float duB = uv[6] - u0;
+      float dvB = uv[7] - v0;
+
+      for (var vertex : quad.vertices) {
+        double dx = vertex.xyz.x - x0;
+        double dy = vertex.xyz.y - y0;
+        double dz = vertex.xyz.z - z0;
+        double da = dx * ax + dy * ay + dz * az;
+        double db = dx * bx + dy * by + dz * bz;
+        double a = (da * bb - db * ab) / determinant;
+        double b = (db * aa - da * ab) / determinant;
+        vertex.uv.u = sprite.getU(u0 + (float) a * duA + (float) b * duB);
+        vertex.uv.v = sprite.getV(v0 + (float) a * dvA + (float) b * dvB);
+      }
+    }
   }
 }
