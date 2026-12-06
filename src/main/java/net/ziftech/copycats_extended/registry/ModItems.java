@@ -15,6 +15,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.DeferredItem;
 
 import net.ziftech.copycats_extended.CopycatsExtended;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.GEARBOX.VerticalCopycatGearboxItem;
 import net.ziftech.copycats_extended.registry.tooltip.CopycatSlopeTooltip;
 import net.ziftech.copycats_extended.registry.tooltip.ModCharacteristics;
 
@@ -61,9 +62,14 @@ public final class ModItems {
     CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
   public static final DeferredItem<BlockItem> COPYCAT_GEARBOX = newItem(ModRegistryNames.COPYCAT_GEARBOX, ModBlocks.COPYCAT_GEARBOX,
     CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
+  public static final DeferredItem<VerticalCopycatGearboxItem> VERTICAL_COPYCAT_GEARBOX = ITEMS.register(
+    ModRegistryNames.VERTICAL_COPYCAT_GEARBOX,
+    () -> new VerticalCopycatGearboxItem(new Item.Properties())
+  );
 
   public static List<Item> getCreativeTabItems() {
     return List.of(BASE_BLOCK.get(), COPYCAT_PYRAMID.get(), COPYCAT_PYRAMID_LAYER.get(),
-      DOUBLE_COPYCAT.get(), COPYCAT_DRILL.get(), COPYCAT_SAW.get(), COPYCAT_GEARBOX.get());
+      DOUBLE_COPYCAT.get(), COPYCAT_DRILL.get(), COPYCAT_SAW.get(), COPYCAT_GEARBOX.get(),
+      VERTICAL_COPYCAT_GEARBOX.get());
   }
 }
