@@ -25,6 +25,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
@@ -33,9 +35,19 @@ import net.ziftech.copycats_extended.registry.ModItems;
 import org.jetbrains.annotations.Nullable;
 
 public class CopycatSawBlock extends SawBlock implements ICopycatBlock {
+  public static final BooleanProperty TRUE_UV = BooleanProperty.create("true_uv");
   private static final int PLACEMENT_HELPER_ID = PlacementHelpers.register(new PlacementHelper());
 
-  public CopycatSawBlock(Properties properties) { super(properties); }
+  public CopycatSawBlock(Properties properties) {
+    super(properties);
+    registerDefaultState(defaultBlockState().setValue(TRUE_UV, false));
+  }
+
+  @Override
+  protected void createBlockStateDefinition(StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
+    super.createBlockStateDefinition(builder);
+    builder.add(TRUE_UV);
+  }
 
   @SuppressWarnings("unchecked")
   @Override
