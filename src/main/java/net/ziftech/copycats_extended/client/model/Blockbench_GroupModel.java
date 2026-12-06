@@ -156,11 +156,16 @@ public final class Blockbench_GroupModel {
       double sizeZ = to.get(2).getAsDouble() - z;
 
       String elementName = element.has("name") ? element.get("name").getAsString() : null;
+      JsonObject rotation = element.getAsJsonObject("rotation");
+      JsonArray rotationOrigin = rotation == null ? null : rotation.getAsJsonArray("origin");
+      double originX = rotationOrigin == null ? 0 : rotationOrigin.get(0).getAsDouble();
+      double originY = rotationOrigin == null ? 0 : rotationOrigin.get(1).getAsDouble();
+      double originZ = rotationOrigin == null ? 0 : rotationOrigin.get(2).getAsDouble();
       Map<Direction, FaceUV> faceUVs = copycatGroup
         ? readCopycatFaceUVs(element, index, elementName, textures, modelLocation, textureGetter)
         : Map.of();
 
-      result.add(new Piece(modelLocation, index, elementName, x, y, z, sizeX, sizeY, sizeZ, cullMask, faceUVs));
+      result.add(new Piece(modelLocation, index, elementName, x, y, z, originX, originY, originZ, sizeX, sizeY, sizeZ, cullMask, faceUVs));
     }
     return List.copyOf(result);
   }
@@ -399,6 +404,9 @@ public final class Blockbench_GroupModel {
     double x,
     double y,
     double z,
+    double originX,
+    double originY,
+    double originZ,
     double sizeX,
     double sizeY,
     double sizeZ,
