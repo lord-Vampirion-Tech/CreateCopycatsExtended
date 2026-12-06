@@ -17,6 +17,8 @@ public final class ModMovementBehaviours {
 
       MovementBehaviour.REGISTRY.register(ModBlocks.COPYCAT_SAW.get(), new SawMovementBehaviour());
       BlockStressValues.IMPACTS.register(ModBlocks.COPYCAT_SAW.get(), () -> 4.0);
+
+      BlockStressValues.IMPACTS.register(ModBlocks.COPYCAT_GEARBOX.get(), () -> 0.0);
     });
   }
 }
