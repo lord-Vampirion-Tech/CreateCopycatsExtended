@@ -1,9 +1,6 @@
 {
-	"format_version": "1.9.0",
-	"credit": "Made Zif_Tech",
-	"parent": "copycat_extendet:block/copycat_gearbox",
-	"textures": {
-		"particle": "create:block/andesite_casing"
-	},
-	"display": {}
+  "parent": "copycats_extended:block/copycat_gearbox",
+  "textures": {
+    "particle": "create:block/andesite_casing"
+  }
 }
