@@ -26,7 +26,6 @@
 			"name": "Top",
 			"from": [0, 14, 6],
 			"to": [16, 16, 12],
-			"rotation": {"angle": 0, "axis": "y", "origin": [0, 0, 6]},
 			"faces": {
 				"east": {"uv": [0, 0, 6, 2], "texture": "#7"},
 				"south": {"uv": [0, 0, 16, 2], "texture": "#7"},
