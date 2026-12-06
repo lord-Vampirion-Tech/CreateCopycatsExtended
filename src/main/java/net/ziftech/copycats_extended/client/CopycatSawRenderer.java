@@ -24,7 +24,7 @@ public class CopycatSawRenderer extends SawRenderer {
   @Override
   protected void renderBlade(SawBlockEntity be, PoseStack ms, MultiBufferSource buffer, int light) {
     var state = be.getBlockState();
-    var atlas = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS);
+    var atlas = Minecraft.getInstance().getModelManager().getAtlas(InventoryMenu.BLOCK_ATLAS);
     var sprite = atlas.getSprite(SAW_TEXTURE);
     var contents = sprite.contents();
     boolean texturePresent = atlas.getTextures().containsKey(SAW_TEXTURE);
