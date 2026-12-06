@@ -11,6 +11,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.DRILL.CopycatDrillBlock;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.GEARBOX.CopycatGearboxBlock;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.SAW.CopycatSawBlock;
 import net.ziftech.copycats_extended.block.Pyramids.*;
 import net.ziftech.copycats_extended.block.DoubleBlock;
@@ -41,5 +42,9 @@ public class ModBlocks {
   public static final DeferredBlock<CopycatSawBlock> COPYCAT_SAW = BLOCKS.register(
     ModRegistryNames.COPYCAT_SAW,
     () -> new CopycatSawBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL).strength(1.5F, 6.0F).noOcclusion())
+  );
+  public static final DeferredBlock<CopycatGearboxBlock> COPYCAT_GEARBOX = BLOCKS.register(
+    ModRegistryNames.COPYCAT_GEARBOX,
+    () -> new CopycatGearboxBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL).strength(1.5F, 6.0F).noOcclusion())
   );
 }
