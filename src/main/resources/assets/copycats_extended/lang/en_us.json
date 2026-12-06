@@ -7,5 +7,7 @@
   "block.copycats_extended.copycat_drill": "Copycat Drill",
   "block.copycats_extended.copycat_saw": "Copycat Saw",
   "block.copycats_extended.copycat_gearbox": "Copycat Gearbox",
-  "item.copycats_extended.vertical_copycat_gearbox": "Vertical Copycat Gearbox"
+  "item.copycats_extended.vertical_copycat_gearbox": "Vertical Copycat Gearbox",
+  "block.copycats_extended.copycat_mechanical_press": "Copycat Mechanical Press",
+  "block.copycats_extended.copycat_mechanical_mixer": "Copycat Mechanical Mixer"
 }
