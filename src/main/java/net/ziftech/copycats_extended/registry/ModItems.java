@@ -64,7 +64,11 @@ public final class ModItems {
     CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
   public static final DeferredItem<VerticalCopycatGearboxItem> VERTICAL_COPYCAT_GEARBOX = ITEMS.register(
     ModRegistryNames.VERTICAL_COPYCAT_GEARBOX,
-    () -> new VerticalCopycatGearboxItem(new Item.Properties())
+    () -> {
+      VerticalCopycatGearboxItem item = new VerticalCopycatGearboxItem(new Item.Properties());
+      registerCharacteristics(item, CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
+      return item;
+    }
   );
 
   public static List<Item> getCreativeTabItems() {
