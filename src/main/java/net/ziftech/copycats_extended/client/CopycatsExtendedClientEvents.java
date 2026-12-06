@@ -7,6 +7,8 @@ import com.copycatsplus.copycats.foundation.copycat.multistate.IMultiStateCopyca
 import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.content.kinetics.base.OrientedRotatingVisual;
 import com.simibubi.create.content.kinetics.drill.DrillRenderer;
+import com.simibubi.create.content.kinetics.gearbox.GearboxRenderer;
+import com.simibubi.create.content.kinetics.gearbox.GearboxVisual;
 import com.simibubi.create.content.kinetics.saw.SawBlock;
 import com.simibubi.create.content.kinetics.saw.SawVisual;
 
@@ -28,6 +30,7 @@ import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.client.model.*;
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatDrillModelCore;
+import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatGearboxModelCore;
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatSawModelCore;
 import net.ziftech.copycats_extended.registry.ModBlocks;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
@@ -42,6 +45,7 @@ public final class CopycatsExtendedClientEvents {
     registerModel(event, ModBlocks.DOUBLE_BLOCK.get(), new DoubleBlock_ModelCore());
     registerDrillModel(event);
     registerSawModel(event);
+    registerGearboxModel(event);
   }
 
   private static void registerDrillModel(ModelEvent.ModifyBakingResult event) {
@@ -96,6 +100,29 @@ public final class CopycatsExtendedClientEvents {
     }
   }
 
+  private static void registerGearboxModel(ModelEvent.ModifyBakingResult event) {
+    var block = ModBlocks.COPYCAT_GEARBOX.get();
+    ResourceLocation model = ResourceLocation.fromNamespaceAndPath(
+      CopycatsExtended.MOD_ID, "models/block/copycat_gearbox.json"
+    );
+    var groups = Blockbench_GroupModel.loadModel(model, event.getTextureGetter());
+
+    for (var state : block.getStateDefinition().getPossibleStates()) {
+      var location = BlockModelShaper.stateToModelLocation(state);
+
+      event.getModels().computeIfPresent(location, (modelLocation, originalModel) ->
+        CopycatModelCore.createModel(
+          originalModel,
+          new CopycatGearboxModelCore(
+            groups.originalModel(),
+            groups.originalPieces(),
+            groups.copycatPieces()
+          )
+        )
+      );
+    }
+  }
+
   private static void registerModel(ModelEvent.ModifyBakingResult event, Block block, CopycatModelCore modelCore) {
     for (var state : block.getStateDefinition().getPossibleStates()) {
       var location = BlockModelShaper.stateToModelLocation(state);
@@ -121,6 +148,7 @@ public final class CopycatsExtendedClientEvents {
   public static void registerDrillRenderer(EntityRenderersEvent.RegisterRenderers event) {
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_DRILL.get(), DrillRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_SAW.get(), CopycatSawRenderer::new);
+    event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_GEARBOX.get(), GearboxRenderer::new);
   }
 
   @SubscribeEvent
@@ -138,9 +166,18 @@ public final class CopycatsExtendedClientEvents {
   }
 
   @SubscribeEvent
+  public static void registerGearboxVisual(FMLClientSetupEvent event) {
+    event.enqueueWork(() -> SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_GEARBOX.get())
+      .factory(GearboxVisual::new)
+      .skipVanillaRender(be -> false)
+      .apply());
+  }
+
+  @SubscribeEvent
   public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
     event.register(ICopycatBlock.wrappedColor(),
-      ModBlocks.COPYCAT_PYRAMID.get(), ModBlocks.COPYCAT_PYRAMID_LAYER.get(), ModBlocks.COPYCAT_DRILL.get(), ModBlocks.COPYCAT_SAW.get());
+      ModBlocks.COPYCAT_PYRAMID.get(), ModBlocks.COPYCAT_PYRAMID_LAYER.get(), ModBlocks.COPYCAT_DRILL.get(),
+      ModBlocks.COPYCAT_SAW.get(), ModBlocks.COPYCAT_GEARBOX.get());
     event.register(IMultiStateCopycatBlock.wrappedColor(), ModBlocks.DOUBLE_BLOCK.get());
   }
 }
