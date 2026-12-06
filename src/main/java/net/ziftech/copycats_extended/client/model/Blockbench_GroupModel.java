@@ -161,20 +161,6 @@ public final class Blockbench_GroupModel {
         cullMask
       ));
 
-      if (copycatGroup) {
-        System.out.printf(
-          Locale.ROOT,
-          "[CCE][COPYCAT-JSON] element=%d from=(%.3f, %.3f, %.3f) to=(%.3f, %.3f, %.3f) size=(%.3f, %.3f, %.3f) rotation=%s origin=%s%n",
-          index,
-          x, y, z,
-          x + sizeX, y + sizeY, z + sizeZ,
-          sizeX, sizeY, sizeZ,
-          element.has("rotation") ? element.get("rotation") : "none",
-          element.has("rotation") && element.getAsJsonObject("rotation").has("origin")
-            ? element.getAsJsonObject("rotation").get("origin")
-            : "none"
-        );
-      }
     }
     return List.copyOf(result);
   }
