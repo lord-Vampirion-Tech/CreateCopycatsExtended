@@ -3,8 +3,7 @@ package net.ziftech.copycats_extended.registry;
 import com.simibubi.create.content.contraptions.wrench.RadialWrenchMenu;
 
 import net.ziftech.copycats_extended.block.DoubleBlock;
-import net.ziftech.copycats_extended.block.FunctionalCopycats.DRILL.CopycatDrillBlock;
-import net.ziftech.copycats_extended.block.FunctionalCopycats.SAW.CopycatSawBlock;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.FunctionalCopycatProperties;
 
 public final class ModRadialWrenchMenus {
 
@@ -22,12 +21,7 @@ public final class ModRadialWrenchMenus {
     );
 
     RadialWrenchMenu.registerRotationProperty(
-      CopycatDrillBlock.TRUE_UV,
-      "true UV"
-    );
-
-    RadialWrenchMenu.registerRotationProperty(
-      CopycatSawBlock.TRUE_UV,
+      FunctionalCopycatProperties.TRUE_UV,
       "true UV"
     );
   }
