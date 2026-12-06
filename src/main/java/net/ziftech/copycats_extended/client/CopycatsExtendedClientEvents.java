@@ -47,7 +47,10 @@ public final class CopycatsExtendedClientEvents {
 
   private static void registerDrillModel(ModelEvent.ModifyBakingResult event) {
     var block = ModBlocks.COPYCAT_DRILL.get();
-    var groups = Blockbench_GroupModel.loadModel(event.getTextureGetter());
+    ResourceLocation model = ResourceLocation.fromNamespaceAndPath(
+      CopycatsExtended.MOD_ID, "models/block/copycat_drill.json"
+    );
+    var groups = Blockbench_GroupModel.loadModel(model, event.getTextureGetter());
 
     for (var state : block.getStateDefinition().getPossibleStates()) {
       var location = BlockModelShaper.stateToModelLocation(state);
