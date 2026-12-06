@@ -6,7 +6,7 @@
 		"particle": "copycats_extended:block/copycat",
 		"gearbox": "create:block/gearbox",
 		"andesite_casing_short": "create:block/andesite_casing_short",
-		"mechanical_saw_top": "create:block/mechanical_saw_top"
+		"mechanical_saw_top": "minecraft:block/stonecutter_saw"
 	},
 	"elements": [
 		{
