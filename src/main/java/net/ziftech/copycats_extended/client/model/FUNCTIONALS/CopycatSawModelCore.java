@@ -44,10 +44,11 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
     int originalY,
     int originalZ,
     int copycatX,
-    int copycatY
+    int copycatY,
+    int copycatZ
   ) {}
 
-  private static final Rotation ZERO = new Rotation(0, 0, 0, 0, 0);
+  private static final Rotation ZERO = new Rotation(0, 0, 0, 0, 0,0);
 
   // Edit these values independently for each block-state combination.
   private static final java.util.Map<RotationKey, Rotation> ROTATIONS = java.util.Map.ofEntries(
@@ -55,10 +56,10 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
     java.util.Map.entry(new RotationKey(Direction.DOWN,  false, true),  ZERO),
     java.util.Map.entry(new RotationKey(Direction.DOWN,  true,  false), ZERO),
     java.util.Map.entry(new RotationKey(Direction.DOWN,  true,  true),  ZERO),
-    java.util.Map.entry(new RotationKey(Direction.UP,    false, false), ZERO),
+    java.util.Map.entry(new RotationKey(Direction.UP,    false, false), ZERO), // Эталон
     java.util.Map.entry(new RotationKey(Direction.UP,    false, true),  ZERO),
     java.util.Map.entry(new RotationKey(Direction.UP,    true,  false), ZERO),
-    java.util.Map.entry(new RotationKey(Direction.UP,    true,  true),  ZERO),
+    java.util.Map.entry(new RotationKey(Direction.UP,    true,  true),  new Rotation(90,90,90,0,90,0)),
     java.util.Map.entry(new RotationKey(Direction.NORTH, false, false), ZERO),
     java.util.Map.entry(new RotationKey(Direction.NORTH, false, true),  ZERO),
     java.util.Map.entry(new RotationKey(Direction.NORTH, true,  false), ZERO),
@@ -116,6 +117,7 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
     AssemblyTransform facingTransform = transform -> {
       transform.rotateX(rotation.copycatX());
       transform.rotateY(rotation.copycatY());
+      transform.rotateZ(rotation.copycatZ());
     };
 
     for (Blockbench_GroupModel.Piece piece : copycatPieces) {
