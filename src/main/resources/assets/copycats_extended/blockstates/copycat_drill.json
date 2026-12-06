@@ -1,40 +1,9 @@
 {
-  "variants": {
-    "facing=down,true_uv=false": {
-      "model": "copycats_extended:block/copycat_drill"
-    },
-    "facing=down,true_uv=true": {
-      "model": "copycats_extended:block/copycat_drill"
-    },
-    "facing=up,true_uv=false": {
-      "model": "copycats_extended:block/copycat_drill"
-    },
-    "facing=up,true_uv=true": {
-      "model": "copycats_extended:block/copycat_drill"
-    },
-    "facing=north,true_uv=false": {
-      "model": "copycats_extended:block/copycat_drill"
-    },
-    "facing=north,true_uv=true": {
-      "model": "copycats_extended:block/copycat_drill"
-    },
-    "facing=south,true_uv=false": {
-      "model": "copycats_extended:block/copycat_drill"
-    },
-    "facing=south,true_uv=true": {
-      "model": "copycats_extended:block/copycat_drill"
-    },
-    "facing=west,true_uv=false": {
-      "model": "copycats_extended:block/copycat_drill"
-    },
-    "facing=west,true_uv=true": {
-      "model": "copycats_extended:block/copycat_drill"
-    },
-    "facing=east,true_uv=false": {
-      "model": "copycats_extended:block/copycat_drill"
-    },
-    "facing=east,true_uv=true": {
-      "model": "copycats_extended:block/copycat_drill"
+  "multipart": [
+    {
+      "apply": {
+        "model": "copycats_extended:block/copycat_drill"
+      }
     }
-  }
+  ]
 }
