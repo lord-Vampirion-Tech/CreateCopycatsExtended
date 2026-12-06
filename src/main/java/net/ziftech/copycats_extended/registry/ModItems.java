@@ -59,9 +59,11 @@ public final class ModItems {
     CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
   public static final DeferredItem<BlockItem> COPYCAT_SAW = newItem(ModRegistryNames.COPYCAT_SAW, ModBlocks.COPYCAT_SAW,
     CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
+  public static final DeferredItem<BlockItem> COPYCAT_GEARBOX = newItem(ModRegistryNames.COPYCAT_GEARBOX, ModBlocks.COPYCAT_GEARBOX,
+    CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
 
   public static List<Item> getCreativeTabItems() {
     return List.of(BASE_BLOCK.get(), COPYCAT_PYRAMID.get(), COPYCAT_PYRAMID_LAYER.get(),
-      DOUBLE_COPYCAT.get(), COPYCAT_DRILL.get(), COPYCAT_SAW.get());
+      DOUBLE_COPYCAT.get(), COPYCAT_DRILL.get(), COPYCAT_SAW.get(), COPYCAT_GEARBOX.get());
   }
 }
