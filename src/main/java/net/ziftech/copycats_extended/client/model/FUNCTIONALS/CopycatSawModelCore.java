@@ -127,7 +127,20 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
         .move(piece.x(), piece.y(), piece.z());
 
       if (trueUv) {
-        context.assemblePiece(facingTransform, offset, selection, cull(piece.cullMask()), piece.uvTransform(state));
+        if ("Top_1".equals(piece.elementName())) {
+          System.out.printf(
+            "[CCE][UV-TRACE][ASSEMBLY-IN] element=%s index=%d facing=%s trueUv=%s offset=%s size=(%.3f,%.3f,%.3f)%n",
+            piece.elementName(),
+            piece.elementIndex(),
+            state.getValue(CopycatSawBlock.FACING),
+            trueUv,
+            offset,
+            piece.sizeX(),
+            piece.sizeY(),
+            piece.sizeZ()
+          );
+        }
+        context.assemblePiece(facingTransform, offset, selection, cull(piece.cullMask()), piece.uvTransform());
       } else {
         context.assemblePiece(facingTransform, offset, selection, cull(piece.cullMask()));
       }
