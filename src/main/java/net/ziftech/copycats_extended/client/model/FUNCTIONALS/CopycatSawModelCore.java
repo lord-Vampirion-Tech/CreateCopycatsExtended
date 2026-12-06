@@ -1,9 +1,11 @@
 package net.ziftech.copycats_extended.client.model.FUNCTIONALS;
 
 import java.util.List;
+import java.util.Locale;
 
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.AssemblyTransform;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext;
+import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableQuad;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadTransform;
 import com.simibubi.create.content.kinetics.saw.SawBlock;
 
@@ -116,8 +118,42 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
     );
   }
 
+  private static QuadTransform traceFinalUv(Blockbench_GroupModel.Piece piece, Direction facing) {
+    return (quad, sprite) -> {
+      if ("Top_1".equals(piece.elementName())) {
+        StringBuilder vertices = new StringBuilder();
+        for (int i = 0; i < quad.vertices.size(); i++) {
+          var vertex = quad.vertices.get(i);
+          if (i > 0)
+            vertices.append(" | ");
+          vertices.append(String.format(
+            Locale.ROOT,
+            "v%d pos=(%.3f,%.3f,%.3f) uv=(%.3f,%.3f)",
+            i,
+            vertex.xyz.x,
+            vertex.xyz.y,
+            vertex.xyz.z,
+            vertex.uv.u,
+            vertex.uv.v
+          ));
+        }
+        System.out.printf(
+          Locale.ROOT,
+          "[CCE][UV-TRACE][FINAL] element=%s index=%d facing=%s face=%s quad=%s%n",
+          piece.elementName(),
+          piece.elementIndex(),
+          facing,
+          quad.computeLightFace(),
+          vertices
+        );
+      }
+      return true;
+    };
+  }
+
   @Override
   protected void emitCopycat(CopycatRenderContext context, BlockState state) {
+    Direction facing = state.getValue(CopycatSawBlock.FACING);
     AssemblyTransform facingTransform = getCopycatRotation(state);
     boolean trueUv = state.getValue(CopycatSawBlock.TRUE_UV);
 
@@ -129,18 +165,29 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
       if (trueUv) {
         if ("Top_1".equals(piece.elementName())) {
           System.out.printf(
-            "[CCE][UV-TRACE][ASSEMBLY-IN] element=%s index=%d facing=%s trueUv=%s offset=%s size=(%.3f,%.3f,%.3f)%n",
+            Locale.ROOT,
+            "[CCE][UV-TRACE][ROTATION] element=%s facing=%s flipped=%s axisAlongFirst=%s xRotation=%d originalY=%d copycatY=%d offset=%s size=(%.3f,%.3f,%.3f)%n",
             piece.elementName(),
-            piece.elementIndex(),
-            state.getValue(CopycatSawBlock.FACING),
-            trueUv,
+            facing,
+            state.getValue(SawBlock.FLIPPED),
+            state.getValue(CopycatSawBlock.AXIS_ALONG_FIRST_COORDINATE),
+            facing == Direction.DOWN ? 180 : 0,
+            getOriginalYRotation(state),
+            getCopycatYRotation(state),
             offset,
             piece.sizeX(),
             piece.sizeY(),
             piece.sizeZ()
           );
         }
-        context.assemblePiece(facingTransform, offset, selection, cull(piece.cullMask()), piece.uvTransform());
+        context.assemblePiece(
+          facingTransform,
+          offset,
+          selection,
+          cull(piece.cullMask()),
+          piece.uvTransform(),
+          traceFinalUv(piece, facing)
+        );
       } else {
         context.assemblePiece(facingTransform, offset, selection, cull(piece.cullMask()));
       }
