@@ -7,7 +7,6 @@ import java.util.Locale;
 
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.AssemblyTransform;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext;
-import com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadTransform;
 import com.simibubi.create.content.kinetics.saw.SawBlock;
 
 import net.minecraft.client.resources.model.BakedModel;
@@ -37,7 +36,8 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
     this.copycatPieces = copycatPieces;
   }
 
-  private record RotationKey(Direction facing, boolean axisAlongFirst, boolean flipped) {}
+  private record RotationKey(Direction facing, boolean axisAlongFirst, boolean flipped) {
+  }
 
   private record Rotation(
     int originalX,
@@ -46,36 +46,25 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
     int copycatX,
     int copycatY,
     int copycatZ
-  ) {}
+  ) {
+  }
 
-  private static final Rotation ZERO = new Rotation(0, 0, 0, 0, 0,0);
+  private static final Rotation ZERO = new Rotation(0, 0, 0, 0, 0, 0);
 
   // Edit these values independently for each block-state combination.
   private static final java.util.Map<RotationKey, Rotation> ROTATIONS = java.util.Map.ofEntries(
-    java.util.Map.entry(new RotationKey(Direction.DOWN,  false, false), ZERO),
-    java.util.Map.entry(new RotationKey(Direction.DOWN,  false, true),  ZERO),
-    java.util.Map.entry(new RotationKey(Direction.DOWN,  true,  false), ZERO),
-    java.util.Map.entry(new RotationKey(Direction.DOWN,  true,  true),  ZERO),
-    java.util.Map.entry(new RotationKey(Direction.UP,    false, false), ZERO), // Эталон
-    java.util.Map.entry(new RotationKey(Direction.UP,    false, true),  ZERO),
-    java.util.Map.entry(new RotationKey(Direction.UP,    true,  false), ZERO),
-    java.util.Map.entry(new RotationKey(Direction.UP,    true,  true),  new Rotation(90,90,90,0,90,0)),
-    java.util.Map.entry(new RotationKey(Direction.NORTH, false, false), ZERO),
-    java.util.Map.entry(new RotationKey(Direction.NORTH, false, true),  ZERO),
-    java.util.Map.entry(new RotationKey(Direction.NORTH, true,  false), ZERO),
-    java.util.Map.entry(new RotationKey(Direction.NORTH, true,  true),  ZERO),
-    java.util.Map.entry(new RotationKey(Direction.SOUTH, false, false), ZERO),
-    java.util.Map.entry(new RotationKey(Direction.SOUTH, false, true),  ZERO),
-    java.util.Map.entry(new RotationKey(Direction.SOUTH, true,  false), ZERO),
-    java.util.Map.entry(new RotationKey(Direction.SOUTH, true,  true),  ZERO),
-    java.util.Map.entry(new RotationKey(Direction.WEST,  false, false), ZERO),
-    java.util.Map.entry(new RotationKey(Direction.WEST,  false, true),  ZERO),
-    java.util.Map.entry(new RotationKey(Direction.WEST,  true,  false), ZERO),
-    java.util.Map.entry(new RotationKey(Direction.WEST,  true,  true),  ZERO),
-    java.util.Map.entry(new RotationKey(Direction.EAST,  false, false), ZERO),
-    java.util.Map.entry(new RotationKey(Direction.EAST,  false, true),  ZERO),
-    java.util.Map.entry(new RotationKey(Direction.EAST,  true,  false), ZERO),
-    java.util.Map.entry(new RotationKey(Direction.EAST,  true,  true),  ZERO)
+    java.util.Map.entry(new RotationKey(Direction.DOWN, false, false), new Rotation(180, 180, 0, 180, 180, 0)),
+    java.util.Map.entry(new RotationKey(Direction.DOWN, false, true), new Rotation(180, 0, 0, 180, 0, 0)),
+    java.util.Map.entry(new RotationKey(Direction.DOWN, true, false), new Rotation(180, -90, 0, 180, 90, 0)),
+    java.util.Map.entry(new RotationKey(Direction.DOWN, true, true), new Rotation(180, 90, 0, 180, -90, 0)),
+    java.util.Map.entry(new RotationKey(Direction.UP, false, false), ZERO), // Эталон
+    java.util.Map.entry(new RotationKey(Direction.UP, false, true), new Rotation(0, 180, 0, 0, 180, 0)),
+    java.util.Map.entry(new RotationKey(Direction.UP, true, false), new Rotation(0, 90, 0, 0, -90, 0)),
+    java.util.Map.entry(new RotationKey(Direction.UP, true, true), new Rotation(0, -90, 0, 0, 90, 0)),
+    java.util.Map.entry(new RotationKey(Direction.NORTH, true, false), new Rotation(0, 180, 0, 0, 180, 0)),
+    java.util.Map.entry(new RotationKey(Direction.SOUTH, true, false), ZERO),
+    java.util.Map.entry(new RotationKey(Direction.WEST, false, false), new Rotation(0, -90, 0, 0, 90, 0)),
+    java.util.Map.entry(new RotationKey(Direction.EAST, false, false), new Rotation(0, 90, 0, 0, -90, 0))
   );
 
   private static Rotation getRotation(BlockState state) {
