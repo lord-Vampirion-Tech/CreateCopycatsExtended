@@ -75,46 +75,6 @@ public class CopycatGearboxBlock extends GearboxBlock implements ICopycatBlock {
   }
 
   @Override
-  public void withBlockEntityDo(BlockGetter world, BlockPos pos, Consumer<GearboxBlockEntity> action) {
-    super.withBlockEntityDo(world, pos, action);
-  }
-
-  @Override
-  public InteractionResult onBlockEntityUse(BlockGetter world, BlockPos pos, Function<GearboxBlockEntity, InteractionResult> action) {
-    return super.onBlockEntityUse(world, pos, action);
-  }
-
-  @Override
-  public ItemInteractionResult onBlockEntityUseItemOn(BlockGetter world, BlockPos pos, Function<GearboxBlockEntity, ItemInteractionResult> action) {
-    return super.onBlockEntityUseItemOn(world, pos, action);
-  }
-
-  @Override
-  public Optional<GearboxBlockEntity> getBlockEntityOptional(BlockGetter world, BlockPos pos) {
-    return super.getBlockEntityOptional(world, pos);
-  }
-
-  @Override
-  public BlockEntity newBlockEntity(BlockPos p_153215_, BlockState p_153216_) {
-    return super.newBlockEntity(p_153215_, p_153216_);
-  }
-
-  @Override
-  public <S extends BlockEntity> BlockEntityTicker<S> getTicker(Level p_153212_, BlockState p_153213_, BlockEntityType<S> p_153214_) {
-    return super.getTicker(p_153212_, p_153213_, p_153214_);
-  }
-
-  @Override
-  public @Nullable <T extends BlockEntity> GameEventListener getListener(ServerLevel p_221121_, T p_221122_) {
-    return super.getListener(p_221121_, p_221122_);
-  }
-
-  @Override
-  public @Nullable GearboxBlockEntity getBlockEntity(BlockGetter worldIn, BlockPos pos) {
-    return super.getBlockEntity(worldIn, pos);
-  }
-
-  @Override
   public BlockState getAppearance(BlockState state, BlockAndTintGetter level, BlockPos pos, Direction side,
       @Nullable BlockState queryState, @Nullable BlockPos queryPos) {
     return ICopycatBlock.getAppearance(this, state, level, pos, side, queryState, queryPos);
@@ -129,21 +89,11 @@ public class CopycatGearboxBlock extends GearboxBlock implements ICopycatBlock {
   }
 
   @Override
-  public BlockState getRotatedBlockState(BlockState originalState, Direction targetedFace) {
-    return super.getRotatedBlockState(originalState, targetedFace);
-  }
-
-  @Override
   public InteractionResult onWrenched(BlockState state, UseOnContext context) {
     return InteractionUtils.sequential(
       () -> ICopycatBlock.super.onWrenched(state, context),
       () -> super.onWrenched(state, context)
     );
-  }
-
-  @Override
-  public BlockState updateAfterWrenched(BlockState newState, UseOnContext context) {
-    return super.updateAfterWrenched(newState, context);
   }
 
   @Override
@@ -332,20 +282,5 @@ public class CopycatGearboxBlock extends GearboxBlock implements ICopycatBlock {
   @Override
   public StateType stateType() {
     return ICopycatBlock.super.stateType();
-  }
-
-  @Override
-  public SpeedLevel getMinimumRequiredSpeedLevel() {
-    return super.getMinimumRequiredSpeedLevel();
-  }
-
-  @Override
-  public boolean hideStressImpact() {
-    return super.hideStressImpact();
-  }
-
-  @Override
-  public boolean showCapacityWithAnnotation() {
-    return super.showCapacityWithAnnotation();
   }
 }
