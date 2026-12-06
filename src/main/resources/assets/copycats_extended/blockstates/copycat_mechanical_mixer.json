@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "copycats_extended:block/mechanical_mixer/block"
+    }
+  }
+}
