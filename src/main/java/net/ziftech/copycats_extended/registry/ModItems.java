@@ -57,16 +57,16 @@ public final class ModItems {
   public static final DeferredItem<BlockItem> DOUBLE_COPYCAT = newItem(ModRegistryNames.DOUBLE_COPYCAT, ModBlocks.DOUBLE_BLOCK,
     CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
   public static final DeferredItem<BlockItem> COPYCAT_DRILL = newItem(ModRegistryNames.COPYCAT_DRILL, ModBlocks.COPYCAT_DRILL,
-    CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
+    CopycatCharacteristics.COPYCAT, CopycatCharacteristics.FUNCTIONAL);
   public static final DeferredItem<BlockItem> COPYCAT_SAW = newItem(ModRegistryNames.COPYCAT_SAW, ModBlocks.COPYCAT_SAW,
-    CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
+    CopycatCharacteristics.COPYCAT, CopycatCharacteristics.FUNCTIONAL);
   public static final DeferredItem<BlockItem> COPYCAT_GEARBOX = newItem(ModRegistryNames.COPYCAT_GEARBOX, ModBlocks.COPYCAT_GEARBOX,
-    CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
+    CopycatCharacteristics.COPYCAT, CopycatCharacteristics.FUNCTIONAL);
   public static final DeferredItem<VerticalCopycatGearboxItem> VERTICAL_COPYCAT_GEARBOX = ITEMS.register(
     ModRegistryNames.VERTICAL_COPYCAT_GEARBOX,
     () -> {
       VerticalCopycatGearboxItem item = new VerticalCopycatGearboxItem(new Item.Properties());
-      registerCharacteristics(item, CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
+      registerCharacteristics(item, CopycatCharacteristics.COPYCAT, CopycatCharacteristics.FUNCTIONAL);
       return item;
     }
   );
