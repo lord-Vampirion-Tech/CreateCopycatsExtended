@@ -6,12 +6,29 @@ import com.copycatsplus.copycats.foundation.copycat.model.CopycatModelCore;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.AssemblyTransform;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext;
 
+import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel;
+
+import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.*;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.world.level.block.state.BlockState;
 
 public abstract class CopycatFunctionalModelCore extends CopycatModelCore {
   protected static final String ORIGINAL_KEY = "original";
+
+  protected static void assembleTrueUvPiece(
+    CopycatRenderContext context,
+    AssemblyTransform transform,
+    Blockbench_GroupModel.Piece piece
+  ) {
+    context.assemblePiece(
+      transform,
+      vec3(piece.x(), piece.y(), piece.z()),
+      aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ()),
+      cull(piece.cullMask())
+    );
+  }
 
   protected abstract BlockState getOriginalState(BlockState state);
   protected abstract void emitOriginal(
