@@ -2,6 +2,7 @@ package net.ziftech.copycats_extended.client.model.FUNCTIONALS;
 
 import java.util.List;
 
+import com.copycatsplus.copycats.foundation.copycat.model.assembly.AssemblyTransform;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadTransform;
 import com.simibubi.create.content.kinetics.gearbox.GearboxBlock;
@@ -54,7 +55,7 @@ public class CopycatGearboxModelCore extends CopycatFunctionalModelCore {
   @Override
   protected void emitOriginal(CopycatRenderContext context, BlockState state) {
     context.assemblePiece(
-      transform -> {},
+      AssemblyTransform.IDENTITY,
       vec3(0, 0, 0),
       aabb(16, 16, 16),
       cull(originalCullMask),
