@@ -87,7 +87,7 @@ public class CopycatGearboxModelCore extends CopycatFunctionalModelCore {
           },
           offset,
           selection,
-          cull(0 )
+          cull(piece.cullMask() )
         );
       }
     }
