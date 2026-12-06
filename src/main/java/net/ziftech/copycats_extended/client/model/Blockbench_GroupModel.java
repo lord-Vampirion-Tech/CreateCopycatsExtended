@@ -39,6 +39,10 @@ import java.util.Set;
 import java.util.function.Function;
 
 public final class Blockbench_GroupModel {
+  public static final Map<FaceKey, UVAdjustment> UV_ADJUSTMENTS = Map.of(
+    // Example: new FaceKey(0, Direction.UP), new UVAdjustment(90, false, false, 0, 0, 1, 1)
+  );
+
   private Blockbench_GroupModel() {
   }
 
@@ -388,16 +392,37 @@ public final class Blockbench_GroupModel {
   ) {
     public QuadTransform uvTransform() {
       return (quad, sprite) -> {
-        FaceUV faceUV = faceUVs.get(quad.computeLightFace());
-        if (faceUV != null)
-          faceUV.apply(quad, sprite);
+        Direction face = quad.computeLightFace();
+        FaceUV faceUV = faceUVs.get(face);
+        if (faceUV != null) {
+          UVAdjustment adjustment = UV_ADJUSTMENTS.getOrDefault(
+            new FaceKey(elementIndex, face),
+            UVAdjustment.IDENTITY
+          );
+          faceUV.apply(quad, sprite, adjustment);
+        }
         return true;
       };
     }
   }
 
+  public record FaceKey(int elementIndex, Direction face) {
+  }
+
+  public record UVAdjustment(
+    int rotation,
+    boolean flipU,
+    boolean flipV,
+    float offsetU,
+    float offsetV,
+    float scaleU,
+    float scaleV
+  ) {
+    public static final UVAdjustment IDENTITY = new UVAdjustment(0, false, false, 0, 0, 1, 1);
+  }
+
   public record FaceUV(float[] positions, float[] uv) {
-    public void apply(MutableQuad quad, TextureAtlasSprite sprite) {
+    public void apply(MutableQuad quad, TextureAtlasSprite sprite, UVAdjustment adjustment) {
       double x0 = positions[0];
       double y0 = positions[1];
       double z0 = positions[2];
@@ -429,8 +454,38 @@ public final class Blockbench_GroupModel {
         double db = dx * bx + dy * by + dz * bz;
         double a = (da * bb - db * ab) / determinant;
         double b = (db * aa - da * ab) / determinant;
-        vertex.uv.u = sprite.getU((u0 + (float) a * duA + (float) b * duB) / 16);
-        vertex.uv.v = sprite.getV((v0 + (float) a * dvA + (float) b * dvB) / 16);
+
+        double mappedA = a;
+        double mappedB = b;
+        switch (Math.floorMod(adjustment.rotation(), 360)) {
+          case 90 -> {
+            mappedA = b;
+            mappedB = 1 - a;
+          }
+          case 180 -> {
+            mappedA = 1 - a;
+            mappedB = 1 - b;
+          }
+          case 270 -> {
+            mappedA = 1 - b;
+            mappedB = a;
+          }
+          default -> {
+          }
+        }
+
+        if (adjustment.flipU())
+          mappedA = 1 - mappedA;
+        if (adjustment.flipV())
+          mappedB = 1 - mappedB;
+
+        float mappedU = u0 + (float) mappedA * duA + (float) mappedB * duB;
+        float mappedV = v0 + (float) mappedA * dvA + (float) mappedB * dvB;
+        mappedU = u0 + (mappedU - u0) * adjustment.scaleU() + adjustment.offsetU();
+        mappedV = v0 + (mappedV - v0) * adjustment.scaleV() + adjustment.offsetV();
+
+        vertex.uv.u = sprite.getU(mappedU / 16);
+        vertex.uv.v = sprite.getV(mappedV / 16);
       }
     }
   }
