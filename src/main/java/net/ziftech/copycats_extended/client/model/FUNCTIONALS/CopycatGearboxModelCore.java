@@ -2,8 +2,8 @@ package net.ziftech.copycats_extended.client.model.FUNCTIONALS;
 
 import java.util.List;
 
-import com.copycatsplus.copycats.foundation.copycat.model.assembly.AssemblyTransform;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext;
+import com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadTransform;
 import com.simibubi.create.content.kinetics.gearbox.GearboxBlock;
 
 import net.minecraft.client.resources.model.BakedModel;
@@ -32,12 +32,13 @@ public class CopycatGearboxModelCore extends CopycatFunctionalModelCore {
     this.copycatPieces = copycatPieces;
   }
 
-  private static AssemblyTransform getAxisTransform(BlockState state) {
+  private static QuadTransform getOriginalRotation(BlockState state) {
     Direction.Axis axis = state.getValue(GearboxBlock.AXIS);
-    return transform -> {
-      transform.rotateX(axis == Direction.Axis.Y ? 0 : 90);
-      transform.rotateY(axis == Direction.Axis.X ? 90 : axis == Direction.Axis.Z ? 180 : 0);
-    };
+    return rotate(
+      pivot(8, 8, 8),
+      angle(axis == Direction.Axis.Y ? 0 : 90,
+        axis == Direction.Axis.X ? 90 : axis == Direction.Axis.Z ? 180 : 0, 0)
+    );
   }
 
   @Override
@@ -53,16 +54,16 @@ public class CopycatGearboxModelCore extends CopycatFunctionalModelCore {
   @Override
   protected void emitOriginal(CopycatRenderContext context, BlockState state) {
     context.assemblePiece(
-      getAxisTransform(state),
+      transform -> {},
       vec3(0, 0, 0),
       aabb(16, 16, 16),
-      cull(originalCullMask)
+      cull(originalCullMask),
+      getOriginalRotation(state)
     );
   }
 
   @Override
   protected void emitCopycat(CopycatRenderContext context, BlockState state) {
-    AssemblyTransform axisTransform = getAxisTransform(state);
     boolean trueUv = state.getValue(CopycatGearboxBlock.TRUE_UV);
 
     for (Blockbench_GroupModel.Piece piece : copycatPieces) {
@@ -71,9 +72,22 @@ public class CopycatGearboxModelCore extends CopycatFunctionalModelCore {
         .move(piece.x(), piece.y(), piece.z());
 
       if (trueUv) {
-        CopycatFunctionalModelCore.assembleTrueUvPiece(context, axisTransform, piece);
+        CopycatFunctionalModelCore.assembleTrueUvPiece(context, transform -> {
+          Direction.Axis axis = state.getValue(GearboxBlock.AXIS);
+          transform.rotateX(axis == Direction.Axis.Y ? 0 : 90);
+          transform.rotateY(axis == Direction.Axis.X ? 90 : axis == Direction.Axis.Z ? 180 : 0);
+        }, piece);
       } else {
-        context.assemblePiece(axisTransform, offset, selection, cull(piece.cullMask()));
+        context.assemblePiece(
+          transform -> {
+            Direction.Axis axis = state.getValue(GearboxBlock.AXIS);
+            transform.rotateX(axis == Direction.Axis.Y ? 0 : 90);
+            transform.rotateY(axis == Direction.Axis.X ? 90 : axis == Direction.Axis.Z ? 180 : 0);
+          },
+          offset,
+          selection,
+          cull(piece.cullMask())
+        );
       }
     }
   }
