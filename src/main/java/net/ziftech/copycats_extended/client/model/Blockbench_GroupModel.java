@@ -517,7 +517,7 @@ public final class Blockbench_GroupModel {
     private static String describeQuad(MutableQuad quad) {
       StringBuilder result = new StringBuilder();
       for (int i = 0; i < 4; i++) {
-        var vertex = quad.vertices[i];
+        var vertex = quad.vertices.get(i);
         if (i > 0)
           result.append(" | ");
         result.append(String.format(
