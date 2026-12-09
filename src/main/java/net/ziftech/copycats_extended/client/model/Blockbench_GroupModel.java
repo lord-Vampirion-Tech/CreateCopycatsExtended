@@ -58,15 +58,15 @@ public final class Blockbench_GroupModel {
   public static GroupModel loadModel(
     ResourceLocation modelLocation,
     Function<Material, TextureAtlasSprite> textureGetter,
-    boolean cutoutOriginal
+    boolean translucentOriginal
   ) {
-    return readModel(modelLocation, textureGetter, cutoutOriginal);
+    return readModel(modelLocation, textureGetter, translucentOriginal);
   }
 
   private static GroupModel readModel(
     ResourceLocation modelLocation,
     Function<Material, TextureAtlasSprite> textureGetter,
-    boolean cutoutOriginal
+    boolean translucentOriginal
   ) {
     try (var resource = Minecraft.getInstance().getResourceManager()
       .getResource(modelLocation)
@@ -85,8 +85,8 @@ public final class Blockbench_GroupModel {
       List<Piece> originalPieces = createPieces(originalIndices, elements, false, textures, modelLocation, textureGetter);
       List<Piece> copycatPieces = createPieces(copycatIndices, elements, true, textures, modelLocation, textureGetter);
       BakedModel originalModel = bakeGroup(root, elements, originalIndices, modelLocation, textureGetter);
-      if (cutoutOriginal)
-        originalModel = new CutoutBakedModel(originalModel);
+      if (translucentOriginal)
+        originalModel = new TranslucentBakedModel(originalModel);
 
       return new GroupModel(originalModel, originalPieces, copycatPieces);
     } catch (Exception exception) {
@@ -371,8 +371,8 @@ public final class Blockbench_GroupModel {
 
 
 
-  private static final class CutoutBakedModel extends BakedModelWrapperWithData {
-    private CutoutBakedModel(BakedModel originalModel) {
+  private static final class TranslucentBakedModel extends BakedModelWrapperWithData {
+    private TranslucentBakedModel(BakedModel originalModel) {
       super(originalModel);
     }
 
@@ -382,7 +382,7 @@ public final class Blockbench_GroupModel {
       RandomSource random,
       ModelData data
     ) {
-      return ChunkRenderTypeSet.of(RenderType.cutout());
+      return ChunkRenderTypeSet.of(RenderType.translucent());
     }
 
     @Override
