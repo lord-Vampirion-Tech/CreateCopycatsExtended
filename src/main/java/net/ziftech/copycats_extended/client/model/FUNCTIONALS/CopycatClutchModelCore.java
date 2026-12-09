@@ -19,7 +19,6 @@ import static com.copycatsplus.copycats.foundation.copycat.model.assembly.Copyca
 public class CopycatClutchModelCore extends CopycatFunctionalModelCore {
   private final BakedModel originalUnpowered;
   private final BakedModel originalPowered;
-  private final int originalCullMask;
   private final List<Blockbench_GroupModel.Piece> originalPieces;
   private final List<Blockbench_GroupModel.Piece> copycatPieces;
 
@@ -31,9 +30,6 @@ public class CopycatClutchModelCore extends CopycatFunctionalModelCore {
   ) {
     this.originalUnpowered = originalUnpowered;
     this.originalPowered = originalPowered;
-    this.originalCullMask = originalPieces.stream()
-      .mapToInt(Blockbench_GroupModel.Piece::cullMask)
-      .reduce(-1, (a, b) -> a & b);
     this.copycatPieces = copycatPieces;
     this.originalPieces = originalPieces;
   }
@@ -92,7 +88,7 @@ public class CopycatClutchModelCore extends CopycatFunctionalModelCore {
       AssemblyTransform.IDENTITY,
       vec3(-2, -2, 0),
       aabb(20, 20, 16).move(-2, -2, 0),
-      cull(originalCullMask),
+      cull(0),
       getOriginalRotation(state)
     );
   }
@@ -112,13 +108,13 @@ public class CopycatClutchModelCore extends CopycatFunctionalModelCore {
 
 
       if (trueUv) {
-        CopycatFunctionalModelCore.assembleTrueUvPiece(context, transform, piece, 0);
+        CopycatFunctionalModelCore.assembleTrueUvPiece(context, transform, piece);
       } else {
         context.assemblePiece(
           transform,
           offset,
           selection,
-//          cull(piece.cullMask())
+//          cull(0)
           cull(0)
         );
       }
