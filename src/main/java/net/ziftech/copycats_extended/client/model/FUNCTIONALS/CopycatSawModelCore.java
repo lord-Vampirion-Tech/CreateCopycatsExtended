@@ -1,7 +1,6 @@
 package net.ziftech.copycats_extended.client.model.FUNCTIONALS;
 
 import java.util.List;
-import java.util.Locale;
 
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.AssemblyTransform;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext;
@@ -19,7 +18,6 @@ import static com.copycatsplus.copycats.foundation.copycat.model.assembly.Copyca
 
 public class CopycatSawModelCore extends CopycatFunctionalModelCore {
   private final BakedModel originalGroup;
-  private final int originalCullMask;
   private final List<Blockbench_GroupModel.Piece> copycatPieces;
 
   public CopycatSawModelCore(
@@ -28,9 +26,6 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
     List<Blockbench_GroupModel.Piece> copycatPieces
   ) {
     this.originalGroup = originalGroup;
-    this.originalCullMask = originalPieces.stream()
-      .mapToInt(Blockbench_GroupModel.Piece::cullMask)
-      .reduce(-1, (a, b) -> a & b);
     this.copycatPieces = copycatPieces;
   }
 
@@ -112,7 +107,7 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
       AssemblyTransform.IDENTITY,
       vec3(0, 0, 0),
       aabb(16, 16, 16),
-      cull(originalCullMask),
+      cull(0),
       getOriginalRotation(state)
     );
   }
@@ -130,31 +125,13 @@ public class CopycatSawModelCore extends CopycatFunctionalModelCore {
       var selection = aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ())
         .move(piece.x(), piece.y(), piece.z());
 
-      if (trueUv) {
-        if ("Top_1".equals(piece.elementName())) {
-          System.out.printf(
-            Locale.ROOT,
-            "[CCE][UV-TRACE][ROTATION] element=%s facing=%s flipped=%s axisAlongFirst=%s xRotation=%d originalY=%d copycatY=%d offset=%s size=(%.3f,%.3f,%.3f)%n",
-            piece.elementName(),
-            facing,
-            state.getValue(SawBlock.FLIPPED),
-            state.getValue(CopycatSawBlock.AXIS_ALONG_FIRST_COORDINATE),
-            facing == Direction.DOWN ? 180 : 0,
-            getOriginalYRotation(state),
-            getCopycatYRotation(state),
-            offset,
-            piece.sizeX(),
-            piece.sizeY(),
-            piece.sizeZ()
-          );
-        }
-        CopycatFunctionalModelCore.assembleTrueUvPiece(context, facingTransform, piece);
+      if (trueUv) {        CopycatFunctionalModelCore.assembleTrueUvPiece(context, facingTransform, piece);
       } else {
         context.assemblePiece(
           facingTransform,
           offset,
           selection,
-          cull(piece.cullMask())
+          cull(0)
         );
       }
     }
