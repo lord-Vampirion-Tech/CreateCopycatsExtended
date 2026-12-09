@@ -1,7 +1,6 @@
 {
-	"credit": "Made with Blockbench",
-	"parent": "block/block",
-	"ambientocclusion": false,
+	"format_version": "1.9.0",
+	"credit": "Made Zif_Tech",
 	"textures": {
 		"6": "create:block/waterwheel_metal",
 		"mechanical_press_pole": "create:block/mechanical_press_pole"

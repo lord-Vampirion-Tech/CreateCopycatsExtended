@@ -1,7 +1,6 @@
 {
 	"format_version": "1.9.0",
 	"credit": "Made Zif_Tech",
-	"parent": "copycats_extended:block/gearshift/block",
 	"textures": {
 		"0": "copycats_extended:block/clutch_off",
 		"2": "create:block/gearbox",

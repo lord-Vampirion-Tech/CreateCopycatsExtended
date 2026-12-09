@@ -1,7 +1,6 @@
 {
 	"format_version": "1.9.0",
-	"credit": "Made with Blockbench",
-	"parent": "block/block",
+	"credit": "Made Zif_Tech",
 	"textures": {
 		"1": "create:block/gearbox",
 		"2": "create:block/clutch_off",

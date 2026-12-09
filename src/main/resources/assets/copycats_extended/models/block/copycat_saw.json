@@ -1,7 +1,6 @@
 {
 	"format_version": "1.9.0",
-	"credit": "Model generated using MrCrayfish's Model Creator (https://mrcrayfish.com/tools?id=mc)",
-	"parent": "minecraft:block/block",
+	"credit": "Made Zif_Tech",
 	"textures": {
 		"7": "copycats_extended:block/copycat",
 		"particle": "copycats_extended:block/copycat",

@@ -1,7 +1,6 @@
 {
 	"format_version": "1.9.0",
 	"credit": "Made Zif_Tech",
-	"parent": "copycats_extended:block/gearshift/block",
 	"textures": {
 		"1": "create:block/gearbox",
 		"3": "create:block/andesite_casing_short",

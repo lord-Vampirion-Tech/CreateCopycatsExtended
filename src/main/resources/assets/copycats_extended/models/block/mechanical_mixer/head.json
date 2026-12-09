@@ -1,12 +1,10 @@
 {
-	"credit": "Made with Blockbench",
-	"parent": "block/block",
-	"ambientocclusion": false,
+	"format_version": "1.9.0",
+	"credit": "Made Zif_Tech",
 	"textures": {
 		"6": "create:block/mixer_head"
 	},
-  "render_type": "minecraft:cutout",
-  "elements": [
+	"elements": [
 		{
 			"name": "MixerCenter",
 			"from": [7, -4, 7],

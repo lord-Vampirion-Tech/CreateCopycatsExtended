@@ -1,7 +1,6 @@
 {
 	"format_version": "1.9.0",
-	"credit": "Create Gearbox model adapted for Copycats Extended",
-	"parent": "minecraft:block/block",
+	"credit": "Made Zif_Tech",
 	"textures": {
 		"2": "create:block/gearbox_top",
 		"particle": "copycats_extended:block/copycat",
