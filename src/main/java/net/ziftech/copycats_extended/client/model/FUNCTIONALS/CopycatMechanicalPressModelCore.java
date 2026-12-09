@@ -22,7 +22,6 @@ public class CopycatMechanicalPressModelCore extends CopycatFunctionalModelCore 
 
   public CopycatMechanicalPressModelCore(
     BakedModel originalGroup,
-    List<Blockbench_GroupModel.Piece> originalPieces,
     List<Blockbench_GroupModel.Piece> copycatPieces
   ) {
     this.originalGroup = originalGroup;
