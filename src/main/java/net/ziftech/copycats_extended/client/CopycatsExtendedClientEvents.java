@@ -74,7 +74,6 @@ public final class CopycatsExtendedClientEvents {
           originalModel,
           new CopycatDrillModelCore(
             groups.originalModel(),
-            groups.originalPieces(),
             groups.copycatPieces()
           )
         )
