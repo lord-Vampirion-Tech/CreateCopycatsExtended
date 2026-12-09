@@ -72,10 +72,7 @@ public final class CopycatsExtendedClientEvents {
       event.getModels().computeIfPresent(location, (modelLocation, originalModel) ->
         CopycatModelCore.createModel(
           originalModel,
-          new CopycatDrillModelCore(
-            groups.originalModel(),
-            groups.copycatPieces()
-          )
+          new CopycatDrillModelCore(groups)
         )
       );
     }
@@ -100,10 +97,7 @@ public final class CopycatsExtendedClientEvents {
       event.getModels().computeIfPresent(location, (modelLocation, originalModel) ->
         CopycatModelCore.createModel(
           originalModel,
-          new CopycatSawModelCore(
-            groups.originalModel(),
-            groups.copycatPieces()
-          )
+          new CopycatSawModelCore(groups)
         )
       );
     }
@@ -122,10 +116,7 @@ public final class CopycatsExtendedClientEvents {
       event.getModels().computeIfPresent(location, (modelLocation, originalModel) ->
         CopycatModelCore.createModel(
           originalModel,
-          new CopycatGearboxModelCore(
-            groups.originalModel(),
-            groups.copycatPieces()
-          )
+          new CopycatGearboxModelCore(groups)
         )
       );
     }
@@ -149,10 +140,8 @@ public final class CopycatsExtendedClientEvents {
         CopycatModelCore.createModel(
           originalModel,
           new CopycatClutchModelCore(
-            unpoweredGroups.originalModel(),
-            poweredGroups.originalModel(),
-            unpoweredGroups.originalPieces(),
-            unpoweredGroups.copycatPieces()
+            unpoweredGroups,
+            poweredGroups.originalModel()
           )
         )
       );
@@ -171,10 +160,7 @@ public final class CopycatsExtendedClientEvents {
       event.getModels().computeIfPresent(location, (modelLocation, originalModel) ->
         CopycatModelCore.createModel(
           originalModel,
-          new CopycatMechanicalPressModelCore(
-            groups.originalModel(),
-            groups.copycatPieces()
-          )
+          new CopycatMechanicalPressModelCore(groups)
         )
       );
     }
@@ -192,10 +178,7 @@ public final class CopycatsExtendedClientEvents {
       event.getModels().computeIfPresent(location, (modelLocation, originalModel) ->
         CopycatModelCore.createModel(
           originalModel,
-          new CopycatMechanicalMixerModelCore(
-            groups.originalModel(),
-            groups.copycatPieces()
-          )
+          new CopycatMechanicalMixerModelCore(groups)
         )
       );
     }
