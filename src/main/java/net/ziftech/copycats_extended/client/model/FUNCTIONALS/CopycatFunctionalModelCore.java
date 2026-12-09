@@ -1,43 +1,89 @@
 package net.ziftech.copycats_extended.client.model.FUNCTIONALS;
 
 import java.util.List;
+import java.util.function.Function;
 
 import com.copycatsplus.copycats.foundation.copycat.model.CopycatModelCore;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.AssemblyTransform;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext;
+import com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadTransform;
 
-import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel;
-
-import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.*;
-
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+
+import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel;
+import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel.Bounds;
+import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel.GroupModel;
+import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel.Piece;
+
+import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.*;
 
 public abstract class CopycatFunctionalModelCore extends CopycatModelCore {
   protected static final String ORIGINAL_KEY = "original";
 
-  protected static void assembleTrueUvPiece(
-    CopycatRenderContext context,
-    AssemblyTransform transform,
-    Blockbench_GroupModel.Piece piece
+  private final GroupModel groups;
+  private final BooleanProperty trueUvProperty;
+  private final Function<BlockState, QuadTransform> originalRotation;
+  private final Function<BlockState, AssemblyTransform> copycatRotation;
+
+  protected CopycatFunctionalModelCore(
+    GroupModel groups,
+    BooleanProperty trueUvProperty,
+    Function<BlockState, QuadTransform> originalRotation,
+    Function<BlockState, AssemblyTransform> copycatRotation
   ) {
-    var offset = vec3(piece.x(), piece.y(), piece.z());
-    var selection = aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ())
-      .move(piece.originX(), piece.originY(), piece.originZ());
-    context.assemblePiece(transform, offset, selection, cull(0));
+    this.groups = groups;
+    this.trueUvProperty = trueUvProperty;
+    this.originalRotation = originalRotation;
+    this.copycatRotation = copycatRotation;
   }
 
-  protected abstract BlockState getOriginalState(BlockState state);
-  protected abstract void emitOriginal(
-    CopycatRenderContext context,
-    BlockState state
-  );
+  protected BakedModel getOriginalModel(BlockState state) {
+    return groups.originalModel();
+  }
 
-  protected abstract void emitCopycat(
-    CopycatRenderContext context,
-    BlockState state
-  );
+  private void emitOriginal(CopycatRenderContext context, BlockState state) {
+    Bounds bounds = groups.originalBounds();
+    var offset = vec3(bounds.minX(), bounds.minY(), bounds.minZ());
+    var selection = aabb(
+      bounds.maxX() - bounds.minX(),
+      bounds.maxY() - bounds.minY(),
+      bounds.maxZ() - bounds.minZ()
+    ).move(bounds.minX(), bounds.minY(), bounds.minZ());
+
+    if (originalRotation == null) {
+      context.assemblePiece(AssemblyTransform.IDENTITY, offset, selection, cull(0));
+    } else {
+      context.assemblePiece(
+        AssemblyTransform.IDENTITY,
+        offset,
+        selection,
+        cull(0),
+        originalRotation.apply(state)
+      );
+    }
+  }
+
+  private void emitCopycat(CopycatRenderContext context, BlockState state) {
+    AssemblyTransform transform = copycatRotation == null
+      ? AssemblyTransform.IDENTITY
+      : copycatRotation.apply(state);
+    boolean trueUv = state.getValue(trueUvProperty);
+
+    for (Piece piece : groups.copycatPieces()) {
+      var offset = vec3(piece.x(), piece.y(), piece.z());
+      var selection = aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ())
+        .move(piece.x(), piece.y(), piece.z());
+
+      if (trueUv) {
+        selection = aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ())
+          .move(piece.originX(), piece.originY(), piece.originZ());
+      }
+
+      context.assemblePiece(transform, offset, selection, cull(0));
+    }
+  }
 
   @Override
   public void registerModels(List<ModelEntry> entries) {
@@ -56,12 +102,6 @@ public abstract class CopycatFunctionalModelCore extends CopycatModelCore {
     ));
   }
 
-  protected BakedModel getOriginalModel(BlockState state) {
-    return Minecraft.getInstance()
-      .getBlockRenderer()
-      .getBlockModel(getOriginalState(state));
-  }
-
   @Override
   public void emitCopycatQuads(
     String key,
@@ -69,7 +109,6 @@ public abstract class CopycatFunctionalModelCore extends CopycatModelCore {
     CopycatRenderContext context,
     BlockState material
   ) {
-
     if (ORIGINAL_KEY.equals(key)) {
       emitOriginal(context, state);
     } else if (MATERIAL_KEY.equals(key)) {
