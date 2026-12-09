@@ -51,6 +51,7 @@ public final class CopycatsExtendedClientEvents {
     registerSawModel(event);
     registerGearboxModel(event);
     registerClutchModel(event);
+    registerGearshiftModel(event);
     registerMechanicalPressModel(event);
     registerMechanicalMixerModel(event);
   }
@@ -144,6 +145,32 @@ public final class CopycatsExtendedClientEvents {
     }
   }
 
+  private static void registerGearshiftModel(ModelEvent.ModifyBakingResult event) {
+    var block = ModBlocks.COPYCAT_GEARSHIFT.get();
+    ResourceLocation unpoweredModel = ResourceLocation.fromNamespaceAndPath(
+      CopycatsExtended.MOD_ID, "models/block/gearshift/block.json"
+    );
+    ResourceLocation poweredModel = ResourceLocation.fromNamespaceAndPath(
+      CopycatsExtended.MOD_ID, "models/block/gearshift/block_powered.json"
+    );
+
+    var unpoweredGroups = Blockbench_GroupModel.loadModel(unpoweredModel, event.getTextureGetter(), true);
+    var poweredGroups = Blockbench_GroupModel.loadModel(poweredModel, event.getTextureGetter(), true);
+
+    for (var state : block.getStateDefinition().getPossibleStates()) {
+      var location = BlockModelShaper.stateToModelLocation(state);
+      event.getModels().computeIfPresent(location, (modelLocation, originalModel) ->
+        CopycatModelCore.createModel(
+          originalModel,
+          new CopycatGearshiftModelCore(
+            unpoweredGroups,
+            poweredGroups.originalModel()
+          )
+        )
+      );
+    }
+  }
+
   private static void registerMechanicalPressModel(ModelEvent.ModifyBakingResult event) {
     var block = ModBlocks.COPYCAT_MECHANICAL_PRESS.get();
     ResourceLocation model = ResourceLocation.fromNamespaceAndPath(
@@ -207,6 +234,7 @@ public final class CopycatsExtendedClientEvents {
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_SAW.get(), CopycatSawRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_GEARBOX.get(), GearboxRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_CLUTCH.get(), SplitShaftRenderer::new);
+    event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_GEARSHIFT.get(), SplitShaftRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_MECHANICAL_PRESS.get(), CopycatMechanicalPressRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_MECHANICAL_MIXER.get(), CopycatMechanicalMixerRenderer::new);
   }
@@ -228,6 +256,14 @@ public final class CopycatsExtendedClientEvents {
   @SubscribeEvent
   public static void registerClutchVisual(FMLClientSetupEvent event) {
     event.enqueueWork(() -> SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_CLUTCH.get())
+      .factory(SplitShaftVisual::new)
+      .skipVanillaRender(be -> false)
+      .apply());
+  }
+
+  @SubscribeEvent
+  public static void registerGearshiftVisual(FMLClientSetupEvent event) {
+    event.enqueueWork(() -> SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_GEARSHIFT.get())
       .factory(SplitShaftVisual::new)
       .skipVanillaRender(be -> false)
       .apply());
@@ -261,7 +297,7 @@ public final class CopycatsExtendedClientEvents {
   public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
     event.register(ICopycatBlock.wrappedColor(),
       ModBlocks.COPYCAT_PYRAMID.get(), ModBlocks.COPYCAT_PYRAMID_LAYER.get(), ModBlocks.COPYCAT_DRILL.get(),
-      ModBlocks.COPYCAT_SAW.get(), ModBlocks.COPYCAT_GEARBOX.get(), ModBlocks.COPYCAT_CLUTCH.get(),
+      ModBlocks.COPYCAT_SAW.get(), ModBlocks.COPYCAT_GEARBOX.get(), ModBlocks.COPYCAT_CLUTCH.get(), ModBlocks.COPYCAT_GEARSHIFT.get(),
       ModBlocks.COPYCAT_MECHANICAL_PRESS.get(), ModBlocks.COPYCAT_MECHANICAL_MIXER.get());
     event.register(IMultiStateCopycatBlock.wrappedColor(), ModBlocks.DOUBLE_BLOCK.get());
   }
