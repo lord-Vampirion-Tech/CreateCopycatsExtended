@@ -10,7 +10,6 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 import net.ziftech.copycats_extended.CopycatsExtended;
 
-import static net.ziftech.copycats_extended.registry.ModRegistryNames.MOD_NAME_MENU;
 
 public class ModCreativeModeTabs {
 
@@ -22,7 +21,7 @@ public class ModCreativeModeTabs {
 
   public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN =
     TABS.register("main", () -> CreativeModeTab.builder()
-      .title(Component.translatable("itemGroup.copycats_extended." + MOD_NAME_MENU))
+      .title(Component.translatable("itemGroup.copycats_extended.mod_name"))
       .icon(() -> new ItemStack(ModItems.COPYCAT_DRILL.get()))
       .displayItems((parameters, output) -> {
         ModItems.getCreativeTabItems().forEach(output::accept);

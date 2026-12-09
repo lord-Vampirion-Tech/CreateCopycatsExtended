@@ -37,22 +37,22 @@ public final class ModBlockEntities {
   }
 
   public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatPyramid_Entity>> COPYCAT_PYRAMID =
-    registerBlockEntity(ModRegistryNames.COPYCAT_PYRAMID, CopycatPyramid_Entity::new,
+    registerBlockEntity("copycat_pyramid", CopycatPyramid_Entity::new,
       ModBlocks.COPYCAT_PYRAMID, ModBlocks.COPYCAT_PYRAMID_LAYER);
   public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DoubleBlock_Entity>> DOUBLE_COPYCAT =
-    registerBlockEntity(ModRegistryNames.DOUBLE_COPYCAT, DoubleBlock_Entity::new, ModBlocks.DOUBLE_BLOCK);
+    registerBlockEntity("double_copycat", DoubleBlock_Entity::new, ModBlocks.DOUBLE_BLOCK);
   public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatDrillBlockEntity>> COPYCAT_DRILL =
-    registerBlockEntity(ModRegistryNames.COPYCAT_DRILL, CopycatDrillBlockEntity::new, ModBlocks.COPYCAT_DRILL);
+    registerBlockEntity("copycat_drill", CopycatDrillBlockEntity::new, ModBlocks.COPYCAT_DRILL);
   public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatSawBlockEntity>> COPYCAT_SAW =
-    registerBlockEntity(ModRegistryNames.COPYCAT_SAW, CopycatSawBlockEntity::new, ModBlocks.COPYCAT_SAW);
+    registerBlockEntity("copycat_saw", CopycatSawBlockEntity::new, ModBlocks.COPYCAT_SAW);
   public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatGearboxBlockEntity>> COPYCAT_GEARBOX =
-    registerBlockEntity(ModRegistryNames.COPYCAT_GEARBOX, CopycatGearboxBlockEntity::new, ModBlocks.COPYCAT_GEARBOX);
+    registerBlockEntity("copycat_gearbox", CopycatGearboxBlockEntity::new, ModBlocks.COPYCAT_GEARBOX);
   public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatClutchEntity>> COPYCAT_CLUTCH =
-    registerBlockEntity(ModRegistryNames.COPYCAT_CLUTCH, CopycatClutchEntity::new, ModBlocks.COPYCAT_CLUTCH);
+    registerBlockEntity("copycat_clutch", CopycatClutchEntity::new, ModBlocks.COPYCAT_CLUTCH);
 
 
   public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatMechanicalPressBlockEntity>> COPYCAT_MECHANICAL_PRESS =
-    registerBlockEntity(ModRegistryNames.COPYCAT_MECHANICAL_PRESS, CopycatMechanicalPressBlockEntity::new, ModBlocks.COPYCAT_MECHANICAL_PRESS);
+    registerBlockEntity("copycat_mechanical_press", CopycatMechanicalPressBlockEntity::new, ModBlocks.COPYCAT_MECHANICAL_PRESS);
   public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatMechanicalMixerBlockEntity>> COPYCAT_MECHANICAL_MIXER =
-    registerBlockEntity(ModRegistryNames.COPYCAT_MECHANICAL_MIXER, CopycatMechanicalMixerBlockEntity::new, ModBlocks.COPYCAT_MECHANICAL_MIXER);
+    registerBlockEntity("copycat_mechanical_mixer", CopycatMechanicalMixerBlockEntity::new, ModBlocks.COPYCAT_MECHANICAL_MIXER);
 }

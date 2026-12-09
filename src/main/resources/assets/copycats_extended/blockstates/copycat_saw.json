@@ -5,7 +5,7 @@
         "facing": "down"
       },
       "apply": {
-        "model": "copycats_extended:block/copycat_saw_vertical"
+        "model": "copycats_extended:block/saw/block_vertical"
       }
     },
     {
@@ -13,7 +13,7 @@
         "facing": "up"
       },
       "apply": {
-        "model": "copycats_extended:block/copycat_saw_vertical"
+        "model": "copycats_extended:block/saw/block_vertical"
       }
     },
     {
@@ -21,7 +21,7 @@
         "facing": "north"
       },
       "apply": {
-        "model": "copycats_extended:block/copycat_saw"
+        "model": "copycats_extended:block/saw/block"
       }
     },
     {
@@ -29,7 +29,7 @@
         "facing": "south"
       },
       "apply": {
-        "model": "copycats_extended:block/copycat_saw"
+        "model": "copycats_extended:block/saw/block"
       }
     },
     {
@@ -37,7 +37,7 @@
         "facing": "west"
       },
       "apply": {
-        "model": "copycats_extended:block/copycat_saw"
+        "model": "copycats_extended:block/saw/block"
       }
     },
     {
@@ -45,7 +45,7 @@
         "facing": "east"
       },
       "apply": {
-        "model": "copycats_extended:block/copycat_saw"
+        "model": "copycats_extended:block/saw/block"
       }
     }
   ]

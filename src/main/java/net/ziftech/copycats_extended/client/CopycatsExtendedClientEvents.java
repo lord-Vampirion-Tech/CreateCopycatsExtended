@@ -85,10 +85,10 @@ public final class CopycatsExtendedClientEvents {
   private static void registerSawModel(ModelEvent.ModifyBakingResult event) {
     var block = ModBlocks.COPYCAT_SAW.get();
     ResourceLocation horizontalModel = ResourceLocation.fromNamespaceAndPath(
-      CopycatsExtended.MOD_ID, "models/block/copycat_saw.json"
+      CopycatsExtended.MOD_ID, "models/block/saw/block.json"
     );
     ResourceLocation verticalModel = ResourceLocation.fromNamespaceAndPath(
-      CopycatsExtended.MOD_ID, "models/block/copycat_saw_vertical.json"
+      CopycatsExtended.MOD_ID, "models/block/saw/block_vertical.json"
     );
 
     var horizontalGroups = Blockbench_GroupModel.loadModel(horizontalModel, event.getTextureGetter());

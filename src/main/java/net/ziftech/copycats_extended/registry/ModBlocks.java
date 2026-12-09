@@ -30,36 +30,36 @@ public class ModBlocks {
     return BLOCKS.register(name, () -> factory.apply(BlockBehaviour.Properties.of().strength(1.5F, 6.0F).noOcclusion()));
   }
 
-  public static final DeferredBlock<Block> BASE_BLOCK = registerBlock(ModRegistryNames.BASE_BLOCK, Block::new);
+  public static final DeferredBlock<Block> BASE_BLOCK = registerBlock("base_block", Block::new);
   public static final DeferredBlock<BASE_CopycatPyramidBlock> COPYCAT_PYRAMID =
-    registerCopycatBlock(ModRegistryNames.COPYCAT_PYRAMID, CopycatPyramidBase::new);
+    registerCopycatBlock("copycat_pyramid", CopycatPyramidBase::new);
   public static final DeferredBlock<BASE_CopycatPyramidBlock> COPYCAT_PYRAMID_LAYER =
-    registerCopycatBlock(ModRegistryNames.COPYCAT_PYRAMID_LAYER, CopycatPyramidLayer::new);
+    registerCopycatBlock("copycat_pyramid"_LAYER, CopycatPyramidLayer::new);
   public static final DeferredBlock<DoubleBlock> DOUBLE_BLOCK =
-    registerCopycatBlock(ModRegistryNames.DOUBLE_COPYCAT, DoubleBlock::new);
+    registerCopycatBlock("double_copycat", DoubleBlock::new);
 
   public static final DeferredBlock<CopycatDrillBlock> COPYCAT_DRILL = BLOCKS.register(
-    ModRegistryNames.COPYCAT_DRILL,
+    "copycat_drill",
     () -> new CopycatDrillBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL).strength(1.5F, 6.0F).noOcclusion())
   );
   public static final DeferredBlock<CopycatSawBlock> COPYCAT_SAW = BLOCKS.register(
-    ModRegistryNames.COPYCAT_SAW,
+    "copycat_saw",
     () -> new CopycatSawBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL).strength(1.5F, 6.0F).noOcclusion())
   );
   public static final DeferredBlock<CopycatGearboxBlock> COPYCAT_GEARBOX = BLOCKS.register(
-    ModRegistryNames.COPYCAT_GEARBOX,
+    "copycat_gearbox",
     () -> new CopycatGearboxBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL).strength(1.5F, 6.0F).noOcclusion())
   );
   public static final DeferredBlock<CopycatClutch> COPYCAT_CLUTCH = BLOCKS.register(
-    ModRegistryNames.COPYCAT_CLUTCH,
+    "copycat_clutch",
     () -> new CopycatClutch(BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL).strength(1.5F, 6.0F).noOcclusion())
   );
   public static final DeferredBlock<CopycatMechanicalPressBlock> COPYCAT_MECHANICAL_PRESS = BLOCKS.register(
-    ModRegistryNames.COPYCAT_MECHANICAL_PRESS,
+    "copycat_mechanical_press",
     () -> new CopycatMechanicalPressBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL).strength(1.5F, 6.0F).noOcclusion())
   );
   public static final DeferredBlock<CopycatMechanicalMixerBlock> COPYCAT_MECHANICAL_MIXER = BLOCKS.register(
-    ModRegistryNames.COPYCAT_MECHANICAL_MIXER,
+    "copycat_mechanical_mixer",
     () -> new CopycatMechanicalMixerBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(1.5F, 6.0F).noOcclusion())
   );
 }
