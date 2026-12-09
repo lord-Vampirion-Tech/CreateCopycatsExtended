@@ -11,6 +11,8 @@ import com.simibubi.create.content.kinetics.gearbox.GearboxRenderer;
 import com.simibubi.create.content.kinetics.gearbox.GearboxVisual;
 import com.simibubi.create.content.kinetics.saw.SawBlock;
 import com.simibubi.create.content.kinetics.saw.SawVisual;
+import com.simibubi.create.content.kinetics.transmission.SplitShaftRenderer;
+import com.simibubi.create.content.kinetics.transmission.SplitShaftVisual;
 
 import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
 
@@ -210,6 +212,7 @@ public final class CopycatsExtendedClientEvents {
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_DRILL.get(), DrillRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_SAW.get(), CopycatSawRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_GEARBOX.get(), GearboxRenderer::new);
+    event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_CLUTCH.get(), SplitShaftRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_MECHANICAL_PRESS.get(), CopycatMechanicalPressRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_MECHANICAL_MIXER.get(), CopycatMechanicalMixerRenderer::new);
   }
@@ -226,6 +229,14 @@ public final class CopycatsExtendedClientEvents {
   public static void registerDrillVisual(FMLClientSetupEvent event) {
     event.enqueueWork(() -> SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_DRILL.get())
       .factory(OrientedRotatingVisual.of(AllPartialModels.DRILL_HEAD)).skipVanillaRender(be -> true).apply());
+  }
+
+  @SubscribeEvent
+  public static void registerClutchVisual(FMLClientSetupEvent event) {
+    event.enqueueWork(() -> SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_CLUTCH.get())
+      .factory(SplitShaftVisual::new)
+      .skipVanillaRender(be -> false)
+      .apply());
   }
 
   @SubscribeEvent
