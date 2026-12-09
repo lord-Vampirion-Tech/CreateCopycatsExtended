@@ -4,7 +4,7 @@
 	"parent": "block/block",
 	"textures": {
 		"1": "create:block/gearbox",
-		"2": "copycats_extended:block/clutch_off",
+		"2": "create:block/clutch_off",
 		"3": "create:block/andesite_casing_short",
 		"5": "copycats_extended:block/copycat",
 		"1_0": "create:block/axis",

@@ -3,7 +3,7 @@
 	"credit": "Made Zif_Tech",
 	"parent": "copycats_extended:block/gearshift/block",
 	"textures": {
-		"0": "copycats_extended:block/clutch_off",
+		"0": "create:block/clutch_off",
 		"2": "create:block/gearbox",
 		"5": "copycats_extended:block/copycat",
 		"6": "create:block/andesite_casing_short",
