@@ -19,7 +19,6 @@ public class CopycatMechanicalMixerModelCore extends CopycatFunctionalModelCore 
 
   public CopycatMechanicalMixerModelCore(
     BakedModel originalGroup,
-    List<Blockbench_GroupModel.Piece> originalPieces,
     List<Blockbench_GroupModel.Piece> copycatPieces
   ) {
     this.originalGroup = originalGroup;
