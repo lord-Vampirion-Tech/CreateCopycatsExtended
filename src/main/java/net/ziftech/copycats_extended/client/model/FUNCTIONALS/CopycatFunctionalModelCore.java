@@ -80,7 +80,7 @@ public abstract class CopycatFunctionalModelCore extends CopycatModelCore {
           .move(piece.originX(), piece.originY(), piece.originZ());
       }
 
-      context.assemblePiece(transform, offset, selection, cull(0));
+      context.assemblePiece(transform, offset, selection, cull(piece.cullMask()));
     }
   }
 
