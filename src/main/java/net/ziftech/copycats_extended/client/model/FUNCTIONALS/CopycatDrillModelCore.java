@@ -4,12 +4,9 @@ import java.util.List;
 
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.AssemblyTransform;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext;
-import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableVec3;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadTransform;
-import com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadUVUpdate;
 
 import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -20,7 +17,6 @@ import static com.copycatsplus.copycats.foundation.copycat.model.assembly.Copyca
 
 public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
   private final BakedModel originalGroup;
-  private final int originalCullMask;
   private final List<Blockbench_GroupModel.Piece> copycatPieces;
 
   private static final AssemblyTransform[] TRANSFORMS = {
@@ -48,9 +44,6 @@ public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
     List<Blockbench_GroupModel.Piece> copycatPieces
   ) {
     this.originalGroup = originalGroup;
-    this.originalCullMask = originalPieces.stream()
-      .mapToInt(Blockbench_GroupModel.Piece::cullMask)
-      .reduce(-1, (a, b) -> a & b);
     this.copycatPieces = copycatPieces;
   }
 
@@ -89,7 +82,7 @@ public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
       AssemblyTransform.IDENTITY,
       vec3(0, 0, 0),
       aabb(16, 16, 16),
-      cull(originalCullMask),
+      cull(0),
       getFacingQuadTransform(facing)
     );
   }
@@ -111,7 +104,7 @@ public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
       if (trueUv) {
         CopycatFunctionalModelCore.assembleTrueUvPiece(context, facingTransform, piece);
       } else {
-        context.assemblePiece(facingTransform, offset, selection, cull(piece.cullMask()));
+        context.assemblePiece(facingTransform, offset, selection, cull(0));
       }
     }
   }
