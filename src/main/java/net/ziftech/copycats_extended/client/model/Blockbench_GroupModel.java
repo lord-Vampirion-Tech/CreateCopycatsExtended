@@ -33,7 +33,6 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Locale;
 import java.util.Set;
 import java.util.function.Function;
 
@@ -134,7 +133,6 @@ public final class Blockbench_GroupModel {
     List<Piece> result = new ArrayList<>(indices.size());
     for (int index : indices) {
       JsonObject element = elements.get(index).getAsJsonObject();
-      JsonObject faces = element.getAsJsonObject("faces");
       JsonArray from = element.getAsJsonArray("from");
       JsonArray to = element.getAsJsonArray("to");
       double x = from.get(0).getAsDouble();
@@ -145,27 +143,23 @@ public final class Blockbench_GroupModel {
       double sizeY = to.get(1).getAsDouble() - y;
       double sizeZ = to.get(2).getAsDouble() - z;
 
-      String elementName = element.has("name") ? element.get("name").getAsString() : null;
       JsonObject rotation = element.getAsJsonObject("rotation");
       JsonArray rotationOrigin = rotation == null ? null : rotation.getAsJsonArray("origin");
       double originX = rotationOrigin == null ? 0 : rotationOrigin.get(0).getAsDouble();
       double originY = rotationOrigin == null ? 0 : rotationOrigin.get(1).getAsDouble();
       double originZ = rotationOrigin == null ? 0 : rotationOrigin.get(2).getAsDouble();
       Map<Direction, FaceUV> faceUVs = copycatGroup
-        ? readCopycatFaceUVs(element, index, elementName, textures, modelLocation, textureGetter)
+        ? readCopycatFaceUVs(element, textures, textureGetter)
         : Map.of();
 
-      result.add(new Piece(modelLocation, index, elementName, x, y, z, originX, originY, originZ, sizeX, sizeY, sizeZ, faceUVs));
+      result.add(new Piece(x, y, z, originX, originY, originZ, sizeX, sizeY, sizeZ, faceUVs));
     }
     return List.copyOf(result);
   }
 
   private static Map<Direction, FaceUV> readCopycatFaceUVs(
     JsonObject element,
-    int elementIndex,
-    String elementName,
     JsonObject textures,
-    ResourceLocation modelLocation,
     Function<Material, TextureAtlasSprite> textureGetter
   ) {
     JsonObject faces = element.getAsJsonObject("faces");
@@ -365,9 +359,6 @@ public final class Blockbench_GroupModel {
   }
 
   public record Piece(
-    ResourceLocation modelLocation,
-    int elementIndex,
-    String elementName,
     double x,
     double y,
     double z,
@@ -381,25 +372,17 @@ public final class Blockbench_GroupModel {
   ) {
     public QuadTransform uvTransform() {
       return (quad, sprite) -> {
-        Direction face = quad.computeLightFace();
-        FaceUV faceUV = faceUVs.get(face);
-
-        if (faceUV != null) {
-          faceUV.apply(quad, sprite, modelLocation, elementIndex, elementName, face);
-        }        return true;
+        FaceUV faceUV = faceUVs.get(quad.computeLightFace());
+        if (faceUV != null)
+          faceUV.apply(quad, sprite);
+        return true;
       };
     }
   }
 
   public record FaceUV(float[] positions, float[] uv) {
-    public void apply(
-      MutableQuad quad,
-      TextureAtlasSprite sprite,
-      ResourceLocation modelLocation,
-      int elementIndex,
-      String elementName,
-      Direction face
-    ) {      double x0 = positions[0];
+    public void apply(MutableQuad quad, TextureAtlasSprite sprite) {
+      double x0 = positions[0];
       double y0 = positions[1];
       double z0 = positions[2];
       double ax = positions[3] - x0;
@@ -437,26 +420,6 @@ public final class Blockbench_GroupModel {
         vertex.uv.u = sprite.getU(mappedU / 16);
         vertex.uv.v = sprite.getV(mappedV / 16);
       }
-    }
-
-    private static String describeQuad(MutableQuad quad) {
-      StringBuilder result = new StringBuilder();
-      for (int i = 0; i < 4; i++) {
-        var vertex = quad.vertices.get(i);
-        if (i > 0)
-          result.append(" | ");
-        result.append(String.format(
-          Locale.ROOT,
-          "v%d pos=(%.3f,%.3f,%.3f) uv=(%.3f,%.3f)",
-          i,
-          vertex.xyz.x,
-          vertex.xyz.y,
-          vertex.xyz.z,
-          vertex.uv.u,
-          vertex.uv.v
-        ));
-      }
-      return result.toString();
     }
   }
 }
