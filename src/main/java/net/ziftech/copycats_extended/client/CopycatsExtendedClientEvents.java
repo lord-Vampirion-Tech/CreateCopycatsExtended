@@ -140,8 +140,8 @@ public final class CopycatsExtendedClientEvents {
       CopycatsExtended.MOD_ID, "models/block/clutch/block_powered.json"
     );
 
-    var unpoweredGroups = Blockbench_GroupModel.loadModel(unpoweredModel, event.getTextureGetter());
-    var poweredGroups = Blockbench_GroupModel.loadModel(poweredModel, event.getTextureGetter());
+    var unpoweredGroups = Blockbench_GroupModel.loadModel(unpoweredModel, event.getTextureGetter(), true);
+    var poweredGroups = Blockbench_GroupModel.loadModel(poweredModel, event.getTextureGetter(), true);
 
     for (var state : block.getStateDefinition().getPossibleStates()) {
       var location = BlockModelShaper.stateToModelLocation(state);
