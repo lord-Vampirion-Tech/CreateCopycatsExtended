@@ -53,7 +53,7 @@ public final class ModItems {
   public static final DeferredItem<BlockItem> BASE_BLOCK = newItem("base_block", ModBlocks.BASE_BLOCK);
   public static final DeferredItem<BlockItem> COPYCAT_PYRAMID = newItem("copycat_pyramid", ModBlocks.COPYCAT_PYRAMID,
     CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
-  public static final DeferredItem<BlockItem> COPYCAT_PYRAMID_LAYER = newItem("copycat_pyramid_LAYER", ModBlocks.COPYCAT_PYRAMID_LAYER,
+  public static final DeferredItem<BlockItem> COPYCAT_PYRAMID_LAYER = newItem("copycat_pyramid_layer", ModBlocks.COPYCAT_PYRAMID_LAYER,
     CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE, CopycatCharacteristics.STACKABLE);
   public static final DeferredItem<BlockItem> DOUBLE_COPYCAT = newItem("double_copycat", ModBlocks.DOUBLE_BLOCK,
     CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);

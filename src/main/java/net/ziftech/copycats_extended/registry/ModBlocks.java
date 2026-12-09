@@ -34,7 +34,7 @@ public class ModBlocks {
   public static final DeferredBlock<BASE_CopycatPyramidBlock> COPYCAT_PYRAMID =
     registerCopycatBlock("copycat_pyramid", CopycatPyramidBase::new);
   public static final DeferredBlock<BASE_CopycatPyramidBlock> COPYCAT_PYRAMID_LAYER =
-    registerCopycatBlock("copycat_pyramid_LAYER", CopycatPyramidLayer::new);
+    registerCopycatBlock("copycat_pyramid_layer", CopycatPyramidLayer::new);
   public static final DeferredBlock<DoubleBlock> DOUBLE_BLOCK =
     registerCopycatBlock("double_copycat", DoubleBlock::new);
 
