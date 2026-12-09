@@ -8,6 +8,7 @@
     "copycats_extended:copycat_gearbox",
     "copycats_extended:copycat_clutch",
     "copycats_extended:copycat_mechanical_press",
-    "copycats_extended:copycat_mechanical_mixer"
+    "copycats_extended:copycat_mechanical_mixer",
+    "copycats_extended:copycat_gearshift"
   ]
 }
