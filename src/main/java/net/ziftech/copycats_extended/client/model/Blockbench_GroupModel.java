@@ -21,7 +21,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.InventoryMenu;
 
-import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableCullFace;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableQuad;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadTransform;
 import com.simibubi.create.foundation.model.BakedQuadHelper;
@@ -36,7 +35,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Locale;
 import java.util.Set;
-import java.util.Arrays;
 import java.util.function.Function;
 
 public final class Blockbench_GroupModel {
@@ -137,14 +135,6 @@ public final class Blockbench_GroupModel {
     for (int index : indices) {
       JsonObject element = elements.get(index).getAsJsonObject();
       JsonObject faces = element.getAsJsonObject("faces");
-      int cullMask = MutableCullFace.DOWN | MutableCullFace.UP | MutableCullFace.NORTH
-        | MutableCullFace.SOUTH | MutableCullFace.WEST | MutableCullFace.EAST;
-
-      for (Direction direction : Direction.values()) {
-        if (faces.has(direction.getName()))
-          cullMask &= ~faceFlag(direction);
-      }
-
       JsonArray from = element.getAsJsonArray("from");
       JsonArray to = element.getAsJsonArray("to");
       double x = from.get(0).getAsDouble();
@@ -165,7 +155,7 @@ public final class Blockbench_GroupModel {
         ? readCopycatFaceUVs(element, index, elementName, textures, modelLocation, textureGetter)
         : Map.of();
 
-      result.add(new Piece(modelLocation, index, elementName, x, y, z, originX, originY, originZ, sizeX, sizeY, sizeZ, cullMask, faceUVs));
+      result.add(new Piece(modelLocation, index, elementName, x, y, z, originX, originY, originZ, sizeX, sizeY, sizeZ, faceUVs));
     }
     return List.copyOf(result);
   }
@@ -236,19 +226,6 @@ public final class Blockbench_GroupModel {
           (BakedQuadHelper.getU(vertices, vertex) - sprite.getU0()) / uRange * 16;
         normalizedUV[vertex * 2 + 1] =
           (BakedQuadHelper.getV(vertices, vertex) - sprite.getV0()) / vRange * 16;
-      }
-
-      if ("Top_1".equals(elementName)) {
-        System.out.printf(
-          Locale.ROOT,
-          "[CCE][UV-TRACE][JSON] model=%s element=%s index=%d face=%s positions=%s uv=%s%n",
-          modelLocation,
-          elementName,
-          elementIndex,
-          direction,
-          Arrays.toString(positions),
-          Arrays.toString(normalizedUV)
-        );
       }
 
       result.put(direction, new FaceUV(positions, normalizedUV));
@@ -379,16 +356,6 @@ public final class Blockbench_GroupModel {
     );
   }
 
-  private static int faceFlag(Direction direction) {
-    return switch (direction) {
-      case DOWN -> MutableCullFace.DOWN;
-      case UP -> MutableCullFace.UP;
-      case NORTH -> MutableCullFace.NORTH;
-      case SOUTH -> MutableCullFace.SOUTH;
-      case WEST -> MutableCullFace.WEST;
-      case EAST -> MutableCullFace.EAST;
-    };
-  }
 
   public record GroupModel(
     BakedModel originalModel,
@@ -410,7 +377,6 @@ public final class Blockbench_GroupModel {
     double sizeX,
     double sizeY,
     double sizeZ,
-    int cullMask,
     Map<Direction, FaceUV> faceUVs
   ) {
     public QuadTransform uvTransform() {
@@ -418,32 +384,9 @@ public final class Blockbench_GroupModel {
         Direction face = quad.computeLightFace();
         FaceUV faceUV = faceUVs.get(face);
 
-        if ("Top_1".equals(elementName)) {
-          System.out.printf(
-            Locale.ROOT,
-            "[CCE][UV-TRACE][CALLBACK-IN] model=%s element=%s index=%d face=%s quad=%s%n",
-            modelLocation,
-            elementName,
-            elementIndex,
-            face,
-            FaceUV.describeQuad(quad)
-          );
-        }
-
         if (faceUV != null) {
           faceUV.apply(quad, sprite, modelLocation, elementIndex, elementName, face);
-        } else if ("Top_1".equals(elementName)) {
-          System.out.printf(
-            Locale.ROOT,
-            "[CCE][UV-TRACE][NO-FACE-UV] model=%s element=%s index=%d transformedFace=%s availableFaces=%s%n",
-            modelLocation,
-            elementName,
-            elementIndex,
-            face,
-            faceUVs.keySet()
-          );
-        }
-        return true;
+        }        return true;
       };
     }
   }
@@ -456,21 +399,7 @@ public final class Blockbench_GroupModel {
       int elementIndex,
       String elementName,
       Direction face
-    ) {
-      if ("Top_1".equals(elementName)) {
-        System.out.printf(
-          Locale.ROOT,
-          "[CCE][UV-TRACE][APPLY-IN] model=%s element=%s index=%d face=%s sourcePositions=%s sourceUV=%s quad=%s%n",
-          modelLocation,
-          elementName,
-          elementIndex,
-          face,
-          Arrays.toString(positions),
-          Arrays.toString(uv),
-          describeQuad(quad)
-        );
-      }
-      double x0 = positions[0];
+    ) {      double x0 = positions[0];
       double y0 = positions[1];
       double z0 = positions[2];
       double ax = positions[3] - x0;
@@ -507,18 +436,6 @@ public final class Blockbench_GroupModel {
 
         vertex.uv.u = sprite.getU(mappedU / 16);
         vertex.uv.v = sprite.getV(mappedV / 16);
-      }
-
-      if ("Top_1".equals(elementName)) {
-        System.out.printf(
-          Locale.ROOT,
-          "[CCE][UV-TRACE][APPLY-OUT] model=%s element=%s index=%d face=%s quad=%s%n",
-          modelLocation,
-          elementName,
-          elementIndex,
-          face,
-          describeQuad(quad)
-        );
       }
     }
 
