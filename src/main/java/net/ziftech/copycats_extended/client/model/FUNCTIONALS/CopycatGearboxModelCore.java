@@ -72,7 +72,7 @@ public class CopycatGearboxModelCore extends CopycatFunctionalModelCore {
           Direction.Axis axis = state.getValue(GearboxBlock.AXIS);
           transform.rotateX(axis == Direction.Axis.Y ? 0 : 90);
           transform.rotateY(axis == Direction.Axis.X ? 90 : axis == Direction.Axis.Z ? 180 : 0);
-        }, piece, 0);
+        }, piece);
       } else {
         context.assemblePiece(
           transform -> {
