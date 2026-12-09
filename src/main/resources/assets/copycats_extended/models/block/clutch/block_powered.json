@@ -3,7 +3,7 @@
 	"credit": "Made Zif_Tech",
 	"parent": "copycats_extended:block/clutch/block",
 	"textures": {
-		"2": "create:block/clutch_on",
+		"2": "copycats_extended:block/clutch_on",
 		"3": "create:block/gearbox",
 		"4": "create:block/andesite_casing_short",
 		"5": "copycats_extended:block/copycat",
@@ -11,8 +11,8 @@
 	},
 	"elements": [
 		{
-			"from": [-0.075, 0, 0],
-			"to": [16.075, 16, 16],
+			"from": [-1.075, 0, 0],
+			"to": [17.075, 16, 16],
 			"rotation": {"angle": 0, "axis": "y", "origin": [0, 0, 18]},
 			"faces": {
 				"east": {"uv": [0, 0, 16, 16], "texture": "#2"},
@@ -20,8 +20,8 @@
 			}
 		},
 		{
-			"from": [0, -0.075, 0],
-			"to": [16, 16.075, 16],
+			"from": [0, -1.075, 0],
+			"to": [16, 17.075, 16],
 			"rotation": {"angle": 0, "axis": "y", "origin": [0, 0, 18]},
 			"faces": {
 				"up": {"uv": [0, 0, 16, 16], "rotation": 270, "texture": "#2"},

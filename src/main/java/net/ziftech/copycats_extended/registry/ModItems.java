@@ -63,8 +63,6 @@ public final class ModItems {
     CopycatCharacteristics.COPYCAT, CopycatCharacteristics.FUNCTIONAL);
   public static final DeferredItem<BlockItem> COPYCAT_GEARBOX = newItem(ModRegistryNames.COPYCAT_GEARBOX, ModBlocks.COPYCAT_GEARBOX,
     CopycatCharacteristics.COPYCAT, CopycatCharacteristics.FUNCTIONAL);
-  public static final DeferredItem<BlockItem> COPYCAT_CLUTCH = newItem(ModRegistryNames.COPYCAT_CLUTCH, ModBlocks.COPYCAT_CLUTCH,
-    CopycatCharacteristics.COPYCAT, CopycatCharacteristics.FUNCTIONAL);
   public static final DeferredItem<VerticalCopycatGearboxItem> VERTICAL_COPYCAT_GEARBOX = ITEMS.register(
     ModRegistryNames.VERTICAL_COPYCAT_GEARBOX,
     () -> {
@@ -73,6 +71,8 @@ public final class ModItems {
       return item;
     }
   );
+  public static final DeferredItem<BlockItem> COPYCAT_CLUTCH = newItem(ModRegistryNames.COPYCAT_CLUTCH, ModBlocks.COPYCAT_CLUTCH,
+    CopycatCharacteristics.COPYCAT, CopycatCharacteristics.FUNCTIONAL);
   public static final DeferredItem<AssemblyOperatorBlockItem> COPYCAT_MECHANICAL_PRESS = ITEMS.register(
     ModRegistryNames.COPYCAT_MECHANICAL_PRESS,
     () -> {
