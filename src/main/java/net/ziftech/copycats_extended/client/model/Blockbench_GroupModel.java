@@ -6,6 +6,13 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
 import net.minecraft.client.Minecraft;
+import com.simibubi.create.foundation.model.BakedModelWrapperWithData;
+
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.util.RandomSource;
+import net.neoforged.neoforge.client.ChunkRenderTypeSet;
+import net.neoforged.neoforge.client.model.data.ModelData;
+
 import net.minecraft.client.renderer.block.model.BlockElementFace;
 import net.minecraft.client.renderer.block.model.BlockElementRotation;
 import net.minecraft.client.renderer.block.model.BlockFaceUV;
@@ -45,12 +52,21 @@ public final class Blockbench_GroupModel {
     ResourceLocation modelLocation,
     Function<Material, TextureAtlasSprite> textureGetter
   ) {
-    return readModel(modelLocation, textureGetter);
+    return loadModel(modelLocation, textureGetter, false);
+  }
+
+  public static GroupModel loadModel(
+    ResourceLocation modelLocation,
+    Function<Material, TextureAtlasSprite> textureGetter,
+    boolean cutoutOriginal
+  ) {
+    return readModel(modelLocation, textureGetter, cutoutOriginal);
   }
 
   private static GroupModel readModel(
     ResourceLocation modelLocation,
-    Function<Material, TextureAtlasSprite> textureGetter
+    Function<Material, TextureAtlasSprite> textureGetter,
+    boolean cutoutOriginal
   ) {
     try (var resource = Minecraft.getInstance().getResourceManager()
       .getResource(modelLocation)
@@ -69,6 +85,8 @@ public final class Blockbench_GroupModel {
       List<Piece> originalPieces = createPieces(originalIndices, elements, false, textures, modelLocation, textureGetter);
       List<Piece> copycatPieces = createPieces(copycatIndices, elements, true, textures, modelLocation, textureGetter);
       BakedModel originalModel = bakeGroup(root, elements, originalIndices, modelLocation, textureGetter);
+      if (cutoutOriginal)
+        originalModel = new CutoutBakedModel(originalModel);
 
       return new GroupModel(originalModel, originalPieces, copycatPieces);
     } catch (Exception exception) {
@@ -351,6 +369,33 @@ public final class Blockbench_GroupModel {
     );
   }
 
+
+
+  private static final class CutoutBakedModel extends BakedModelWrapperWithData {
+    private CutoutBakedModel(BakedModel originalModel) {
+      super(originalModel);
+    }
+
+    @Override
+    public ChunkRenderTypeSet getRenderTypes(
+      net.minecraft.world.level.block.state.BlockState state,
+      RandomSource random,
+      ModelData data
+    ) {
+      return ChunkRenderTypeSet.of(RenderType.cutout());
+    }
+
+    @Override
+    protected ModelData.Builder gatherModelData(
+      ModelData.Builder builder,
+      net.minecraft.world.level.BlockAndTintGetter world,
+      net.minecraft.core.BlockPos pos,
+      net.minecraft.world.level.block.state.BlockState state,
+      ModelData blockEntityData
+    ) {
+      return builder;
+    }
+  }
 
   public record GroupModel(
     BakedModel originalModel,
