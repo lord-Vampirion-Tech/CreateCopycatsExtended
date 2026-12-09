@@ -14,6 +14,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.block.DoubleBlock_Entity;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.CLUTCH.CopycatClutchEntity;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.GEARSHIFT.CopycatGearshiftEntity;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.DRILL.CopycatDrillBlockEntity;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.GEARBOX.CopycatGearboxBlockEntity;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.MECHANICAL_PRESS.CopycatMechanicalPressBlockEntity;
@@ -50,6 +51,8 @@ public final class ModBlockEntities {
   public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatClutchEntity>> COPYCAT_CLUTCH =
     registerBlockEntity("copycat_clutch", CopycatClutchEntity::new, ModBlocks.COPYCAT_CLUTCH);
 
+  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatGearshiftEntity>> COPYCAT_GEARSHIFT =
+    registerBlockEntity("copycat_gearshift", CopycatGearshiftEntity::new, ModBlocks.COPYCAT_GEARSHIFT);
 
   public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatMechanicalPressBlockEntity>> COPYCAT_MECHANICAL_PRESS =
     registerBlockEntity("copycat_mechanical_press", CopycatMechanicalPressBlockEntity::new, ModBlocks.COPYCAT_MECHANICAL_PRESS);
