@@ -18,7 +18,6 @@ import static com.copycatsplus.copycats.foundation.copycat.model.assembly.Copyca
 
 public class CopycatMechanicalPressModelCore extends CopycatFunctionalModelCore {
   private final BakedModel originalGroup;
-  private final int originalCullMask;
   private final List<Blockbench_GroupModel.Piece> copycatPieces;
 
   public CopycatMechanicalPressModelCore(
@@ -27,9 +26,6 @@ public class CopycatMechanicalPressModelCore extends CopycatFunctionalModelCore 
     List<Blockbench_GroupModel.Piece> copycatPieces
   ) {
     this.originalGroup = originalGroup;
-    this.originalCullMask = originalPieces.stream()
-      .mapToInt(Blockbench_GroupModel.Piece::cullMask)
-      .reduce(-1, (a, b) -> a & b);
     this.copycatPieces = copycatPieces;
   }
 
@@ -67,7 +63,7 @@ public class CopycatMechanicalPressModelCore extends CopycatFunctionalModelCore 
       AssemblyTransform.IDENTITY,
       vec3(0, 0, 0),
       aabb(16, 16, 16),
-      cull(originalCullMask),
+      cull(0),
       getOriginalRotation(state)
     );
   }
@@ -85,7 +81,7 @@ public class CopycatMechanicalPressModelCore extends CopycatFunctionalModelCore 
       if (trueUv) {
         assembleTrueUvPiece(context, facingTransform, piece);
       } else {
-        context.assemblePiece(facingTransform, offset, selection, cull(piece.cullMask()));
+        context.assemblePiece(facingTransform, offset, selection, cull(0));
       }
     }
   }
