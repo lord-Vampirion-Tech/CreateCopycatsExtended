@@ -22,44 +22,10 @@ public abstract class CopycatFunctionalModelCore extends CopycatModelCore {
     AssemblyTransform transform,
     Blockbench_GroupModel.Piece piece
   ) {
-    assembleTrueUvPiece(context, transform, piece, piece.cullMask());
-  }
-
-  protected static void assembleTrueUvPiece(
-    CopycatRenderContext context,
-    AssemblyTransform transform,
-    Blockbench_GroupModel.Piece piece,
-    int cullMask
-  ) {
     var offset = vec3(piece.x(), piece.y(), piece.z());
     var selection = aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ())
       .move(piece.originX(), piece.originY(), piece.originZ());
-
-    System.out.printf(
-      java.util.Locale.ROOT,
-      "[CCE][UV-TRACE][TRUE-UV-MOVE] element=%s index=%d elementFrom=(%.3f,%.3f,%.3f) rotationOrigin=(%.3f,%.3f,%.3f) move=(%.3f,%.3f,%.3f) size=(%.3f,%.3f,%.3f)%n",
-      piece.elementName(),
-      piece.elementIndex(),
-      piece.x(),
-      piece.y(),
-      piece.z(),
-      piece.originX(),
-      piece.originY(),
-      piece.originZ(),
-      piece.originX() / 16.0,
-      piece.originY() / 16.0,
-      piece.originZ() / 16.0,
-      piece.sizeX(),
-      piece.sizeY(),
-      piece.sizeZ()
-    );
-
-    context.assemblePiece(
-      transform,
-      offset,
-      selection,
-      cull(cullMask)
-    );
+    context.assemblePiece(transform, offset, selection, cull(0));
   }
 
   protected abstract BlockState getOriginalState(BlockState state);
