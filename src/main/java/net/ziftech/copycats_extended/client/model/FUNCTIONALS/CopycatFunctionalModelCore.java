@@ -12,7 +12,6 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 
-import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel;
 import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel.Bounds;
 import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel.GroupModel;
 import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel.Piece;
