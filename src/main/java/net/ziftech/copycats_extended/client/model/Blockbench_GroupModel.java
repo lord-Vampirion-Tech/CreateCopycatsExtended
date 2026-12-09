@@ -85,11 +85,12 @@ public final class Blockbench_GroupModel {
       JsonObject textures = root.getAsJsonObject("textures");
       List<Piece> originalPieces = createPieces(originalIndices, elements, false, textures, modelLocation, textureGetter);
       List<Piece> copycatPieces = createPieces(copycatIndices, elements, true, textures, modelLocation, textureGetter);
+      int originalCullMask = calculateCullMask(originalPieces);
       BakedModel originalModel = bakeGroup(root, elements, originalIndices, modelLocation, textureGetter);
       if (translucentOriginal)
         originalModel = new TranslucentBakedModel(originalModel);
 
-      return new GroupModel(originalModel, originalPieces, copycatPieces, Bounds.from(originalPieces));
+      return new GroupModel(originalModel, originalPieces, copycatPieces, Bounds.from(originalPieces), originalCullMask);
     } catch (Exception exception) {
       throw new IllegalStateException("Failed to load Blockbench model " + modelLocation, exception);
     }
@@ -407,6 +408,16 @@ public final class Blockbench_GroupModel {
     }
   }
 
+  private static int calculateCullMask(List<Piece> pieces) {
+    int mask = MutableCullFace.DOWN | MutableCullFace.UP | MutableCullFace.NORTH
+      | MutableCullFace.SOUTH | MutableCullFace.WEST | MutableCullFace.EAST;
+
+    for (Piece piece : pieces)
+      mask &= piece.cullMask();
+
+    return mask;
+  }
+
   private static int faceFlag(Direction direction) {
     return switch (direction) {
       case DOWN -> MutableCullFace.DOWN;
@@ -422,7 +433,8 @@ public final class Blockbench_GroupModel {
     BakedModel originalModel,
     List<Piece> originalPieces,
     List<Piece> copycatPieces,
-    Bounds originalBounds
+    Bounds originalBounds,
+    int originalCullMask
   ) {
   }
 
