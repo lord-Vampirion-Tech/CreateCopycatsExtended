@@ -52,13 +52,13 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
     ).move(bounds.minX(), bounds.minY(), bounds.minZ());
 
     if (originalRotation == null) {
-      context.assemblePiece(AssemblyTransform.IDENTITY, offset, selection, cull(0));
+      context.assemblePiece(AssemblyTransform.IDENTITY, offset, selection, cull(groups.originalCullMask()));
     } else {
       context.assemblePiece(
         AssemblyTransform.IDENTITY,
         offset,
         selection,
-        cull(0),
+        cull(groups.originalCullMask()),
         originalRotation.apply(state)
       );
     }
