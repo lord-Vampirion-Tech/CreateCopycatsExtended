@@ -29,6 +29,7 @@ import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 
 import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.client.model.*;
+import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatClutchModelCore;
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatDrillModelCore;
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatGearboxModelCore;
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatMechanicalPressModelCore;
@@ -53,6 +54,7 @@ public final class CopycatsExtendedClientEvents {
     registerDrillModel(event);
     registerSawModel(event);
     registerGearboxModel(event);
+    registerClutchModel(event);
     registerMechanicalPressModel(event);
     registerMechanicalMixerModel(event);
   }
@@ -126,6 +128,34 @@ public final class CopycatsExtendedClientEvents {
             groups.originalModel(),
             groups.originalPieces(),
             groups.copycatPieces()
+          )
+        )
+      );
+    }
+  }
+
+  private static void registerClutchModel(ModelEvent.ModifyBakingResult event) {
+    var block = ModBlocks.COPYCAT_CLUTCH.get();
+    ResourceLocation unpoweredModel = ResourceLocation.fromNamespaceAndPath(
+      CopycatsExtended.MOD_ID, "models/block/clutch/block.json"
+    );
+    ResourceLocation poweredModel = ResourceLocation.fromNamespaceAndPath(
+      CopycatsExtended.MOD_ID, "models/block/clutch/block_powered.json"
+    );
+
+    var unpoweredGroups = Blockbench_GroupModel.loadModel(unpoweredModel, event.getTextureGetter());
+    var poweredGroups = Blockbench_GroupModel.loadModel(poweredModel, event.getTextureGetter());
+
+    for (var state : block.getStateDefinition().getPossibleStates()) {
+      var location = BlockModelShaper.stateToModelLocation(state);
+      event.getModels().computeIfPresent(location, (modelLocation, originalModel) ->
+        CopycatModelCore.createModel(
+          originalModel,
+          new CopycatClutchModelCore(
+            unpoweredGroups.originalModel(),
+            poweredGroups.originalModel(),
+            unpoweredGroups.originalPieces(),
+            unpoweredGroups.copycatPieces()
           )
         )
       );
@@ -248,7 +278,7 @@ public final class CopycatsExtendedClientEvents {
   public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
     event.register(ICopycatBlock.wrappedColor(),
       ModBlocks.COPYCAT_PYRAMID.get(), ModBlocks.COPYCAT_PYRAMID_LAYER.get(), ModBlocks.COPYCAT_DRILL.get(),
-      ModBlocks.COPYCAT_SAW.get(), ModBlocks.COPYCAT_GEARBOX.get(),
+      ModBlocks.COPYCAT_SAW.get(), ModBlocks.COPYCAT_GEARBOX.get(), ModBlocks.COPYCAT_CLUTCH.get(),
       ModBlocks.COPYCAT_MECHANICAL_PRESS.get(), ModBlocks.COPYCAT_MECHANICAL_MIXER.get());
     event.register(IMultiStateCopycatBlock.wrappedColor(), ModBlocks.DOUBLE_BLOCK.get());
   }

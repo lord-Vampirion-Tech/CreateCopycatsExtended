@@ -63,6 +63,8 @@ public final class ModItems {
     CopycatCharacteristics.COPYCAT, CopycatCharacteristics.FUNCTIONAL);
   public static final DeferredItem<BlockItem> COPYCAT_GEARBOX = newItem(ModRegistryNames.COPYCAT_GEARBOX, ModBlocks.COPYCAT_GEARBOX,
     CopycatCharacteristics.COPYCAT, CopycatCharacteristics.FUNCTIONAL);
+  public static final DeferredItem<BlockItem> COPYCAT_CLUTCH = newItem(ModRegistryNames.COPYCAT_CLUTCH, ModBlocks.COPYCAT_CLUTCH,
+    CopycatCharacteristics.COPYCAT, CopycatCharacteristics.FUNCTIONAL);
   public static final DeferredItem<VerticalCopycatGearboxItem> VERTICAL_COPYCAT_GEARBOX = ITEMS.register(
     ModRegistryNames.VERTICAL_COPYCAT_GEARBOX,
     () -> {
@@ -91,6 +93,6 @@ public final class ModItems {
   public static List<Item> getCreativeTabItems() {
     return List.of(BASE_BLOCK.get(), COPYCAT_PYRAMID.get(), COPYCAT_PYRAMID_LAYER.get(),
       DOUBLE_COPYCAT.get(), COPYCAT_DRILL.get(), COPYCAT_SAW.get(), COPYCAT_GEARBOX.get(),
-      VERTICAL_COPYCAT_GEARBOX.get(), COPYCAT_MECHANICAL_PRESS.get(), COPYCAT_MECHANICAL_MIXER.get());
+      VERTICAL_COPYCAT_GEARBOX.get(), COPYCAT_CLUTCH.get(), COPYCAT_MECHANICAL_PRESS.get(), COPYCAT_MECHANICAL_MIXER.get());
   }
 }

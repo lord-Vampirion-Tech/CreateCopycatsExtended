@@ -19,6 +19,7 @@ public final class ModMovementBehaviours {
       BlockStressValues.IMPACTS.register(ModBlocks.COPYCAT_SAW.get(), () -> 4.0);
 
       BlockStressValues.IMPACTS.register(ModBlocks.COPYCAT_GEARBOX.get(), () -> 0.0);
+      BlockStressValues.IMPACTS.register(ModBlocks.COPYCAT_CLUTCH.get(), () -> 0.0);
 
       BlockStressValues.IMPACTS.register(ModBlocks.COPYCAT_MECHANICAL_PRESS.get(), () -> 8.0);
       BlockStressValues.IMPACTS.register(ModBlocks.COPYCAT_MECHANICAL_MIXER.get(), () -> 4.0);
