@@ -11,7 +11,7 @@ import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel.GroupMod
 
 import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.*;
 
-public class CopycatMechanicalPressModelCore extends CopycatFunctionalModelCore {
+public class CopycatMechanicalPressModelCore extends _CopycatFunctionalModelCore {
   public CopycatMechanicalPressModelCore(GroupModel groups) {
     super(groups, CopycatMechanicalPressBlock.TRUE_UV,
       CopycatMechanicalPressModelCore::getOriginalRotation,

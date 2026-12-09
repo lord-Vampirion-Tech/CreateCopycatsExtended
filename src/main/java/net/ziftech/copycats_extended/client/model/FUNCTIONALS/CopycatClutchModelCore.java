@@ -13,7 +13,7 @@ import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel.GroupMod
 
 import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.*;
 
-public class CopycatClutchModelCore extends CopycatFunctionalModelCore {
+public class CopycatClutchModelCore extends _CopycatFunctionalModelCore {
   private final BakedModel originalUnpowered;
   private final BakedModel originalPowered;
 

@@ -18,7 +18,7 @@ import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel.Piece;
 
 import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.*;
 
-public abstract class CopycatFunctionalModelCore extends CopycatModelCore {
+public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
   protected static final String ORIGINAL_KEY = "original";
 
   private final GroupModel groups;
@@ -26,7 +26,7 @@ public abstract class CopycatFunctionalModelCore extends CopycatModelCore {
   private final Function<BlockState, QuadTransform> originalRotation;
   private final Function<BlockState, AssemblyTransform> copycatRotation;
 
-  protected CopycatFunctionalModelCore(
+  protected _CopycatFunctionalModelCore(
     GroupModel groups,
     BooleanProperty trueUvProperty,
     Function<BlockState, QuadTransform> originalRotation,

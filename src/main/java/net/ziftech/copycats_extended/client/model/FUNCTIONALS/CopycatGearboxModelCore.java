@@ -12,7 +12,7 @@ import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel.GroupMod
 
 import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.*;
 
-public class CopycatGearboxModelCore extends CopycatFunctionalModelCore {
+public class CopycatGearboxModelCore extends _CopycatFunctionalModelCore {
   public CopycatGearboxModelCore(GroupModel groups) {
     super(groups, CopycatGearboxBlock.TRUE_UV,
       CopycatGearboxModelCore::getOriginalRotation,

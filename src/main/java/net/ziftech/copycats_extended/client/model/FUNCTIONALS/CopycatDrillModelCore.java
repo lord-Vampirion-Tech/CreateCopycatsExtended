@@ -11,7 +11,7 @@ import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel.GroupMod
 
 import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.*;
 
-public class CopycatDrillModelCore extends CopycatFunctionalModelCore {
+public class CopycatDrillModelCore extends _CopycatFunctionalModelCore {
   private static final AssemblyTransform[] TRANSFORMS = {
     t -> t.flipY(true),
     t -> {

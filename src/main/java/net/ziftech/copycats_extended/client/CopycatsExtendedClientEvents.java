@@ -31,13 +31,7 @@ import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 
 import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.client.model.*;
-import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatClutchModelCore;
-import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatDrillModelCore;
-import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatGearboxModelCore;
-import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatMechanicalPressModelCore;
-import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatMechanicalMixerModelCore;
-import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatMechanicalPartialModels;
-import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatSawModelCore;
+import net.ziftech.copycats_extended.client.model.FUNCTIONALS.*;
 import net.ziftech.copycats_extended.registry.ModBlocks;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
 
