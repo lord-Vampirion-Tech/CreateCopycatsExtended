@@ -1,13 +1,8 @@
 package net.ziftech.copycats_extended.block.FunctionalCopycats.GEARBOX;
 
 import java.util.List;
-import java.util.Optional;
-import java.util.function.Consumer;
-import java.util.function.Function;
 
 import com.copycatsplus.copycats.foundation.copycat.ICopycatBlock;
-import com.copycatsplus.copycats.foundation.copycat.ICopycatBlockEntity;
-import com.copycatsplus.copycats.foundation.copycat.StateType;
 import com.copycatsplus.copycats.utility.InteractionUtils;
 import com.simibubi.create.content.contraptions.StructureTransform;
 import com.simibubi.create.content.kinetics.gearbox.GearboxBlock;
@@ -30,13 +25,9 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityTicker;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.gameevent.GameEventListener;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -97,21 +88,6 @@ public class CopycatGearboxBlock extends GearboxBlock implements ICopycatBlock {
   }
 
   @Override
-  public @Nullable BlockState getAcceptedBlockState(Level pLevel, BlockPos pPos, ItemStack item, Direction face) {
-    return ICopycatBlock.super.getAcceptedBlockState(pLevel, pPos, item, face);
-  }
-
-  @Override
-  public boolean isAcceptedRegardless(BlockState material) {
-    return ICopycatBlock.super.isAcceptedRegardless(material);
-  }
-
-  @Override
-  public BlockState prepareMaterial(Level pLevel, BlockPos pPos, BlockState pState, Player pPlayer, InteractionHand pHand, BlockHitResult pHit, BlockState material) {
-    return ICopycatBlock.super.prepareMaterial(pLevel, pPos, pState, pPlayer, pHand, pHit, material);
-  }
-
-  @Override
   public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
     return InteractionUtils.sequential(
       () -> ICopycatBlock.super.useWithoutItem(state, level, pos, player, hit),
@@ -120,7 +96,8 @@ public class CopycatGearboxBlock extends GearboxBlock implements ICopycatBlock {
   }
 
   @Override
-  public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+  public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+      InteractionHand hand, BlockHitResult hitResult) {
     return ICopycatBlock.super.useItemOn(stack, state, level, pos, player, hand, hitResult);
   }
 
@@ -131,7 +108,8 @@ public class CopycatGearboxBlock extends GearboxBlock implements ICopycatBlock {
   }
 
   @Override
-  public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean isMoving, OnRemoveHandler handler) {
+  public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean isMoving,
+      OnRemoveHandler handler) {
     ICopycatBlock.super.onRemove(state, world, pos, newState, isMoving, handler);
   }
 
@@ -168,18 +146,8 @@ public class CopycatGearboxBlock extends GearboxBlock implements ICopycatBlock {
   }
 
   @Override
-  public BlockState mirror(BlockState pState, Mirror pMirror) {
-    return ICopycatBlock.super.mirror(pState, pMirror);
-  }
-
-  @Override
-  public BlockState transform(BlockState state, StructureTransform transform) {
-    return ICopycatBlock.super.transform(state, transform);
-  }
-
-  @Override
-  public @Nullable ICopycatBlockEntity getCopycatBlockEntity(BlockGetter worldIn, BlockPos pos) {
-    return ICopycatBlock.super.getCopycatBlockEntity(worldIn, pos);
+  public BlockState mirror(BlockState state, Mirror mirror) {
+    return ICopycatBlock.super.mirror(state, mirror);
   }
 
   @Override
@@ -188,29 +156,14 @@ public class CopycatGearboxBlock extends GearboxBlock implements ICopycatBlock {
   }
 
   @Override
-  public boolean isIgnoredConnectivitySide(@Nullable BlockAndTintGetter reader, @Nullable BlockState state,
-      @Nullable Direction face, @Nullable BlockPos fromPos, @Nullable BlockPos toPos, @Nullable BlockState toState) {
+  public boolean isIgnoredConnectivitySide(BlockAndTintGetter reader, BlockState state, Direction face,
+      BlockPos fromPos, @Nullable BlockPos toPos, @Nullable BlockState toState) {
     return true;
-  }
-
-  @Override
-  public boolean canConnectTexturesToward(BlockAndTintGetter reader, BlockPos fromPos, BlockPos toPos, BlockState fromState) {
-    return ICopycatBlock.super.canConnectTexturesToward(reader, fromPos, toPos, fromState);
-  }
-
-  @Override
-  public boolean checkConnection(BlockAndTintGetter reader, BlockPos fromPos, BlockPos toPos, BlockState fromState) {
-    return ICopycatBlock.super.checkConnection(reader, fromPos, toPos, fromState);
   }
 
   @Override
   public boolean canOcclude(BlockGetter level, BlockState state, BlockPos pos) {
     return false;
-  }
-
-  @Override
-  public Optional<Boolean> shapeCanOccludeNeighbor(BlockGetter level, BlockPos pos, BlockState state, BlockPos neighborPos, Direction dir) {
-    return ICopycatBlock.super.shapeCanOccludeNeighbor(level, pos, state, neighborPos, dir);
   }
 
   @Override
@@ -273,10 +226,5 @@ public class CopycatGearboxBlock extends GearboxBlock implements ICopycatBlock {
   public void fallOn(Level level, BlockState state, BlockPos pos, net.minecraft.world.entity.Entity entity, float fallDistance) {
     BlockState material = ICopycatBlock.getMaterial(level, pos);
     material.getBlock().fallOn(level, material, pos, entity, fallDistance);
-  }
-
-  @Override
-  public StateType stateType() {
-    return ICopycatBlock.super.stateType();
   }
 }
