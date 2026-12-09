@@ -102,7 +102,6 @@ public final class CopycatsExtendedClientEvents {
           originalModel,
           new CopycatSawModelCore(
             groups.originalModel(),
-            groups.originalPieces(),
             groups.copycatPieces()
           )
         )
@@ -125,7 +124,6 @@ public final class CopycatsExtendedClientEvents {
           originalModel,
           new CopycatGearboxModelCore(
             groups.originalModel(),
-            groups.originalPieces(),
             groups.copycatPieces()
           )
         )
@@ -175,7 +173,6 @@ public final class CopycatsExtendedClientEvents {
           originalModel,
           new CopycatMechanicalPressModelCore(
             groups.originalModel(),
-            groups.originalPieces(),
             groups.copycatPieces()
           )
         )
@@ -197,7 +194,6 @@ public final class CopycatsExtendedClientEvents {
           originalModel,
           new CopycatMechanicalMixerModelCore(
             groups.originalModel(),
-            groups.originalPieces(),
             groups.copycatPieces()
           )
         )
