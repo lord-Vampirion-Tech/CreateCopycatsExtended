@@ -10,6 +10,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import net.ziftech.copycats_extended.CopycatsExtended;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.CLUTCH.CopycatClutch;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.DRILL.CopycatDrillBlock;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.GEARBOX.CopycatGearboxBlock;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.MECHANICAL_PRESS.CopycatMechanicalPressBlock;
@@ -48,6 +49,10 @@ public class ModBlocks {
   public static final DeferredBlock<CopycatGearboxBlock> COPYCAT_GEARBOX = BLOCKS.register(
     ModRegistryNames.COPYCAT_GEARBOX,
     () -> new CopycatGearboxBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL).strength(1.5F, 6.0F).noOcclusion())
+  );
+  public static final DeferredBlock<CopycatClutch> COPYCAT_CLUTCH = BLOCKS.register(
+    ModRegistryNames.COPYCAT_CLUTCH,
+    () -> new CopycatClutch(BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL).strength(1.5F, 6.0F).noOcclusion())
   );
   public static final DeferredBlock<CopycatMechanicalPressBlock> COPYCAT_MECHANICAL_PRESS = BLOCKS.register(
     ModRegistryNames.COPYCAT_MECHANICAL_PRESS,

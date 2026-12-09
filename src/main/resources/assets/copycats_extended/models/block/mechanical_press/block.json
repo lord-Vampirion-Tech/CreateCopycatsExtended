@@ -4,32 +4,30 @@
 	"textures": {
 		"4": "create:block/mechanical_press_side",
 		"5": "copycats_extended:block/copycat",
+		"particle": "copycats_extended:block/copycat",
 		"gearbox": "create:block/gearbox",
 		"mechanical_press_top": "create:block/mechanical_press_top",
-		"mechanical_press_bottom": "create:block/mechanical_press_bottom",
-		"particle": "copycats_extended:block/copycat"
+		"mechanical_press_bottom": "create:block/mechanical_press_bottom"
 	},
 	"elements": [
 		{
-			"name": "Top",
-			"from": [2, 14, 2],
-			"to": [14, 16, 14],
+			"name": "Core",
+			"from": [2, 4, 0.95],
+			"to": [14, 16, 15.05],
 			"faces": {
-				"east": {"uv": [2, 0, 14, 2], "texture": "#4"},
-				"west": {"uv": [2, 0, 14, 2], "texture": "#4"},
-				"up": {"uv": [2, 2, 14, 14], "texture": "#mechanical_press_top"}
+				"north": {"uv": [2, 0, 14, 12], "texture": "#gearbox"},
+				"east": {"uv": [0.9, 0, 15, 12], "texture": "#4"},
+				"south": {"uv": [2, 0, 14, 12], "texture": "#gearbox"},
+				"west": {"uv": [0.9, 0, 15, 12], "texture": "#4"},
+				"down": {"uv": [2, 1, 14, 15], "texture": "#mechanical_press_bottom"}
 			}
 		},
 		{
 			"name": "Core",
-			"from": [2, 4, 0.95],
-			"to": [14, 14, 15.05],
+			"from": [2, 4, 1.95],
+			"to": [14, 16, 14.05],
 			"faces": {
-				"north": {"uv": [2, 2, 14, 12], "texture": "#gearbox"},
-				"east": {"uv": [2, 2, 14, 12], "texture": "#4"},
-				"south": {"uv": [2, 2, 14, 12], "texture": "#gearbox"},
-				"west": {"uv": [2, 2, 14, 12], "texture": "#4"},
-				"down": {"uv": [2, 1, 14, 15], "texture": "#mechanical_press_bottom"}
+				"up": {"uv": [1.9, 2, 13.9, 14.1], "texture": "#mechanical_press_top"}
 			}
 		},
 		{
@@ -46,7 +44,7 @@
 		{
 			"from": [0, 9, 0],
 			"to": [2, 16, 16],
-			"rotation": {"angle": 0, "axis": "y", "origin": [0, 7, 0]},
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 9, 0]},
 			"faces": {
 				"north": {"uv": [14, 0, 16, 7], "texture": "#5"},
 				"east": {"uv": [0, 0, 16, 7], "texture": "#5"},
@@ -91,7 +89,7 @@
 		{
 			"from": [14, 9, 0],
 			"to": [16, 16, 16],
-			"rotation": {"angle": 0, "axis": "y", "origin": [14, 7, 0]},
+			"rotation": {"angle": 0, "axis": "y", "origin": [14, 9, 0]},
 			"faces": {
 				"north": {"uv": [0, 0, 2, 7], "texture": "#5"},
 				"east": {"uv": [0, 0, 16, 7], "texture": "#5"},
@@ -101,6 +99,7 @@
 			}
 		}
 	],
+	"display": {},
 	"groups": [
 		{
 			"name": "original",

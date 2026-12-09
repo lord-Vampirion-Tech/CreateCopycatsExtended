@@ -24,6 +24,7 @@ public class ModRegistryNames {
   public static final String COPYCAT_SAW = "copycat_saw";
   public static final String COPYCAT_GEARBOX = "copycat_gearbox";
   public static final String VERTICAL_COPYCAT_GEARBOX = "vertical_copycat_gearbox";
+  public static final String COPYCAT_CLUTCH = "copycat_clutch";
   public static final String COPYCAT_MECHANICAL_PRESS = "copycat_mechanical_press";
   public static final String COPYCAT_MECHANICAL_MIXER = "copycat_mechanical_mixer";
 }

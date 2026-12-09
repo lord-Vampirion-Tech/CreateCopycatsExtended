@@ -13,6 +13,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.block.DoubleBlock_Entity;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.CLUTCH.CopycatClutchEntity;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.DRILL.CopycatDrillBlockEntity;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.GEARBOX.CopycatGearboxBlockEntity;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.MECHANICAL_PRESS.CopycatMechanicalPressBlockEntity;
@@ -26,7 +27,7 @@ public final class ModBlockEntities {
 
   @SafeVarargs
   private static <T extends BlockEntity> DeferredHolder<BlockEntityType<?>, BlockEntityType<T>> registerBlockEntity(
-      String name, BlockEntitySupplier<T> factory, Supplier<? extends Block>... validBlocks) {
+    String name, BlockEntitySupplier<T> factory, Supplier<? extends Block>... validBlocks) {
     return BLOCK_ENTITIES.register(name, () -> {
       Block[] blocks = new Block[validBlocks.length];
       for (int i = 0; i < validBlocks.length; i++)
@@ -46,6 +47,10 @@ public final class ModBlockEntities {
     registerBlockEntity(ModRegistryNames.COPYCAT_SAW, CopycatSawBlockEntity::new, ModBlocks.COPYCAT_SAW);
   public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatGearboxBlockEntity>> COPYCAT_GEARBOX =
     registerBlockEntity(ModRegistryNames.COPYCAT_GEARBOX, CopycatGearboxBlockEntity::new, ModBlocks.COPYCAT_GEARBOX);
+  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatClutchEntity>> COPYCAT_CLUTCH =
+    registerBlockEntity(ModRegistryNames.COPYCAT_CLUTCH, CopycatClutchEntity::new, ModBlocks.COPYCAT_CLUTCH);
+
+
   public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatMechanicalPressBlockEntity>> COPYCAT_MECHANICAL_PRESS =
     registerBlockEntity(ModRegistryNames.COPYCAT_MECHANICAL_PRESS, CopycatMechanicalPressBlockEntity::new, ModBlocks.COPYCAT_MECHANICAL_PRESS);
   public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatMechanicalMixerBlockEntity>> COPYCAT_MECHANICAL_MIXER =

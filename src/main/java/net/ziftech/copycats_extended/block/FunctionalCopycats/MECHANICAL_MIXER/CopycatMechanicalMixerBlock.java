@@ -1,12 +1,16 @@
 package net.ziftech.copycats_extended.block.FunctionalCopycats.MECHANICAL_MIXER;
 
 import com.copycatsplus.copycats.foundation.copycat.ICopycatBlock;
+import com.copycatsplus.copycats.foundation.copycat.ICopycatBlockEntity;
+import com.copycatsplus.copycats.foundation.copycat.StateType;
 import com.copycatsplus.copycats.utility.InteractionUtils;
+import com.simibubi.create.content.contraptions.StructureTransform;
 import com.simibubi.create.content.kinetics.mixer.MechanicalMixerBlock;
 import com.simibubi.create.content.kinetics.mixer.MechanicalMixerBlockEntity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
@@ -18,18 +22,28 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.Explosion;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.gameevent.GameEventListener;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
 import net.ziftech.copycats_extended.block.FunctionalCopycats.FunctionalCopycatProperties;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
 
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.Optional;
+import java.util.function.Consumer;
+import java.util.function.Function;
 
 public class CopycatMechanicalMixerBlock extends MechanicalMixerBlock implements ICopycatBlock {
   public static final BooleanProperty TRUE_UV = FunctionalCopycatProperties.TRUE_UV;
@@ -109,6 +123,16 @@ public class CopycatMechanicalMixerBlock extends MechanicalMixerBlock implements
     super.playerWillDestroy(level, pos, state, player);
     ICopycatBlock.super.playerWillDestroy(level, pos, state, player);
     return state;
+  }
+
+  @Override
+  public @NotNull BlockState rotate(@NotNull BlockState pState, Rotation pRot) {
+    return ICopycatBlock.super.rotate(pState, pRot);
+  }
+
+  @Override
+  public BlockState mirror(BlockState pState, Mirror pMirror) {
+    return ICopycatBlock.super.mirror(pState, pMirror);
   }
 
   @Override

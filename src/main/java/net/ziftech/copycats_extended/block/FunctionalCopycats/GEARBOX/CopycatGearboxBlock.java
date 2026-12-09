@@ -188,16 +188,6 @@ public class CopycatGearboxBlock extends GearboxBlock implements ICopycatBlock {
   }
 
   @Override
-  public boolean isCTEnabled(BlockState state, BlockAndTintGetter level, @Nullable BlockPos pos) {
-    return ICopycatBlock.super.isCTEnabled(state, level, pos);
-  }
-
-  @Override
-  public InteractionResult toggleCT(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-    return ICopycatBlock.super.toggleCT(state, level, pos, player, hitResult);
-  }
-
-  @Override
   public boolean isIgnoredConnectivitySide(@Nullable BlockAndTintGetter reader, @Nullable BlockState state,
       @Nullable Direction face, @Nullable BlockPos fromPos, @Nullable BlockPos toPos, @Nullable BlockState toState) {
     return true;
