@@ -88,7 +88,7 @@ public final class Blockbench_GroupModel {
       if (translucentOriginal)
         originalModel = new TranslucentBakedModel(originalModel);
 
-      return new GroupModel(originalModel, originalPieces, copycatPieces);
+      return new GroupModel(originalModel, originalPieces, copycatPieces, Bounds.from(originalPieces));
     } catch (Exception exception) {
       throw new IllegalStateException("Failed to load Blockbench model " + modelLocation, exception);
     }
@@ -400,8 +400,29 @@ public final class Blockbench_GroupModel {
   public record GroupModel(
     BakedModel originalModel,
     List<Piece> originalPieces,
-    List<Piece> copycatPieces
+    List<Piece> copycatPieces,
+    Bounds originalBounds
   ) {
+  }
+
+  public record Bounds(
+    double minX,
+    double minY,
+    double minZ,
+    double maxX,
+    double maxY,
+    double maxZ
+  ) {
+    private static Bounds from(List<Piece> pieces) {
+      return new Bounds(
+        pieces.stream().mapToDouble(Piece::x).min().orElse(0),
+        pieces.stream().mapToDouble(Piece::y).min().orElse(0),
+        pieces.stream().mapToDouble(Piece::z).min().orElse(0),
+        pieces.stream().mapToDouble(piece -> piece.x() + piece.sizeX()).max().orElse(16),
+        pieces.stream().mapToDouble(piece -> piece.y() + piece.sizeY()).max().orElse(16),
+        pieces.stream().mapToDouble(piece -> piece.z() + piece.sizeZ()).max().orElse(16)
+      );
+    }
   }
 
   public record Piece(
