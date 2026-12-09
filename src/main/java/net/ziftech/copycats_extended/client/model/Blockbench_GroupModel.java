@@ -28,6 +28,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.InventoryMenu;
 
+import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableCullFace;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableQuad;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadTransform;
 import com.simibubi.create.foundation.model.BakedQuadHelper;
@@ -152,6 +153,15 @@ public final class Blockbench_GroupModel {
     List<Piece> result = new ArrayList<>(indices.size());
     for (int index : indices) {
       JsonObject element = elements.get(index).getAsJsonObject();
+      JsonObject faces = element.getAsJsonObject("faces");
+      int cullMask = MutableCullFace.DOWN | MutableCullFace.UP | MutableCullFace.NORTH
+        | MutableCullFace.SOUTH | MutableCullFace.WEST | MutableCullFace.EAST;
+
+      for (Direction direction : Direction.values()) {
+        if (faces.has(direction.getName()))
+          cullMask &= ~faceFlag(direction);
+      }
+
       JsonArray from = element.getAsJsonArray("from");
       JsonArray to = element.getAsJsonArray("to");
       double x = from.get(0).getAsDouble();
@@ -171,7 +181,7 @@ public final class Blockbench_GroupModel {
         ? readCopycatFaceUVs(element, textures, textureGetter)
         : Map.of();
 
-      result.add(new Piece(x, y, z, originX, originY, originZ, sizeX, sizeY, sizeZ, faceUVs));
+      result.add(new Piece(x, y, z, originX, originY, originZ, sizeX, sizeY, sizeZ, cullMask, faceUVs));
     }
     return List.copyOf(result);
   }
@@ -397,6 +407,17 @@ public final class Blockbench_GroupModel {
     }
   }
 
+  private static int faceFlag(Direction direction) {
+    return switch (direction) {
+      case DOWN -> MutableCullFace.DOWN;
+      case UP -> MutableCullFace.UP;
+      case NORTH -> MutableCullFace.NORTH;
+      case SOUTH -> MutableCullFace.SOUTH;
+      case WEST -> MutableCullFace.WEST;
+      case EAST -> MutableCullFace.EAST;
+    };
+  }
+
   public record GroupModel(
     BakedModel originalModel,
     List<Piece> originalPieces,
@@ -435,6 +456,7 @@ public final class Blockbench_GroupModel {
     double sizeX,
     double sizeY,
     double sizeZ,
+    int cullMask,
     Map<Direction, FaceUV> faceUVs
   ) {
     public QuadTransform uvTransform() {
