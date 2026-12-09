@@ -18,7 +18,6 @@ import static com.copycatsplus.copycats.foundation.copycat.model.assembly.Copyca
 
 public class CopycatGearboxModelCore extends CopycatFunctionalModelCore {
   private final BakedModel originalGroup;
-  private final int originalCullMask;
   private final List<Blockbench_GroupModel.Piece> copycatPieces;
 
   public CopycatGearboxModelCore(
@@ -27,9 +26,6 @@ public class CopycatGearboxModelCore extends CopycatFunctionalModelCore {
     List<Blockbench_GroupModel.Piece> copycatPieces
   ) {
     this.originalGroup = originalGroup;
-    this.originalCullMask = originalPieces.stream()
-      .mapToInt(Blockbench_GroupModel.Piece::cullMask)
-      .reduce(-1, (a, b) -> a & b);
     this.copycatPieces = copycatPieces;
   }
 
@@ -58,7 +54,7 @@ public class CopycatGearboxModelCore extends CopycatFunctionalModelCore {
       AssemblyTransform.IDENTITY,
       vec3(0, 0, 0),
       aabb(16, 16, 16),
-      cull(originalCullMask),
+      cull(0),
       getOriginalRotation(state)
     );
   }
@@ -87,7 +83,7 @@ public class CopycatGearboxModelCore extends CopycatFunctionalModelCore {
           },
           offset,
           selection,
-          cull(piece.cullMask() )
+          cull(0)
         );
       }
     }
