@@ -54,7 +54,7 @@ public class CopycatClutchModelCore extends CopycatFunctionalModelCore {
 
   @Override
   protected void emitOriginal(CopycatRenderContext context, BlockState state) {
-    double minX = copycatPieces.stream()
+    double minX = originalPieces.stream()
       .mapToDouble(Blockbench_GroupModel.Piece::x)
       .min()
       .orElse(0);
@@ -86,8 +86,8 @@ public class CopycatClutchModelCore extends CopycatFunctionalModelCore {
 
     context.assemblePiece(
       AssemblyTransform.IDENTITY,
-      vec3(-2, -2, 0),
-      aabb(20, 20, 16).move(-2, -2, 0),
+      vec3(minX, minY, minZ),
+      aabb(maxX - minX, maxY - minY, maxZ - minZ).move(minX, minY, minZ),
       cull(0),
       getOriginalRotation(state)
     );
@@ -114,7 +114,6 @@ public class CopycatClutchModelCore extends CopycatFunctionalModelCore {
           transform,
           offset,
           selection,
-//          cull(0)
           cull(0)
         );
       }
