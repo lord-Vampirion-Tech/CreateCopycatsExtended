@@ -54,7 +54,7 @@ public class CopycatChainDriveEntity extends KineticBlockEntity implements ICopy
 
   @Override
   public ItemRequirement getRequiredItems(BlockState state) {
-    return ICopycatBlockEntity.super.getRequiredItems(state);
+    return ICopycatBlockEntity.super.getRequiredItems(state).union(super.getRequiredItems(state));
   }
 
   @Override
