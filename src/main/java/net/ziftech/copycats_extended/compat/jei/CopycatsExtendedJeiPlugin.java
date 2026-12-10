@@ -21,6 +21,8 @@ public class CopycatsExtendedJeiPlugin implements IModPlugin {
   private static final RecipeType<?> AUTOMATIC_PACKING = recipeType("automatic_packing");
   private static final RecipeType<?> AUTOMATIC_SHAPELESS = recipeType("automatic_shapeless");
   private static final RecipeType<?> AUTOMATIC_BREWING = recipeType("automatic_brewing");
+  private static final RecipeType<?> SAWING = recipeType("sawing");
+  private static final RecipeType<?> BLOCK_CUTTING = recipeType("block_cutting");
 
   private static RecipeType<?> recipeType(String path) {
     return RecipeType.createRecipeHolderType(
