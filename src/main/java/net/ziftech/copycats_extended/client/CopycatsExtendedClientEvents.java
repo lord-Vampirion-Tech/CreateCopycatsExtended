@@ -320,20 +320,25 @@ public final class CopycatsExtendedClientEvents {
       return;
 
     var lines = event.getToolTip();
-    int ponderIndex = -1;
+    var ponderLines = new java.util.ArrayList<net.minecraft.network.chat.Component>();
     int summaryIndex = -1;
 
     for (int i = 0; i < lines.size(); i++) {
       String line = lines.get(i).getString();
-      if (ponderIndex < 0 && line.contains("Ponder"))
-        ponderIndex = i;
       if (summaryIndex < 0 && line.contains("Summary"))
         summaryIndex = i;
     }
 
-    if (ponderIndex > summaryIndex && summaryIndex >= 0) {
-      var ponderLine = lines.remove(ponderIndex);
-      lines.add(summaryIndex, ponderLine);
+    for (int i = lines.size() - 1; i >= 0; i--) {
+      String line = lines.get(i).getString();
+      boolean progressBar = !line.isEmpty() && line.chars().allMatch(character -> character == '|');
+      if (line.contains("Ponder") || progressBar)
+        ponderLines.add(0, lines.remove(i));
+    }
+
+    if (summaryIndex >= 0 && !ponderLines.isEmpty()) {
+      summaryIndex = Math.min(summaryIndex, lines.size());
+      lines.addAll(summaryIndex, ponderLines);
     }
   }
 
