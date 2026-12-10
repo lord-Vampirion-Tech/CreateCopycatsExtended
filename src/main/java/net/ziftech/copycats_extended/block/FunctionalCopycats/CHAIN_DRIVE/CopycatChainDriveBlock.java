@@ -292,10 +292,14 @@ public class CopycatChainDriveBlock extends ChainDriveBlock implements ICopycatB
 
   private static boolean hasMatchingChainDriveMaterial(BlockAndTintGetter reader, BlockPos fromPos, BlockPos toPos) {
     BlockState targetState = reader.getBlockState(toPos);
-    if (targetState.getBlock() instanceof ChainDriveBlock)
-      return true;
-    if (!(targetState.getBlock() instanceof CopycatChainDriveBlock))
-      return false;
+    if (targetState.getBlock() instanceof CopycatChainDriveBlock) {
+      if (!(reader.getBlockEntity(fromPos) instanceof ICopycatBlockEntity from)
+          || !(reader.getBlockEntity(toPos) instanceof ICopycatBlockEntity to))
+        return false;
+      return from.isCTEnabled() && to.isCTEnabled()
+          && from.getMaterial().equals(to.getMaterial());
+    }
+    return targetState.getBlock() instanceof ChainDriveBlock;
     if (!(reader.getBlockEntity(fromPos) instanceof ICopycatBlockEntity from)
         || !(reader.getBlockEntity(toPos) instanceof ICopycatBlockEntity to))
       return false;
