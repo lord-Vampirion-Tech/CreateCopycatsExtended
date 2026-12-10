@@ -16,9 +16,13 @@ import com.simibubi.create.content.kinetics.transmission.SplitShaftVisual;
 
 import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
 
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.BlockModelShaper;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 
 import net.neoforged.api.distmarker.Dist;
@@ -28,12 +32,16 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.model.BakedModelWrapper;
 
 import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.client.model.*;
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.*;
 import net.ziftech.copycats_extended.registry.ModBlocks;
+import net.ziftech.copycats_extended.registry.ModItems;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
+
+import java.util.List;
 
 @EventBusSubscriber(modid = CopycatsExtended.MOD_ID, value = Dist.CLIENT)
 public final class CopycatsExtendedClientEvents {
@@ -52,6 +60,8 @@ public final class CopycatsExtendedClientEvents {
     registerGearboxModel(event);
     registerClutchModel(event);
     registerGearshiftModel(event);
+    registerTranslucentItemModel(event, ModItems.COPYCAT_CLUTCH.getId());
+    registerTranslucentItemModel(event, ModItems.COPYCAT_GEARSHIFT.getId());
     registerMechanicalPressModel(event);
     registerMechanicalMixerModel(event);
   }
@@ -207,6 +217,12 @@ public final class CopycatsExtendedClientEvents {
     }
   }
 
+  private static void registerTranslucentItemModel(ModelEvent.ModifyBakingResult event, ResourceLocation itemId) {
+    event.getModels().computeIfPresent(ModelResourceLocation.inventory(itemId), (modelLocation, originalModel) ->
+      new TranslucentItemBakedModel(originalModel)
+    );
+  }
+
   private static void registerModel(ModelEvent.ModifyBakingResult event, Block block, CopycatModelCore modelCore) {
     for (var state : block.getStateDefinition().getPossibleStates()) {
       var location = BlockModelShaper.stateToModelLocation(state);
@@ -225,6 +241,17 @@ public final class CopycatsExtendedClientEvents {
           model = new PyramidAmbientOcclusionModel(model);
         return model;
       });
+    }
+  }
+
+  private static final class TranslucentItemBakedModel extends BakedModelWrapper<BakedModel> {
+    private TranslucentItemBakedModel(BakedModel originalModel) {
+      super(originalModel);
+    }
+
+    @Override
+    public List<RenderType> getRenderTypes(ItemStack itemStack, boolean fabulous) {
+      return List.of(RenderType.entityTranslucent(TextureAtlas.LOCATION_BLOCKS));
     }
   }
 
