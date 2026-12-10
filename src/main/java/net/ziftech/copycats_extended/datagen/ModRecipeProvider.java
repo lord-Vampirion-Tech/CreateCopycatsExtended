@@ -44,7 +44,7 @@ public class ModRecipeProvider extends RecipeProvider {
     List<? extends Map.Entry<? extends DeferredItem<?>, String>> blocks,
     RecipeOutput output
   ) {
-    for (Map.Entry<DeferredItem<?>, String> entry : blocks) {
+    for (Map.Entry<? extends DeferredItem<?>, String> entry : blocks) {
       ResourceLocation originalId = ResourceLocation.parse(entry.getValue());
       Item original = BuiltInRegistries.ITEM.get(originalId);
       Item result = entry.getKey().get();
