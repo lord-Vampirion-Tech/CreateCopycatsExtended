@@ -7,6 +7,7 @@ import com.copycatsplus.copycats.foundation.copycat.multistate.IMultiStateCopyca
 import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.content.kinetics.base.OrientedRotatingVisual;
 import com.simibubi.create.content.kinetics.base.SingleAxisRotatingVisual;
+import com.simibubi.create.content.kinetics.base.ShaftRenderer;
 import com.simibubi.create.content.kinetics.drill.DrillRenderer;
 import com.simibubi.create.content.kinetics.gearbox.GearboxRenderer;
 import com.simibubi.create.content.kinetics.gearbox.GearboxVisual;
@@ -245,6 +246,7 @@ public final class CopycatsExtendedClientEvents {
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_DRILL.get(), DrillRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_SAW.get(), CopycatSawRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_GEARBOX.get(), GearboxRenderer::new);
+    event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_CHAIN_DRIVE.get(), ShaftRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_CLUTCH.get(), SplitShaftRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_GEARSHIFT.get(), SplitShaftRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_MECHANICAL_PRESS.get(), CopycatMechanicalPressRenderer::new);
