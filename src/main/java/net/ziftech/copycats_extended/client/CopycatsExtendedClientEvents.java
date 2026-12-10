@@ -19,12 +19,13 @@ import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
 
 import net.minecraft.client.renderer.block.BlockModelShaper;
 import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 
 import net.createmod.ponder.foundation.PonderIndex;
-import net.createmod.ponder.foundation.PonderTooltipHandler;
 import net.minecraft.world.level.block.Block;
+
+import net.createmod.ponder.foundation.PonderTooltipHandler;
 
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
@@ -297,6 +298,7 @@ public final class CopycatsExtendedClientEvents {
     });
   }
 
+  // Create and Ponder both insert at index 1; add Ponder after Create so its prompt stays first.
   private static boolean ponderTooltipEnabled;
 
   @SubscribeEvent(priority = EventPriority.HIGHEST)
