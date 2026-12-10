@@ -183,7 +183,7 @@ public class CopycatChainDriveBlock extends RotatedPillarKineticBlock
   @Override
   public BlockState updateAfterWrenched(BlockState newState, UseOnContext context) {
     Axis axis = newState.getValue(AXIS);
-    newState = defaultBlockState().setValue(AXIS, axis);
+    newState = defaultBlockState().setValue(AXIS, axis).setValue(TRUE_UV, newState.getValue(TRUE_UV));
     if (newState.hasProperty(BlockStateProperties.POWERED))
       newState = newState.setValue(BlockStateProperties.POWERED, context.getLevel().hasNeighborSignal(context.getClickedPos()));
     for (Direction facing : Iterate.directions) {
