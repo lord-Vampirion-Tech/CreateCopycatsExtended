@@ -29,12 +29,14 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.client.model.BakedModelWrapper;
 
 import net.ziftech.copycats_extended.CopycatsExtended;
@@ -309,6 +311,30 @@ public final class CopycatsExtendedClientEvents {
   @SubscribeEvent
   public static void registerPonderPlugin(FMLClientSetupEvent event) {
     PonderIndex.addPlugin(new CopycatsExtendedPonderPlugin());
+  }
+
+  @SubscribeEvent(priority = EventPriority.LOWEST)
+  public static void reorderPonderTooltip(ItemTooltipEvent event) {
+    if (!CopycatsExtended.MOD_ID.equals(
+        net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(event.getItemStack().getItem()).getNamespace()))
+      return;
+
+    var lines = event.getToolTip();
+    int ponderIndex = -1;
+    int summaryIndex = -1;
+
+    for (int i = 0; i < lines.size(); i++) {
+      String line = lines.get(i).getString();
+      if (ponderIndex < 0 && line.contains("Ponder"))
+        ponderIndex = i;
+      if (summaryIndex < 0 && line.contains("Summary"))
+        summaryIndex = i;
+    }
+
+    if (ponderIndex > summaryIndex && summaryIndex >= 0) {
+      var ponderLine = lines.remove(ponderIndex);
+      lines.add(summaryIndex, ponderLine);
+    }
   }
 
   @SubscribeEvent
