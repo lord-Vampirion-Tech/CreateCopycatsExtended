@@ -58,7 +58,7 @@ public class ModBlocks {
   );
 
   public static final DeferredBlock<CopycatChainDriveBlock> COPYCAT_CHAIN_DRIVE = BLOCKS.register(
-    "copycat_chain_drive",
+    "encased_chain_drive",
     () -> new CopycatChainDriveBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL).strength(1.5F, 6.0F).noOcclusion())
   );
 
