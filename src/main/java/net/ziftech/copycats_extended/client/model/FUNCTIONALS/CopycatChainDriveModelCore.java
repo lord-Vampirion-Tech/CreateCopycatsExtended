@@ -20,90 +20,72 @@ public class CopycatChainDriveModelCore extends _CopycatFunctionalModelCore {
       CopycatChainDriveModelCore::getCopycatRotation);
   }
 
-  private static int[] getRotation(BlockState state) {
+  private record Rotation(int x, int y) {}
+
+  private static Rotation getRot(BlockState state, boolean original) {
     Axis axis = state.getValue(CopycatChainDriveBlock.AXIS);
     boolean alongFirst = state.getValue(CopycatChainDriveBlock.CONNECTED_ALONG_FIRST_COORDINATE);
-    var part = state.getValue(CopycatChainDriveBlock.PART);
+    ChainDriveBlock.Part part = state.getValue(CopycatChainDriveBlock.PART);
 
-    if (axis == Axis.X) {
-      if (!alongFirst) {
-        return switch (part) {
-          case NONE -> new int[]{0, 90};
-          case START -> new int[]{180, 0};
-          case MIDDLE, END -> new int[]{0, 0};
-        };
+    if (original && axis == Axis.Z && alongFirst) {
+      if (part == ChainDriveBlock.Part.START)
+        part = ChainDriveBlock.Part.END;
+      else if (part == ChainDriveBlock.Part.END)
+        part = ChainDriveBlock.Part.START;
+    }
+
+    int x = 0;
+    int y = 0;
+
+    switch (axis) {
+      case X -> {
+        if (part == ChainDriveBlock.Part.NONE)
+          y = 90;
+        else if (alongFirst)
+          x = part == ChainDriveBlock.Part.START ? -90 : 90;
+        else
+          x = part == ChainDriveBlock.Part.START ? 180 : 0;
       }
-      return switch (part) {
-        case NONE -> new int[]{0, 90};
-        case START -> new int[]{-90, 0};
-        case MIDDLE -> new int[]{90, 0};
-        case END -> new int[]{90, 0};
-      };
-    }
-
-    if (axis == Axis.Y) {
-      if (!alongFirst) {
-        return switch (part) {
-          case NONE -> new int[]{90, 0};
-          case START -> new int[]{0, 0};
-          case MIDDLE -> new int[]{0, 0};
-          case END -> new int[]{0, 180};
-        };
+      case Y -> {
+        if (part == ChainDriveBlock.Part.NONE)
+          x = 90;
+        else if (alongFirst)
+          y = part == ChainDriveBlock.Part.START ? 270 : 90;
+        else if (part == ChainDriveBlock.Part.END)
+          y = 180;
       }
-      return switch (part) {
-        case NONE -> new int[]{90, 0};
-        case START -> new int[]{0, 270};
-        case MIDDLE -> new int[]{0, 90};
-        case END -> new int[]{0, 90};
-      };
+      case Z -> {
+        if (part != ChainDriveBlock.Part.NONE) {
+          if (alongFirst)
+            y = part == ChainDriveBlock.Part.END ? 270 : 90;
+          else {
+            x = part == ChainDriveBlock.Part.START ? 270 : 90;
+            y = 90;
+          }
+        }
+      }
     }
 
-    if (!alongFirst) {
-      return switch (part) {
-        case NONE -> new int[]{0, 0};
-        case START -> new int[]{270, 90};
-        case MIDDLE, END -> new int[]{90, 90};
-      };
+    if (original && (part == ChainDriveBlock.Part.START || part == ChainDriveBlock.Part.END)) {
+      if (axis == Axis.Z && !alongFirst || alongFirst && axis == Axis.X)
+        x += 180;
+      else if (alongFirst && axis == Axis.Y)
+        y += 180;
     }
 
-    return switch (part) {
-      case NONE -> new int[]{0, 0};
-      case START -> new int[]{0, 90};
-      case MIDDLE -> new int[]{0, 90};
-      case END -> new int[]{0, 270};
-    };
+    return new Rotation(x, y);
   }
 
   private static QuadTransform getOriginalRotation(BlockState state) {
-    int[] rotation = getRotation(state);
-    Axis axis = state.getValue(CopycatChainDriveBlock.AXIS);
-    boolean alongFirst = state.getValue(CopycatChainDriveBlock.CONNECTED_ALONG_FIRST_COORDINATE);
-    var part = state.getValue(CopycatChainDriveBlock.PART);
-
-    if (axis == Axis.Z && alongFirst) {
-      if (part == ChainDriveBlock.Part.START)
-        rotation = new int[]{0, 270};
-      else if (part == ChainDriveBlock.Part.END)
-        rotation = new int[]{0, 90};
-    }
-
-    if (part == ChainDriveBlock.Part.START || part == ChainDriveBlock.Part.END) {
-      boolean reverse = (axis == Axis.Z && !alongFirst)
-        || (alongFirst && (axis == Axis.X || axis == Axis.Y));
-      if (reverse) {
-        rotation[0] = Math.floorMod(rotation[0] + (axis == Axis.X || (axis == Axis.Z && !alongFirst) ? 180 : 0), 360);
-        rotation[1] = Math.floorMod(rotation[1] + (axis == Axis.Y || (axis == Axis.Z && alongFirst) ? 180 : 0), 360);
-      }
-    }
-
-    return rotate(pivot(8, 8, 8), angle(rotation[0], rotation[1], 0));
+    Rotation rotation = getRot(state, true);
+    return rotate(pivot(8, 8, 8), angle(rotation.x(), rotation.y(), 0));
   }
 
   private static AssemblyTransform getCopycatRotation(BlockState state) {
-    int[] rotation = getRotation(state);
+    Rotation rotation = getRot(state, false);
     return transform -> {
-      transform.rotateX(rotation[0]);
-      transform.rotateY(rotation[1]);
+      transform.rotateX(rotation.x());
+      transform.rotateY(rotation.y());
     };
   }
 }
