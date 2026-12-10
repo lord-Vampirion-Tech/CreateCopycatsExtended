@@ -15,6 +15,7 @@ import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.block.DoubleBlock_Entity;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.CLUTCH.CopycatClutchEntity;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.GEARSHIFT.CopycatGearshiftEntity;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.CHAIN_DRIVE.CopycatChainDriveEntity;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.DRILL.CopycatDrillBlockEntity;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.GEARBOX.CopycatGearboxBlockEntity;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.MECHANICAL_PRESS.CopycatMechanicalPressBlockEntity;
@@ -50,6 +51,9 @@ public final class ModBlockEntities {
     registerBlockEntity("copycat_gearbox", CopycatGearboxBlockEntity::new, ModBlocks.COPYCAT_GEARBOX);
   public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatClutchEntity>> COPYCAT_CLUTCH =
     registerBlockEntity("copycat_clutch", CopycatClutchEntity::new, ModBlocks.COPYCAT_CLUTCH);
+
+  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatChainDriveEntity>> COPYCAT_CHAIN_DRIVE =
+    registerBlockEntity("copycat_chain_drive", CopycatChainDriveEntity::new, ModBlocks.COPYCAT_CHAIN_DRIVE);
 
   public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatGearshiftEntity>> COPYCAT_GEARSHIFT =
     registerBlockEntity("copycat_gearshift", CopycatGearshiftEntity::new, ModBlocks.COPYCAT_GEARSHIFT);
