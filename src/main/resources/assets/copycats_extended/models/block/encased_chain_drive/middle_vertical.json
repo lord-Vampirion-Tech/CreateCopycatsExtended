@@ -4,14 +4,15 @@
 	"textures": {
 		"1": "create:block/encased_chain_drive_middle",
 		"2": "create:block/mechanical_press_side",
-		"3": "copycats_extended:block/copycat"
+		"3": "copycats_extended:block/copycat",
+		"particle": "copycats_extended:block/copycat"
 	},
 	"elements": [
 		{
 			"name": "Core",
-			"from": [2, 0.95, 0],
-			"to": [14, 15.05, 16],
-			"rotation": {"angle": 0, "axis": "z", "origin": [8, 8, 8]},
+			"from": [2, 1, 0],
+			"to": [14, 15, 16],
+			"rotation": {"angle": 0, "axis": "z", "origin": [8, 8.05, 8]},
 			"faces": {
 				"east": {"uv": [0, 0, 16, 14], "texture": "#2"},
 				"west": {"uv": [0, 0, 16, 14], "texture": "#2"},

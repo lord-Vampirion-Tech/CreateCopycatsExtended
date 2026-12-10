@@ -3,8 +3,11 @@
 	"credit": "Made Zif_Tech",
 	"textures": {
 		"1": "create:block/gearbox",
+		"3": "create:block/axis",
+		"4": "create:block/axis_top",
 		"5": "create:block/mechanical_press_side",
-		"6": "copycats_extended:block/copycat"
+		"6": "copycats_extended:block/copycat",
+		"particle": "copycats_extended:block/copycat"
 	},
 	"elements": [
 		{
@@ -26,12 +29,12 @@
 			"from": [6, 6, 0],
 			"to": [10, 10, 16],
 			"faces": {
-				"north": {"uv": [6, 6, 10, 10], "rotation": 180, "texture": "#missing"},
-				"east": {"uv": [6, 0, 10, 16], "rotation": 90, "texture": "#missing"},
-				"south": {"uv": [6, 6, 10, 10], "texture": "#missing"},
-				"west": {"uv": [6, 0, 10, 16], "rotation": 270, "texture": "#missing"},
-				"up": {"uv": [6, 0, 10, 16], "texture": "#missing"},
-				"down": {"uv": [6, 0, 10, 16], "rotation": 180, "texture": "#missing"}
+				"north": {"uv": [6, 6, 10, 10], "rotation": 180, "texture": "#4"},
+				"east": {"uv": [6, 0, 10, 16], "rotation": 90, "texture": "#3"},
+				"south": {"uv": [6, 6, 10, 10], "texture": "#4"},
+				"west": {"uv": [6, 0, 10, 16], "rotation": 270, "texture": "#3"},
+				"up": {"uv": [6, 0, 10, 16], "texture": "#3"},
+				"down": {"uv": [6, 0, 10, 16], "rotation": 180, "texture": "#3"}
 			}
 		},
 		{
