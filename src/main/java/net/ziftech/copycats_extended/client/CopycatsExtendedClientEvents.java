@@ -17,15 +17,13 @@ import com.simibubi.create.content.kinetics.transmission.SplitShaftVisual;
 
 import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
 
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.BlockModelShaper;
-import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 import net.createmod.ponder.foundation.PonderIndex;
-import net.minecraft.world.item.ItemStack;
+import net.createmod.ponder.foundation.PonderTooltipHandler;
 import net.minecraft.world.level.block.Block;
 
 import net.neoforged.api.distmarker.Dist;
@@ -37,7 +35,6 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
-import net.neoforged.neoforge.client.model.BakedModelWrapper;
 
 import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.ponder.CopycatsExtendedPonderPlugin;
@@ -46,9 +43,7 @@ import net.ziftech.copycats_extended.client.model.FUNCTIONALS.*;
 import net.ziftech.copycats_extended.registry.ModBlocks;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.CHAIN_DRIVE.CopycatChainDriveBlock;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
-import org.jetbrains.annotations.NotNull;
 
-import java.util.List;
 
 @EventBusSubscriber(modid = CopycatsExtended.MOD_ID, value = Dist.CLIENT)
 public final class CopycatsExtendedClientEvents {
@@ -68,8 +63,6 @@ public final class CopycatsExtendedClientEvents {
     registerClutchModel(event);
     registerGearshiftModel(event);
     registerChainDriveModel(event);
-    registerClutchModel(event);
-    registerGearshiftModel(event);
     registerMechanicalPressModel(event);
     registerMechanicalMixerModel(event);
   }
@@ -81,16 +74,7 @@ public final class CopycatsExtendedClientEvents {
     );
     var groups = Blockbench_GroupModel.loadModel(model, event.getTextureGetter());
 
-    for (var state : block.getStateDefinition().getPossibleStates()) {
-      var location = BlockModelShaper.stateToModelLocation(state);
-
-      event.getModels().computeIfPresent(location, (modelLocation, originalModel) ->
-        CopycatModelCore.createModel(
-          originalModel,
-          new CopycatDrillModelCore(groups)
-        )
-      );
-    }
+    registerModel(event, block, new CopycatDrillModelCore(groups));
   }
 
   private static void registerSawModel(ModelEvent.ModifyBakingResult event) {
@@ -125,16 +109,7 @@ public final class CopycatsExtendedClientEvents {
     );
     var groups = Blockbench_GroupModel.loadModel(model, event.getTextureGetter());
 
-    for (var state : block.getStateDefinition().getPossibleStates()) {
-      var location = BlockModelShaper.stateToModelLocation(state);
-
-      event.getModels().computeIfPresent(location, (modelLocation, originalModel) ->
-        CopycatModelCore.createModel(
-          originalModel,
-          new CopycatGearboxModelCore(groups)
-        )
-      );
-    }
+    registerModel(event, block, new CopycatGearboxModelCore(groups));
   }
 
   private static void registerClutchModel(ModelEvent.ModifyBakingResult event) {
@@ -230,15 +205,7 @@ public final class CopycatsExtendedClientEvents {
     );
     var groups = Blockbench_GroupModel.loadModel(model, event.getTextureGetter());
 
-    for (var state : block.getStateDefinition().getPossibleStates()) {
-      var location = BlockModelShaper.stateToModelLocation(state);
-      event.getModels().computeIfPresent(location, (modelLocation, originalModel) ->
-        CopycatModelCore.createModel(
-          originalModel,
-          new CopycatMechanicalPressModelCore(groups)
-        )
-      );
-    }
+    registerModel(event, block, new CopycatMechanicalPressModelCore(groups));
   }
 
   private static void registerMechanicalMixerModel(ModelEvent.ModifyBakingResult event) {
@@ -248,21 +215,7 @@ public final class CopycatsExtendedClientEvents {
     );
     var groups = Blockbench_GroupModel.loadModel(model, event.getTextureGetter());
 
-    for (var state : block.getStateDefinition().getPossibleStates()) {
-      var location = BlockModelShaper.stateToModelLocation(state);
-      event.getModels().computeIfPresent(location, (modelLocation, originalModel) ->
-        CopycatModelCore.createModel(
-          originalModel,
-          new CopycatMechanicalMixerModelCore(groups)
-        )
-      );
-    }
-  }
-
-  private static void registerTranslucentItemModel(ModelEvent.ModifyBakingResult event, ResourceLocation itemId) {
-    event.getModels().computeIfPresent(ModelResourceLocation.inventory(itemId), (modelLocation, originalModel) ->
-      new TranslucentItemBakedModel(originalModel)
-    );
+    registerModel(event, block, new CopycatMechanicalMixerModelCore(groups));
   }
 
   private static void registerModel(ModelEvent.ModifyBakingResult event, Block block, CopycatModelCore modelCore) {
@@ -286,17 +239,6 @@ public final class CopycatsExtendedClientEvents {
     }
   }
 
-  private static final class TranslucentItemBakedModel extends BakedModelWrapper<BakedModel> {
-    private TranslucentItemBakedModel(BakedModel originalModel) {
-      super(originalModel);
-    }
-
-    @Override
-    public @NotNull List<RenderType> getRenderTypes(ItemStack itemStack, boolean fabulous) {
-      return List.of(RenderType.entityTranslucent(TextureAtlas.LOCATION_BLOCKS));
-    }
-  }
-
   @SubscribeEvent
   public static void registerBlockEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_DRILL.get(), DrillRenderer::new);
@@ -309,99 +251,50 @@ public final class CopycatsExtendedClientEvents {
   }
 
   @SubscribeEvent
-  public static void registerPonderPlugin(FMLClientSetupEvent event) {
+  public static void registerClientSetup(FMLClientSetupEvent event) {
     PonderIndex.addPlugin(new CopycatsExtendedPonderPlugin());
-  }
 
-  @SubscribeEvent(priority = EventPriority.LOWEST)
-  public static void reorderPonderTooltip(ItemTooltipEvent event) {
-    if (!CopycatsExtended.MOD_ID.equals(
-      net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(event.getItemStack().getItem()).getNamespace()))
-      return;
+    event.enqueueWork(() -> {
+      SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_SAW.get())
+        .factory(SawVisual::new)
+        .skipVanillaRender(be -> false)
+        .apply();
 
-    var lines = event.getToolTip();
-    var ponderLines = new java.util.ArrayList<net.minecraft.network.chat.Component>();
-    for (int i = lines.size() - 1; i >= 0; i--) {
-      String line = lines.get(i).getString();
-      boolean progressBar = !line.isEmpty() && line.chars().allMatch(character -> character == '|');
-      if (line.contains("Ponder") || progressBar)
-        ponderLines.add(0, lines.remove(i));
-    }
+      SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_DRILL.get())
+        .factory(OrientedRotatingVisual.of(AllPartialModels.DRILL_HEAD))
+        .skipVanillaRender(be -> true)
+        .apply();
 
-    if (!ponderLines.isEmpty()) {
-      int summaryIndex = -1;
-      for (int i = 0; i < lines.size(); i++) {
-        if (lines.get(i).getString().contains("Summary")) {
-          summaryIndex = i;
-          break;
-        }
-      }
+      SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_CLUTCH.get())
+        .factory(SplitShaftVisual::new)
+        .skipVanillaRender(be -> false)
+        .apply();
 
-      if (summaryIndex >= 0)
-        lines.addAll(summaryIndex, ponderLines);
-    }
-  }
+      SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_GEARSHIFT.get())
+        .factory(SplitShaftVisual::new)
+        .skipVanillaRender(be -> false)
+        .apply();
 
-  @SubscribeEvent
-  public static void registerSawVisual(FMLClientSetupEvent event) {
-    event.enqueueWork(() -> SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_SAW.get())
-      .factory(SawVisual::new)
-      .skipVanillaRender(be -> false)
-      .apply());
-  }
+      SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_GEARBOX.get())
+        .factory(GearboxVisual::new)
+        .skipVanillaRender(be -> false)
+        .apply();
 
-  @SubscribeEvent
-  public static void registerDrillVisual(FMLClientSetupEvent event) {
-    event.enqueueWork(() -> SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_DRILL.get())
-      .factory(OrientedRotatingVisual.of(AllPartialModels.DRILL_HEAD)).skipVanillaRender(be -> true).apply());
-  }
+      SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_CHAIN_DRIVE.get())
+        .factory(SingleAxisRotatingVisual::shaft)
+        .skipVanillaRender(be -> false)
+        .apply();
 
-  @SubscribeEvent
-  public static void registerClutchVisual(FMLClientSetupEvent event) {
-    event.enqueueWork(() -> SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_CLUTCH.get())
-      .factory(SplitShaftVisual::new)
-      .skipVanillaRender(be -> false)
-      .apply());
-  }
+      SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_MECHANICAL_PRESS.get())
+        .factory(CopycatMechanicalPressVisual::new)
+        .skipVanillaRender(be -> true)
+        .apply();
 
-  @SubscribeEvent
-  public static void registerGearshiftVisual(FMLClientSetupEvent event) {
-    event.enqueueWork(() -> SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_GEARSHIFT.get())
-      .factory(SplitShaftVisual::new)
-      .skipVanillaRender(be -> false)
-      .apply());
-  }
-
-  @SubscribeEvent
-  public static void registerGearboxVisual(FMLClientSetupEvent event) {
-    event.enqueueWork(() -> SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_GEARBOX.get())
-      .factory(GearboxVisual::new)
-      .skipVanillaRender(be -> false)
-      .apply());
-  }
-
-  @SubscribeEvent
-  public static void registerChainDriveVisual(FMLClientSetupEvent event) {
-    event.enqueueWork(() -> SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_CHAIN_DRIVE.get())
-      .factory(SingleAxisRotatingVisual::shaft)
-      .skipVanillaRender(be -> false)
-      .apply());
-  }
-
-  @SubscribeEvent
-  public static void registerMechanicalPressVisual(FMLClientSetupEvent event) {
-    event.enqueueWork(() -> SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_MECHANICAL_PRESS.get())
-      .factory(CopycatMechanicalPressVisual::new)
-      .skipVanillaRender(be -> true)
-      .apply());
-  }
-
-  @SubscribeEvent
-  public static void registerMechanicalMixerVisual(FMLClientSetupEvent event) {
-    event.enqueueWork(() -> SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_MECHANICAL_MIXER.get())
-      .factory(CopycatMechanicalMixerVisual::new)
-      .skipVanillaRender(be -> true)
-      .apply());
+      SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_MECHANICAL_MIXER.get())
+        .factory(CopycatMechanicalMixerVisual::new)
+        .skipVanillaRender(be -> true)
+        .apply();
+    });
   }
 
   @SubscribeEvent
