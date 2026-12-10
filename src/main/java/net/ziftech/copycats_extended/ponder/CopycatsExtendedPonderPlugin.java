@@ -9,6 +9,7 @@ import com.simibubi.create.infrastructure.ponder.scenes.MechanicalSawScenes;
 import com.simibubi.create.infrastructure.ponder.scenes.ProcessingScenes;
 
 import net.createmod.ponder.api.registration.PonderPlugin;
+import net.createmod.ponder.api.registration.PonderTagRegistrationHelper;
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.minecraft.resources.ResourceLocation;
 
@@ -23,6 +24,26 @@ public class CopycatsExtendedPonderPlugin implements PonderPlugin {
   @Override
   public @NotNull String getModId() {
     return Create.ID;
+  }
+
+  @Override
+  public void registerTags(PonderTagRegistrationHelper<ResourceLocation> helper) {
+    helper.addToTag(AllCreatePonderTags.KINETIC_RELAYS)
+      .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "encased_chain_drive"))
+      .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_gearbox"))
+      .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "vertical_copycat_gearbox"))
+      .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_clutch"))
+      .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_gearshift"));
+
+    helper.addToTag(AllCreatePonderTags.KINETIC_APPLIANCES)
+      .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_drill"))
+      .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_saw"))
+      .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_mechanical_press"))
+      .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_mechanical_mixer"));
+
+    helper.addToTag(AllCreatePonderTags.CONTRAPTION_ACTOR)
+      .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_drill"))
+      .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_saw"));
   }
 
   @Override
