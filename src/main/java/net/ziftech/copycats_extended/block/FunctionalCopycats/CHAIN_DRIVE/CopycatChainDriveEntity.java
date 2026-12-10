@@ -18,6 +18,7 @@ import net.ziftech.copycats_extended.registry.ModBlockEntities;
 public class CopycatChainDriveEntity extends KineticBlockEntity implements ICopycatBlockEntity {
   protected BlockState material;
   protected ItemStack consumedItem;
+  protected boolean enableCT = true;
 
   public CopycatChainDriveEntity(BlockPos pos, BlockState state) {
     super(ModBlockEntities.COPYCAT_CHAIN_DRIVE.get(), pos, state);
@@ -26,10 +27,10 @@ public class CopycatChainDriveEntity extends KineticBlockEntity implements ICopy
 
   @Override public BlockState getMaterial() { return material; }
   @Override public ItemStack getConsumedItem() { return consumedItem; }
-  @Override public boolean isCTEnabled() { return true; }
+  @Override public boolean isCTEnabled() { return enableCT; }
   @Override public void setMaterialInternal(BlockState value) { material = value; }
   @Override public void setConsumedItemInternal(ItemStack value) { consumedItem = value; }
-  @Override public void setCTEnabledInternal(boolean value) {}
+  @Override public void setCTEnabledInternal(boolean value) { enableCT = value; }
   @Override public void onLoad() { super.onLoad(); ICopycatBlockEntity.super.onLoad(); }
 
   @Override
