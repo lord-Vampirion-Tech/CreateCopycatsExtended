@@ -45,8 +45,8 @@ import net.ziftech.copycats_extended.client.model.*;
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.*;
 import net.ziftech.copycats_extended.registry.ModBlocks;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.CHAIN_DRIVE.CopycatChainDriveBlock;
-import net.ziftech.copycats_extended.registry.ModItems;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
@@ -274,7 +274,7 @@ public final class CopycatsExtendedClientEvents {
   }
 
   private static void registerModel(ModelEvent.ModifyBakingResult event, Block block,
-      CopycatModelCore modelCore, boolean adjustSlopeAO) {
+                                    CopycatModelCore modelCore, boolean adjustSlopeAO) {
     for (var state : block.getStateDefinition().getPossibleStates()) {
       var location = BlockModelShaper.stateToModelLocation(state);
       event.getModels().computeIfPresent(location, (modelLocation, originalModel) -> {
@@ -292,13 +292,13 @@ public final class CopycatsExtendedClientEvents {
     }
 
     @Override
-    public List<RenderType> getRenderTypes(ItemStack itemStack, boolean fabulous) {
+    public @NotNull List<RenderType> getRenderTypes(ItemStack itemStack, boolean fabulous) {
       return List.of(RenderType.entityTranslucent(TextureAtlas.LOCATION_BLOCKS));
     }
   }
 
   @SubscribeEvent
-  public static void registerDrillRenderer(EntityRenderersEvent.RegisterRenderers event) {
+  public static void registerBlockEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_DRILL.get(), DrillRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_SAW.get(), CopycatSawRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_GEARBOX.get(), GearboxRenderer::new);
@@ -316,7 +316,7 @@ public final class CopycatsExtendedClientEvents {
   @SubscribeEvent(priority = EventPriority.LOWEST)
   public static void reorderPonderTooltip(ItemTooltipEvent event) {
     if (!CopycatsExtended.MOD_ID.equals(
-        net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(event.getItemStack().getItem()).getNamespace()))
+      net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(event.getItemStack().getItem()).getNamespace()))
       return;
 
     var lines = event.getToolTip();
@@ -407,9 +407,19 @@ public final class CopycatsExtendedClientEvents {
   @SubscribeEvent
   public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
     event.register(ICopycatBlock.wrappedColor(),
-      ModBlocks.COPYCAT_PYRAMID.get(), ModBlocks.COPYCAT_PYRAMID_LAYER.get(), ModBlocks.COPYCAT_DRILL.get(),
-      ModBlocks.COPYCAT_SAW.get(), ModBlocks.COPYCAT_GEARBOX.get(), ModBlocks.COPYCAT_CLUTCH.get(), ModBlocks.COPYCAT_GEARSHIFT.get(), ModBlocks.COPYCAT_CHAIN_DRIVE.get(),
-      ModBlocks.COPYCAT_MECHANICAL_PRESS.get(), ModBlocks.COPYCAT_MECHANICAL_MIXER.get());
-    event.register(IMultiStateCopycatBlock.wrappedColor(), ModBlocks.DOUBLE_BLOCK.get());
+      ModBlocks.COPYCAT_PYRAMID.get(),
+      ModBlocks.COPYCAT_PYRAMID_LAYER.get(),
+      ModBlocks.COPYCAT_DRILL.get(),
+      ModBlocks.COPYCAT_SAW.get(),
+      ModBlocks.COPYCAT_GEARBOX.get(),
+      ModBlocks.COPYCAT_CLUTCH.get(),
+      ModBlocks.COPYCAT_GEARSHIFT.get(),
+      ModBlocks.COPYCAT_CHAIN_DRIVE.get(),
+      ModBlocks.COPYCAT_MECHANICAL_PRESS.get(),
+      ModBlocks.COPYCAT_MECHANICAL_MIXER.get()
+    );
+    event.register(IMultiStateCopycatBlock.wrappedColor(),
+      ModBlocks.DOUBLE_BLOCK.get()
+    );
   }
 }
