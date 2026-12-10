@@ -43,28 +43,26 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
   }
 
   private void emitOriginal(CopycatRenderContext context, BlockState state) {
-    Bounds bounds = groups.originalBounds();
-    var offset = vec3(bounds.minX(), bounds.minY(), bounds.minZ());
-    var selection = aabb(
-      bounds.maxX() - bounds.minX(),
-      bounds.maxY() - bounds.minY(),
-      bounds.maxZ() - bounds.minZ()
-    ).move(bounds.minX(), bounds.minY(), bounds.minZ());
+    for (Piece piece : groups.originalPieces()) {
+      var offset = vec3(piece.x(), piece.y(), piece.z());
+      var selection = aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ())
+        .move(piece.x(), piece.y(), piece.z());
 
-    if (originalRotation == null) {
-      context.assemblePiece(
-        AssemblyTransform.IDENTITY,
-        offset,
-        selection,
-        cull(groups.originalCullMask()));
-    } else {
-      context.assemblePiece(
-        AssemblyTransform.IDENTITY,
-        offset,
-        selection,
-        cull(groups.originalCullMask()),
-        originalRotation.apply(state)
-      );
+      if (originalRotation == null) {
+        context.assemblePiece(
+          AssemblyTransform.IDENTITY,
+          offset,
+          selection,
+          cull(piece.cullMask()));
+      } else {
+        context.assemblePiece(
+          AssemblyTransform.IDENTITY,
+          offset,
+          selection,
+          cull(piece.cullMask()),
+          originalRotation.apply(state)
+        );
+      }
     }
   }
 
