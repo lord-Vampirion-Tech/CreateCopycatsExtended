@@ -60,8 +60,8 @@ public final class CopycatsExtendedClientEvents {
     registerGearboxModel(event);
     registerClutchModel(event);
     registerGearshiftModel(event);
-    registerTranslucentItemModel(event, ModItems.COPYCAT_CLUTCH.getId());
-    registerTranslucentItemModel(event, ModItems.COPYCAT_GEARSHIFT.getId());
+    registerClutchModel(event);
+    registerGearshiftModel(event);
     registerMechanicalPressModel(event);
     registerMechanicalMixerModel(event);
   }
