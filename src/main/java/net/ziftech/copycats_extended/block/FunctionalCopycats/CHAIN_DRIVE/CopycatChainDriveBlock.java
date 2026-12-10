@@ -292,7 +292,7 @@ public class CopycatChainDriveBlock extends RotatedPillarKineticBlock
     ICopycatBlock.super.playerWillDestroy(level, pos, state, player);
     return state;
   }
-  @Override public boolean canToggleCT(BlockState state, BlockAndTintGetter level, BlockPos pos) { return false; }
+  @Override public boolean canToggleCT(BlockState state, BlockAndTintGetter level, BlockPos pos) { return true; }
 
   @Override
   public boolean isIgnoredConnectivitySide(BlockAndTintGetter reader, BlockState state, Direction face,
