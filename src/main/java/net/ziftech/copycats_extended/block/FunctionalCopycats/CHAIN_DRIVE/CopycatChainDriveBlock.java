@@ -119,7 +119,8 @@ public class CopycatChainDriveBlock extends RotatedPillarKineticBlock
     if (axis == faceAxis)
       return state;
 
-    if (!(neighbour.getBlock() instanceof CopycatChainDriveBlock)) {
+    if (!(neighbour.getBlock() instanceof CopycatChainDriveBlock)
+        && !(neighbour.getBlock() instanceof ChainDriveBlock)) {
       if (facingAlongFirst != alongFirst || part == ChainDriveBlock.Part.NONE)
         return state;
       if (part == ChainDriveBlock.Part.MIDDLE)
@@ -312,7 +313,10 @@ public class CopycatChainDriveBlock extends RotatedPillarKineticBlock
   }
 
   private static boolean hasMatchingChainDriveMaterial(BlockAndTintGetter reader, BlockPos fromPos, BlockPos toPos) {
-    if (!(reader.getBlockState(toPos).getBlock() instanceof CopycatChainDriveBlock))
+    BlockState targetState = reader.getBlockState(toPos);
+    if (targetState.getBlock() instanceof ChainDriveBlock)
+      return true;
+    if (!(targetState.getBlock() instanceof CopycatChainDriveBlock))
       return false;
     if (!(reader.getBlockEntity(fromPos) instanceof ICopycatBlockEntity from)
         || !(reader.getBlockEntity(toPos) instanceof ICopycatBlockEntity to))
