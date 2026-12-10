@@ -14,8 +14,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.ziftech.copycats_extended.CopycatsExtended;
 
 public class CopycatsExtendedPonderPlugin implements PonderPlugin {
-  private static ResourceLocation id(String path) {
-    return ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, path);
+  private static ResourceLocation createScene(String path) {
+    return ResourceLocation.fromNamespaceAndPath("create", path);
   }
 
   @Override
@@ -25,33 +25,35 @@ public class CopycatsExtendedPonderPlugin implements PonderPlugin {
 
   @Override
   public void registerScenes(PonderSceneRegistrationHelper<ResourceLocation> helper) {
-    helper.forComponents(id("encased_chain_drive"))
-      .addStoryBoard("chain_drive/relay", ChainDriveScenes::chainDriveAsRelay, AllCreatePonderTags.KINETIC_RELAYS)
-      .addStoryBoard("chain_drive/gearshift", ChainDriveScenes::adjustableChainGearshift);
+    helper.forComponents(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "encased_chain_drive"))
+      .addStoryBoard(createScene("chain_drive/relay"), ChainDriveScenes::chainDriveAsRelay, AllCreatePonderTags.KINETIC_RELAYS)
+      .addStoryBoard(createScene("chain_drive/gearshift"), ChainDriveScenes::adjustableChainGearshift);
 
-    helper.forComponents(id("copycat_drill"))
-      .addStoryBoard("mechanical_drill/breaker", MechanicalDrillScenes::breaker, AllCreatePonderTags.KINETIC_APPLIANCES)
-      .addStoryBoard("mechanical_drill/contraption", MechanicalDrillScenes::contraption, AllCreatePonderTags.CONTRAPTION_ACTOR);
+    helper.forComponents(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_drill"))
+      .addStoryBoard(createScene("mechanical_drill/breaker"), MechanicalDrillScenes::breaker, AllCreatePonderTags.KINETIC_APPLIANCES)
+      .addStoryBoard(createScene("mechanical_drill/contraption"), MechanicalDrillScenes::contraption, AllCreatePonderTags.CONTRAPTION_ACTOR);
 
-    helper.forComponents(id("copycat_saw"))
-      .addStoryBoard("mechanical_saw/processing", MechanicalSawScenes::processing, AllCreatePonderTags.KINETIC_APPLIANCES)
-      .addStoryBoard("mechanical_saw/breaker", MechanicalSawScenes::treeCutting)
-      .addStoryBoard("mechanical_saw/contraption", MechanicalSawScenes::contraption, AllCreatePonderTags.CONTRAPTION_ACTOR);
+    helper.forComponents(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_saw"))
+      .addStoryBoard(createScene("mechanical_saw/processing"), MechanicalSawScenes::processing, AllCreatePonderTags.KINETIC_APPLIANCES)
+      .addStoryBoard(createScene("mechanical_saw/breaker"), MechanicalSawScenes::treeCutting)
+      .addStoryBoard(createScene("mechanical_saw/contraption"), MechanicalSawScenes::contraption, AllCreatePonderTags.CONTRAPTION_ACTOR);
 
-    helper.forComponents(id("copycat_gearbox"), id("vertical_copycat_gearbox"))
-      .addStoryBoard("gearbox", KineticsScenes::gearbox, AllCreatePonderTags.KINETIC_RELAYS);
+    helper.forComponents(
+        ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_gearbox"),
+        ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "vertical_copycat_gearbox"))
+      .addStoryBoard(createScene("gearbox"), KineticsScenes::gearbox, AllCreatePonderTags.KINETIC_RELAYS);
 
-    helper.forComponents(id("copycat_clutch"))
-      .addStoryBoard("clutch", KineticsScenes::clutch, AllCreatePonderTags.KINETIC_RELAYS);
+    helper.forComponents(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_clutch"))
+      .addStoryBoard(createScene("clutch"), KineticsScenes::clutch, AllCreatePonderTags.KINETIC_RELAYS);
 
-    helper.forComponents(id("copycat_gearshift"))
-      .addStoryBoard("gearshift", KineticsScenes::gearshift, AllCreatePonderTags.KINETIC_RELAYS);
+    helper.forComponents(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_gearshift"))
+      .addStoryBoard(createScene("gearshift"), KineticsScenes::gearshift, AllCreatePonderTags.KINETIC_RELAYS);
 
-    helper.forComponents(id("copycat_mechanical_press"))
-      .addStoryBoard("mechanical_press/pressing", ProcessingScenes::pressing)
-      .addStoryBoard("mechanical_press/compacting", ProcessingScenes::compacting);
+    helper.forComponents(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_mechanical_press"))
+      .addStoryBoard(createScene("mechanical_press/pressing"), ProcessingScenes::pressing)
+      .addStoryBoard(createScene("mechanical_press/compacting"), ProcessingScenes::compacting);
 
-    helper.forComponents(id("copycat_mechanical_mixer"))
-      .addStoryBoard("mechanical_mixer/mixing", ProcessingScenes::mixing);
+    helper.forComponents(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_mechanical_mixer"))
+      .addStoryBoard(createScene("mechanical_mixer/mixing"), ProcessingScenes::mixing);
   }
 }
