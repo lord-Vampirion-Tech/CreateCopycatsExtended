@@ -202,7 +202,7 @@ public class CopycatChainDriveBlock extends RotatedPillarKineticBlock
   }
 
   protected BlockState rotate(BlockState state, Rotation rotation, Axis rotationAxis) {
-    Axis connectionAxis = ChainDriveBlock.getConnectionAxis(state);
+    Axis connectionAxis = getConnectionAxis(state);
     Direction direction = Direction.fromAxisAndDirection(connectionAxis, AxisDirection.POSITIVE);
     Direction normal = Direction.fromAxisAndDirection(state.getValue(AXIS), AxisDirection.POSITIVE);
     for (int i = 0; i < rotation.ordinal(); i++) {
@@ -220,7 +220,7 @@ public class CopycatChainDriveBlock extends RotatedPillarKineticBlock
 
   @Override
   public BlockState mirror(BlockState state, Mirror mirror) {
-    Axis connectionAxis = ChainDriveBlock.getConnectionAxis(state);
+    Axis connectionAxis = getConnectionAxis(state);
     if (mirror.mirror(Direction.fromAxisAndDirection(connectionAxis, AxisDirection.POSITIVE))
         .getAxisDirection() == AxisDirection.POSITIVE)
       return state;
