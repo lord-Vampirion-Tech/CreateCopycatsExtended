@@ -53,7 +53,7 @@ public final class ModBlockEntities {
     registerBlockEntity("copycat_clutch", CopycatClutchEntity::new, ModBlocks.COPYCAT_CLUTCH);
 
   public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatChainDriveEntity>> COPYCAT_CHAIN_DRIVE =
-    registerBlockEntity("copycat_chain_drive", CopycatChainDriveEntity::new, ModBlocks.COPYCAT_CHAIN_DRIVE);
+    registerBlockEntity("encased_chain_drive", CopycatChainDriveEntity::new, ModBlocks.COPYCAT_CHAIN_DRIVE);
 
   public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatGearshiftEntity>> COPYCAT_GEARSHIFT =
     registerBlockEntity("copycat_gearshift", CopycatGearshiftEntity::new, ModBlocks.COPYCAT_GEARSHIFT);
