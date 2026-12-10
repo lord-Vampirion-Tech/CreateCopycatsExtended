@@ -54,6 +54,7 @@ neoForge {
 repositories {
     maven { url = 'https://maven.createmod.net' }
     maven { url = 'https://maven.ithundxr.dev/snapshots' }
+    maven { url = 'https://maven.blamejared.com' }
     maven {
         name = 'Modrinth'
         url = 'https://api.modrinth.com/maven'
@@ -72,6 +73,9 @@ dependencies {
     compileOnly("dev.engine-room.flywheel:flywheel-neoforge-api-${minecraft_version}:${flywheel_version}")
     runtimeOnly("dev.engine-room.flywheel:flywheel-neoforge-${minecraft_version}:${flywheel_version}")
     implementation("com.tterrag.registrate:Registrate:${registrate_version}")
+
+    // JEI development runtime
+    runtimeOnly("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
 
     // Diagnostic rendering environment
     runtimeOnly("maven.modrinth:AANobbMI:Pb3OXVqC") // Sodium 0.6.13
