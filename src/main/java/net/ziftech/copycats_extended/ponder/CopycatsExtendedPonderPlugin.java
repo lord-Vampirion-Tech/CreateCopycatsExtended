@@ -1,5 +1,6 @@
 package net.ziftech.copycats_extended.ponder;
 
+import com.simibubi.create.Create;
 import com.simibubi.create.infrastructure.ponder.AllCreatePonderTags;
 import com.simibubi.create.infrastructure.ponder.scenes.ChainDriveScenes;
 import com.simibubi.create.infrastructure.ponder.scenes.KineticsScenes;
@@ -12,6 +13,7 @@ import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.minecraft.resources.ResourceLocation;
 
 import net.ziftech.copycats_extended.CopycatsExtended;
+import org.jetbrains.annotations.NotNull;
 
 public class CopycatsExtendedPonderPlugin implements PonderPlugin {
   private static ResourceLocation createScene(String path) {
@@ -19,8 +21,8 @@ public class CopycatsExtendedPonderPlugin implements PonderPlugin {
   }
 
   @Override
-  public String getModId() {
-    return CopycatsExtended.MOD_ID;
+  public @NotNull String getModId() {
+    return Create.ID;
   }
 
   @Override
