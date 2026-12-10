@@ -41,7 +41,7 @@ public class ModRecipeProvider extends RecipeProvider {
   }
 
   private void generateCopycatRecipes(
-    List<Map.Entry<DeferredItem<?>, String>> blocks,
+    List<? extends Map.Entry<? extends DeferredItem<?>, String>> blocks,
     RecipeOutput output
   ) {
     for (Map.Entry<DeferredItem<?>, String> entry : blocks) {
