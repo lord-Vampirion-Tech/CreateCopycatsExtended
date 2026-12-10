@@ -297,6 +297,33 @@ public final class CopycatsExtendedClientEvents {
     });
   }
 
+  private static boolean ponderTooltipEnabled;
+
+  @SubscribeEvent(priority = EventPriority.HIGHEST)
+  public static void deferPonderTooltip(ItemTooltipEvent event) {
+    if (!isCopycatsExtendedItem(event))
+      return;
+
+    ponderTooltipEnabled = PonderTooltipHandler.enable;
+    PonderTooltipHandler.enable = false;
+  }
+
+  @SubscribeEvent(priority = EventPriority.LOWEST)
+  public static void registerPonderTooltip(ItemTooltipEvent event) {
+    if (!isCopycatsExtendedItem(event))
+      return;
+
+    PonderTooltipHandler.enable = ponderTooltipEnabled;
+    if (ponderTooltipEnabled)
+      PonderTooltipHandler.addToTooltip(event.getToolTip(), event.getItemStack());
+  }
+
+  private static boolean isCopycatsExtendedItem(ItemTooltipEvent event) {
+    return CopycatsExtended.MOD_ID.equals(
+      BuiltInRegistries.ITEM.getKey(event.getItemStack().getItem()).getNamespace()
+    );
+  }
+
   @SubscribeEvent
   public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
     event.register(ICopycatBlock.wrappedColor(),
