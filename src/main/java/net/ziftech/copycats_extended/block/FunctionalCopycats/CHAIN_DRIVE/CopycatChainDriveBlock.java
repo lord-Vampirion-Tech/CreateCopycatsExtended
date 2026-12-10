@@ -300,11 +300,6 @@ public class CopycatChainDriveBlock extends ChainDriveBlock implements ICopycatB
           && from.getMaterial().equals(to.getMaterial());
     }
     return targetState.getBlock() instanceof ChainDriveBlock;
-    if (!(reader.getBlockEntity(fromPos) instanceof ICopycatBlockEntity from)
-        || !(reader.getBlockEntity(toPos) instanceof ICopycatBlockEntity to))
-      return false;
-    return from.isCTEnabled() && to.isCTEnabled()
-        && from.getMaterial().equals(to.getMaterial());
   }
   @Override public boolean canOcclude(BlockGetter level, BlockState state, BlockPos pos) { return false; }
   @Override public SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos, @Nullable net.minecraft.world.entity.Entity entity) {
