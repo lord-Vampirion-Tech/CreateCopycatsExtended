@@ -73,6 +73,8 @@ public final class ModItems {
   );
   public static final DeferredItem<BlockItem> COPYCAT_CLUTCH = newItem("copycat_clutch", ModBlocks.COPYCAT_CLUTCH,
     CopycatCharacteristics.COPYCAT, CopycatCharacteristics.FUNCTIONAL);
+  public static final DeferredItem<BlockItem> COPYCAT_CHAIN_DRIVE = newItem("copycat_chain_drive", ModBlocks.COPYCAT_CHAIN_DRIVE,
+    CopycatCharacteristics.COPYCAT, CopycatCharacteristics.FUNCTIONAL);
   public static final DeferredItem<BlockItem> COPYCAT_GEARSHIFT = newItem("copycat_gearshift", ModBlocks.COPYCAT_GEARSHIFT,
     CopycatCharacteristics.COPYCAT, CopycatCharacteristics.FUNCTIONAL);
   public static final DeferredItem<AssemblyOperatorBlockItem> COPYCAT_MECHANICAL_PRESS = ITEMS.register(
