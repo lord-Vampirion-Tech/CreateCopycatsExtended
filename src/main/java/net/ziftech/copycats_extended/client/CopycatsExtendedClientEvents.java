@@ -6,6 +6,7 @@ import com.copycatsplus.copycats.foundation.copycat.multistate.IMultiStateCopyca
 
 import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.content.kinetics.base.OrientedRotatingVisual;
+import com.simibubi.create.content.kinetics.base.SingleAxisRotatingVisual;
 import com.simibubi.create.content.kinetics.drill.DrillRenderer;
 import com.simibubi.create.content.kinetics.gearbox.GearboxRenderer;
 import com.simibubi.create.content.kinetics.gearbox.GearboxVisual;
@@ -336,6 +337,14 @@ public final class CopycatsExtendedClientEvents {
   public static void registerGearboxVisual(FMLClientSetupEvent event) {
     event.enqueueWork(() -> SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_GEARBOX.get())
       .factory(GearboxVisual::new)
+      .skipVanillaRender(be -> false)
+      .apply());
+  }
+
+  @SubscribeEvent
+  public static void registerChainDriveVisual(FMLClientSetupEvent event) {
+    event.enqueueWork(() -> SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_CHAIN_DRIVE.get())
+      .factory(SingleAxisRotatingVisual::shaft)
       .skipVanillaRender(be -> false)
       .apply());
   }
