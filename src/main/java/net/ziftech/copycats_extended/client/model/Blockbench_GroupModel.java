@@ -85,12 +85,11 @@ public final class Blockbench_GroupModel {
       JsonObject textures = root.getAsJsonObject("textures");
       List<Piece> originalPieces = createPieces(originalIndices, elements, false, textures, modelLocation, textureGetter);
       List<Piece> copycatPieces = createPieces(copycatIndices, elements, true, textures, modelLocation, textureGetter);
-      int originalCullMask = calculateCullMask(originalPieces);
       BakedModel originalModel = bakeGroup(root, elements, originalIndices, modelLocation, textureGetter);
       if (translucentOriginal)
         originalModel = new TranslucentBakedModel(originalModel);
 
-      return new GroupModel(originalModel, originalPieces, copycatPieces, Bounds.from(originalPieces), originalCullMask);
+      return new GroupModel(originalModel, originalPieces, copycatPieces, Bounds.from(originalPieces));
     } catch (Exception exception) {
       throw new IllegalStateException("Failed to load Blockbench model " + modelLocation, exception);
     }
@@ -408,33 +407,6 @@ public final class Blockbench_GroupModel {
     }
   }
 
-  private static int calculateCullMask(List<Piece> pieces) {
-    Bounds bounds = Bounds.from(pieces);
-    int mask = MutableCullFace.DOWN | MutableCullFace.UP | MutableCullFace.NORTH
-      | MutableCullFace.SOUTH | MutableCullFace.WEST | MutableCullFace.EAST;
-
-    for (Piece piece : pieces) {
-      if (Math.abs(piece.x() - bounds.minX()) < 1.0e-4 && hasFace(piece, Direction.WEST))
-        mask &= ~MutableCullFace.WEST;
-      if (Math.abs(piece.x() + piece.sizeX() - bounds.maxX()) < 1.0e-4 && hasFace(piece, Direction.EAST))
-        mask &= ~MutableCullFace.EAST;
-      if (Math.abs(piece.y() - bounds.minY()) < 1.0e-4 && hasFace(piece, Direction.DOWN))
-        mask &= ~MutableCullFace.DOWN;
-      if (Math.abs(piece.y() + piece.sizeY() - bounds.maxY()) < 1.0e-4 && hasFace(piece, Direction.UP))
-        mask &= ~MutableCullFace.UP;
-      if (Math.abs(piece.z() - bounds.minZ()) < 1.0e-4 && hasFace(piece, Direction.NORTH))
-        mask &= ~MutableCullFace.NORTH;
-      if (Math.abs(piece.z() + piece.sizeZ() - bounds.maxZ()) < 1.0e-4 && hasFace(piece, Direction.SOUTH))
-        mask &= ~MutableCullFace.SOUTH;
-    }
-
-    return mask;
-  }
-
-  private static boolean hasFace(Piece piece, Direction direction) {
-    return (piece.cullMask() & faceFlag(direction)) == 0;
-  }
-
   private static int faceFlag(Direction direction) {
     return switch (direction) {
       case DOWN -> MutableCullFace.DOWN;
@@ -450,8 +422,7 @@ public final class Blockbench_GroupModel {
     BakedModel originalModel,
     List<Piece> originalPieces,
     List<Piece> copycatPieces,
-    Bounds originalBounds,
-    int originalCullMask
+    Bounds originalBounds
   ) {
   }
 
