@@ -74,6 +74,19 @@ public class CopycatChainDriveModelCore extends _CopycatFunctionalModelCore {
 
   private static QuadTransform getOriginalRotation(BlockState state) {
     int[] rotation = getRotation(state);
+    Axis axis = state.getValue(CopycatChainDriveBlock.AXIS);
+    boolean alongFirst = state.getValue(CopycatChainDriveBlock.CONNECTED_ALONG_FIRST_COORDINATE);
+    var part = state.getValue(CopycatChainDriveBlock.PART);
+
+    if (part == CopycatChainDriveBlock.Part.START || part == CopycatChainDriveBlock.Part.END) {
+      boolean reverse = (axis == Axis.Z && !alongFirst)
+        || (alongFirst && (axis == Axis.X || axis == Axis.Y));
+      if (reverse) {
+        rotation[0] = Math.floorMod(rotation[0] + (axis == Axis.X || (axis == Axis.Z && !alongFirst) ? 180 : 0), 360);
+        rotation[1] = Math.floorMod(rotation[1] + (axis == Axis.Y || (axis == Axis.Z && alongFirst) ? 180 : 0), 360);
+      }
+    }
+
     return rotate(pivot(8, 8, 8), angle(rotation[0], rotation[1], 0));
   }
 
