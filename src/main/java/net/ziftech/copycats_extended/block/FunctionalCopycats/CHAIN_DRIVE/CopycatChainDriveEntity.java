@@ -26,7 +26,7 @@ public class CopycatChainDriveEntity extends KineticBlockEntity implements ICopy
 
   @Override public BlockState getMaterial() { return material; }
   @Override public ItemStack getConsumedItem() { return consumedItem; }
-  @Override public boolean isCTEnabled() { return false; }
+  @Override public boolean isCTEnabled() { return true; }
   @Override public void setMaterialInternal(BlockState value) { material = value; }
   @Override public void setConsumedItemInternal(ItemStack value) { consumedItem = value; }
   @Override public void setCTEnabledInternal(boolean value) {}
