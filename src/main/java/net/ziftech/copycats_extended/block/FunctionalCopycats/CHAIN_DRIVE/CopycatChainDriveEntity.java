@@ -36,7 +36,8 @@ public class CopycatChainDriveEntity extends KineticBlockEntity implements ICopy
   @Override
   public float propagateRotationTo(KineticBlockEntity target, BlockState stateFrom, BlockState stateTo,
       BlockPos diff, boolean connectedViaAxes, boolean connectedViaCogs) {
-    if (!(target instanceof CopycatChainDriveEntity))
+    if (!(stateTo.getBlock() instanceof com.simibubi.create.content.kinetics.chainDrive.ChainDriveBlock)
+        && !(stateTo.getBlock() instanceof CopycatChainDriveBlock))
       return 0;
     Direction direction = Direction.getNearest(diff.getX(), diff.getY(), diff.getZ());
     return com.simibubi.create.content.kinetics.chainDrive.ChainDriveBlock.areBlocksConnected(
@@ -45,7 +46,8 @@ public class CopycatChainDriveEntity extends KineticBlockEntity implements ICopy
 
   @Override
   public boolean isCustomConnection(KineticBlockEntity other, BlockState state, BlockState otherState) {
-    return other instanceof CopycatChainDriveEntity
+    return (otherState.getBlock() instanceof com.simibubi.create.content.kinetics.chainDrive.ChainDriveBlock
+        || otherState.getBlock() instanceof CopycatChainDriveBlock)
         && com.simibubi.create.content.kinetics.chainDrive.ChainDriveBlock.areBlocksConnected(
             state, otherState, Direction.getNearest(
                 other.getBlockPos().getX() - getBlockPos().getX(),
