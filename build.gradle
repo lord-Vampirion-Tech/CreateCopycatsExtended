@@ -54,6 +54,7 @@ neoForge {
 repositories {
     maven { url = 'https://maven.createmod.net' }
     maven { url = 'https://maven.ithundxr.dev/snapshots' }
+    maven { url = 'https://maven.blamejared.com' }
     maven {
         name = 'Modrinth'
         url = 'https://api.modrinth.com/maven'
@@ -63,6 +64,7 @@ repositories {
 
 dependencies {
     annotationProcessor("org.spongepowered:mixin:0.8.5:processor")
+    compileOnly("mezz.jei:jei-1.21.1-neoforge-api:${jei_version}")
 
     // Create API + runtime dependencies used during development.
     implementation("com.simibubi.create:create-${minecraft_version}:${create_version}:slim") {
