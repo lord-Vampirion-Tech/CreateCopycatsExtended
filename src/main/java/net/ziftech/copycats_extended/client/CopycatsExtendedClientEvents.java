@@ -38,6 +38,7 @@ import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.client.model.*;
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.*;
 import net.ziftech.copycats_extended.registry.ModBlocks;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.CHAIN_DRIVE.CopycatChainDriveBlock;
 import net.ziftech.copycats_extended.registry.ModItems;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
 
@@ -60,6 +61,7 @@ public final class CopycatsExtendedClientEvents {
     registerGearboxModel(event);
     registerClutchModel(event);
     registerGearshiftModel(event);
+    registerChainDriveModel(event);
     registerClutchModel(event);
     registerGearshiftModel(event);
     registerMechanicalPressModel(event);
@@ -177,6 +179,40 @@ public final class CopycatsExtendedClientEvents {
             poweredGroups.originalModel()
           )
         )
+      );
+    }
+  }
+
+  private static void registerChainDriveModel(ModelEvent.ModifyBakingResult event) {
+    var block = ModBlocks.COPYCAT_CHAIN_DRIVE.get();
+    var single = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(
+      CopycatsExtended.MOD_ID, "models/block/encased_chain_drive/single.json"
+    ), event.getTextureGetter());
+    var endHorizontal = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(
+      CopycatsExtended.MOD_ID, "models/block/encased_chain_drive/end_horizontal.json"
+    ), event.getTextureGetter());
+    var endVertical = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(
+      CopycatsExtended.MOD_ID, "models/block/encased_chain_drive/end_vertical.json"
+    ), event.getTextureGetter());
+    var middleHorizontal = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(
+      CopycatsExtended.MOD_ID, "models/block/encased_chain_drive/middle_horizontal.json"
+    ), event.getTextureGetter());
+    var middleVertical = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(
+      CopycatsExtended.MOD_ID, "models/block/encased_chain_drive/middle_vertical.json"
+    ), event.getTextureGetter());
+
+    for (var state : block.getStateDefinition().getPossibleStates()) {
+      var part = state.getValue(CopycatChainDriveBlock.PART);
+      var groups = switch (part) {
+        case NONE -> single;
+        case START, END -> state.getValue(CopycatChainDriveBlock.AXIS).isVertical()
+          ? endVertical : endHorizontal;
+        case MIDDLE -> state.getValue(CopycatChainDriveBlock.AXIS).isVertical()
+          ? middleVertical : middleHorizontal;
+      };
+      var location = BlockModelShaper.stateToModelLocation(state);
+      event.getModels().computeIfPresent(location, (modelLocation, originalModel) ->
+        CopycatModelCore.createModel(originalModel, new CopycatChainDriveModelCore(groups))
       );
     }
   }
@@ -324,7 +360,7 @@ public final class CopycatsExtendedClientEvents {
   public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
     event.register(ICopycatBlock.wrappedColor(),
       ModBlocks.COPYCAT_PYRAMID.get(), ModBlocks.COPYCAT_PYRAMID_LAYER.get(), ModBlocks.COPYCAT_DRILL.get(),
-      ModBlocks.COPYCAT_SAW.get(), ModBlocks.COPYCAT_GEARBOX.get(), ModBlocks.COPYCAT_CLUTCH.get(), ModBlocks.COPYCAT_GEARSHIFT.get(),
+      ModBlocks.COPYCAT_SAW.get(), ModBlocks.COPYCAT_GEARBOX.get(), ModBlocks.COPYCAT_CLUTCH.get(), ModBlocks.COPYCAT_GEARSHIFT.get(), ModBlocks.COPYCAT_CHAIN_DRIVE.get(),
       ModBlocks.COPYCAT_MECHANICAL_PRESS.get(), ModBlocks.COPYCAT_MECHANICAL_MIXER.get());
     event.register(IMultiStateCopycatBlock.wrappedColor(), ModBlocks.DOUBLE_BLOCK.get());
   }
