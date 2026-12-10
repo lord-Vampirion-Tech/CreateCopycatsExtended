@@ -6,6 +6,8 @@ import com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadTran
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.world.level.block.state.BlockState;
 
+import com.simibubi.create.content.kinetics.chainDrive.ChainDriveBlock;
+
 import net.ziftech.copycats_extended.block.FunctionalCopycats.CHAIN_DRIVE.CopycatChainDriveBlock;
 import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel.GroupModel;
 
@@ -78,7 +80,7 @@ public class CopycatChainDriveModelCore extends _CopycatFunctionalModelCore {
     boolean alongFirst = state.getValue(CopycatChainDriveBlock.CONNECTED_ALONG_FIRST_COORDINATE);
     var part = state.getValue(CopycatChainDriveBlock.PART);
 
-    if (part == CopycatChainDriveBlock.Part.START || part == CopycatChainDriveBlock.Part.END) {
+    if (part == ChainDriveBlock.Part.START || part == ChainDriveBlock.Part.END) {
       boolean reverse = (axis == Axis.Z && !alongFirst)
         || (alongFirst && (axis == Axis.X || axis == Axis.Y));
       if (reverse) {
