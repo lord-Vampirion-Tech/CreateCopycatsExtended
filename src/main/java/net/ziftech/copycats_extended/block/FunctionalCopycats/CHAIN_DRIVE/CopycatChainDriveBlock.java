@@ -6,12 +6,9 @@ import com.copycatsplus.copycats.foundation.copycat.ICopycatBlock;
 import com.copycatsplus.copycats.foundation.copycat.ICopycatBlockEntity;
 import com.copycatsplus.copycats.foundation.copycat.CopycatExternalContext;
 import com.copycatsplus.copycats.utility.InteractionUtils;
-import com.simibubi.create.api.contraption.transformable.TransformableBlock;
 import com.simibubi.create.content.contraptions.StructureTransform;
-import com.simibubi.create.content.kinetics.base.RotatedPillarKineticBlock;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.chainDrive.ChainDriveBlock;
-import com.simibubi.create.foundation.block.IBE;
 
 import net.createmod.catnip.data.Iterate;
 import net.minecraft.core.BlockPos;
@@ -38,7 +35,6 @@ import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.PushReaction;
@@ -52,8 +48,7 @@ import net.ziftech.copycats_extended.registry.ModItems;
 
 import org.jetbrains.annotations.Nullable;
 
-public class CopycatChainDriveBlock extends RotatedPillarKineticBlock
-    implements IBE<KineticBlockEntity>, ICopycatBlock, TransformableBlock {
+public class CopycatChainDriveBlock extends ChainDriveBlock implements ICopycatBlock {
   public static final net.minecraft.world.level.block.state.properties.Property<ChainDriveBlock.Part> PART = ChainDriveBlock.PART;
   public static final net.minecraft.world.level.block.state.properties.BooleanProperty CONNECTED_ALONG_FIRST_COORDINATE =
       ChainDriveBlock.CONNECTED_ALONG_FIRST_COORDINATE;
@@ -62,14 +57,12 @@ public class CopycatChainDriveBlock extends RotatedPillarKineticBlock
 
   public CopycatChainDriveBlock(Properties properties) {
     super(properties);
-    registerDefaultState(defaultBlockState()
-        .setValue(PART, ChainDriveBlock.Part.NONE)
-        .setValue(TRUE_UV, false));
+    registerDefaultState(defaultBlockState().setValue(TRUE_UV, false));
   }
 
   @Override
-  protected void createBlockStateDefinition(StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
-    super.createBlockStateDefinition(builder.add(PART, CONNECTED_ALONG_FIRST_COORDINATE, TRUE_UV));
+  protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
+    super.createBlockStateDefinition(builder.add(TRUE_UV));
   }
 
   @SuppressWarnings("unchecked")
@@ -228,21 +221,6 @@ public class CopycatChainDriveBlock extends RotatedPillarKineticBlock
         .getAxisDirection() == AxisDirection.POSITIVE)
       return state;
     return reversePart(state);
-  }
-
-  private static Axis getConnectionAxis(BlockState state) {
-    Axis axis = state.getValue(AXIS);
-    boolean alongFirst = state.getValue(CONNECTED_ALONG_FIRST_COORDINATE);
-    return alongFirst ? (axis == Axis.X ? Axis.Y : Axis.X) : (axis == Axis.Z ? Axis.Y : Axis.Z);
-  }
-
-  private BlockState reversePart(BlockState state) {
-    ChainDriveBlock.Part part = state.getValue(PART);
-    if (part == ChainDriveBlock.Part.START)
-      return state.setValue(PART, ChainDriveBlock.Part.END);
-    if (part == ChainDriveBlock.Part.END)
-      return state.setValue(PART, ChainDriveBlock.Part.START);
-    return state;
   }
 
   @Override
