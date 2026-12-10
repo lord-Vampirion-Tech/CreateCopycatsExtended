@@ -26,48 +26,49 @@ public class CopycatChainDriveModelCore extends _CopycatFunctionalModelCore {
     if (axis == Axis.X) {
       if (!alongFirst) {
         return switch (part) {
-          case NONE -> new int[] {0, 90};
-          case START -> new int[] {180, 0};
-          case MIDDLE, END -> new int[] {0, 0};
+          case NONE -> new int[]{0, 90};
+          case START -> new int[]{180, 0};
+          case MIDDLE, END -> new int[]{0, 0};
         };
       }
       return switch (part) {
-        case NONE -> new int[] {0, 90};
-        case START -> new int[] {270, 0};
-        case MIDDLE, END -> new int[] {90, 0};
+        case NONE -> new int[]{0, 90};
+        case START -> new int[]{-90, 0};
+        case MIDDLE -> new int[]{90, 0};
+        case END -> new int[]{90, 0};
       };
     }
 
     if (axis == Axis.Y) {
       if (!alongFirst) {
         return switch (part) {
-          case NONE -> new int[] {90, 0};
-          case START -> new int[] {0, 0};
-          case MIDDLE -> new int[] {0, 0};
-          case END -> new int[] {0, 180};
+          case NONE -> new int[]{90, 0};
+          case START -> new int[]{0, 0};
+          case MIDDLE -> new int[]{0, 0};
+          case END -> new int[]{0, 180};
         };
       }
       return switch (part) {
-        case NONE -> new int[] {90, 0};
-        case START -> new int[] {0, 270};
-        case MIDDLE -> new int[] {0, 90};
-        case END -> new int[] {0, 90};
+        case NONE -> new int[]{90, 0};
+        case START -> new int[]{0, 270};
+        case MIDDLE -> new int[]{0, 90};
+        case END -> new int[]{0, 90};
       };
     }
 
     if (!alongFirst) {
       return switch (part) {
-        case NONE -> new int[] {0, 0};
-        case START -> new int[] {270, 90};
-        case MIDDLE, END -> new int[] {90, 90};
+        case NONE -> new int[]{0, 0};
+        case START -> new int[]{270, 90};
+        case MIDDLE, END -> new int[]{90, 90};
       };
     }
 
     return switch (part) {
-      case NONE -> new int[] {0, 0};
-      case START -> new int[] {0, 90};
-      case MIDDLE -> new int[] {0, 90};
-      case END -> new int[] {0, 270};
+      case NONE -> new int[]{0, 0};
+      case START -> new int[]{0, 90};
+      case MIDDLE -> new int[]{0, 90};
+      case END -> new int[]{0, 270};
     };
   }
 
