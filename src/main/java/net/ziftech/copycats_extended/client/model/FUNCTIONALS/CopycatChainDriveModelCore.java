@@ -73,7 +73,7 @@ public class CopycatChainDriveModelCore extends _CopycatFunctionalModelCore {
         y += 180;
     }
 
-    return new Rotation(x, y);
+    return new Rotation(Math.floorMod(x, 360), Math.floorMod(y, 360));
   }
 
   private static QuadTransform getOriginalRotation(BlockState state) {
