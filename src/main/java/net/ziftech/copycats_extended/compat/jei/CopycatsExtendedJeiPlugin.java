@@ -51,5 +51,11 @@ public class CopycatsExtendedJeiPlugin implements IModPlugin {
 
     if (AllConfigs.server().recipes.allowBrewingInMixer.get())
       registration.addRecipeCatalyst(mixer, AUTOMATIC_BREWING);
+
+    ItemStack saw = new ItemStack(ModItems.COPYCAT_SAW.get());
+    registration.addRecipeCatalyst(saw, SAWING);
+
+    if (AllConfigs.server().recipes.allowStonecuttingOnSaw.get())
+      registration.addRecipeCatalyst(saw, BLOCK_CUTTING);
   }
 }
