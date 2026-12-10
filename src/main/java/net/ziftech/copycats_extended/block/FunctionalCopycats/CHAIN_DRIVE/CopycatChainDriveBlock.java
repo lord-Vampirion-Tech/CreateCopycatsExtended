@@ -3,6 +3,8 @@ package net.ziftech.copycats_extended.block.FunctionalCopycats.CHAIN_DRIVE;
 import java.util.List;
 
 import com.copycatsplus.copycats.foundation.copycat.ICopycatBlock;
+import com.copycatsplus.copycats.foundation.copycat.ICopycatBlockEntity;
+import com.copycatsplus.copycats.foundation.copycat.CopycatExternalContext;
 import com.copycatsplus.copycats.utility.InteractionUtils;
 import com.simibubi.create.api.contraption.transformable.TransformableBlock;
 import com.simibubi.create.content.contraptions.StructureTransform;
@@ -291,8 +293,32 @@ public class CopycatChainDriveBlock extends RotatedPillarKineticBlock
     return state;
   }
   @Override public boolean canToggleCT(BlockState state, BlockAndTintGetter level, BlockPos pos) { return false; }
-  @Override public boolean isIgnoredConnectivitySide(BlockAndTintGetter reader, BlockState state, Direction face,
-      BlockPos fromPos, @Nullable BlockPos toPos, @Nullable BlockState toState) { return true; }
+
+  @Override
+  public boolean isIgnoredConnectivitySide(BlockAndTintGetter reader, BlockState state, Direction face,
+      BlockPos fromPos, @Nullable BlockPos toPos, @Nullable BlockState toState) {
+    if (CopycatExternalContext.isForBlockingLogic())
+      return false;
+    if (toPos == null || !hasMatchingChainDriveMaterial(reader, fromPos, toPos))
+      return true;
+    return ICopycatBlock.super.isIgnoredConnectivitySide(reader, state, face, fromPos, toPos, toState);
+  }
+
+  @Override
+  public boolean canConnectTexturesToward(BlockAndTintGetter reader, BlockPos fromPos, BlockPos toPos,
+      BlockState fromState) {
+    return hasMatchingChainDriveMaterial(reader, fromPos, toPos)
+        && ICopycatBlock.super.canConnectTexturesToward(reader, fromPos, toPos, fromState);
+  }
+
+  private static boolean hasMatchingChainDriveMaterial(BlockAndTintGetter reader, BlockPos fromPos, BlockPos toPos) {
+    if (!(reader.getBlockState(toPos).getBlock() instanceof CopycatChainDriveBlock))
+      return false;
+    if (!(reader.getBlockEntity(fromPos) instanceof ICopycatBlockEntity from)
+        || !(reader.getBlockEntity(toPos) instanceof ICopycatBlockEntity to))
+      return false;
+    return from.getMaterial().equals(to.getMaterial());
+  }
   @Override public boolean canOcclude(BlockGetter level, BlockState state, BlockPos pos) { return false; }
   @Override public SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos, @Nullable net.minecraft.world.entity.Entity entity) {
     return ICopycatBlock.getMaterial(level, pos).getSoundType();
