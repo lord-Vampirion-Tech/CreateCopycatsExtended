@@ -80,6 +80,13 @@ public class CopycatChainDriveModelCore extends _CopycatFunctionalModelCore {
     boolean alongFirst = state.getValue(CopycatChainDriveBlock.CONNECTED_ALONG_FIRST_COORDINATE);
     var part = state.getValue(CopycatChainDriveBlock.PART);
 
+    if (axis == Axis.Z && alongFirst) {
+      if (part == ChainDriveBlock.Part.START)
+        rotation = new int[]{0, 270};
+      else if (part == ChainDriveBlock.Part.END)
+        rotation = new int[]{0, 90};
+    }
+
     if (part == ChainDriveBlock.Part.START || part == ChainDriveBlock.Part.END) {
       boolean reverse = (axis == Axis.Z && !alongFirst)
         || (alongFirst && (axis == Axis.X || axis == Axis.Y));
