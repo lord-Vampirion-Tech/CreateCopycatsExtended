@@ -36,7 +36,7 @@ import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.StateDefinition;
+import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.PushReaction;
@@ -176,7 +176,7 @@ public class CopycatChainDriveBlock extends RotatedPillarKineticBlock
   public BlockState getRotatedBlockState(BlockState state, Direction targetedFace) {
     if (state.getValue(PART) == ChainDriveBlock.Part.NONE)
       return super.getRotatedBlockState(state, targetedFace);
-    Axis connectionAxis = ChainDriveBlock.getConnectionAxis(state);
+    Axis connectionAxis = getConnectionAxis(state);
     return super.getRotatedBlockState(state, Direction.fromAxisAndDirection(connectionAxis, AxisDirection.POSITIVE));
   }
 
@@ -225,6 +225,12 @@ public class CopycatChainDriveBlock extends RotatedPillarKineticBlock
         .getAxisDirection() == AxisDirection.POSITIVE)
       return state;
     return reversePart(state);
+  }
+
+  private static Axis getConnectionAxis(BlockState state) {
+    Axis axis = state.getValue(AXIS);
+    boolean alongFirst = state.getValue(CONNECTED_ALONG_FIRST_COORDINATE);
+    return alongFirst ? (axis == Axis.X ? Axis.Y : Axis.X) : (axis == Axis.Z ? Axis.Y : Axis.Z);
   }
 
   private BlockState reversePart(BlockState state) {
