@@ -321,14 +321,6 @@ public final class CopycatsExtendedClientEvents {
 
     var lines = event.getToolTip();
     var ponderLines = new java.util.ArrayList<net.minecraft.network.chat.Component>();
-    int summaryIndex = -1;
-
-    for (int i = 0; i < lines.size(); i++) {
-      String line = lines.get(i).getString();
-      if (summaryIndex < 0 && line.contains("Summary"))
-        summaryIndex = i;
-    }
-
     for (int i = lines.size() - 1; i >= 0; i--) {
       String line = lines.get(i).getString();
       boolean progressBar = !line.isEmpty() && line.chars().allMatch(character -> character == '|');
@@ -336,9 +328,17 @@ public final class CopycatsExtendedClientEvents {
         ponderLines.add(0, lines.remove(i));
     }
 
-    if (summaryIndex >= 0 && !ponderLines.isEmpty()) {
-      summaryIndex = Math.min(summaryIndex, lines.size());
-      lines.addAll(summaryIndex, ponderLines);
+    if (!ponderLines.isEmpty()) {
+      int summaryIndex = -1;
+      for (int i = 0; i < lines.size(); i++) {
+        if (lines.get(i).getString().contains("Summary")) {
+          summaryIndex = i;
+          break;
+        }
+      }
+
+      if (summaryIndex >= 0)
+        lines.addAll(summaryIndex, ponderLines);
     }
   }
 
