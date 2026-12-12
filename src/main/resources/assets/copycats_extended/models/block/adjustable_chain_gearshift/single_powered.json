@@ -5,7 +5,7 @@
 		"1": "create:block/gearbox",
 		"5": "create:block/mechanical_press_side",
 		"6": "copycats_extended:block/copycat",
-		"7": "copycats_extended:block/adjustable_chain_gearshift_powered",
+		"7": "create:block/adjustable_chain_gearshift_powered",
 		"particle": "copycats_extended:block/copycat"
 	},
 	"elements": [
