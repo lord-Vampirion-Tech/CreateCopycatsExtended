@@ -165,8 +165,9 @@ public class CopycatAdjustableChainGearshiftBlock extends ChainGearshiftBlock im
     if (!(targetState.getBlock() instanceof ChainDriveBlock))
       return false;
 
-    if (reader.getBlockEntity(fromPos) instanceof ICopycatBlockEntity from
-        && reader.getBlockEntity(toPos) instanceof ICopycatBlockEntity to) {
+    if (reader.getBlockEntity(toPos) instanceof ICopycatBlockEntity to) {
+      if (!(reader.getBlockEntity(fromPos) instanceof ICopycatBlockEntity from))
+        return false;
       return from.isCTEnabled() && to.isCTEnabled() && from.getMaterial().equals(to.getMaterial());
     }
 
