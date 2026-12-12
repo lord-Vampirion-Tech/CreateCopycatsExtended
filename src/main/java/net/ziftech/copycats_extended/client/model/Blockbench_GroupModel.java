@@ -526,7 +526,7 @@ public final class Blockbench_GroupModel {
       return new double[] {px + originX, py + originY, pz + originZ};
     }
 
-    public QuadTransform rotationTransform() {
+    public QuadTransform rotationTransform(boolean useJsonUV) {
       QuadTransform elementRotation = rotationAxis == null || rotationAngle == 0
         ? (quad, sprite) -> true
         : rotate(
@@ -543,9 +543,11 @@ public final class Blockbench_GroupModel {
         if (!elementRotation.transformQuad(quad, sprite))
           return false;
 
-        FaceUV faceUV = faceUVs.get(originalFace);
-        if (faceUV != null)
-          faceUV.apply(quad, sprite);
+        if (useJsonUV) {
+          FaceUV faceUV = faceUVs.get(originalFace);
+          if (faceUV != null)
+            faceUV.apply(quad, sprite);
+        }
         return true;
       };
     }
