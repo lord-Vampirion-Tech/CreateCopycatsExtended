@@ -35,6 +35,7 @@ public class ModRecipeProvider extends RecipeProvider {
       Map.entry(ModItems.COPYCAT_CLUTCH, "create:clutch"),
       Map.entry(ModItems.COPYCAT_CHAIN_DRIVE, "create:encased_chain_drive"),
       Map.entry(ModItems.COPYCAT_GEARSHIFT, "create:gearshift"),
+      Map.entry(ModItems.COPYCAT_ADJUSTABLE_CHAIN_GEARSHIFT, "create:adjustable_chain_gearshift"),
       Map.entry(ModItems.COPYCAT_MECHANICAL_PRESS, "create:mechanical_press"),
       Map.entry(ModItems.COPYCAT_MECHANICAL_MIXER, "create:mechanical_mixer")
     ), output);
