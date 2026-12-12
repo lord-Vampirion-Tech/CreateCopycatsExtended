@@ -8,6 +8,7 @@ import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.content.kinetics.base.OrientedRotatingVisual;
 import com.simibubi.create.content.kinetics.base.SingleAxisRotatingVisual;
 import com.simibubi.create.content.kinetics.base.ShaftRenderer;
+import com.simibubi.create.content.kinetics.chainDrive.ChainDriveBlock;
 import com.simibubi.create.content.kinetics.drill.DrillRenderer;
 import com.simibubi.create.content.kinetics.gearbox.GearboxRenderer;
 import com.simibubi.create.content.kinetics.gearbox.GearboxVisual;
@@ -43,6 +44,7 @@ import net.ziftech.copycats_extended.ponder.CopycatsExtendedPonderPlugin;
 import net.ziftech.copycats_extended.client.model.*;
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.*;
 import net.ziftech.copycats_extended.registry.ModBlocks;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.ADJUSTABLE_CHAIN_GEARSHIFT.CopycatAdjustableChainGearshiftBlock;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.CHAIN_DRIVE.CopycatChainDriveBlock;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
 
@@ -65,6 +67,7 @@ public final class CopycatsExtendedClientEvents {
     registerClutchModel(event);
     registerGearshiftModel(event);
     registerChainDriveModel(event);
+    registerAdjustableChainGearshiftModel(event);
     registerMechanicalPressModel(event);
     registerMechanicalMixerModel(event);
   }
@@ -200,6 +203,61 @@ public final class CopycatsExtendedClientEvents {
     }
   }
 
+
+  private static void registerAdjustableChainGearshiftModel(ModelEvent.ModifyBakingResult event) {
+    var block = ModBlocks.COPYCAT_ADJUSTABLE_CHAIN_GEARSHIFT.get();
+    var single = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(
+      CopycatsExtended.MOD_ID, "models/block/adjustable_chain_gearshift/single.json"
+    ), event.getTextureGetter(), true);
+    var singlePowered = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(
+      CopycatsExtended.MOD_ID, "models/block/adjustable_chain_gearshift/single_powered.json"
+    ), event.getTextureGetter(), true);
+    var endHorizontal = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(
+      CopycatsExtended.MOD_ID, "models/block/adjustable_chain_gearshift/end_horizontal.json"
+    ), event.getTextureGetter(), true);
+    var endHorizontalPowered = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(
+      CopycatsExtended.MOD_ID, "models/block/adjustable_chain_gearshift/end_horizontal_powered.json"
+    ), event.getTextureGetter(), true);
+    var endVertical = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(
+      CopycatsExtended.MOD_ID, "models/block/adjustable_chain_gearshift/end_vertical.json"
+    ), event.getTextureGetter(), true);
+    var endVerticalPowered = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(
+      CopycatsExtended.MOD_ID, "models/block/adjustable_chain_gearshift/end_vertical_powered.json"
+    ), event.getTextureGetter(), true);
+    var middleHorizontal = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(
+      CopycatsExtended.MOD_ID, "models/block/adjustable_chain_gearshift/middle_horizontal.json"
+    ), event.getTextureGetter(), true);
+    var middleHorizontalPowered = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(
+      CopycatsExtended.MOD_ID, "models/block/adjustable_chain_gearshift/middle_horizontal_powered.json"
+    ), event.getTextureGetter(), true);
+    var middleVertical = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(
+      CopycatsExtended.MOD_ID, "models/block/adjustable_chain_gearshift/middle_vertical.json"
+    ), event.getTextureGetter(), true);
+    var middleVerticalPowered = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(
+      CopycatsExtended.MOD_ID, "models/block/adjustable_chain_gearshift/middle_vertical_powered.json"
+    ), event.getTextureGetter(), true);
+
+    for (var state : block.getStateDefinition().getPossibleStates()) {
+      var part = state.getValue(ChainDriveBlock.PART);
+      boolean vertical = state.getValue(ChainDriveBlock.AXIS).isVertical();
+      var groups = switch (part) {
+        case NONE -> single;
+        case START, END -> vertical ? endVertical : endHorizontal;
+        case MIDDLE -> vertical ? middleVertical : middleHorizontal;
+      };
+      var poweredGroups = switch (part) {
+        case NONE -> singlePowered;
+        case START, END -> vertical ? endVerticalPowered : endHorizontalPowered;
+        case MIDDLE -> vertical ? middleVerticalPowered : middleHorizontalPowered;
+      };
+      var location = BlockModelShaper.stateToModelLocation(state);
+      event.getModels().computeIfPresent(location, (modelLocation, originalModel) ->
+        CopycatModelCore.createModel(originalModel,
+          new CopycatAdjustableChainGearshiftModelCore(groups, poweredGroups.originalModel()))
+      );
+    }
+  }
+
   private static void registerMechanicalPressModel(ModelEvent.ModifyBakingResult event) {
     var block = ModBlocks.COPYCAT_MECHANICAL_PRESS.get();
     ResourceLocation model = ResourceLocation.fromNamespaceAndPath(
@@ -247,6 +305,7 @@ public final class CopycatsExtendedClientEvents {
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_SAW.get(), CopycatSawRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_GEARBOX.get(), GearboxRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_CHAIN_DRIVE.get(), ShaftRenderer::new);
+    event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_ADJUSTABLE_CHAIN_GEARSHIFT.get(), ShaftRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_CLUTCH.get(), SplitShaftRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_GEARSHIFT.get(), SplitShaftRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_MECHANICAL_PRESS.get(), CopycatMechanicalPressRenderer::new);
@@ -284,6 +343,11 @@ public final class CopycatsExtendedClientEvents {
         .apply();
 
       SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_CHAIN_DRIVE.get())
+        .factory(SingleAxisRotatingVisual::shaft)
+        .skipVanillaRender(be -> false)
+        .apply();
+
+      SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_ADJUSTABLE_CHAIN_GEARSHIFT.get())
         .factory(SingleAxisRotatingVisual::shaft)
         .skipVanillaRender(be -> false)
         .apply();
@@ -339,6 +403,7 @@ public final class CopycatsExtendedClientEvents {
       ModBlocks.COPYCAT_CLUTCH.get(),
       ModBlocks.COPYCAT_GEARSHIFT.get(),
       ModBlocks.COPYCAT_CHAIN_DRIVE.get(),
+      ModBlocks.COPYCAT_ADJUSTABLE_CHAIN_GEARSHIFT.get(),
       ModBlocks.COPYCAT_MECHANICAL_PRESS.get(),
       ModBlocks.COPYCAT_MECHANICAL_MIXER.get()
     );
