@@ -21,6 +21,7 @@ public final class ModItemModelProvider extends ItemModelProvider {
 
   @Override
   protected void registerModels() {
+    registerBlockItem(ModBlocks.COPYCAT_CHAIN_CONVEYOR.get());
     registerBlockItem(ModBlocks.COPYCAT_PYRAMID.get());
     registerBlockItem(ModBlocks.COPYCAT_PYRAMID_LAYER.get());
     registerBlockItem(ModBlocks.DOUBLE_BLOCK.get());
