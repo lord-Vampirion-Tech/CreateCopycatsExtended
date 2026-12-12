@@ -13,6 +13,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.block.DoubleBlock_Entity;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.ADJUSTABLE_CHAIN_GEARSHIFT.CopycatAdjustableChainGearshiftBlockEntity;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.CLUTCH.CopycatClutchEntity;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.GEARSHIFT.CopycatGearshiftEntity;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.CHAIN_DRIVE.CopycatChainDriveEntity;
@@ -54,6 +55,9 @@ public final class ModBlockEntities {
 
   public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatChainDriveEntity>> COPYCAT_CHAIN_DRIVE =
     registerBlockEntity("encased_chain_drive", CopycatChainDriveEntity::new, ModBlocks.COPYCAT_CHAIN_DRIVE);
+
+  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatAdjustableChainGearshiftBlockEntity>> COPYCAT_ADJUSTABLE_CHAIN_GEARSHIFT =
+    registerBlockEntity("adjustable_chain_gearshift", CopycatAdjustableChainGearshiftBlockEntity::new, ModBlocks.COPYCAT_ADJUSTABLE_CHAIN_GEARSHIFT);
 
   public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatGearshiftEntity>> COPYCAT_GEARSHIFT =
     registerBlockEntity("copycat_gearshift", CopycatGearshiftEntity::new, ModBlocks.COPYCAT_GEARSHIFT);
