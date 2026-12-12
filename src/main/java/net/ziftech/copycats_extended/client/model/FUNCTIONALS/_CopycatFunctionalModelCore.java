@@ -80,6 +80,10 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
     }
   }
 
+  private static double clampSelection(double position, double size) {
+    return Math.max(0, Math.min(position, 16 - size));
+  }
+
   private void emitCopycat(CopycatRenderContext context, BlockState state) {
     AssemblyTransform transform = copycatRotation == null
       ? AssemblyTransform.IDENTITY
@@ -88,13 +92,11 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
 
     for (Piece piece : groups.copycatPieces()) {
       var offset = vec3(piece.x(), piece.y(), piece.z());
+      double sourceX = clampSelection(trueUv ? piece.originX() : piece.x(), piece.sizeX());
+      double sourceY = clampSelection(trueUv ? piece.originY() : piece.y(), piece.sizeY());
+      double sourceZ = clampSelection(trueUv ? piece.originZ() : piece.z(), piece.sizeZ());
       var selection = aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ())
-        .move(piece.x(), piece.y(), piece.z());
-
-      if (trueUv) {
-        selection = aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ())
-          .move(piece.originX(), piece.originY(), piece.originZ());
-      }
+        .move(sourceX, sourceY, sourceZ);
 
       if (copycatRotationAfterCull) {
         QuadTransform stateRotation = copycatPostCullRotation == null
