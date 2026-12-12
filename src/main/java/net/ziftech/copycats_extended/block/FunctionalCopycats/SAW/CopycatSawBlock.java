@@ -69,14 +69,19 @@ public class CopycatSawBlock extends SawBlock implements ICopycatBlock {
 
   @Override
   public InteractionResult onSneakWrenched(BlockState state, UseOnContext context) {
-    return InteractionUtils.sequential(() -> ICopycatBlock.super.onSneakWrenched(state, context),
-      () -> super.onSneakWrenched(state, context));
+    return FunctionalCopycatProperties.onSneakWrenched(
+      state,
+      context,
+      () -> ICopycatBlock.super.onWrenched(state, context),
+      () -> super.onSneakWrenched(state, context)
+    );
   }
 
   @Override
   public InteractionResult onWrenched(BlockState state, UseOnContext context) {
-    return InteractionUtils.sequential(() -> ICopycatBlock.super.onWrenched(state, context),
-      () -> super.onWrenched(state, context));
+    return FunctionalCopycatProperties.onWrenched(
+      () -> super.onWrenched(state, context)
+    );
   }
 
   @Override
