@@ -102,7 +102,7 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
         QuadTransform stateRotation = copycatPostCullRotation == null
           ? (quad, sprite) -> true
           : copycatPostCullRotation.apply(state);
-        QuadTransform pieceRotation = piece.rotationTransform();
+        QuadTransform pieceRotation = piece.rotationTransform(trueUv);
         context.assemblePiece(
           AssemblyTransform.IDENTITY,
           offset,
@@ -117,7 +117,7 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
           offset,
           selection,
           cull(piece.cullMask()),
-          piece.rotationTransform()
+          piece.rotationTransform(trueUv)
         );
       }
     }
