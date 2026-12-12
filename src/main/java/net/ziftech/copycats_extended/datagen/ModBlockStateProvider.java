@@ -17,6 +17,7 @@ public final class ModBlockStateProvider extends BlockStateProvider {
 
   @Override
   protected void registerStatesAndModels() {
+    registerAirState(ModBlocks.COPYCAT_CHAIN_CONVEYOR.get());
     registerAirState(ModBlocks.COPYCAT_PYRAMID.get());
     registerAirState(ModBlocks.COPYCAT_PYRAMID_LAYER.get());
     registerAirState(ModBlocks.DOUBLE_BLOCK.get());
