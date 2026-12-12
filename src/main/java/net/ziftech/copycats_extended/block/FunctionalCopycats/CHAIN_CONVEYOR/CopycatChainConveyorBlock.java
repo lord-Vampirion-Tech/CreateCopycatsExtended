@@ -4,6 +4,7 @@ import com.copycatsplus.copycats.foundation.copycat.CCWaterloggedCopycatBlock;
 import com.copycatsplus.copycats.foundation.copycat.ICopycatBlock;
 import com.copycatsplus.copycats.foundation.copycat.CCCopycatBlockEntity;
 
+import com.simibubi.create.content.contraptions.StructureTransform;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -20,6 +21,11 @@ public class CopycatChainConveyorBlock extends CCWaterloggedCopycatBlock {
   public CopycatChainConveyorBlock(Properties properties) {
     super(properties);
     registerDefaultState(defaultBlockState().setValue(TRUE_UV, false));
+  }
+
+  @Override
+  public BlockState transform(BlockState blockState, StructureTransform structureTransform) {
+    return blockState;
   }
 
   @Override
