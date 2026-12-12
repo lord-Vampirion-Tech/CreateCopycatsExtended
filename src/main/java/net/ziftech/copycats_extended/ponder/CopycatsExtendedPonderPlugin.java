@@ -33,7 +33,8 @@ public class CopycatsExtendedPonderPlugin implements PonderPlugin {
       .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_gearbox"))
       .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "vertical_copycat_gearbox"))
       .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_clutch"))
-      .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_gearshift"));
+      .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_gearshift"))
+      .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "adjustable_chain_gearshift"));
 
     helper.addToTag(AllCreatePonderTags.KINETIC_APPLIANCES)
       .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_drill"))
@@ -49,7 +50,11 @@ public class CopycatsExtendedPonderPlugin implements PonderPlugin {
   @Override
   public void registerScenes(PonderSceneRegistrationHelper<ResourceLocation> helper) {
     helper.forComponents(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "encased_chain_drive"))
-      .addStoryBoard(createScene("chain_drive/relay"), ChainDriveScenes::chainDriveAsRelay, AllCreatePonderTags.KINETIC_RELAYS)
+      .addStoryBoard(createScene("chain_drive/relay"), ChainDriveScenes::chainDriveAsRelay, AllCreatePonderTags.KINETIC_RELAYS);
+
+    helper.forComponents(
+        ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "encased_chain_drive"),
+        ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "adjustable_chain_gearshift"))
       .addStoryBoard(createScene("chain_drive/gearshift"), ChainDriveScenes::adjustableChainGearshift);
 
     helper.forComponents(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_drill"))
