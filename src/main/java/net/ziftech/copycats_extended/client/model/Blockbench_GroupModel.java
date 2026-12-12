@@ -432,7 +432,7 @@ public final class Blockbench_GroupModel {
     BakedModel originalModel,
     List<Piece> originalPieces,
     List<Piece> copycatPieces,
-    Bounds originalBounds
+    Bounds bounds
   ) {
   }
 
