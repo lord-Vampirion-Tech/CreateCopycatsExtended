@@ -6,7 +6,7 @@
 		"2": "create:block/mechanical_press_side",
 		"3": "copycats_extended:block/copycat",
 		"particle": "copycats_extended:block/copycat",
-		"side": "copycats_extended:block/adjustable_chain_gearshift"
+		"side": "create:block/adjustable_chain_gearshift"
 	},
 	"elements": [
 		{
