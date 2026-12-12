@@ -45,6 +45,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
 
+import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.*;
+
 public final class Blockbench_GroupModel {
   private Blockbench_GroupModel() {
   }
