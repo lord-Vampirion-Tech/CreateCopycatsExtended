@@ -6,7 +6,7 @@
 		"3": "copycats_extended:block/copycat",
 		"4": "create:block/gearbox_top",
 		"5": "create:block/mechanical_press_side",
-		"6": "create:block/adjustable_chain_gearshift_powered",
+		"7": "copycats_extended:block/adjustable_chain_gearshift_powered",
 		"particle": "copycats_extended:block/copycat"
 	},
 	"elements": [
@@ -29,8 +29,8 @@
 			"to": [16, 16.001, 16],
 			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
 			"faces": {
-				"up": {"uv": [0, 0, 16, 16], "rotation": 90, "texture": "#6"},
-				"down": {"uv": [0, 0, 16, 16], "rotation": 90, "texture": "#6"}
+				"up": {"uv": [0, 0, 16, 16], "rotation": 90, "texture": "#7"},
+				"down": {"uv": [0, 0, 16, 16], "rotation": 90, "texture": "#7"}
 			}
 		},
 		{
@@ -39,7 +39,7 @@
 			"to": [16, 16, 16.001],
 			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
 			"faces": {
-				"south": {"uv": [0, 0, 16, 16], "rotation": 90, "texture": "#6"}
+				"south": {"uv": [0, 0, 16, 16], "rotation": 90, "texture": "#7"}
 			}
 		},
 		{
