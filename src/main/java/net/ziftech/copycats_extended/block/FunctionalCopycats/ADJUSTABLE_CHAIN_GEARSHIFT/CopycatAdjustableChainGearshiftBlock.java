@@ -65,6 +65,12 @@ public class CopycatAdjustableChainGearshiftBlock extends ChainGearshiftBlock im
   }
 
   @Override
+  public BlockState updateAfterWrenched(BlockState newState, UseOnContext context) {
+    boolean trueUv = newState.getValue(TRUE_UV);
+    return super.updateAfterWrenched(newState, context).setValue(TRUE_UV, trueUv);
+  }
+
+  @Override
   public BlockState getAppearance(BlockState state, BlockAndTintGetter level, BlockPos pos, Direction side,
       @Nullable BlockState queryState, @Nullable BlockPos queryPos) {
     return ICopycatBlock.getAppearance(this, state, level, pos, side, queryState, queryPos);
