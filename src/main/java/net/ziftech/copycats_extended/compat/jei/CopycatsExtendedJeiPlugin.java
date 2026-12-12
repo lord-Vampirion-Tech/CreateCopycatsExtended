@@ -1,7 +1,7 @@
 package net.ziftech.copycats_extended.compat.jei;
 
-import com.simibubi.create.AllConfigs;
 
+import com.simibubi.create.infrastructure.config.AllConfigs;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.recipe.RecipeType;

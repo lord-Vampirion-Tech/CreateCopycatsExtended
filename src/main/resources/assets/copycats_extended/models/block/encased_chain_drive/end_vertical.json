@@ -11,9 +11,9 @@
 	"elements": [
 		{
 			"name": "Core",
-			"from": [2, 1, 2],
-			"to": [14, 15, 16],
-			"rotation": {"angle": 0, "axis": "y", "origin": [0, 0.05, 0]},
+			"from": [2, 0.95, 2],
+			"to": [14, 15.05, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 0, 0]},
 			"faces": {
 				"north": {"uv": [0.9, 1, 15, 13], "rotation": 90, "texture": "#4"},
 				"east": {"uv": [1, 1, 15.1, 15], "rotation": 90, "texture": "#3"},

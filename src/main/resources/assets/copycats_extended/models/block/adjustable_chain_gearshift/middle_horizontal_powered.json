@@ -1,0 +1,77 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made Zif_Tech",
+	"textures": {
+		"1": "create:block/encased_chain_drive_middle",
+		"2": "create:block/mechanical_press_side",
+		"3": "copycats_extended:block/copycat",
+		"particle": "copycats_extended:block/copycat",
+		"side": "copycats_extended:block/adjustable_chain_gearshift_powered"
+	},
+	"elements": [
+		{
+			"name": "Core",
+			"from": [0.95, 2, 0],
+			"to": [15.05, 14, 16],
+			"faces": {
+				"east": {"uv": [0, 2, 16, 14], "texture": "#1"},
+				"west": {"uv": [0, 2, 16, 14], "rotation": 180, "texture": "#1"},
+				"up": {"uv": [0, 0, 16, 14], "rotation": 90, "texture": "#2"},
+				"down": {"uv": [0, 0, 16, 14], "rotation": 90, "texture": "#2"}
+			}
+		},
+		{
+			"name": "signal",
+			"from": [0, -0.001, 0],
+			"to": [16, 16.001, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0.05, 0.074, 0]},
+			"faces": {
+				"up": {"uv": [0, 0, 16, 16], "rotation": 90, "texture": "#side"},
+				"down": {"uv": [0, 0, 16, 16], "rotation": 90, "texture": "#side"}
+			}
+		},
+		{
+			"name": "Base",
+			"from": [0, 0, 0],
+			"to": [16, 2, 16],
+			"faces": {
+				"north": {"uv": [0, 14, 16, 16], "texture": "#3"},
+				"east": {"uv": [0, 14, 16, 16], "texture": "#3"},
+				"south": {"uv": [0, 14, 16, 16], "texture": "#3"},
+				"west": {"uv": [0, 14, 16, 16], "texture": "#3"},
+				"up": {"uv": [0, 0, 16, 16], "texture": "#3"},
+				"down": {"uv": [0, 0, 16, 16], "texture": "#3"}
+			}
+		},
+		{
+			"name": "Top",
+			"from": [0, 14, 0],
+			"to": [16, 16, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 14, 0]},
+			"faces": {
+				"north": {"uv": [0, 0, 16, 2], "texture": "#3"},
+				"east": {"uv": [0, 0, 16, 2], "texture": "#3"},
+				"south": {"uv": [0, 0, 16, 2], "texture": "#3"},
+				"west": {"uv": [0, 0, 16, 2], "texture": "#3"},
+				"up": {"uv": [0, 0, 16, 16], "texture": "#3"},
+				"down": {"uv": [0, 0, 16, 16], "texture": "#3"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "original",
+			"origin": [0, 0, 0],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1]
+		},
+		{
+			"name": "copycat",
+			"origin": [0, 0, 0],
+			"scope": 0,
+			"color": 0,
+			"children": [2, 3]
+		}
+	]
+}
