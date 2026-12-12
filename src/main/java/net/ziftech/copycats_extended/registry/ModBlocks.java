@@ -10,6 +10,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import net.ziftech.copycats_extended.CopycatsExtended;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.ADJUSTABLE_CHAIN_GEARSHIFT.CopycatAdjustableChainGearshiftBlock;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.CLUTCH.CopycatClutch;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.GEARSHIFT.CopycatGearshift;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.CHAIN_DRIVE.CopycatChainDriveBlock;
@@ -60,6 +61,11 @@ public class ModBlocks {
   public static final DeferredBlock<CopycatChainDriveBlock> COPYCAT_CHAIN_DRIVE = BLOCKS.register(
     "encased_chain_drive",
     () -> new CopycatChainDriveBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL).strength(1.5F, 6.0F).noOcclusion())
+  );
+
+  public static final DeferredBlock<CopycatAdjustableChainGearshiftBlock> COPYCAT_ADJUSTABLE_CHAIN_GEARSHIFT = BLOCKS.register(
+    "adjustable_chain_gearshift",
+    () -> new CopycatAdjustableChainGearshiftBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NETHER).strength(1.5F, 6.0F).noOcclusion())
   );
 
   public static final DeferredBlock<CopycatGearshift> COPYCAT_GEARSHIFT = BLOCKS.register(
