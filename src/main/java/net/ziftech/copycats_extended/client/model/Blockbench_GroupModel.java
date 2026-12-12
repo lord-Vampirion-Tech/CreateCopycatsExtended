@@ -538,9 +538,16 @@ public final class Blockbench_GroupModel {
           )
         );
 
-      QuadTransform uv = uvTransform();
-      return (quad, sprite) ->
-        elementRotation.transformQuad(quad, sprite) && uv.transformQuad(quad, sprite);
+      return (quad, sprite) -> {
+        Direction originalFace = quad.computeLightFace();
+        if (!elementRotation.transformQuad(quad, sprite))
+          return false;
+
+        FaceUV faceUV = faceUVs.get(originalFace);
+        if (faceUV != null)
+          faceUV.apply(quad, sprite);
+        return true;
+      };
     }
 
     public QuadTransform uvTransform() {
