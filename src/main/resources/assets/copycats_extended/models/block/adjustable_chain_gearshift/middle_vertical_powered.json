@@ -5,7 +5,7 @@
 		"1": "create:block/encased_chain_drive_middle",
 		"2": "create:block/mechanical_press_side",
 		"3": "copycats_extended:block/copycat",
-		"4": "copycats_extended:block/adjustable_chain_gearshift_powered",
+		"4": "create:block/adjustable_chain_gearshift_powered",
 		"particle": "copycats_extended:block/copycat"
 	},
 	"elements": [
