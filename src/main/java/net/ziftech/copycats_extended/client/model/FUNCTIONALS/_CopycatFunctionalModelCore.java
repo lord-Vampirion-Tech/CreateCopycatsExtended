@@ -92,9 +92,10 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
 
     for (Piece piece : groups.copycatPieces()) {
       var offset = vec3(piece.x(), piece.y(), piece.z());
-      double sourceX = clampSelection(trueUv ? piece.originX() : piece.x(), piece.sizeX());
-      double sourceY = clampSelection(trueUv ? piece.originY() : piece.y(), piece.sizeY());
-      double sourceZ = clampSelection(trueUv ? piece.originZ() : piece.z(), piece.sizeZ());
+      boolean hasElementRotation = piece.rotationAxis() != null;
+      double sourceX = clampSelection(hasElementRotation ? piece.originX() : piece.x(), piece.sizeX());
+      double sourceY = clampSelection(hasElementRotation ? piece.originY() : piece.y(), piece.sizeY());
+      double sourceZ = clampSelection(hasElementRotation ? piece.originZ() : piece.z(), piece.sizeZ());
       var selection = aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ())
         .move(sourceX, sourceY, sourceZ);
 
