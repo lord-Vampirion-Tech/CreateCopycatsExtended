@@ -234,13 +234,20 @@ public class CopycatChainDriveBlock extends ChainDriveBlock implements ICopycatB
     return ICopycatBlock.getAppearance(this, state, level, pos, side, queryState, queryPos);
   }
 
-  @Override public InteractionResult onSneakWrenched(BlockState state, UseOnContext context) {
-    return InteractionUtils.sequential(() -> ICopycatBlock.super.onSneakWrenched(state, context),
-        () -> super.onSneakWrenched(state, context));
+  @Override
+  public InteractionResult onSneakWrenched(BlockState state, UseOnContext context) {
+    return FunctionalCopycatProperties.onSneakWrenched(
+      state,
+      context,
+      () -> ICopycatBlock.super.onWrenched(state, context),
+      () -> super.onSneakWrenched(state, context)
+    );
   }
-  @Override public InteractionResult onWrenched(BlockState state, UseOnContext context) {
-    return InteractionUtils.sequential(() -> ICopycatBlock.super.onWrenched(state, context),
-        () -> super.onWrenched(state, context));
+  @Override
+  public InteractionResult onWrenched(BlockState state, UseOnContext context) {
+    return FunctionalCopycatProperties.onWrenched(
+      () -> super.onWrenched(state, context)
+    );
   }
   @Override public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
     return InteractionUtils.sequential(() -> ICopycatBlock.super.useWithoutItem(state, level, pos, player, hit),
