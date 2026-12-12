@@ -11,6 +11,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.ADJUSTABLE_CHAIN_GEARSHIFT.CopycatAdjustableChainGearshiftBlock;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.CHAIN_CONVEYOR.CopycatChainConveyorBlock;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.CLUTCH.CopycatClutch;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.GEARSHIFT.CopycatGearshift;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.CHAIN_DRIVE.CopycatChainDriveBlock;
@@ -40,6 +41,11 @@ public class ModBlocks {
     registerCopycatBlock("copycat_pyramid_layer", CopycatPyramidLayer::new);
   public static final DeferredBlock<DoubleBlock> DOUBLE_BLOCK =
     registerCopycatBlock("double_copycat", DoubleBlock::new);
+
+  public static final DeferredBlock<CopycatChainConveyorBlock> COPYCAT_CHAIN_CONVEYOR = BLOCKS.register(
+    "chain_conveyor",
+    () -> new CopycatChainConveyorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL).strength(1.5F, 6.0F).noOcclusion())
+  );
 
   public static final DeferredBlock<CopycatDrillBlock> COPYCAT_DRILL = BLOCKS.register(
     "copycat_drill",
