@@ -88,7 +88,7 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
     AssemblyTransform transform = copycatRotation == null
       ? AssemblyTransform.IDENTITY
       : copycatRotation.apply(state);
-    boolean trueUv = state.getValue(trueUvProperty);
+    boolean trueUv = trueUvProperty != null && state.getValue(trueUvProperty);
 
     for (Piece piece : groups.copycatPieces()) {
       var offset = vec3(piece.x(), piece.y(), piece.z());
