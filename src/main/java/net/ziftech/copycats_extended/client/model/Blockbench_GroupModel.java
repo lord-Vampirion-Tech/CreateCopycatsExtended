@@ -89,7 +89,7 @@ public final class Blockbench_GroupModel {
       if (translucentOriginal)
         originalModel = new TranslucentBakedModel(originalModel);
 
-      return new GroupModel(originalModel, originalPieces, copycatPieces, Bounds.from(originalPieces));
+      return new GroupModel(originalModel, originalPieces, copycatPieces, Bounds.from(originalPieces, copycatPieces));
     } catch (Exception exception) {
       throw new IllegalStateException("Failed to load Blockbench model " + modelLocation, exception);
     }
@@ -181,7 +181,15 @@ public final class Blockbench_GroupModel {
         ? readCopycatFaceUVs(element, textures, textureGetter)
         : Map.of();
 
-      result.add(new Piece(x, y, z, originX, originY, originZ, sizeX, sizeY, sizeZ, cullMask, faceUVs));
+      Direction.Axis rotationAxis = rotation != null
+        ? Direction.Axis.valueOf(rotation.get("axis").getAsString().toUpperCase(Locale.ROOT))
+        : null;
+      float rotationAngle = rotation != null ? rotation.get("angle").getAsFloat() : 0;
+
+      result.add(new Piece(
+        x, y, z, originX, originY, originZ,
+        sizeX, sizeY, sizeZ, rotationAxis, rotationAngle, cullMask, faceUVs
+      ));
     }
     return List.copyOf(result);
   }
@@ -434,15 +442,38 @@ public final class Blockbench_GroupModel {
     double maxY,
     double maxZ
   ) {
-    private static Bounds from(List<Piece> pieces) {
-      return new Bounds(
-        pieces.stream().mapToDouble(Piece::x).min().orElse(0),
-        pieces.stream().mapToDouble(Piece::y).min().orElse(0),
-        pieces.stream().mapToDouble(Piece::z).min().orElse(0),
-        pieces.stream().mapToDouble(piece -> piece.x() + piece.sizeX()).max().orElse(16),
-        pieces.stream().mapToDouble(piece -> piece.y() + piece.sizeY()).max().orElse(16),
-        pieces.stream().mapToDouble(piece -> piece.z() + piece.sizeZ()).max().orElse(16)
-      );
+    private static Bounds from(List<Piece> originalPieces, List<Piece> copycatPieces) {
+      List<Piece> allPieces = new ArrayList<>(originalPieces.size() + copycatPieces.size());
+      allPieces.addAll(originalPieces);
+      allPieces.addAll(copycatPieces);
+
+      double minX = Double.POSITIVE_INFINITY;
+      double minY = Double.POSITIVE_INFINITY;
+      double minZ = Double.POSITIVE_INFINITY;
+      double maxX = Double.NEGATIVE_INFINITY;
+      double maxY = Double.NEGATIVE_INFINITY;
+      double maxZ = Double.NEGATIVE_INFINITY;
+
+      for (Piece piece : allPieces) {
+        for (int corner = 0; corner < 8; corner++) {
+          double x = piece.x() + ((corner & 1) == 0 ? 0 : piece.sizeX());
+          double y = piece.y() + ((corner & 2) == 0 ? 0 : piece.sizeY());
+          double z = piece.z() + ((corner & 4) == 0 ? 0 : piece.sizeZ());
+          double[] rotated = piece.rotatePoint(x, y, z);
+
+          minX = Math.min(minX, rotated[0]);
+          minY = Math.min(minY, rotated[1]);
+          minZ = Math.min(minZ, rotated[2]);
+          maxX = Math.max(maxX, rotated[0]);
+          maxY = Math.max(maxY, rotated[1]);
+          maxZ = Math.max(maxZ, rotated[2]);
+        }
+      }
+
+      if (allPieces.isEmpty())
+        return new Bounds(0, 0, 0, 16, 16, 16);
+
+      return new Bounds(minX, minY, minZ, maxX, maxY, maxZ);
     }
   }
 
@@ -456,9 +487,60 @@ public final class Blockbench_GroupModel {
     double sizeX,
     double sizeY,
     double sizeZ,
+    Direction.Axis rotationAxis,
+    float rotationAngle,
     int cullMask,
     Map<Direction, FaceUV> faceUVs
   ) {
+    private double[] rotatePoint(double x, double y, double z) {
+      if (rotationAxis == null || rotationAngle == 0)
+        return new double[] {x, y, z};
+
+      double px = x - originX;
+      double py = y - originY;
+      double pz = z - originZ;
+      double radians = Math.toRadians(rotationAngle);
+      double sin = Math.sin(radians);
+      double cos = Math.cos(radians);
+
+      switch (rotationAxis) {
+        case X -> {
+          double nextY = py * cos - pz * sin;
+          pz = py * sin + pz * cos;
+          py = nextY;
+        }
+        case Y -> {
+          double nextX = px * cos + pz * sin;
+          pz = -px * sin + pz * cos;
+          px = nextX;
+        }
+        case Z -> {
+          double nextX = px * cos - py * sin;
+          py = px * sin + py * cos;
+          px = nextX;
+        }
+      }
+
+      return new double[] {px + originX, py + originY, pz + originZ};
+    }
+
+    public QuadTransform rotationTransform() {
+      QuadTransform elementRotation = rotationAxis == null || rotationAngle == 0
+        ? (quad, sprite) -> true
+        : rotate(
+          pivot(originX, originY, originZ),
+          angle(
+            rotationAxis == Direction.Axis.X ? rotationAngle : 0,
+            rotationAxis == Direction.Axis.Y ? rotationAngle : 0,
+            rotationAxis == Direction.Axis.Z ? rotationAngle : 0
+          )
+        );
+
+      QuadTransform uv = uvTransform();
+      return (quad, sprite) ->
+        elementRotation.transformQuad(quad, sprite) && uv.transformQuad(quad, sprite);
+    }
+
     public QuadTransform uvTransform() {
       return (quad, sprite) -> {
         FaceUV faceUV = faceUVs.get(quad.computeLightFace());
