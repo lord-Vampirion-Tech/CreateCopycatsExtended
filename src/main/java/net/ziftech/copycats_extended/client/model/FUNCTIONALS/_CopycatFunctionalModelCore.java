@@ -97,18 +97,26 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
       }
 
       if (copycatRotationAfterCull) {
-        QuadTransform rotation = copycatPostCullRotation == null
+        QuadTransform stateRotation = copycatPostCullRotation == null
           ? (quad, sprite) -> true
           : copycatPostCullRotation.apply(state);
+        QuadTransform pieceRotation = piece.rotationTransform();
         context.assemblePiece(
           AssemblyTransform.IDENTITY,
           offset,
           selection,
           cull(piece.cullMask()),
-          rotation
+          (quad, sprite) ->
+            pieceRotation.transformQuad(quad, sprite) && stateRotation.transformQuad(quad, sprite)
         );
       } else {
-        context.assemblePiece(transform, offset, selection, cull(piece.cullMask()));
+        context.assemblePiece(
+          transform,
+          offset,
+          selection,
+          cull(piece.cullMask()),
+          piece.rotationTransform()
+        );
       }
     }
   }
