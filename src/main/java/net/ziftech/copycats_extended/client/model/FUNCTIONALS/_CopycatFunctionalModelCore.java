@@ -12,7 +12,6 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 
-import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel.Bounds;
 import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel.GroupModel;
 import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel.Piece;
 
@@ -25,6 +24,8 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
   private final BooleanProperty trueUvProperty;
   private final Function<BlockState, QuadTransform> originalRotation;
   private final Function<BlockState, AssemblyTransform> copycatRotation;
+  private final boolean copycatRotationAfterCull;
+  private final Function<BlockState, QuadTransform> copycatPostCullRotation;
 
   protected _CopycatFunctionalModelCore(
     GroupModel groups,
@@ -32,10 +33,23 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
     Function<BlockState, QuadTransform> originalRotation,
     Function<BlockState, AssemblyTransform> copycatRotation
   ) {
+    this(groups, trueUvProperty, originalRotation, copycatRotation, false, null);
+  }
+
+  protected _CopycatFunctionalModelCore(
+    GroupModel groups,
+    BooleanProperty trueUvProperty,
+    Function<BlockState, QuadTransform> originalRotation,
+    Function<BlockState, AssemblyTransform> copycatRotation,
+    boolean copycatRotationAfterCull,
+    Function<BlockState, QuadTransform> copycatPostCullRotation
+  ) {
     this.groups = groups;
     this.trueUvProperty = trueUvProperty;
     this.originalRotation = originalRotation;
     this.copycatRotation = copycatRotation;
+    this.copycatRotationAfterCull = copycatRotationAfterCull;
+    this.copycatPostCullRotation = copycatPostCullRotation;
   }
 
   protected BakedModel getOriginalModel(BlockState state) {
@@ -82,7 +96,20 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
           .move(piece.originX(), piece.originY(), piece.originZ());
       }
 
-      context.assemblePiece(transform, offset, selection, cull(piece.cullMask()));
+      if (copycatRotationAfterCull) {
+        QuadTransform rotation = copycatPostCullRotation == null
+          ? (quad, sprite) -> true
+          : copycatPostCullRotation.apply(state);
+        context.assemblePiece(
+          AssemblyTransform.IDENTITY,
+          offset,
+          selection,
+          cull(piece.cullMask()),
+          rotation
+        );
+      } else {
+        context.assemblePiece(transform, offset, selection, cull(piece.cullMask()));
+      }
     }
   }
 
