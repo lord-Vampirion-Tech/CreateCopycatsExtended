@@ -16,7 +16,6 @@ import com.simibubi.create.foundation.model.BakedQuadHelper;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
 
 import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel;
 import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel.GroupModel;
@@ -28,7 +27,6 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
   protected static final String ORIGINAL_KEY = "original";
 
   protected final GroupModel groups;
-  protected final BooleanProperty trueUvProperty;
   private final Function<BlockState, QuadTransform> originalRotation;
   private final Function<BlockState, AssemblyTransform> copycatRotation;
   private final boolean copycatRotationAfterCull;
@@ -36,23 +34,20 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
 
   protected _CopycatFunctionalModelCore(
     GroupModel groups,
-    BooleanProperty trueUvProperty,
     Function<BlockState, QuadTransform> originalRotation,
     Function<BlockState, AssemblyTransform> copycatRotation
   ) {
-    this(groups, trueUvProperty, originalRotation, copycatRotation, false, null);
+    this(groups, originalRotation, copycatRotation, false, null);
   }
 
   protected _CopycatFunctionalModelCore(
     GroupModel groups,
-    BooleanProperty trueUvProperty,
     Function<BlockState, QuadTransform> originalRotation,
     Function<BlockState, AssemblyTransform> copycatRotation,
     boolean copycatRotationAfterCull,
     Function<BlockState, QuadTransform> copycatPostCullRotation
   ) {
     this.groups = groups;
-    this.trueUvProperty = trueUvProperty;
     this.originalRotation = originalRotation;
     this.copycatRotation = copycatRotation;
     this.copycatRotationAfterCull = copycatRotationAfterCull;
@@ -92,7 +87,6 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
     AssemblyTransform transform = copycatRotation == null
       ? AssemblyTransform.IDENTITY
       : copycatRotation.apply(state);
-    boolean trueUv = trueUvProperty != null && state.getValue(trueUvProperty);
     for (Piece piece : groups.copycatPieces()) {
       var offset = vec3(piece.pos_x(), piece.pos_y(), piece.pos_z());
       var selection = aabb(piece.size_x(), piece.size_y(), piece.size_z());
@@ -102,7 +96,7 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
         QuadTransform stateRotation = copycatPostCullRotation == null
           ? (quad, sprite) -> true
           : copycatPostCullRotation.apply(state);
-        QuadTransform pieceTransform = piece.transform(trueUv);
+        QuadTransform pieceTransform = piece.transform(false);
         assemblePieceWithTextureSides(context, piece, () -> context.assemblePiece(
           AssemblyTransform.IDENTITY,
           offset,
