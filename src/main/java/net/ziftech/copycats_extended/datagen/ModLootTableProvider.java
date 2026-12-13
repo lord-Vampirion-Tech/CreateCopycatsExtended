@@ -7,12 +7,13 @@ import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.loot.LootTableProvider;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.storage.loot.LootTable;
 
 public final class ModLootTableProvider extends LootTableProvider {
   public ModLootTableProvider(
     PackOutput output,
-    Set<ResourceLocation> requiredTables,
+    Set<ResourceKey<LootTable>> requiredTables,
     List<SubProviderEntry> subProviders,
     CompletableFuture<HolderLookup.Provider> registries
   ) {
