@@ -21,6 +21,8 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -29,6 +31,7 @@ import net.minecraft.world.phys.HitResult;
 
 import net.neoforged.neoforge.common.world.AuxiliaryLightManager;
 
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
@@ -106,8 +109,8 @@ public class CopycatChainConveyorBlock extends ChainConveyorBlock implements ICo
   }
 
   @Override
-  public int getEnchantPowerBonus(BlockState state, LevelReader level, BlockPos pos) {
-    return ICopycatBlock.getMaterial(level, pos).getEnchantPowerBonus(level, pos);
+  public float getEnchantPowerBonus(BlockState state, LevelReader level, BlockPos pos) {
+    return (int) ICopycatBlock.getMaterial(level, pos).getEnchantPowerBonus(level, pos);
   }
 
   @Override
@@ -160,6 +163,16 @@ public class CopycatChainConveyorBlock extends ChainConveyorBlock implements ICo
   public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
     ICopycatBlock.super.playerWillDestroy(level, pos, state, player);
     return super.playerWillDestroy(level, pos, state, player);
+  }
+
+  @Override
+  public @NotNull BlockState rotate(@NotNull BlockState pState, Rotation pRot) {
+    return ICopycatBlock.super.rotate(pState, pRot);
+  }
+
+  @Override
+  public BlockState mirror(BlockState pState, Mirror pMirror) {
+    return ICopycatBlock.super.mirror(pState, pMirror);
   }
 
   @Override
