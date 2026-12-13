@@ -735,8 +735,8 @@ public final class Blockbench_GroupModel {
         return;
 
       for (int vertex = 0; vertex < 4; vertex++) {
-        quad.vertices[vertex].uv.u = sprite.getU(sourceUv[vertex * 2] / 16);
-        quad.vertices[vertex].uv.v = sprite.getV(sourceUv[vertex * 2 + 1] / 16);
+        quad.vertices.get(vertex).uv.u = sprite.getU(sourceUv[vertex * 2] / 16);
+        quad.vertices.get(vertex).uv.v = sprite.getV(sourceUv[vertex * 2 + 1] / 16);
       }
     }
 
