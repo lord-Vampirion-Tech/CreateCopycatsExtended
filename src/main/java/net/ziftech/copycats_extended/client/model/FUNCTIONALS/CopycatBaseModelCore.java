@@ -4,6 +4,6 @@ import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel.GroupMod
 
 public class CopycatBaseModelCore extends _CopycatFunctionalModelCore {
   public CopycatBaseModelCore(GroupModel groups) {
-    super(groups, null, null, null);
+    super(groups, null, null);
   }
 }
