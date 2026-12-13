@@ -32,17 +32,14 @@ import net.ziftech.copycats_extended.registry.ModBlockEntities;
 import org.jetbrains.annotations.Nullable;
 
 public class CopycatMechanicalPressBlock extends MechanicalPressBlock implements ICopycatBlock {
-  public static final BooleanProperty TRUE_UV = FunctionalCopycatProperties.TRUE_UV;
 
   public CopycatMechanicalPressBlock(Properties properties) {
     super(properties);
-    registerDefaultState(defaultBlockState().setValue(TRUE_UV, false));
   }
 
   @Override
   protected void createBlockStateDefinition(StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
     super.createBlockStateDefinition(builder);
-    builder.add(TRUE_UV);
   }
 
   @SuppressWarnings("unchecked")
