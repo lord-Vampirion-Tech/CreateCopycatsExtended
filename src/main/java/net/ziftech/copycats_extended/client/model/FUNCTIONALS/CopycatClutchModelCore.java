@@ -18,8 +18,7 @@ public class CopycatClutchModelCore extends _CopycatFunctionalModelCore {
   private final BakedModel originalPowered;
 
   public CopycatClutchModelCore(GroupModel unpoweredGroups, BakedModel originalPowered) {
-    super(unpoweredGroups, CopycatClutch.TRUE_UV,
-      CopycatClutchModelCore::getOriginalRotation,
+    super(unpoweredGroups, CopycatClutchModelCore::getOriginalRotation,
       CopycatClutchModelCore::getCopycatRotation);
     this.originalUnpowered = unpoweredGroups.originalModel();
     this.originalPowered = originalPowered;
