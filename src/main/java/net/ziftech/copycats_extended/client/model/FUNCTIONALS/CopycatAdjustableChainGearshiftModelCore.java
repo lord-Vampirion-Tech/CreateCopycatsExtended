@@ -9,7 +9,6 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.world.level.block.state.BlockState;
 
-import net.ziftech.copycats_extended.block.FunctionalCopycats.ADJUSTABLE_CHAIN_GEARSHIFT.CopycatAdjustableChainGearshiftBlock;
 import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel.GroupModel;
 
 import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.angle;
@@ -20,8 +19,7 @@ public class CopycatAdjustableChainGearshiftModelCore extends _CopycatFunctional
   private final BakedModel originalPowered;
 
   public CopycatAdjustableChainGearshiftModelCore(GroupModel unpoweredGroups, BakedModel originalPowered) {
-    super(unpoweredGroups, CopycatAdjustableChainGearshiftBlock.TRUE_UV,
-      CopycatAdjustableChainGearshiftModelCore::getOriginalRotation,
+    super(unpoweredGroups, CopycatAdjustableChainGearshiftModelCore::getOriginalRotation,
       CopycatAdjustableChainGearshiftModelCore::getCopycatRotation);
     this.originalPowered = originalPowered;
   }
