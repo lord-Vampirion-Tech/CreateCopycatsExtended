@@ -6,12 +6,9 @@ import com.copycatsplus.copycats.foundation.copycat.ICopycatBlock;
 import com.copycatsplus.copycats.foundation.copycat.ICopycatBlockEntity;
 import com.copycatsplus.copycats.foundation.copycat.CopycatExternalContext;
 import com.copycatsplus.copycats.utility.InteractionUtils;
-import com.simibubi.create.api.contraption.transformable.TransformableBlock;
 import com.simibubi.create.content.contraptions.StructureTransform;
-import com.simibubi.create.content.kinetics.base.RotatedPillarKineticBlock;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.chainDrive.ChainDriveBlock;
-import com.simibubi.create.foundation.block.IBE;
 
 import net.createmod.catnip.data.Iterate;
 import net.minecraft.core.BlockPos;
@@ -38,7 +35,6 @@ import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.PushReaction;
@@ -52,8 +48,7 @@ import net.ziftech.copycats_extended.registry.ModItems;
 
 import org.jetbrains.annotations.Nullable;
 
-public class CopycatChainDriveBlock extends RotatedPillarKineticBlock
-    implements IBE<KineticBlockEntity>, ICopycatBlock, TransformableBlock {
+public class CopycatChainDriveBlock extends ChainDriveBlock implements ICopycatBlock {
   public static final net.minecraft.world.level.block.state.properties.Property<ChainDriveBlock.Part> PART = ChainDriveBlock.PART;
   public static final net.minecraft.world.level.block.state.properties.BooleanProperty CONNECTED_ALONG_FIRST_COORDINATE =
       ChainDriveBlock.CONNECTED_ALONG_FIRST_COORDINATE;
@@ -62,14 +57,12 @@ public class CopycatChainDriveBlock extends RotatedPillarKineticBlock
 
   public CopycatChainDriveBlock(Properties properties) {
     super(properties);
-    registerDefaultState(defaultBlockState()
-        .setValue(PART, ChainDriveBlock.Part.NONE)
-        .setValue(TRUE_UV, false));
+    registerDefaultState(defaultBlockState().setValue(TRUE_UV, false));
   }
 
   @Override
-  protected void createBlockStateDefinition(StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
-    super.createBlockStateDefinition(builder.add(PART, CONNECTED_ALONG_FIRST_COORDINATE, TRUE_UV));
+  protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
+    super.createBlockStateDefinition(builder.add(TRUE_UV));
   }
 
   @SuppressWarnings("unchecked")
@@ -119,7 +112,8 @@ public class CopycatChainDriveBlock extends RotatedPillarKineticBlock
     if (axis == faceAxis)
       return state;
 
-    if (!(neighbour.getBlock() instanceof CopycatChainDriveBlock)) {
+    if (!(neighbour.getBlock() instanceof CopycatChainDriveBlock)
+        && !(neighbour.getBlock() instanceof ChainDriveBlock)) {
       if (facingAlongFirst != alongFirst || part == ChainDriveBlock.Part.NONE)
         return state;
       if (part == ChainDriveBlock.Part.MIDDLE)
@@ -229,21 +223,6 @@ public class CopycatChainDriveBlock extends RotatedPillarKineticBlock
     return reversePart(state);
   }
 
-  private static Axis getConnectionAxis(BlockState state) {
-    Axis axis = state.getValue(AXIS);
-    boolean alongFirst = state.getValue(CONNECTED_ALONG_FIRST_COORDINATE);
-    return alongFirst ? (axis == Axis.X ? Axis.Y : Axis.X) : (axis == Axis.Z ? Axis.Y : Axis.Z);
-  }
-
-  private BlockState reversePart(BlockState state) {
-    ChainDriveBlock.Part part = state.getValue(PART);
-    if (part == ChainDriveBlock.Part.START)
-      return state.setValue(PART, ChainDriveBlock.Part.END);
-    if (part == ChainDriveBlock.Part.END)
-      return state.setValue(PART, ChainDriveBlock.Part.START);
-    return state;
-  }
-
   @Override
   public BlockState transform(BlockState state, StructureTransform transform) {
     return rotate(mirror(state, transform.mirror), transform.rotation, transform.rotationAxis);
@@ -255,13 +234,20 @@ public class CopycatChainDriveBlock extends RotatedPillarKineticBlock
     return ICopycatBlock.getAppearance(this, state, level, pos, side, queryState, queryPos);
   }
 
-  @Override public InteractionResult onSneakWrenched(BlockState state, UseOnContext context) {
-    return InteractionUtils.sequential(() -> ICopycatBlock.super.onSneakWrenched(state, context),
-        () -> super.onSneakWrenched(state, context));
+  @Override
+  public InteractionResult onSneakWrenched(BlockState state, UseOnContext context) {
+    return FunctionalCopycatProperties.onSneakWrenched(
+      state,
+      context,
+      () -> ICopycatBlock.super.onWrenched(state, context),
+      () -> super.onSneakWrenched(state, context)
+    );
   }
-  @Override public InteractionResult onWrenched(BlockState state, UseOnContext context) {
-    return InteractionUtils.sequential(() -> ICopycatBlock.super.onWrenched(state, context),
-        () -> super.onWrenched(state, context));
+  @Override
+  public InteractionResult onWrenched(BlockState state, UseOnContext context) {
+    return FunctionalCopycatProperties.onWrenched(
+      () -> super.onWrenched(state, context)
+    );
   }
   @Override public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
     return InteractionUtils.sequential(() -> ICopycatBlock.super.useWithoutItem(state, level, pos, player, hit),
@@ -312,13 +298,15 @@ public class CopycatChainDriveBlock extends RotatedPillarKineticBlock
   }
 
   private static boolean hasMatchingChainDriveMaterial(BlockAndTintGetter reader, BlockPos fromPos, BlockPos toPos) {
-    if (!(reader.getBlockState(toPos).getBlock() instanceof CopycatChainDriveBlock))
-      return false;
-    if (!(reader.getBlockEntity(fromPos) instanceof ICopycatBlockEntity from)
-        || !(reader.getBlockEntity(toPos) instanceof ICopycatBlockEntity to))
-      return false;
-    return from.isCTEnabled() && to.isCTEnabled()
-        && from.getMaterial().equals(to.getMaterial());
+    BlockState targetState = reader.getBlockState(toPos);
+    if (targetState.getBlock() instanceof CopycatChainDriveBlock) {
+      if (!(reader.getBlockEntity(fromPos) instanceof ICopycatBlockEntity from)
+          || !(reader.getBlockEntity(toPos) instanceof ICopycatBlockEntity to))
+        return false;
+      return from.isCTEnabled() && to.isCTEnabled()
+          && from.getMaterial().equals(to.getMaterial());
+    }
+    return targetState.getBlock() instanceof ChainDriveBlock;
   }
   @Override public boolean canOcclude(BlockGetter level, BlockState state, BlockPos pos) { return false; }
   @Override public SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos, @Nullable net.minecraft.world.entity.Entity entity) {

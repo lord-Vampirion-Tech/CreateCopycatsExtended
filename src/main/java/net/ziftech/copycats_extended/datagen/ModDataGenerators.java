@@ -20,5 +20,10 @@ public class ModDataGenerators {
       event.includeClient(),
       new ModItemModelProvider(output, existingFileHelper)
     );
+
+    generator.addProvider(
+      event.includeServer(),
+      new ModRecipeProvider(output, event.getLookupProvider())
+    );
   }
 }

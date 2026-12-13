@@ -64,6 +64,7 @@ repositories {
 
 dependencies {
     annotationProcessor("org.spongepowered:mixin:0.8.5:processor")
+    compileOnly("mezz.jei:jei-1.21.1-neoforge-api:${jei_version}")
 
     // Create API + runtime dependencies used during development.
     implementation("com.simibubi.create:create-${minecraft_version}:${create_version}:slim") {
@@ -74,20 +75,9 @@ dependencies {
     runtimeOnly("dev.engine-room.flywheel:flywheel-neoforge-${minecraft_version}:${flywheel_version}")
     implementation("com.tterrag.registrate:Registrate:${registrate_version}")
 
-    // JEI development runtime
-    runtimeOnly("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
-
-    // Diagnostic rendering environment
-    runtimeOnly("maven.modrinth:AANobbMI:Pb3OXVqC") // Sodium 0.6.13
-    runtimeOnly("maven.modrinth:YL57xq9U:t3ruzodq") // Iris 1.8.12
-
-    // WorldEdit development dependency
-    runtimeOnly("maven.modrinth:1u6JkXh5:WTAFvuRx") // WorldEdit 7.3.8
-
     // Copycats+ development/runtime dependency from Modrinth Maven.
-    // Version page: https://modrinth.com/mod/copycats/version/bPYeUWZx
+    // Version page: https://modrinth.com/mod/copycats/version/zLlVJXf0
     implementation("maven.modrinth:UT2M39wf:${copycats_modrinth_version_id}")
-
 }
 
 tasks.withType(ProcessResources).configureEach {

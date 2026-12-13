@@ -45,7 +45,11 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
 
+import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.*;
+
 public final class Blockbench_GroupModel {
+  private static final String METADATA_SECTION = "copycats_extended:model_metadata";
+
   private Blockbench_GroupModel() {
   }
 
@@ -79,17 +83,19 @@ public final class Blockbench_GroupModel {
       JsonArray elements = root.getAsJsonArray("elements");
       JsonArray groups = root.getAsJsonArray("groups");
 
-      List<Integer> originalIndices = readGroupIndices(groups, "original", elements.size(), modelLocation);
-      List<Integer> copycatIndices = readGroupIndices(groups, "copycat", elements.size(), modelLocation);
+      List<Integer> originalIndices = readGroupIndices(groups, "original", elements.size(), modelLocation, false);
+      List<Integer> copycatIndices = readGroupIndices(groups, "copycat", elements.size(), modelLocation, true);
 
+      Map<String, Metadata> originalMetadata = readMetadata(modelLocation, "original");
+      Map<String, Metadata> copycatMetadata = readMetadata(modelLocation, "copycat");
       JsonObject textures = root.getAsJsonObject("textures");
-      List<Piece> originalPieces = createPieces(originalIndices, elements, false, textures, modelLocation, textureGetter);
-      List<Piece> copycatPieces = createPieces(copycatIndices, elements, true, textures, modelLocation, textureGetter);
+      List<Piece> originalPieces = createPieces(originalIndices, elements, false, textures, modelLocation, textureGetter, originalMetadata);
+      List<Piece> copycatPieces = createPieces(copycatIndices, elements, true, textures, modelLocation, textureGetter, copycatMetadata);
       BakedModel originalModel = bakeGroup(root, elements, originalIndices, modelLocation, textureGetter);
       if (translucentOriginal)
         originalModel = new TranslucentBakedModel(originalModel);
 
-      return new GroupModel(originalModel, originalPieces, copycatPieces, Bounds.from(originalPieces));
+      return new GroupModel(originalModel, originalPieces, copycatPieces, Bounds.from(originalPieces, copycatPieces));
     } catch (Exception exception) {
       throw new IllegalStateException("Failed to load Blockbench model " + modelLocation, exception);
     }
@@ -99,8 +105,15 @@ public final class Blockbench_GroupModel {
     JsonArray groups,
     String groupName,
     int elementCount,
-    ResourceLocation modelLocation
+    ResourceLocation modelLocation,
+    boolean required
   ) {
+    if (groups == null) {
+      if (required)
+        throw new IllegalStateException("Missing Blockbench group '" + groupName + "' in " + modelLocation);
+      return List.of();
+    }
+
     JsonObject selectedGroup = null;
     for (JsonElement element : groups) {
       JsonObject group = element.getAsJsonObject();
@@ -110,8 +123,11 @@ public final class Blockbench_GroupModel {
       }
     }
 
-    if (selectedGroup == null)
-      throw new IllegalStateException("Missing Blockbench group '" + groupName + "' in " + modelLocation);
+    if (selectedGroup == null) {
+      if (required)
+        throw new IllegalStateException("Missing Blockbench group '" + groupName + "' in " + modelLocation);
+      return List.of();
+    }
 
     List<Integer> indices = new ArrayList<>();
     collectIndices(selectedGroup.getAsJsonArray("children"), indices);
@@ -148,11 +164,14 @@ public final class Blockbench_GroupModel {
     boolean copycatGroup,
     JsonObject textures,
     ResourceLocation modelLocation,
-    Function<Material, TextureAtlasSprite> textureGetter
+    Function<Material, TextureAtlasSprite> textureGetter,
+    Map<String, Metadata> metadataByName
   ) {
     List<Piece> result = new ArrayList<>(indices.size());
     for (int index : indices) {
       JsonObject element = elements.get(index).getAsJsonObject();
+      String name = element.has("name") ? element.get("name").getAsString() : "<unnamed:" + index + ">";
+      Metadata metadata = metadataByName.getOrDefault(name, Metadata.EMPTY);
       JsonObject faces = element.getAsJsonObject("faces");
       int cullMask = MutableCullFace.DOWN | MutableCullFace.UP | MutableCullFace.NORTH
         | MutableCullFace.SOUTH | MutableCullFace.WEST | MutableCullFace.EAST;
@@ -164,13 +183,13 @@ public final class Blockbench_GroupModel {
 
       JsonArray from = element.getAsJsonArray("from");
       JsonArray to = element.getAsJsonArray("to");
-      double x = from.get(0).getAsDouble();
-      double y = from.get(1).getAsDouble();
-      double z = from.get(2).getAsDouble();
+      double posX = from.get(0).getAsDouble();
+      double posY = from.get(1).getAsDouble();
+      double posZ = from.get(2).getAsDouble();
 
-      double sizeX = to.get(0).getAsDouble() - x;
-      double sizeY = to.get(1).getAsDouble() - y;
-      double sizeZ = to.get(2).getAsDouble() - z;
+      double sizeX = to.get(0).getAsDouble() - posX;
+      double sizeY = to.get(1).getAsDouble() - posY;
+      double sizeZ = to.get(2).getAsDouble() - posZ;
 
       JsonObject rotation = element.getAsJsonObject("rotation");
       JsonArray rotationOrigin = rotation == null ? null : rotation.getAsJsonArray("origin");
@@ -180,10 +199,101 @@ public final class Blockbench_GroupModel {
       Map<Direction, FaceUV> faceUVs = copycatGroup
         ? readCopycatFaceUVs(element, textures, textureGetter)
         : Map.of();
+      Map<Direction, float[]> faceUvCoordinates = copycatGroup
+        ? readFaceUvCoordinates(element, textures, textureGetter)
+        : Map.of();
 
-      result.add(new Piece(x, y, z, originX, originY, originZ, sizeX, sizeY, sizeZ, cullMask, faceUVs));
+      Direction.Axis rotationAxis = rotation != null
+        ? Direction.Axis.valueOf(rotation.get("axis").getAsString().toUpperCase(Locale.ROOT))
+        : null;
+      float rotationAngle = rotation != null ? rotation.get("angle").getAsFloat() : 0;
+
+      float moveX = 0;
+      float moveY = 0;
+      float moveZ = 0;
+      for (MetadataOperation operation : metadata.operations()) {
+        if (operation instanceof MoveOperation move) {
+          moveX += move.x();
+          moveY += move.y();
+          moveZ += move.z();
+        }
+      }
+
+      result.add(new Piece(
+        name, metadata,
+        posX, posY, posZ, originX, originY, originZ,
+        sizeX, sizeY, sizeZ,
+        moveX, moveY, moveZ,
+        rotationAxis, rotationAngle, cullMask, faceUVs, faceUvCoordinates
+      ));
     }
     return List.copyOf(result);
+  }
+
+  private static Map<String, Metadata> readMetadata(ResourceLocation modelLocation, String groupName) {
+    ResourceLocation metadataLocation = modelLocation.withSuffix(".mcmeta");
+    var resource = Minecraft.getInstance().getResourceManager().getResource(metadataLocation).orElse(null);
+    if (resource == null)
+      return Map.of();
+
+    try (var input = resource.open(); var reader = new InputStreamReader(input, StandardCharsets.UTF_8)) {
+      JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
+      JsonObject section = root.getAsJsonObject(METADATA_SECTION);
+      if (section == null || !section.has(groupName))
+        return Map.of();
+
+      JsonObject group = section.getAsJsonObject(groupName);
+      Map<String, Metadata> result = new java.util.HashMap<>();
+      for (Map.Entry<String, JsonElement> entry : group.entrySet()) {
+        JsonArray operationsJson = entry.getValue().getAsJsonArray();
+        List<MetadataOperation> operations = new ArrayList<>();
+
+        for (JsonElement operationElement : operationsJson) {
+          JsonObject operation = operationElement.getAsJsonObject();
+          String type = operation.get("type").getAsString();
+          switch (type) {
+            case "move" -> operations.add(new MoveOperation(
+              operation.get("x").getAsFloat(),
+              operation.get("y").getAsFloat(),
+              operation.get("z").getAsFloat()
+            ));
+            case "uv_side" -> operations.add(new UvSideOperation(
+              readDirection(operation, "current_dir"),
+              readDirection(operation, "second_dir")
+            ));
+            case "texture_side" -> operations.add(new TextureSideOperation(
+              readDirection(operation, "current_dir"),
+              readDirection(operation, "second_dir")
+            ));
+            case "uv_scale" -> {
+              JsonArray pivot = operation.getAsJsonArray("pivot");
+              JsonArray scale = operation.getAsJsonArray("scale");
+              operations.add(new UvScaleOperation(
+                readDirection(operation, "direction"),
+                pivot.get(0).getAsFloat(),
+                pivot.get(1).getAsFloat(),
+                scale.get(0).getAsFloat(),
+                scale.get(1).getAsFloat()
+              ));
+            }
+            default -> throw new IllegalStateException(
+              "Unknown metadata operation '" + type + "' in " + metadataLocation + " for " + entry.getKey()
+            );
+          }
+        }
+        result.put(entry.getKey(), new Metadata(List.copyOf(operations)));
+      }
+      return Map.copyOf(result);
+    } catch (Exception exception) {
+      throw new IllegalStateException("Failed to load model metadata " + metadataLocation, exception);
+    }
+  }
+
+  private static Direction readDirection(JsonObject object, String key) {
+    Direction direction = Direction.byName(object.get(key).getAsString().toLowerCase(Locale.ROOT));
+    if (direction == null)
+      throw new IllegalStateException("Invalid direction '" + object.get(key).getAsString() + "' for " + key);
+    return direction;
   }
 
   private static Map<Direction, FaceUV> readCopycatFaceUVs(
@@ -252,6 +362,87 @@ public final class Blockbench_GroupModel {
       }
 
       result.put(direction, new FaceUV(positions, normalizedUV));
+    }
+
+    return Map.copyOf(result);
+  }
+
+  private static Map<Direction, float[]> readFaceUvCoordinates(
+    JsonObject element,
+    JsonObject textures,
+    Function<Material, TextureAtlasSprite> textureGetter
+  ) {
+    JsonObject faces = element.getAsJsonObject("faces");
+    Map<Direction, float[]> result = new java.util.EnumMap<>(Direction.class);
+    FaceBakery bakery = new FaceBakery();
+    Vector3f from = vector(element.getAsJsonArray("from"));
+    Vector3f to = vector(element.getAsJsonArray("to"));
+    BlockElementRotation rotation = readRotation(element.getAsJsonObject("rotation"));
+    boolean shade = !element.has("shade") || element.get("shade").getAsBoolean();
+
+    for (Map.Entry<String, JsonElement> entry : faces.entrySet()) {
+      Direction direction = Direction.byName(entry.getKey());
+      if (direction == null)
+        continue;
+
+      JsonObject faceJson = entry.getValue().getAsJsonObject();
+      ResourceLocation textureLocation = resolveTexture(textures, faceJson.get("texture").getAsString());
+      TextureAtlasSprite sourceSprite = textureGetter.apply(
+        new Material(InventoryMenu.BLOCK_ATLAS, textureLocation)
+      );
+      JsonArray uvJson = faceJson.getAsJsonArray("uv");
+      float[] uv = {
+        uvJson.get(0).getAsFloat(),
+        uvJson.get(1).getAsFloat(),
+        uvJson.get(2).getAsFloat(),
+        uvJson.get(3).getAsFloat()
+      };
+      int uvRotation = faceJson.has("rotation") ? faceJson.get("rotation").getAsInt() : 0;
+      Direction cullFace = faceJson.has("cullface")
+        ? Direction.byName(faceJson.get("cullface").getAsString())
+        : null;
+      BlockElementFace face = new BlockElementFace(
+        cullFace,
+        BlockElementFace.NO_TINT,
+        faceJson.get("texture").getAsString(),
+        new BlockFaceUV(uv, uvRotation)
+      );
+      var baked = bakery.bakeQuad(
+        from, to, face, sourceSprite, direction,
+        BlockModelRotation.X0_Y0, rotation, shade
+      );
+
+      int[] vertices = baked.getVertices();
+      float[] coordinates = new float[8];
+      float uRange = sourceSprite.getU1() - sourceSprite.getU0();
+      float vRange = sourceSprite.getV1() - sourceSprite.getV0();
+      double minU = Double.POSITIVE_INFINITY;
+      double maxU = Double.NEGATIVE_INFINITY;
+      double minV = Double.POSITIVE_INFINITY;
+      double maxV = Double.NEGATIVE_INFINITY;
+
+      for (int vertex = 0; vertex < 4; vertex++) {
+        var position = BakedQuadHelper.getXYZ(vertices, vertex);
+        double faceU = faceU(direction, position.x, position.y, position.z);
+        double faceV = faceV(direction, position.x, position.y, position.z);
+        minU = Math.min(minU, faceU);
+        maxU = Math.max(maxU, faceU);
+        minV = Math.min(minV, faceV);
+        maxV = Math.max(maxV, faceV);
+      }
+
+      for (int vertex = 0; vertex < 4; vertex++) {
+        var position = BakedQuadHelper.getXYZ(vertices, vertex);
+        int corner = faceCorner(
+          direction, position.x, position.y, position.z,
+          minU, maxU, minV, maxV
+        );
+        coordinates[corner * 2] =
+          (BakedQuadHelper.getU(vertices, vertex) - sourceSprite.getU0()) / uRange * 16;
+        coordinates[corner * 2 + 1] =
+          (BakedQuadHelper.getV(vertices, vertex) - sourceSprite.getV0()) / vRange * 16;
+      }
+      result.put(direction, coordinates);
     }
 
     return Map.copyOf(result);
@@ -407,6 +598,37 @@ public final class Blockbench_GroupModel {
     }
   }
 
+  private static double faceU(Direction direction, double x, double y, double z) {
+    return switch (direction) {
+      case DOWN, UP, NORTH, SOUTH -> x;
+      case WEST, EAST -> z;
+    };
+  }
+
+  private static double faceV(Direction direction, double x, double y, double z) {
+    return switch (direction) {
+      case DOWN, UP -> z;
+      case NORTH, SOUTH, WEST, EAST -> y;
+    };
+  }
+
+  private static int faceCorner(
+    Direction direction,
+    double x,
+    double y,
+    double z,
+    double minU,
+    double maxU,
+    double minV,
+    double maxV
+  ) {
+    double u = faceU(direction, x, y, z);
+    double v = faceV(direction, x, y, z);
+    int uSide = u > (minU + maxU) * 0.5 ? 1 : 0;
+    int vSide = v > (minV + maxV) * 0.5 ? 1 : 0;
+    return (uSide << 1) | vSide;
+  }
+
   private static int faceFlag(Direction direction) {
     return switch (direction) {
       case DOWN -> MutableCullFace.DOWN;
@@ -422,7 +644,7 @@ public final class Blockbench_GroupModel {
     BakedModel originalModel,
     List<Piece> originalPieces,
     List<Piece> copycatPieces,
-    Bounds originalBounds
+    Bounds bounds
   ) {
   }
 
@@ -434,31 +656,192 @@ public final class Blockbench_GroupModel {
     double maxY,
     double maxZ
   ) {
-    private static Bounds from(List<Piece> pieces) {
-      return new Bounds(
-        pieces.stream().mapToDouble(Piece::x).min().orElse(0),
-        pieces.stream().mapToDouble(Piece::y).min().orElse(0),
-        pieces.stream().mapToDouble(Piece::z).min().orElse(0),
-        pieces.stream().mapToDouble(piece -> piece.x() + piece.sizeX()).max().orElse(16),
-        pieces.stream().mapToDouble(piece -> piece.y() + piece.sizeY()).max().orElse(16),
-        pieces.stream().mapToDouble(piece -> piece.z() + piece.sizeZ()).max().orElse(16)
-      );
+    private static Bounds from(List<Piece> originalPieces, List<Piece> copycatPieces) {
+      List<Piece> allPieces = new ArrayList<>(originalPieces.size() + copycatPieces.size());
+      allPieces.addAll(originalPieces);
+      allPieces.addAll(copycatPieces);
+
+      double minX = Double.POSITIVE_INFINITY;
+      double minY = Double.POSITIVE_INFINITY;
+      double minZ = Double.POSITIVE_INFINITY;
+      double maxX = Double.NEGATIVE_INFINITY;
+      double maxY = Double.NEGATIVE_INFINITY;
+      double maxZ = Double.NEGATIVE_INFINITY;
+
+      for (Piece piece : allPieces) {
+        for (int corner = 0; corner < 8; corner++) {
+          double x = piece.pos_x() + ((corner & 1) == 0 ? 0 : piece.size_x());
+          double y = piece.pos_y() + ((corner & 2) == 0 ? 0 : piece.size_y());
+          double z = piece.pos_z() + ((corner & 4) == 0 ? 0 : piece.size_z());
+          double[] rotated = piece.rotatePoint(x, y, z);
+
+          minX = Math.min(minX, rotated[0]);
+          minY = Math.min(minY, rotated[1]);
+          minZ = Math.min(minZ, rotated[2]);
+          maxX = Math.max(maxX, rotated[0]);
+          maxY = Math.max(maxY, rotated[1]);
+          maxZ = Math.max(maxZ, rotated[2]);
+        }
+      }
+
+      if (allPieces.isEmpty())
+        return new Bounds(0, 0, 0, 16, 16, 16);
+
+      return new Bounds(minX, minY, minZ, maxX, maxY, maxZ);
     }
   }
 
+  public record Metadata(List<MetadataOperation> operations) {
+    private static final Metadata EMPTY = new Metadata(List.of());
+  }
+
+  public sealed interface MetadataOperation permits MoveOperation, UvSideOperation, TextureSideOperation, UvScaleOperation {
+  }
+
+  public record MoveOperation(float x, float y, float z) implements MetadataOperation {
+  }
+
+  public record UvSideOperation(Direction currentDir, Direction secondDir) implements MetadataOperation {
+  }
+
+  public record TextureSideOperation(Direction currentDir, Direction secondDir) implements MetadataOperation {
+  }
+
+  public record UvScaleOperation(
+    Direction direction,
+    float pivotU,
+    float pivotV,
+    float scaleU,
+    float scaleV
+  ) implements MetadataOperation {
+  }
+
   public record Piece(
-    double x,
-    double y,
-    double z,
+    String name,
+    Metadata metadata,
+    double pos_x,
+    double pos_y,
+    double pos_z,
     double originX,
     double originY,
     double originZ,
-    double sizeX,
-    double sizeY,
-    double sizeZ,
+    double size_x,
+    double size_y,
+    double size_z,
+    float move_x,
+    float move_y,
+    float move_z,
+    Direction.Axis rotationAxis,
+    float rotationAngle,
     int cullMask,
-    Map<Direction, FaceUV> faceUVs
+    Map<Direction, FaceUV> faceUVs,
+    Map<Direction, float[]> faceUvCoordinates
   ) {
+    private double[] rotatePoint(double x, double y, double z) {
+      if (rotationAxis == null || rotationAngle == 0)
+        return new double[] {x, y, z};
+
+      double px = x - originX;
+      double py = y - originY;
+      double pz = z - originZ;
+      double radians = Math.toRadians(rotationAngle);
+      double sin = Math.sin(radians);
+      double cos = Math.cos(radians);
+
+      switch (rotationAxis) {
+        case X -> {
+          double nextY = py * cos - pz * sin;
+          pz = py * sin + pz * cos;
+          py = nextY;
+        }
+        case Y -> {
+          double nextX = px * cos + pz * sin;
+          pz = -px * sin + pz * cos;
+          px = nextX;
+        }
+        case Z -> {
+          double nextX = px * cos - py * sin;
+          py = px * sin + py * cos;
+          px = nextX;
+        }
+      }
+
+      return new double[] {px + originX, py + originY, pz + originZ};
+    }
+
+    public QuadTransform transform(boolean useJsonUV) {
+      return (quad, sprite) -> {
+        Direction originalFace = quad.computeLightFace();
+        if (useJsonUV) {
+          FaceUV faceUV = faceUVs.get(originalFace);
+          if (faceUV != null)
+            faceUV.apply(quad, sprite);
+        }
+
+        for (MetadataOperation operation : metadata.operations()) {
+          if (operation instanceof UvSideOperation uvSide) {
+            applyUvSide(quad, sprite, uvSide, faceUvCoordinates);
+          } else if (operation instanceof UvScaleOperation uvScale) {
+            applyUvScale(quad, sprite, uvScale);
+          }
+        }
+        return true;
+      };
+    }
+
+    private static void applyUvSide(
+      MutableQuad quad,
+      TextureAtlasSprite sprite,
+      UvSideOperation operation,
+      Map<Direction, float[]> faceUvCoordinates
+    ) {
+      if (quad.computeLightFace() != operation.currentDir())
+        return;
+
+      float[] sourceUv = faceUvCoordinates.get(operation.secondDir());
+      if (sourceUv == null)
+        return;
+
+      double minU = Double.POSITIVE_INFINITY;
+      double maxU = Double.NEGATIVE_INFINITY;
+      double minV = Double.POSITIVE_INFINITY;
+      double maxV = Double.NEGATIVE_INFINITY;
+
+      for (var vertex : quad.vertices) {
+        double faceU = faceU(operation.currentDir(), vertex.xyz.x, vertex.xyz.y, vertex.xyz.z);
+        double faceV = faceV(operation.currentDir(), vertex.xyz.x, vertex.xyz.y, vertex.xyz.z);
+        minU = Math.min(minU, faceU);
+        maxU = Math.max(maxU, faceU);
+        minV = Math.min(minV, faceV);
+        maxV = Math.max(maxV, faceV);
+      }
+
+      for (var vertex : quad.vertices) {
+        int corner = faceCorner(
+          operation.currentDir(), vertex.xyz.x, vertex.xyz.y, vertex.xyz.z,
+          minU, maxU, minV, maxV
+        );
+        vertex.uv.u = sprite.getU(sourceUv[corner * 2] / 16);
+        vertex.uv.v = sprite.getV(sourceUv[corner * 2 + 1] / 16);
+      }
+    }
+
+    private static void applyUvScale(MutableQuad quad, TextureAtlasSprite sprite, UvScaleOperation operation) {
+      if (quad.computeLightFace() != operation.direction())
+        return;
+
+      float uRange = sprite.getU1() - sprite.getU0();
+      float vRange = sprite.getV1() - sprite.getV0();
+      for (var vertex : quad.vertices) {
+        float u = (vertex.uv.u - sprite.getU0()) / uRange * 16;
+        float v = (vertex.uv.v - sprite.getV0()) / vRange * 16;
+        u = operation.pivotU() + (u - operation.pivotU()) * operation.scaleU();
+        v = operation.pivotV() + (v - operation.pivotV()) * operation.scaleV();
+        vertex.uv.u = sprite.getU(u / 16);
+        vertex.uv.v = sprite.getV(v / 16);
+      }
+    }
+
     public QuadTransform uvTransform() {
       return (quad, sprite) -> {
         FaceUV faceUV = faceUVs.get(quad.computeLightFace());
