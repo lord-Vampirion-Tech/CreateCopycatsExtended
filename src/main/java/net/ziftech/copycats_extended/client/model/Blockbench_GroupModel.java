@@ -83,8 +83,8 @@ public final class Blockbench_GroupModel {
       JsonArray elements = root.getAsJsonArray("elements");
       JsonArray groups = root.getAsJsonArray("groups");
 
-      List<Integer> originalIndices = readGroupIndices(groups, "original", elements.size(), modelLocation);
-      List<Integer> copycatIndices = readGroupIndices(groups, "copycat", elements.size(), modelLocation);
+      List<Integer> originalIndices = readGroupIndices(groups, "original", elements.size(), modelLocation, false);
+      List<Integer> copycatIndices = readGroupIndices(groups, "copycat", elements.size(), modelLocation, true);
 
       Map<String, Metadata> originalMetadata = readMetadata(modelLocation, "original");
       Map<String, Metadata> copycatMetadata = readMetadata(modelLocation, "copycat");
@@ -105,8 +105,15 @@ public final class Blockbench_GroupModel {
     JsonArray groups,
     String groupName,
     int elementCount,
-    ResourceLocation modelLocation
+    ResourceLocation modelLocation,
+    boolean required
   ) {
+    if (groups == null) {
+      if (required)
+        throw new IllegalStateException("Missing Blockbench group '" + groupName + "' in " + modelLocation);
+      return List.of();
+    }
+
     JsonObject selectedGroup = null;
     for (JsonElement element : groups) {
       JsonObject group = element.getAsJsonObject();
@@ -116,8 +123,11 @@ public final class Blockbench_GroupModel {
       }
     }
 
-    if (selectedGroup == null)
-      throw new IllegalStateException("Missing Blockbench group '" + groupName + "' in " + modelLocation);
+    if (selectedGroup == null) {
+      if (required)
+        throw new IllegalStateException("Missing Blockbench group '" + groupName + "' in " + modelLocation);
+      return List.of();
+    }
 
     List<Integer> indices = new ArrayList<>();
     collectIndices(selectedGroup.getAsJsonArray("children"), indices);
