@@ -27,11 +27,10 @@ import net.minecraft.world.level.block.Block;
 
 import net.createmod.ponder.foundation.PonderTooltipHandler;
 
-import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
@@ -45,14 +44,20 @@ import net.ziftech.copycats_extended.registry.ModBlocks;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.CHAIN_DRIVE.CopycatChainDriveBlock;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
 
-
-@EventBusSubscriber(modid = CopycatsExtended.MOD_ID, value = Dist.CLIENT)
 public final class CopycatsExtendedClientEvents {
+  public static void register(IEventBus modEventBus) {
+    modEventBus.addListener(CopycatsExtendedClientEvents::modifyBakingResult);
+    modEventBus.addListener(CopycatsExtendedClientEvents::registerBlockEntityRenderers);
+    modEventBus.addListener(CopycatsExtendedClientEvents::registerClientSetup);
+    modEventBus.addListener(CopycatsExtendedClientEvents::registerBlockColors);
+
+    NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, CopycatsExtendedClientEvents::deferPonderTooltip);
+    NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, CopycatsExtendedClientEvents::registerPonderTooltip);
+  }
   static {
     CopycatMechanicalPartialModels.init();
   }
 
-  @SubscribeEvent
   public static void modifyBakingResult(ModelEvent.ModifyBakingResult event) {
     registerCopycatBaseModel(event);
     registerDrillModel(event);
@@ -370,7 +375,6 @@ public final class CopycatsExtendedClientEvents {
   // Create and Ponder both insert at index 1; add Ponder after Create so its prompt stays first.
   private static boolean ponderTooltipEnabled;
 
-  @SubscribeEvent(priority = EventPriority.HIGHEST)
   public static void deferPonderTooltip(ItemTooltipEvent event) {
     if (!isCopycatsExtendedItem(event))
       return;
@@ -379,7 +383,6 @@ public final class CopycatsExtendedClientEvents {
     PonderTooltipHandler.enable = false;
   }
 
-  @SubscribeEvent(priority = EventPriority.LOWEST)
   public static void registerPonderTooltip(ItemTooltipEvent event) {
     if (!isCopycatsExtendedItem(event))
       return;
