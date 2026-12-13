@@ -27,7 +27,7 @@ import net.minecraft.client.resources.model.SimpleBakedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.InventoryMenu;
-import net.minecraft.world.phys.AABB;
+import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableAABB;
 
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableCullFace;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableQuad;
@@ -621,7 +621,7 @@ public final class Blockbench_GroupModel {
       return new double[] {px + originX, py + originY, pz + originZ};
     }
 
-    public AABB moveSelection(AABB selection) {
+    public MutableAABB moveSelection(MutableAABB selection) {
       for (MetadataOperation operation : metadata.operations()) {
         if (operation instanceof MoveOperation move)
           selection = selection.move(move.x(), move.y(), move.z());
