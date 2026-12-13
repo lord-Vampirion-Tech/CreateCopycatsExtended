@@ -44,10 +44,18 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.*;
 
 public final class Blockbench_GroupModel {
+  private static final Pattern MOVE_METADATA = Pattern.compile("move:(\\d{2}):(\\d{2}):(\\d{2})", Pattern.CASE_INSENSITIVE);
+  private static final Pattern UV_METADATA = Pattern.compile(
+    "uv:(down|up|north|south|west|east):(down|up|north|south|west|east):(-?\\d+)",
+    Pattern.CASE_INSENSITIVE
+  );
+
   private Blockbench_GroupModel() {
   }
 
@@ -87,6 +95,7 @@ public final class Blockbench_GroupModel {
       JsonObject textures = root.getAsJsonObject("textures");
       List<Piece> originalPieces = createPieces(originalIndices, elements, false, textures, modelLocation, textureGetter);
       List<Piece> copycatPieces = createPieces(copycatIndices, elements, true, textures, modelLocation, textureGetter);
+      logModelMetadata(modelLocation, originalPieces, copycatPieces);
       BakedModel originalModel = bakeGroup(root, elements, originalIndices, modelLocation, textureGetter);
       if (translucentOriginal)
         originalModel = new TranslucentBakedModel(originalModel);
@@ -155,6 +164,8 @@ public final class Blockbench_GroupModel {
     List<Piece> result = new ArrayList<>(indices.size());
     for (int index : indices) {
       JsonObject element = elements.get(index).getAsJsonObject();
+      String name = element.has("name") ? element.get("name").getAsString() : "<unnamed:" + index + ">";
+      Metadata metadata = readMetadata(name);
       JsonObject faces = element.getAsJsonObject("faces");
       int cullMask = MutableCullFace.DOWN | MutableCullFace.UP | MutableCullFace.NORTH
         | MutableCullFace.SOUTH | MutableCullFace.WEST | MutableCullFace.EAST;
@@ -189,11 +200,66 @@ public final class Blockbench_GroupModel {
       float rotationAngle = rotation != null ? rotation.get("angle").getAsFloat() : 0;
 
       result.add(new Piece(
+        name, metadata,
         x, y, z, originX, originY, originZ,
         sizeX, sizeY, sizeZ, rotationAxis, rotationAngle, cullMask, faceUVs
       ));
     }
     return List.copyOf(result);
+  }
+
+  private static Metadata readMetadata(String name) {
+    Matcher moveMatcher = MOVE_METADATA.matcher(name);
+    MoveMetadata move = null;
+    if (moveMatcher.find()) {
+      move = new MoveMetadata(
+        Integer.parseInt(moveMatcher.group(1)),
+        Integer.parseInt(moveMatcher.group(2)),
+        Integer.parseInt(moveMatcher.group(3))
+      );
+    }
+
+    Matcher uvMatcher = UV_METADATA.matcher(name);
+    UvMetadata uv = null;
+    if (uvMatcher.find()) {
+      Direction source = Direction.byName(uvMatcher.group(1).toLowerCase(Locale.ROOT));
+      Direction target = Direction.byName(uvMatcher.group(2).toLowerCase(Locale.ROOT));
+      int angle = Integer.parseInt(uvMatcher.group(3));
+      uv = new UvMetadata(source, target, angle);
+    }
+
+    return new Metadata(move, uv);
+  }
+
+  private static void logModelMetadata(
+    ResourceLocation modelLocation,
+    List<Piece> originalPieces,
+    List<Piece> copycatPieces
+  ) {
+    System.out.println("[Copycats Extended] Loaded Blockbench model: " + modelLocation);
+    logPieceMetadata("original", originalPieces);
+    logPieceMetadata("copycat", copycatPieces);
+  }
+
+  private static void logPieceMetadata(String groupName, List<Piece> pieces) {
+    for (Piece piece : pieces) {
+      Metadata metadata = piece.metadata();
+      if (metadata.move() == null && metadata.uv() == null)
+        continue;
+
+      System.out.println("  [" + groupName + "] " + piece.name());
+      if (metadata.move() != null) {
+        MoveMetadata move = metadata.move();
+        System.out.println(
+          "    move = " + move.x() + ":" + move.y() + ":" + move.z()
+            + " (model units: " + move.modelX() + ":" + move.modelY() + ":" + move.modelZ() + ")"
+        );
+      }
+      if (metadata.uv() != null) {
+        UvMetadata uv = metadata.uv();
+        System.out.println("    uv = " + uv.sourceFace() + ":" + uv.textureFace() + ":" + uv.angle());
+      }
+    }
   }
 
   private static Map<Direction, FaceUV> readCopycatFaceUVs(
@@ -479,7 +545,32 @@ public final class Blockbench_GroupModel {
     }
   }
 
+  public record Metadata(
+    MoveMetadata move,
+    UvMetadata uv
+  ) {
+  }
+
+  public record MoveMetadata(int x, int y, int z) {
+    public double modelX() {
+      return x / 16.0;
+    }
+
+    public double modelY() {
+      return y / 16.0;
+    }
+
+    public double modelZ() {
+      return z / 16.0;
+    }
+  }
+
+  public record UvMetadata(Direction sourceFace, Direction textureFace, int angle) {
+  }
+
   public record Piece(
+    String name,
+    Metadata metadata,
     double x,
     double y,
     double z,
