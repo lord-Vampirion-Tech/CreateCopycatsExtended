@@ -2,7 +2,6 @@ package net.ziftech.copycats_extended.datagen;
 
 import java.util.Set;
 
-import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Item;
@@ -26,7 +25,7 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
   @Override
   protected Iterable<Block> getKnownBlocks() {
     return ModBlocks.BLOCKS.getEntries().stream()
-      .map(Holder::value)
+      .map(holder -> (Block) holder.get())
       .toList();
   }
 }
