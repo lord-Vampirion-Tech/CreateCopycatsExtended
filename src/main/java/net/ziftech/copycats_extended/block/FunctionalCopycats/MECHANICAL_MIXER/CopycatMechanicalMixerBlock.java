@@ -46,17 +46,14 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 
 public class CopycatMechanicalMixerBlock extends MechanicalMixerBlock implements ICopycatBlock {
-  public static final BooleanProperty TRUE_UV = FunctionalCopycatProperties.TRUE_UV;
 
   public CopycatMechanicalMixerBlock(Properties properties) {
     super(properties);
-    registerDefaultState(defaultBlockState().setValue(TRUE_UV, false));
   }
 
   @Override
   protected void createBlockStateDefinition(StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
     super.createBlockStateDefinition(builder);
-    builder.add(TRUE_UV);
   }
 
   @SuppressWarnings("unchecked")
