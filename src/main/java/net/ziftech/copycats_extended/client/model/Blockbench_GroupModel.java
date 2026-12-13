@@ -55,6 +55,13 @@ public final class Blockbench_GroupModel {
     "uv:(down|up|north|south|west|east):(down|up|north|south|west|east):(-?\\d+)",
     Pattern.CASE_INSENSITIVE
   );
+  private static final Pattern UV_SCALE_METADATA = Pattern.compile(
+    "uv_scale:(down|up|north|south|west|east):([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)):" +
+      "([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)):" +
+      "([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)):" +
+      "([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+))",
+    Pattern.CASE_INSENSITIVE
+  );
 
   private Blockbench_GroupModel() {
   }
@@ -228,7 +235,23 @@ public final class Blockbench_GroupModel {
       uv = new UvMetadata(source, target, angle);
     }
 
-    return new Metadata(move, uv);
+    List<UvScaleMetadata> uvScales = new ArrayList<>();
+    for (String part : name.split(",")) {
+      Matcher uvScaleMatcher = UV_SCALE_METADATA.matcher(part.trim());
+      if (!uvScaleMatcher.matches())
+        continue;
+
+      Direction direction = Direction.byName(uvScaleMatcher.group(1).toLowerCase(Locale.ROOT));
+      uvScales.add(new UvScaleMetadata(
+        direction,
+        Float.parseFloat(uvScaleMatcher.group(2)),
+        Float.parseFloat(uvScaleMatcher.group(3)),
+        Float.parseFloat(uvScaleMatcher.group(4)),
+        Float.parseFloat(uvScaleMatcher.group(5))
+      ));
+    }
+
+    return new Metadata(move, uv, List.copyOf(uvScales));
   }
 
   private static void logModelMetadata(
@@ -244,7 +267,7 @@ public final class Blockbench_GroupModel {
   private static void logPieceMetadata(String groupName, List<Piece> pieces) {
     for (Piece piece : pieces) {
       Metadata metadata = piece.metadata();
-      if (metadata.move() == null && metadata.uv() == null)
+      if (metadata.move() == null && metadata.uv() == null && metadata.uvScales().isEmpty())
         continue;
 
       System.out.println("  [" + groupName + "] " + piece.name());
@@ -257,6 +280,13 @@ public final class Blockbench_GroupModel {
       if (metadata.uv() != null) {
         UvMetadata uv = metadata.uv();
         System.out.println("    uv = " + uv.sourceFace() + ":" + uv.textureFace() + ":" + uv.angle());
+      }
+      for (UvScaleMetadata uvScale : metadata.uvScales()) {
+        System.out.println(
+          "    uv_scale = " + uvScale.direction() + ":" +
+            uvScale.pivotU() + ":" + uvScale.pivotV() + ":" +
+            uvScale.scaleU() + ":" + uvScale.scaleV()
+        );
       }
     }
   }
@@ -546,7 +576,8 @@ public final class Blockbench_GroupModel {
 
   public record Metadata(
     MoveMetadata move,
-    UvMetadata uv
+    UvMetadata uv,
+    List<UvScaleMetadata> uvScales
   ) {
   }
 
@@ -554,6 +585,15 @@ public final class Blockbench_GroupModel {
   }
 
   public record UvMetadata(Direction sourceFace, Direction textureFace, int angle) {
+  }
+
+  public record UvScaleMetadata(
+    Direction direction,
+    float pivotU,
+    float pivotV,
+    float scaleU,
+    float scaleV
+  ) {
   }
 
   public record Piece(
