@@ -70,19 +70,18 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
           cull(piece.cullMask()),
           piece.transform());
       } else {
+        QuadTransform pieceTransform = piece.transform();
+        QuadTransform stateRotation = originalRotation.apply(state);
         context.assemblePiece(
           AssemblyTransform.IDENTITY,
           offset,
           selection,
           cull(piece.cullMask()),
-          originalRotation.apply(state)
+          (quad, sprite) ->
+            pieceTransform.transformQuad(quad, sprite) && stateRotation.transformQuad(quad, sprite)
         );
       }
     }
-  }
-
-  private static double clampSelection(double position, double size) {
-    return Math.max(0, Math.min(position, 16 - size));
   }
 
   protected void emitCopycat(CopycatRenderContext context, BlockState state) {
