@@ -53,7 +53,6 @@ public final class CopycatsExtendedClientEvents {
     modEventBus.addListener(CopycatsExtendedClientEvents::registerClientSetup);
     modEventBus.addListener(CopycatsExtendedClientEvents::registerBlockColors);
 
-    NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, CopycatChainConveyorConnectionHandler::onItemUsedOnBlock);
     NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, CopycatsExtendedClientEvents::deferPonderTooltip);
     NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, CopycatsExtendedClientEvents::registerPonderTooltip);
   }
