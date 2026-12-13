@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:adjustable_chain_gearshift"
+    },
+    {
+      "item": "copycats:copycat_block"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "copycats_extended:adjustable_chain_gearshift"
+  }
+}
