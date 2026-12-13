@@ -20,8 +20,6 @@ import net.ziftech.copycats_extended.block.FunctionalCopycats.GEARBOX.CopycatGea
 import net.ziftech.copycats_extended.block.FunctionalCopycats.MECHANICAL_PRESS.CopycatMechanicalPressBlock;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.MECHANICAL_MIXER.CopycatMechanicalMixerBlock;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.SAW.CopycatSawBlock;
-import net.ziftech.copycats_extended.block.Pyramids.*;
-import net.ziftech.copycats_extended.block.DoubleBlock;
 import net.ziftech.copycats_extended.block.CopycatBaseBlock;
 
 public class ModBlocks {
@@ -38,12 +36,6 @@ public class ModBlocks {
   public static final DeferredBlock<Block> BASE_BLOCK = registerBlock("base_block", Block::new);
   public static final DeferredBlock<CopycatBaseBlock> COPYCAT_BASE =
     registerCopycatBlock("copycat_base", CopycatBaseBlock::new);
-  public static final DeferredBlock<BASE_CopycatPyramidBlock> COPYCAT_PYRAMID =
-    registerCopycatBlock("copycat_pyramid", CopycatPyramidBase::new);
-  public static final DeferredBlock<BASE_CopycatPyramidBlock> COPYCAT_PYRAMID_LAYER =
-    registerCopycatBlock("copycat_pyramid_layer", CopycatPyramidLayer::new);
-  public static final DeferredBlock<DoubleBlock> DOUBLE_BLOCK =
-    registerCopycatBlock("double_copycat", DoubleBlock::new);
 
   public static final DeferredBlock<CopycatChainConveyorBlock> COPYCAT_CHAIN_CONVEYOR = BLOCKS.register(
     "chain_conveyor",
