@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "copycats_extended:block/copycat_base"
+      }
+    }
+  ]
+}
