@@ -19,6 +19,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 
+import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel;
 import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel.GroupModel;
 import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel.Piece;
 
@@ -130,8 +131,8 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
   ) {
     Map<Direction, Direction> textureSides = new EnumMap<>(Direction.class);
     for (var operation : piece.metadata().operations()) {
-      if (operation instanceof Blockbench_GroupModel.TextureSideOperation textureSide)
-        textureSides.put(textureSide.currentDir(), textureSide.secondDir());
+      if (operation instanceof Blockbench_GroupModel.TextureSideOperation(Direction currentDir, Direction secondDir))
+        textureSides.put(currentDir, secondDir);
     }
 
     if (textureSides.isEmpty()) {
