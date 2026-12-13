@@ -68,9 +68,9 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
           offset,
           selection,
           cull(piece.cullMask()),
-          piece.transform());
+          piece.transform(false));
       } else {
-        QuadTransform pieceTransform = piece.transform();
+        QuadTransform pieceTransform = piece.transform(trueUv);
         QuadTransform stateRotation = originalRotation.apply(state);
         context.assemblePiece(
           AssemblyTransform.IDENTITY,
@@ -88,6 +88,7 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
     AssemblyTransform transform = copycatRotation == null
       ? AssemblyTransform.IDENTITY
       : copycatRotation.apply(state);
+    boolean trueUv = trueUvProperty != null && state.getValue(trueUvProperty);
     for (Piece piece : groups.copycatPieces()) {
       var offset = vec3(piece.x(), piece.y(), piece.z());
       var selection = aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ())
