@@ -131,8 +131,8 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
   ) {
     Map<Direction, Direction> textureSides = new EnumMap<>(Direction.class);
     for (var operation : piece.metadata().operations()) {
-      if (operation instanceof Blockbench_GroupModel.TextureSideOperation(Direction currentDir, Direction secondDir))
-        textureSides.put(currentDir, secondDir);
+      if (operation instanceof Blockbench_GroupModel.TextureSideOperation textureSide)
+        textureSides.put(textureSide.currentDir(), textureSide.secondDir());
     }
 
     if (textureSides.isEmpty()) {
@@ -145,46 +145,45 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
 
     var source = neoForgeContext.source();
     List<CopycatRenderContextNeoForge.CopycatBakedQuad> original = new ArrayList<>(source);
-    Map<Direction, List<CopycatRenderContextNeoForge.CopycatBakedQuad>> quadsBySide =
+    Map<Direction, CopycatRenderContextNeoForge.CopycatBakedQuad> sourceQuadBySide =
       new EnumMap<>(Direction.class);
 
     for (var quad : original) {
-      if (quad.cullFace != null)
-        quadsBySide.computeIfAbsent(quad.cullFace, ignored -> new ArrayList<>()).add(quad);
+      Direction side = quad.cullFace != null ? quad.cullFace : quad.getDirection();
+      sourceQuadBySide.putIfAbsent(side, quad);
     }
 
-    Map<Direction, Integer> sideIndices = new HashMap<>();
     List<CopycatRenderContextNeoForge.CopycatBakedQuad> remapped = new ArrayList<>(original.size());
-
     for (var quad : original) {
-      Direction sourceSide = quad.cullFace == null ? null : textureSides.get(quad.cullFace);
-      if (sourceSide == null) {
+      Direction currentSide = quad.cullFace != null ? quad.cullFace : quad.getDirection();
+      Direction sourceSide = textureSides.get(currentSide);
+      var sourceQuad = sourceSide == null ? null : sourceQuadBySide.get(sourceSide);
+
+      if (sourceQuad == null) {
         remapped.add(quad);
         continue;
       }
 
-      List<CopycatRenderContextNeoForge.CopycatBakedQuad> sourceQuads = quadsBySide.get(sourceSide);
-      if (sourceQuads == null || sourceQuads.isEmpty()) {
-        remapped.add(quad);
-        continue;
-      }
-
-      int index = sideIndices.merge(quad.cullFace, 1, Integer::sum) - 1;
-      var sourceQuad = sourceQuads.get(Math.min(index, sourceQuads.size() - 1));
       var oldSprite = quad.getSprite();
       var newSprite = sourceQuad.getSprite();
+      if (oldSprite == newSprite) {
+        remapped.add(quad);
+        continue;
+      }
+
+      float oldURange = oldSprite.getU1() - oldSprite.getU0();
+      float oldVRange = oldSprite.getV1() - oldSprite.getV0();
+      if (oldURange == 0 || oldVRange == 0) {
+        remapped.add(quad);
+        continue;
+      }
+
       int[] vertices = quad.getVertices().clone();
-
-      if (oldSprite != newSprite) {
-        float oldURange = oldSprite.getU1() - oldSprite.getU0();
-        float oldVRange = oldSprite.getV1() - oldSprite.getV0();
-
-        for (int vertex = 0; vertex < 4; vertex++) {
-          float normalizedU = (BakedQuadHelper.getU(vertices, vertex) - oldSprite.getU0()) / oldURange;
-          float normalizedV = (BakedQuadHelper.getV(vertices, vertex) - oldSprite.getV0()) / oldVRange;
-          BakedQuadHelper.setU(vertices, vertex, newSprite.getU(normalizedU));
-          BakedQuadHelper.setV(vertices, vertex, newSprite.getV(normalizedV));
-        }
+      for (int vertex = 0; vertex < 4; vertex++) {
+        float normalizedU = (BakedQuadHelper.getU(vertices, vertex) - oldSprite.getU0()) / oldURange;
+        float normalizedV = (BakedQuadHelper.getV(vertices, vertex) - oldSprite.getV0()) / oldVRange;
+        BakedQuadHelper.setU(vertices, vertex, newSprite.getU(normalizedU));
+        BakedQuadHelper.setV(vertices, vertex, newSprite.getV(normalizedV));
       }
 
       remapped.add(new CopycatRenderContextNeoForge.CopycatBakedQuad(
@@ -198,9 +197,9 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
       ));
     }
 
-    source.clear();
-    source.addAll(remapped);
     try {
+      source.clear();
+      source.addAll(remapped);
       assembly.run();
     } finally {
       source.clear();
