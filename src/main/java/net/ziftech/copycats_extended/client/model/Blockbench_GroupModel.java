@@ -189,6 +189,9 @@ public final class Blockbench_GroupModel {
       Map<Direction, FaceUV> faceUVs = copycatGroup
         ? readCopycatFaceUVs(element, textures, textureGetter)
         : Map.of();
+      Map<Direction, float[]> faceUvCoordinates = copycatGroup
+        ? readFaceUvCoordinates(element, textures, textureGetter)
+        : Map.of();
 
       Direction.Axis rotationAxis = rotation != null
         ? Direction.Axis.valueOf(rotation.get("axis").getAsString().toUpperCase(Locale.ROOT))
@@ -211,7 +214,7 @@ public final class Blockbench_GroupModel {
         posX, posY, posZ, originX, originY, originZ,
         sizeX, sizeY, sizeZ,
         moveX, moveY, moveZ,
-        rotationAxis, rotationAngle, cullMask, faceUVs
+        rotationAxis, rotationAngle, cullMask, faceUVs, faceUvCoordinates
       ));
     }
     return List.copyOf(result);
@@ -345,6 +348,67 @@ public final class Blockbench_GroupModel {
       }
 
       result.put(direction, new FaceUV(positions, normalizedUV));
+    }
+
+    return Map.copyOf(result);
+  }
+
+  private static Map<Direction, float[]> readFaceUvCoordinates(
+    JsonObject element,
+    JsonObject textures,
+    Function<Material, TextureAtlasSprite> textureGetter
+  ) {
+    JsonObject faces = element.getAsJsonObject("faces");
+    Map<Direction, float[]> result = new java.util.EnumMap<>(Direction.class);
+    FaceBakery bakery = new FaceBakery();
+    Vector3f from = vector(element.getAsJsonArray("from"));
+    Vector3f to = vector(element.getAsJsonArray("to"));
+    BlockElementRotation rotation = readRotation(element.getAsJsonObject("rotation"));
+    boolean shade = !element.has("shade") || element.get("shade").getAsBoolean();
+
+    for (Map.Entry<String, JsonElement> entry : faces.entrySet()) {
+      Direction direction = Direction.byName(entry.getKey());
+      if (direction == null)
+        continue;
+
+      JsonObject faceJson = entry.getValue().getAsJsonObject();
+      ResourceLocation textureLocation = resolveTexture(textures, faceJson.get("texture").getAsString());
+      TextureAtlasSprite sourceSprite = textureGetter.apply(
+        new Material(InventoryMenu.BLOCK_ATLAS, textureLocation)
+      );
+      JsonArray uvJson = faceJson.getAsJsonArray("uv");
+      float[] uv = {
+        uvJson.get(0).getAsFloat(),
+        uvJson.get(1).getAsFloat(),
+        uvJson.get(2).getAsFloat(),
+        uvJson.get(3).getAsFloat()
+      };
+      int uvRotation = faceJson.has("rotation") ? faceJson.get("rotation").getAsInt() : 0;
+      Direction cullFace = faceJson.has("cullface")
+        ? Direction.byName(faceJson.get("cullface").getAsString())
+        : null;
+      BlockElementFace face = new BlockElementFace(
+        cullFace,
+        BlockElementFace.NO_TINT,
+        faceJson.get("texture").getAsString(),
+        new BlockFaceUV(uv, uvRotation)
+      );
+      var baked = bakery.bakeQuad(
+        from, to, face, sourceSprite, direction,
+        BlockModelRotation.X0_Y0, rotation, shade
+      );
+
+      int[] vertices = baked.getVertices();
+      float[] coordinates = new float[8];
+      float uRange = sourceSprite.getU1() - sourceSprite.getU0();
+      float vRange = sourceSprite.getV1() - sourceSprite.getV0();
+      for (int vertex = 0; vertex < 4; vertex++) {
+        coordinates[vertex * 2] =
+          (BakedQuadHelper.getU(vertices, vertex) - sourceSprite.getU0()) / uRange * 16;
+        coordinates[vertex * 2 + 1] =
+          (BakedQuadHelper.getV(vertices, vertex) - sourceSprite.getV0()) / vRange * 16;
+      }
+      result.put(direction, coordinates);
     }
 
     return Map.copyOf(result);
@@ -602,7 +666,8 @@ public final class Blockbench_GroupModel {
     Direction.Axis rotationAxis,
     float rotationAngle,
     int cullMask,
-    Map<Direction, FaceUV> faceUVs
+    Map<Direction, FaceUV> faceUVs,
+    Map<Direction, float[]> faceUvCoordinates
   ) {
     private double[] rotatePoint(double x, double y, double z) {
       if (rotationAxis == null || rotationAngle == 0)
@@ -647,7 +712,7 @@ public final class Blockbench_GroupModel {
 
         for (MetadataOperation operation : metadata.operations()) {
           if (operation instanceof UvSideOperation uvSide) {
-            applyUvSide(quad, sprite, uvSide);
+            applyUvSide(quad, sprite, uvSide, faceUvCoordinates);
           } else if (operation instanceof UvScaleOperation uvScale) {
             applyUvScale(quad, sprite, uvScale);
           }
@@ -656,38 +721,23 @@ public final class Blockbench_GroupModel {
       };
     }
 
-    private static void applyUvSide(MutableQuad quad, TextureAtlasSprite sprite, UvSideOperation operation) {
+    private static void applyUvSide(
+      MutableQuad quad,
+      TextureAtlasSprite sprite,
+      UvSideOperation operation,
+      Map<Direction, float[]> faceUvCoordinates
+    ) {
       if (quad.computeLightFace() != operation.currentDir())
         return;
 
-      int quarterTurns = uvQuarterTurns(operation.currentDir(), operation.secondDir());
-      if (quarterTurns == 0)
+      float[] sourceUv = faceUvCoordinates.get(operation.secondDir());
+      if (sourceUv == null)
         return;
 
-      float uRange = sprite.getU1() - sprite.getU0();
-      float vRange = sprite.getV1() - sprite.getV0();
-      for (var vertex : quad.vertices) {
-        float u = (vertex.uv.u - sprite.getU0()) / uRange * 16;
-        float v = (vertex.uv.v - sprite.getV0()) / vRange * 16;
-        for (int i = 0; i < quarterTurns; i++) {
-          float nextU = 16 - v;
-          v = u;
-          u = nextU;
-        }
-        vertex.uv.u = sprite.getU(u / 16);
-        vertex.uv.v = sprite.getV(v / 16);
+      for (int vertex = 0; vertex < 4; vertex++) {
+        quad.vertices[vertex].uv.u = sprite.getU(sourceUv[vertex * 2] / 16);
+        quad.vertices[vertex].uv.v = sprite.getV(sourceUv[vertex * 2 + 1] / 16);
       }
-    }
-
-    private static int uvQuarterTurns(Direction from, Direction to) {
-      if (from == to)
-        return 0;
-      if (from.getAxis() == to.getAxis())
-        return 2;
-      return switch (from) {
-        case UP, DOWN, NORTH, SOUTH -> to.getAxis() == Direction.Axis.X ? 1 : 3;
-        case EAST, WEST -> to.getAxis() == Direction.Axis.Y ? 1 : 3;
-      };
     }
 
     private static void applyUvScale(MutableQuad quad, TextureAtlasSprite sprite, UvScaleOperation operation) {
