@@ -44,7 +44,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
-import java.util.EnumMap;
 
 import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.*;
 
@@ -621,8 +620,15 @@ public final class Blockbench_GroupModel {
       return new double[] {px + originX, py + originY, pz + originZ};
     }
 
-    public QuadTransform transform() {
+    public QuadTransform transform(boolean useJsonUV) {
       return (quad, sprite) -> {
+        Direction originalFace = quad.computeLightFace();
+        if (useJsonUV) {
+          FaceUV faceUV = faceUVs.get(originalFace);
+          if (faceUV != null)
+            faceUV.apply(quad, sprite);
+        }
+
         for (MetadataOperation operation : metadata.operations()) {
           if (operation instanceof MoveOperation move) {
             translate(move.x(), move.y(), move.z()).transformQuad(quad, sprite);
