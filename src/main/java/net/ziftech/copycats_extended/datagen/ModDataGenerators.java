@@ -3,6 +3,7 @@ package net.ziftech.copycats_extended.datagen;
 import java.util.List;
 import java.util.Set;
 
+import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
@@ -21,7 +22,7 @@ public class ModDataGenerators {
     generator.addProvider(
       event.includeServer(),
       new ModLootTableProvider(output, Set.of(), List.of(
-        new net.minecraft.data.loot.LootTableProvider.SubProviderEntry(ModBlockLootProvider::new, LootContextParamSets.BLOCK)
+        new LootTableProvider.SubProviderEntry(ModBlockLootProvider::new, LootContextParamSets.BLOCK)
       ), event.getLookupProvider())
     );
   }
