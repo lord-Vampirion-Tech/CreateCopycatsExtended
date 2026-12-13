@@ -25,7 +25,7 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
   @Override
   protected Iterable<Block> getKnownBlocks() {
     return ModBlocks.BLOCKS.getEntries().stream()
-      .map(holder -> (Block) holder.get())
+      .map(entry -> (Block) entry.value())
       .toList();
   }
 }
