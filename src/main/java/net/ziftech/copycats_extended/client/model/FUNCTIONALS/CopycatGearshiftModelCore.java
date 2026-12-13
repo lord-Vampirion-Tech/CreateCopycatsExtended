@@ -18,8 +18,7 @@ public class CopycatGearshiftModelCore extends _CopycatFunctionalModelCore {
   private final BakedModel originalPowered;
 
   public CopycatGearshiftModelCore(GroupModel unpoweredGroups, BakedModel originalPowered) {
-    super(unpoweredGroups, CopycatGearshift.TRUE_UV,
-      CopycatGearshiftModelCore::getOriginalRotation,
+    super(unpoweredGroups, CopycatGearshiftModelCore::getOriginalRotation,
       CopycatGearshiftModelCore::getCopycatRotation);
     this.originalUnpowered = unpoweredGroups.originalModel();
     this.originalPowered = originalPowered;
