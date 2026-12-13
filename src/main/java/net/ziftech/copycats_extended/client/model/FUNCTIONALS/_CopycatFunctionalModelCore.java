@@ -67,7 +67,8 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
           AssemblyTransform.IDENTITY,
           offset,
           selection,
-          cull(piece.cullMask()));
+          cull(piece.cullMask()),
+          piece.transform());
       } else {
         context.assemblePiece(
           AssemblyTransform.IDENTITY,
@@ -88,29 +89,23 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
     AssemblyTransform transform = copycatRotation == null
       ? AssemblyTransform.IDENTITY
       : copycatRotation.apply(state);
-    boolean trueUv = trueUvProperty != null && state.getValue(trueUvProperty);
-
     for (Piece piece : groups.copycatPieces()) {
       var offset = vec3(piece.x(), piece.y(), piece.z());
-      boolean hasElementRotation = piece.rotationAxis() != null;
-      double sourceX = clampSelection(hasElementRotation ? piece.originX() : piece.x(), piece.sizeX());
-      double sourceY = clampSelection(hasElementRotation ? piece.originY() : piece.y(), piece.sizeY());
-      double sourceZ = clampSelection(hasElementRotation ? piece.originZ() : piece.z(), piece.sizeZ());
       var selection = aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ())
-        .move(sourceX, sourceY, sourceZ);
+        .move(piece.x(), piece.y(), piece.z());
 
       if (copycatRotationAfterCull) {
         QuadTransform stateRotation = copycatPostCullRotation == null
           ? (quad, sprite) -> true
           : copycatPostCullRotation.apply(state);
-        QuadTransform pieceRotation = piece.rotationTransform(trueUv);
+        QuadTransform pieceTransform = piece.transform();
         context.assemblePiece(
           AssemblyTransform.IDENTITY,
           offset,
           selection,
           cull(piece.cullMask()),
           (quad, sprite) ->
-            pieceRotation.transformQuad(quad, sprite) && stateRotation.transformQuad(quad, sprite)
+            pieceTransform.transformQuad(quad, sprite) && stateRotation.transformQuad(quad, sprite)
         );
       } else {
         context.assemblePiece(
@@ -118,7 +113,7 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
           offset,
           selection,
           cull(piece.cullMask()),
-          piece.rotationTransform(trueUv)
+          piece.transform()
         );
       }
     }
