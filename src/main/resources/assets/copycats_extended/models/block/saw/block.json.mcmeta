@@ -1,0 +1,47 @@
+{
+  "copycats_extended:model_metadata": {
+    "original": {},
+    "copycat": {
+      "R": [
+        {
+          "type": "move",
+          "x": 14,
+          "y": 2,
+          "z": 0
+        }
+      ],
+      "L": [
+        {
+          "type": "move",
+          "x": 0,
+          "y": 2,
+          "z": 0
+        }
+      ],
+      "B_B": [
+        {
+          "type": "move",
+          "x": 0,
+          "y": 0,
+          "z": 10
+        }
+      ],
+      "T_F": [
+        {
+          "type": "move",
+          "x": 0,
+          "y": 14,
+          "z": 0
+        }
+      ],
+      "T_B": [
+        {
+          "type": "move",
+          "x": 0,
+          "y": 14,
+          "z": 10
+        }
+      ]
+    }
+  }
+}

@@ -26,13 +26,13 @@
 		{
 			"name": "Core",
 			"from": [2, 4, 2],
-			"to": [14, 16, 14],
+			"to": [14, 16.001, 14],
 			"faces": {
 				"up": {"uv": [2, 2, 14, 14], "texture": "#mechanical_press_top"}
 			}
 		},
 		{
-			"name": "cube_1",
+			"name": "L_B",
 			"from": [0, 2, 0],
 			"to": [2, 9, 16],
 			"faces": {
@@ -44,7 +44,7 @@
 			}
 		},
 		{
-			"name": "cube_2",
+			"name": "L_T",
 			"from": [0, 9, 0],
 			"to": [2, 16, 16],
 			"faces": {
@@ -56,39 +56,18 @@
 			}
 		},
 		{
-			"name": "cube_3",
-			"from": [2, 14, 14],
+			"name": "Top",
+			"from": [2, 14, 0],
 			"to": [14, 16, 16],
 			"faces": {
-				"south": {"uv": [2, 0, 14, 2], "texture": "#5"},
-				"up": {"uv": [2, 14, 14, 16], "texture": "#5"},
-				"down": {"uv": [2, 0, 14, 2], "texture": "#5"}
-			}
-		},
-		{
-			"name": "cube_4",
-			"from": [2, 14, 0],
-			"to": [14, 16, 2],
-			"faces": {
 				"north": {"uv": [2, 0, 14, 2], "texture": "#5"},
-				"up": {"uv": [2, 0, 14, 2], "texture": "#5"},
-				"down": {"uv": [2, 14, 14, 16], "texture": "#5"}
+				"south": {"uv": [2, 0, 14, 2], "texture": "#5"},
+				"up": {"uv": [2, 0, 14, 16], "texture": "#5"},
+				"down": {"uv": [2, 0, 14, 16], "texture": "#5"}
 			}
 		},
 		{
-			"name": "cube_5",
-			"from": [14, 2, 0],
-			"to": [16, 9, 16],
-			"faces": {
-				"north": {"uv": [0, 9, 2, 16], "texture": "#5"},
-				"east": {"uv": [0, 9, 16, 16], "texture": "#5"},
-				"south": {"uv": [14, 9, 16, 16], "texture": "#5"},
-				"west": {"uv": [0, 9, 16, 16], "texture": "#5"},
-				"down": {"uv": [14, 0, 16, 16], "texture": "#5"}
-			}
-		},
-		{
-			"name": "cube_6",
+			"name": "R_T",
 			"from": [14, 9, 0],
 			"to": [16, 16, 16],
 			"faces": {
@@ -97,6 +76,18 @@
 				"south": {"uv": [14, 0, 16, 7], "texture": "#5"},
 				"west": {"uv": [0, 0, 16, 7], "texture": "#5"},
 				"up": {"uv": [14, 0, 16, 16], "texture": "#5"}
+			}
+		},
+		{
+			"name": "R_B",
+			"from": [14, 2, 0],
+			"to": [16, 9, 16],
+			"faces": {
+				"north": {"uv": [0, 9, 2, 16], "texture": "#5"},
+				"east": {"uv": [0, 9, 16, 16], "texture": "#5"},
+				"south": {"uv": [14, 9, 16, 16], "texture": "#5"},
+				"west": {"uv": [0, 9, 16, 16], "texture": "#5"},
+				"down": {"uv": [14, 0, 16, 16], "texture": "#5"}
 			}
 		}
 	],
@@ -113,7 +104,7 @@
 			"origin": [0, 0, 0],
 			"scope": 0,
 			"color": 0,
-			"children": [2, 3, 4, 5, 6, 7]
+			"children": [2, 3, 4, 5, 6]
 		}
 	]
 }

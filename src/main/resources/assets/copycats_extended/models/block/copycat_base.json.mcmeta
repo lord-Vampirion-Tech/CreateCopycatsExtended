@@ -7,6 +7,21 @@
           "type": "texture_side",
           "current_dir": "north",
           "second_dir": "up"
+        },
+        {
+          "type": "texture_side",
+          "current_dir": "south",
+          "second_dir": "up"
+        },
+        {
+          "type": "texture_side",
+          "current_dir": "east",
+          "second_dir": "up"
+        },
+        {
+          "type": "texture_side",
+          "current_dir": "west",
+          "second_dir": "up"
         }
       ]
     }

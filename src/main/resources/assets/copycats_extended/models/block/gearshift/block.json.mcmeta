@@ -1,0 +1,31 @@
+{
+  "copycats_extended:model_metadata": {
+    "original": {},
+    "copycat": {
+      "Side_1": [
+        {
+          "type": "move",
+          "x": 0,
+          "y": 2,
+          "z": 0
+        }
+      ],
+      "Side_2": [
+        {
+          "type": "move",
+          "x": 14,
+          "y": 2,
+          "z": 0
+        }
+      ],
+      "Top": [
+        {
+          "type": "move",
+          "x": 0,
+          "y": 14,
+          "z": 0
+        }
+      ]
+    }
+  }
+}

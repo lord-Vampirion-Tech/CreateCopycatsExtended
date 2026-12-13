@@ -1,0 +1,79 @@
+{
+  "copycats_extended:model_metadata": {
+    "original": {},
+    "copycat": {
+      "Top": [
+        {
+          "type": "move",
+          "x": 0,
+          "y": 10,
+          "z": 0
+        }
+      ],
+      "B_LU": [
+        {
+          "type": "move",
+          "x": 0,
+          "y": 4,
+          "z": 0
+        }
+      ],
+      "B_RU": [
+        {
+          "type": "move",
+          "x": 14,
+          "y": 4,
+          "z": 0
+        }
+      ],
+      "B_RD": [
+        {
+          "type": "move",
+          "x": 14,
+          "y": 4,
+          "z": 14
+        }
+      ],
+      "B_LD": [
+        {
+          "type": "move",
+          "x": 0,
+          "y": 4,
+          "z": 14
+        }
+      ],
+      "T_LU": [
+        {
+          "type": "move",
+          "x": 0,
+          "y": 9,
+          "z": 0
+        }
+      ],
+      "T_RU": [
+        {
+          "type": "move",
+          "x": 14,
+          "y": 9,
+          "z": 0
+        }
+      ],
+      "T_RD": [
+        {
+          "type": "move",
+          "x": 14,
+          "y": 9,
+          "z": 14
+        }
+      ],
+      "T_LD": [
+        {
+          "type": "move",
+          "x": 0,
+          "y": 9,
+          "z": 14
+        }
+      ]
+    }
+  }
+}
