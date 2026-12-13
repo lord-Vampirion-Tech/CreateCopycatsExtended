@@ -20,8 +20,8 @@ import static com.copycatsplus.copycats.foundation.copycat.model.assembly.Copyca
 public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
   protected static final String ORIGINAL_KEY = "original";
 
-  private final GroupModel groups;
-  private final BooleanProperty trueUvProperty;
+  protected final GroupModel groups;
+  protected final BooleanProperty trueUvProperty;
   private final Function<BlockState, QuadTransform> originalRotation;
   private final Function<BlockState, AssemblyTransform> copycatRotation;
   private final boolean copycatRotationAfterCull;
@@ -84,7 +84,7 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
     return Math.max(0, Math.min(position, 16 - size));
   }
 
-  private void emitCopycat(CopycatRenderContext context, BlockState state) {
+  protected void emitCopycat(CopycatRenderContext context, BlockState state) {
     AssemblyTransform transform = copycatRotation == null
       ? AssemblyTransform.IDENTITY
       : copycatRotation.apply(state);
