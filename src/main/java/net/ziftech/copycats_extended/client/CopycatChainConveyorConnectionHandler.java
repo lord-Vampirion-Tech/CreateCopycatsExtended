@@ -1,7 +1,6 @@
 package net.ziftech.copycats_extended.client;
 
 import com.simibubi.create.AllSoundEvents;
-import com.simibubi.create.content.equipment.blueprint.BlueprintOverlayRenderer;
 import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorBlockEntity;
 import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorConnectionPacket;
 import com.simibubi.create.foundation.utility.CreateLang;
@@ -63,7 +62,7 @@ public final class CopycatChainConveyorConnectionHandler {
         return;
       }
 
-      boolean success = validateAndConnect(level, pos, player, chain, false);
+      boolean success = validateAndConnect(level, pos, player, chain);
       firstPos = null;
       firstDim = null;
 
@@ -79,11 +78,10 @@ public final class CopycatChainConveyorConnectionHandler {
     }
   }
 
-  private static boolean validateAndConnect(LevelAccessor level, BlockPos pos, Player player, ItemStack chain,
-      boolean simulate) {
+  private static boolean validateAndConnect(LevelAccessor level, BlockPos pos, Player player, ItemStack chain) {
     if (firstPos == null || pos.equals(firstPos))
       return fail(player, "chain_conveyor.blocks_invalid");
-    if (player.isShiftKeyDown() && !simulate) {
+    if (player.isShiftKeyDown()) {
       CreateLang.translate("chain_conveyor.selection_cleared").sendStatus(player);
       return false;
     }
@@ -113,14 +111,9 @@ public final class CopycatChainConveyorConnectionHandler {
     if (!player.isCreative()) {
       int chainCost = ChainConveyorBlockEntity.getChainCost(pos.subtract(firstPos));
       boolean hasEnough = ChainConveyorBlockEntity.getChainsFromInventory(player, chain, chainCost, true);
-      if (simulate)
-        BlueprintOverlayRenderer.displayChainRequirements(chain.getItem(), chainCost, hasEnough);
       if (!hasEnough)
         return fail(player, "chain_conveyor.not_enough_chains");
     }
-
-    if (simulate)
-      return true;
 
     CatnipServices.NETWORK.sendToServer(new ChainConveyorConnectionPacket(firstPos, pos, chain, true));
     CreateLang.text("").sendStatus(player);
