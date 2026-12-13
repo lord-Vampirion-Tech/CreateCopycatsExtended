@@ -27,7 +27,6 @@ import net.minecraft.client.resources.model.SimpleBakedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.InventoryMenu;
-import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableAABB;
 
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableCullFace;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableQuad;
@@ -196,9 +195,21 @@ public final class Blockbench_GroupModel {
         : null;
       float rotationAngle = rotation != null ? rotation.get("angle").getAsFloat() : 0;
 
+      float moveX = 0;
+      float moveY = 0;
+      float moveZ = 0;
+      for (MetadataOperation operation : metadata.operations()) {
+        if (operation instanceof MoveOperation move) {
+          moveX += move.x();
+          moveY += move.y();
+          moveZ += move.z();
+        }
+      }
+
       result.add(new Piece(
         name, metadata,
         x, y, z, originX, originY, originZ,
+        moveX, moveY, moveZ,
         sizeX, sizeY, sizeZ, rotationAxis, rotationAngle, cullMask, faceUVs
       ));
     }
@@ -581,6 +592,9 @@ public final class Blockbench_GroupModel {
     double originX,
     double originY,
     double originZ,
+    float moveX,
+    float moveY,
+    float moveZ,
     double sizeX,
     double sizeY,
     double sizeZ,
@@ -621,12 +635,16 @@ public final class Blockbench_GroupModel {
       return new double[] {px + originX, py + originY, pz + originZ};
     }
 
-    public MutableAABB moveSelection(MutableAABB selection) {
-      for (MetadataOperation operation : metadata.operations()) {
-        if (operation instanceof MoveOperation move)
-          selection = selection.move(move.x(), move.y(), move.z());
-      }
-      return selection;
+    public float move_X() {
+      return moveX;
+    }
+
+    public float move_Y() {
+      return moveY;
+    }
+
+    public float move_Z() {
+      return moveZ;
     }
 
     public QuadTransform transform(boolean useJsonUV) {
