@@ -402,10 +402,30 @@ public final class Blockbench_GroupModel {
       float[] coordinates = new float[8];
       float uRange = sourceSprite.getU1() - sourceSprite.getU0();
       float vRange = sourceSprite.getV1() - sourceSprite.getV0();
+      double minU = Double.POSITIVE_INFINITY;
+      double maxU = Double.NEGATIVE_INFINITY;
+      double minV = Double.POSITIVE_INFINITY;
+      double maxV = Double.NEGATIVE_INFINITY;
+
       for (int vertex = 0; vertex < 4; vertex++) {
-        coordinates[vertex * 2] =
+        var position = BakedQuadHelper.getXYZ(vertices, vertex);
+        double faceU = faceU(direction, position.x, position.y, position.z);
+        double faceV = faceV(direction, position.x, position.y, position.z);
+        minU = Math.min(minU, faceU);
+        maxU = Math.max(maxU, faceU);
+        minV = Math.min(minV, faceV);
+        maxV = Math.max(maxV, faceV);
+      }
+
+      for (int vertex = 0; vertex < 4; vertex++) {
+        var position = BakedQuadHelper.getXYZ(vertices, vertex);
+        int corner = faceCorner(
+          direction, position.x, position.y, position.z,
+          minU, maxU, minV, maxV
+        );
+        coordinates[corner * 2] =
           (BakedQuadHelper.getU(vertices, vertex) - sourceSprite.getU0()) / uRange * 16;
-        coordinates[vertex * 2 + 1] =
+        coordinates[corner * 2 + 1] =
           (BakedQuadHelper.getV(vertices, vertex) - sourceSprite.getV0()) / vRange * 16;
       }
       result.put(direction, coordinates);
@@ -562,6 +582,37 @@ public final class Blockbench_GroupModel {
     ) {
       return builder;
     }
+  }
+
+  private static double faceU(Direction direction, double x, double y, double z) {
+    return switch (direction) {
+      case DOWN, UP, NORTH, SOUTH -> x;
+      case WEST, EAST -> z;
+    };
+  }
+
+  private static double faceV(Direction direction, double x, double y, double z) {
+    return switch (direction) {
+      case DOWN, UP -> z;
+      case NORTH, SOUTH, WEST, EAST -> y;
+    };
+  }
+
+  private static int faceCorner(
+    Direction direction,
+    double x,
+    double y,
+    double z,
+    double minU,
+    double maxU,
+    double minV,
+    double maxV
+  ) {
+    double u = faceU(direction, x, y, z);
+    double v = faceV(direction, x, y, z);
+    int uSide = u > (minU + maxU) * 0.5 ? 1 : 0;
+    int vSide = v > (minV + maxV) * 0.5 ? 1 : 0;
+    return (uSide << 1) | vSide;
   }
 
   private static int faceFlag(Direction direction) {
@@ -734,9 +785,27 @@ public final class Blockbench_GroupModel {
       if (sourceUv == null)
         return;
 
-      for (int vertex = 0; vertex < 4; vertex++) {
-        quad.vertices.get(vertex).uv.u = sprite.getU(sourceUv[vertex * 2] / 16);
-        quad.vertices.get(vertex).uv.v = sprite.getV(sourceUv[vertex * 2 + 1] / 16);
+      double minU = Double.POSITIVE_INFINITY;
+      double maxU = Double.NEGATIVE_INFINITY;
+      double minV = Double.POSITIVE_INFINITY;
+      double maxV = Double.NEGATIVE_INFINITY;
+
+      for (var vertex : quad.vertices) {
+        double faceU = faceU(operation.currentDir(), vertex.xyz.x, vertex.xyz.y, vertex.xyz.z);
+        double faceV = faceV(operation.currentDir(), vertex.xyz.x, vertex.xyz.y, vertex.xyz.z);
+        minU = Math.min(minU, faceU);
+        maxU = Math.max(maxU, faceU);
+        minV = Math.min(minV, faceV);
+        maxV = Math.max(maxV, faceV);
+      }
+
+      for (var vertex : quad.vertices) {
+        int corner = faceCorner(
+          operation.currentDir(), vertex.xyz.x, vertex.xyz.y, vertex.xyz.z,
+          minU, maxU, minV, maxV
+        );
+        vertex.uv.u = sprite.getU(sourceUv[corner * 2] / 16);
+        vertex.uv.v = sprite.getV(sourceUv[corner * 2 + 1] / 16);
       }
     }
 
