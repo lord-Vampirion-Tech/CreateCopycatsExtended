@@ -15,8 +15,7 @@ import static com.copycatsplus.copycats.foundation.copycat.model.assembly.Copyca
 public class CopycatChainDriveModelCore extends _CopycatFunctionalModelCore {
 
   public CopycatChainDriveModelCore(GroupModel groups) {
-    super(groups, CopycatChainDriveBlock.TRUE_UV,
-      CopycatChainDriveModelCore::getOriginalRotation,
+    super(groups, CopycatChainDriveModelCore::getOriginalRotation,
       CopycatChainDriveModelCore::getCopycatRotation);
   }
 
