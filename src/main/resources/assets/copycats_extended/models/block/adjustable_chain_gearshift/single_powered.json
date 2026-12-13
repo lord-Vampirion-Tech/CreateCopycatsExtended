@@ -43,7 +43,7 @@
 			}
 		},
 		{
-			"name": "SIde",
+			"name": "SIde_1",
 			"from": [0, 2, 0],
 			"to": [2, 14, 16],
 			"rotation": {"angle": 0, "axis": "y", "origin": [0, 2, 0]},
@@ -55,7 +55,7 @@
 			}
 		},
 		{
-			"name": "Side",
+			"name": "Side_2",
 			"from": [14, 2, 0],
 			"to": [16, 14, 16],
 			"rotation": {"angle": 0, "axis": "y", "origin": [14, 2, 0]},
