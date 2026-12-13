@@ -173,13 +173,13 @@ public final class Blockbench_GroupModel {
 
       JsonArray from = element.getAsJsonArray("from");
       JsonArray to = element.getAsJsonArray("to");
-      double x = from.get(0).getAsDouble();
-      double y = from.get(1).getAsDouble();
-      double z = from.get(2).getAsDouble();
+      double posX = from.get(0).getAsDouble();
+      double posY = from.get(1).getAsDouble();
+      double posZ = from.get(2).getAsDouble();
 
-      double sizeX = to.get(0).getAsDouble() - x;
-      double sizeY = to.get(1).getAsDouble() - y;
-      double sizeZ = to.get(2).getAsDouble() - z;
+      double sizeX = to.get(0).getAsDouble() - posX;
+      double sizeY = to.get(1).getAsDouble() - posY;
+      double sizeZ = to.get(2).getAsDouble() - posZ;
 
       JsonObject rotation = element.getAsJsonObject("rotation");
       JsonArray rotationOrigin = rotation == null ? null : rotation.getAsJsonArray("origin");
@@ -208,9 +208,10 @@ public final class Blockbench_GroupModel {
 
       result.add(new Piece(
         name, metadata,
-        x, y, z, originX, originY, originZ,
+        posX, posY, posZ, originX, originY, originZ,
+        sizeX, sizeY, sizeZ,
         moveX, moveY, moveZ,
-        sizeX, sizeY, sizeZ, rotationAxis, rotationAngle, cullMask, faceUVs
+        rotationAxis, rotationAngle, cullMask, faceUVs
       ));
     }
     return List.copyOf(result);
@@ -540,9 +541,9 @@ public final class Blockbench_GroupModel {
 
       for (Piece piece : allPieces) {
         for (int corner = 0; corner < 8; corner++) {
-          double x = piece.x() + ((corner & 1) == 0 ? 0 : piece.sizeX());
-          double y = piece.y() + ((corner & 2) == 0 ? 0 : piece.sizeY());
-          double z = piece.z() + ((corner & 4) == 0 ? 0 : piece.sizeZ());
+          double x = piece.pos_x() + ((corner & 1) == 0 ? 0 : piece.size_x());
+          double y = piece.pos_y() + ((corner & 2) == 0 ? 0 : piece.size_y());
+          double z = piece.pos_z() + ((corner & 4) == 0 ? 0 : piece.size_z());
           double[] rotated = piece.rotatePoint(x, y, z);
 
           minX = Math.min(minX, rotated[0]);
@@ -586,18 +587,18 @@ public final class Blockbench_GroupModel {
   public record Piece(
     String name,
     Metadata metadata,
-    double x,
-    double y,
-    double z,
+    double pos_x,
+    double pos_y,
+    double pos_z,
     double originX,
     double originY,
     double originZ,
-    float moveX,
-    float moveY,
-    float moveZ,
-    double sizeX,
-    double sizeY,
-    double sizeZ,
+    double size_x,
+    double size_y,
+    double size_z,
+    float move_x,
+    float move_y,
+    float move_z,
     Direction.Axis rotationAxis,
     float rotationAngle,
     int cullMask,
@@ -633,18 +634,6 @@ public final class Blockbench_GroupModel {
       }
 
       return new double[] {px + originX, py + originY, pz + originZ};
-    }
-
-    public float move_X() {
-      return moveX;
-    }
-
-    public float move_Y() {
-      return moveY;
-    }
-
-    public float move_Z() {
-      return moveZ;
     }
 
     public QuadTransform transform(boolean useJsonUV) {
