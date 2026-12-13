@@ -111,7 +111,7 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
           offset,
           selection_offset,
           cull(piece.cullMask()),
-          piece.transform(trueUv)
+          piece.transform(false)
         ));
       }
     }
