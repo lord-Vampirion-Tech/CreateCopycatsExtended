@@ -1,5 +1,6 @@
 {
   "block.copycats_extended.base_block": "Test Block",
+  "block.copycats_extended.copycat_base": "Copycat Base",
   "block.copycats_extended.copycat_pyramid": "Pyramid",
   "block.copycats_extended.copycat_pyramid_layer": "Layer's Pyramid",
   "block.copycats_extended.double_copycat": "Double Block",
