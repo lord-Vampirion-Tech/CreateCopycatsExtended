@@ -59,10 +59,7 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
   private void emitOriginal(CopycatRenderContext context, BlockState state) {
     for (Piece piece : groups.originalPieces()) {
       var offset = vec3(piece.x(), piece.y(), piece.z());
-      var selection = piece.moveSelection(
-        aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ())
-          .move(piece.x(), piece.y(), piece.z())
-      );
+      var selection = aabb(piece.move_X(), piece.move_Y(), piece.move_Z());
 
       if (originalRotation == null) {
         context.assemblePiece(
@@ -93,10 +90,7 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
     boolean trueUv = trueUvProperty != null && state.getValue(trueUvProperty);
     for (Piece piece : groups.copycatPieces()) {
       var offset = vec3(piece.x(), piece.y(), piece.z());
-      var selection = piece.moveSelection(
-        aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ())
-          .move(piece.x(), piece.y(), piece.z())
-      );
+      var selection = aabb(piece.move_X(), piece.move_Y(), piece.move_Z());
 
       if (copycatRotationAfterCull) {
         QuadTransform stateRotation = copycatPostCullRotation == null
