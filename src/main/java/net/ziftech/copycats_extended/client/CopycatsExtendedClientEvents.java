@@ -8,6 +8,8 @@ import com.simibubi.create.content.kinetics.base.OrientedRotatingVisual;
 import com.simibubi.create.content.kinetics.base.SingleAxisRotatingVisual;
 import com.simibubi.create.content.kinetics.base.ShaftRenderer;
 import com.simibubi.create.content.kinetics.chainDrive.ChainDriveBlock;
+import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorRenderer;
+import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorVisual;
 import com.simibubi.create.content.kinetics.drill.DrillRenderer;
 import com.simibubi.create.content.kinetics.gearbox.GearboxRenderer;
 import com.simibubi.create.content.kinetics.gearbox.GearboxVisual;
@@ -309,6 +311,7 @@ public final class CopycatsExtendedClientEvents {
 
 
   public static void registerBlockEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
+    event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_CHAIN_CONVEYOR.get(), ChainConveyorRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_DRILL.get(), DrillRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_SAW.get(), CopycatSawRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_GEARBOX.get(), GearboxRenderer::new);
@@ -324,6 +327,11 @@ public final class CopycatsExtendedClientEvents {
     PonderIndex.addPlugin(new CopycatsExtendedPonderPlugin());
 
     event.enqueueWork(() -> {
+      SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_CHAIN_CONVEYOR.get())
+        .factory(ChainConveyorVisual::new)
+        .skipVanillaRender(be -> true)
+        .apply();
+
       SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_SAW.get())
         .factory(SawVisual::new)
         .skipVanillaRender(be -> false)
