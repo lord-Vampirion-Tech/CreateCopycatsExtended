@@ -39,18 +39,15 @@ import net.ziftech.copycats_extended.registry.ModItems;
 import org.jetbrains.annotations.Nullable;
 
 public class CopycatAdjustableChainGearshiftBlock extends ChainGearshiftBlock implements ICopycatBlock {
-  public static final net.minecraft.world.level.block.state.properties.BooleanProperty TRUE_UV =
-    FunctionalCopycatProperties.TRUE_UV;
 
   public CopycatAdjustableChainGearshiftBlock(Properties properties) {
     super(properties);
-    registerDefaultState(defaultBlockState().setValue(TRUE_UV, false));
   }
 
   @Override
   protected void createBlockStateDefinition(
       net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
-    super.createBlockStateDefinition(builder.add(TRUE_UV));
+    super.createBlockStateDefinition(builder);
   }
 
   @SuppressWarnings("unchecked")
@@ -64,11 +61,6 @@ public class CopycatAdjustableChainGearshiftBlock extends ChainGearshiftBlock im
     return ModBlockEntities.COPYCAT_ADJUSTABLE_CHAIN_GEARSHIFT.get();
   }
 
-  @Override
-  public BlockState updateAfterWrenched(BlockState newState, UseOnContext context) {
-    boolean trueUv = newState.getValue(TRUE_UV);
-    return super.updateAfterWrenched(newState, context).setValue(TRUE_UV, trueUv);
-  }
 
   @Override
   public BlockState getAppearance(BlockState state, BlockAndTintGetter level, BlockPos pos, Direction side,
