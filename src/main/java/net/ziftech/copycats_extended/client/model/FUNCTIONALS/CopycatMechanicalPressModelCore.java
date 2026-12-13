@@ -6,15 +6,13 @@ import com.simibubi.create.content.kinetics.base.HorizontalKineticBlock;
 
 import net.minecraft.world.level.block.state.BlockState;
 
-import net.ziftech.copycats_extended.block.FunctionalCopycats.MECHANICAL_PRESS.CopycatMechanicalPressBlock;
 import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel.GroupModel;
 
 import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.*;
 
 public class CopycatMechanicalPressModelCore extends _CopycatFunctionalModelCore {
   public CopycatMechanicalPressModelCore(GroupModel groups) {
-    super(groups, CopycatMechanicalPressBlock.TRUE_UV,
-      CopycatMechanicalPressModelCore::getOriginalRotation,
+    super(groups, CopycatMechanicalPressModelCore::getOriginalRotation,
       CopycatMechanicalPressModelCore::getCopycatRotation);
   }
 
