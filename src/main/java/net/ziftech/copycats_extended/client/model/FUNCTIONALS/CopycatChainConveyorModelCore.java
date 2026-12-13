@@ -18,6 +18,7 @@ public class CopycatChainConveyorModelCore extends _CopycatFunctionalModelCore {
 
   @Override
   protected void emitCopycat(CopycatRenderContext context, BlockState state) {
+    boolean trueUv = trueUvProperty != null && state.getValue(trueUvProperty);
     for (Piece piece : groups.copycatPieces()) {
       var offset = vec3(piece.x(), piece.y(), piece.z());
       var selection = aabb(piece.sizeX(), piece.sizeY(), piece.sizeZ())
@@ -28,7 +29,7 @@ public class CopycatChainConveyorModelCore extends _CopycatFunctionalModelCore {
         offset,
         selection,
         cull(piece.cullMask()),
-        piece.transform()
+        piece.transform(trueUv)
       );
     }
   }
