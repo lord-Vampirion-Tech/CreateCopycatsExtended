@@ -4,7 +4,7 @@
     "copycat": {
       "CopycatBase": [
         {
-          "type": "uv_side",
+          "type": "texture_side",
           "current_dir": "north",
           "second_dir": "up"
         }
