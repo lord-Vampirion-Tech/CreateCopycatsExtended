@@ -1,5 +1,6 @@
 {
   "block.copycats_extended.base_block": "Тестовый Блок",
+  "block.copycats_extended.copycat_base": "Базовый копикат",
   "block.copycats_extended.copycat_pyramid": "Пирамида",
   "block.copycats_extended.copycat_pyramid_layer": "Слоистая пирамида",
   "block.copycats_extended.double_copycat": "Двойной Блок",
