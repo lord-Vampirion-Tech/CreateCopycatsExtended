@@ -7,10 +7,8 @@ import com.copycatsplus.copycats.foundation.copycat.ICopycatBlockEntity;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
 
 public final class FunctionalCopycatProperties {
-  public static final BooleanProperty TRUE_UV = BooleanProperty.create("true_uv");
 
   private FunctionalCopycatProperties() {}
 
