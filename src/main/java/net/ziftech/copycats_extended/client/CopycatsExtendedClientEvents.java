@@ -2,7 +2,6 @@ package net.ziftech.copycats_extended.client;
 
 import com.copycatsplus.copycats.foundation.copycat.ICopycatBlock;
 import com.copycatsplus.copycats.foundation.copycat.model.CopycatModelCore;
-import com.copycatsplus.copycats.foundation.copycat.multistate.IMultiStateCopycatBlock;
 
 import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.content.kinetics.base.OrientedRotatingVisual;
@@ -41,7 +40,7 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.ponder.CopycatsExtendedPonderPlugin;
-import net.ziftech.copycats_extended.client.model.*;
+import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel;
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.*;
 import net.ziftech.copycats_extended.registry.ModBlocks;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.ADJUSTABLE_CHAIN_GEARSHIFT.CopycatAdjustableChainGearshiftBlock;
@@ -57,10 +56,6 @@ public final class CopycatsExtendedClientEvents {
 
   @SubscribeEvent
   public static void modifyBakingResult(ModelEvent.ModifyBakingResult event) {
-    CopycatModelCore pyramidModel = new CopycatPyramid_ModelCore();
-    registerModel(event, ModBlocks.COPYCAT_PYRAMID.get(), pyramidModel, true);
-    registerModel(event, ModBlocks.COPYCAT_PYRAMID_LAYER.get(), pyramidModel, true);
-    registerModel(event, ModBlocks.DOUBLE_BLOCK.get(), new DoubleBlock_ModelCore());
     registerCopycatBaseModel(event);
     registerDrillModel(event);
     registerChainConveyorModel(event);
@@ -308,18 +303,6 @@ public final class CopycatsExtendedClientEvents {
     }
   }
 
-  private static void registerModel(ModelEvent.ModifyBakingResult event, Block block,
-                                    CopycatModelCore modelCore, boolean adjustSlopeAO) {
-    for (var state : block.getStateDefinition().getPossibleStates()) {
-      var location = BlockModelShaper.stateToModelLocation(state);
-      event.getModels().computeIfPresent(location, (modelLocation, originalModel) -> {
-        BakedModel model = CopycatModelCore.createModel(originalModel, modelCore);
-        if (adjustSlopeAO)
-          model = new PyramidAmbientOcclusionModel(model);
-        return model;
-      });
-    }
-  }
 
   @SubscribeEvent
   public static void registerBlockEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
@@ -418,8 +401,6 @@ public final class CopycatsExtendedClientEvents {
   public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
     event.register(ICopycatBlock.wrappedColor(),
       ModBlocks.COPYCAT_BASE.get(),
-      ModBlocks.COPYCAT_PYRAMID.get(),
-      ModBlocks.COPYCAT_PYRAMID_LAYER.get(),
       ModBlocks.COPYCAT_CHAIN_CONVEYOR.get(),
       ModBlocks.COPYCAT_DRILL.get(),
       ModBlocks.COPYCAT_SAW.get(),
@@ -430,9 +411,6 @@ public final class CopycatsExtendedClientEvents {
       ModBlocks.COPYCAT_ADJUSTABLE_CHAIN_GEARSHIFT.get(),
       ModBlocks.COPYCAT_MECHANICAL_PRESS.get(),
       ModBlocks.COPYCAT_MECHANICAL_MIXER.get()
-    );
-    event.register(IMultiStateCopycatBlock.wrappedColor(),
-      ModBlocks.DOUBLE_BLOCK.get()
     );
   }
 }
