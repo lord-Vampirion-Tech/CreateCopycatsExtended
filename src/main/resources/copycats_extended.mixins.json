@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.ziftech.copycats_extended.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "refmap": "copycats_extended.refmap.json",
+  "mixins": [
+    "create.ChainConveyorConnectionHandlerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
