@@ -2,10 +2,13 @@ package net.ziftech.copycats_extended;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.DistExecutor;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
 import net.ziftech.copycats_extended.datagen.ModDataGenerators;
+import net.ziftech.copycats_extended.client.CopycatsExtendedClientEvents;
 import net.ziftech.copycats_extended.registry.*;
 
 @Mod(CopycatsExtended.MOD_ID)
@@ -13,6 +16,8 @@ public final class CopycatsExtended {
   public static final String MOD_ID = "copycats_extended";
 
   public CopycatsExtended(IEventBus modEventBus) {
+    DistExecutor.safeRunWhenOn(Dist.CLIENT, () -> () -> CopycatsExtendedClientEvents.register(modEventBus));
+
     ModBlocks.BLOCKS.register(modEventBus);
     ModItems.ITEMS.register(modEventBus);
     ModCreativeModeTabs.TABS.register(modEventBus);
