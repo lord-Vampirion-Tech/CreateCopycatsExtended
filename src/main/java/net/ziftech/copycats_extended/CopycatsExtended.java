@@ -17,7 +17,6 @@ public final class CopycatsExtended {
     ModItems.ITEMS.register(modEventBus);
     ModCreativeModeTabs.TABS.register(modEventBus);
     ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
-    ModRadialWrenchMenus.register();
     modEventBus.addListener(ModMovementBehaviours::register);
     modEventBus.addListener(this::registerCapabilities);
     modEventBus.addListener(ModDataGenerators::gatherData);
