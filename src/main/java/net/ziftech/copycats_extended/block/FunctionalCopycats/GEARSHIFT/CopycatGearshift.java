@@ -40,17 +40,14 @@ import net.ziftech.copycats_extended.registry.ModItems;
 import org.jetbrains.annotations.Nullable;
 
 public class CopycatGearshift extends GearshiftBlock implements ICopycatBlock {
-  public static final BooleanProperty TRUE_UV = FunctionalCopycatProperties.TRUE_UV;
 
   public CopycatGearshift(Properties properties) {
     super(properties);
-    registerDefaultState(defaultBlockState().setValue(TRUE_UV, false));
   }
 
   @Override
   protected void createBlockStateDefinition(StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
     super.createBlockStateDefinition(builder);
-    builder.add(TRUE_UV);
   }
 
   @SuppressWarnings("unchecked")
