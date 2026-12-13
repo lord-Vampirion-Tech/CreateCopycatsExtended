@@ -1,6 +1,8 @@
 package net.ziftech.copycats_extended.block.FunctionalCopycats.CHAIN_CONVEYOR;
 
 import com.copycatsplus.copycats.foundation.copycat.ICopycatBlockEntity;
+import com.copycatsplus.copycats.foundation.copycat.model.neoforge.CopycatModelNeoForge;
+import com.copycatsplus.copycats.utility.neoforge.ModelDataUtils;
 
 import com.simibubi.create.content.contraptions.StructureTransform;
 import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorBlockEntity;
@@ -14,6 +16,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.client.model.data.ModelData;
 
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
 
@@ -91,6 +94,16 @@ public class CopycatChainConveyorBlockEntity extends ChainConveyorBlockEntity im
   public void onLoad() {
     super.onLoad();
     ICopycatBlockEntity.super.onLoad();
+  }
+
+  @Override
+  public ModelData getModelData() {
+    return ModelDataUtils.mergeData(
+      super.getModelData(),
+      ModelData.builder()
+        .with(CopycatModelNeoForge.MATERIAL_PROPERTY, getMaterial())
+        .build()
+    ).build();
   }
 
   @Override
