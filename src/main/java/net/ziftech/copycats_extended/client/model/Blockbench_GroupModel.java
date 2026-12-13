@@ -252,7 +252,6 @@ public final class Blockbench_GroupModel {
         MoveMetadata move = metadata.move();
         System.out.println(
           "    move = " + move.x() + ":" + move.y() + ":" + move.z()
-            + " (model units: " + move.modelX() + ":" + move.modelY() + ":" + move.modelZ() + ")"
         );
       }
       if (metadata.uv() != null) {
@@ -552,17 +551,6 @@ public final class Blockbench_GroupModel {
   }
 
   public record MoveMetadata(int x, int y, int z) {
-    public double modelX() {
-      return x / 16.0;
-    }
-
-    public double modelY() {
-      return y / 16.0;
-    }
-
-    public double modelZ() {
-      return z / 16.0;
-    }
   }
 
   public record UvMetadata(Direction sourceFace, Direction textureFace, int angle) {
