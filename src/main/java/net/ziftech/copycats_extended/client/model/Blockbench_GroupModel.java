@@ -44,24 +44,12 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.util.EnumMap;
 
 import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.*;
 
 public final class Blockbench_GroupModel {
-  private static final Pattern MOVE_METADATA = Pattern.compile("move:(\\d{2}):(\\d{2}):(\\d{2})", Pattern.CASE_INSENSITIVE);
-  private static final Pattern UV_METADATA = Pattern.compile(
-    "uv:(down|up|north|south|west|east):(down|up|north|south|west|east):(-?\\d+)",
-    Pattern.CASE_INSENSITIVE
-  );
-  private static final Pattern UV_SCALE_METADATA = Pattern.compile(
-    "uv_scale:(down|up|north|south|west|east):([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)):" +
-      "([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)):" +
-      "([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)):" +
-      "([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+))",
-    Pattern.CASE_INSENSITIVE
-  );
+  private static final String METADATA_SECTION = "copycats_extended:model_metadata";
 
   private Blockbench_GroupModel() {
   }
@@ -99,10 +87,11 @@ public final class Blockbench_GroupModel {
       List<Integer> originalIndices = readGroupIndices(groups, "original", elements.size(), modelLocation);
       List<Integer> copycatIndices = readGroupIndices(groups, "copycat", elements.size(), modelLocation);
 
+      Map<String, Metadata> originalMetadata = readMetadata(modelLocation, "original");
+      Map<String, Metadata> copycatMetadata = readMetadata(modelLocation, "copycat");
       JsonObject textures = root.getAsJsonObject("textures");
-      List<Piece> originalPieces = createPieces(originalIndices, elements, false, textures, modelLocation, textureGetter);
-      List<Piece> copycatPieces = createPieces(copycatIndices, elements, true, textures, modelLocation, textureGetter);
-      logModelMetadata(modelLocation, originalPieces, copycatPieces);
+      List<Piece> originalPieces = createPieces(originalIndices, elements, false, textures, modelLocation, textureGetter, originalMetadata);
+      List<Piece> copycatPieces = createPieces(copycatIndices, elements, true, textures, modelLocation, textureGetter, copycatMetadata);
       BakedModel originalModel = bakeGroup(root, elements, originalIndices, modelLocation, textureGetter);
       if (translucentOriginal)
         originalModel = new TranslucentBakedModel(originalModel);
@@ -166,13 +155,14 @@ public final class Blockbench_GroupModel {
     boolean copycatGroup,
     JsonObject textures,
     ResourceLocation modelLocation,
-    Function<Material, TextureAtlasSprite> textureGetter
+    Function<Material, TextureAtlasSprite> textureGetter,
+    Map<String, Metadata> metadataByName
   ) {
     List<Piece> result = new ArrayList<>(indices.size());
     for (int index : indices) {
       JsonObject element = elements.get(index).getAsJsonObject();
       String name = element.has("name") ? element.get("name").getAsString() : "<unnamed:" + index + ">";
-      Metadata metadata = readMetadata(name);
+      Metadata metadata = metadataByName.getOrDefault(name, Metadata.EMPTY);
       JsonObject faces = element.getAsJsonObject("faces");
       int cullMask = MutableCullFace.DOWN | MutableCullFace.UP | MutableCullFace.NORTH
         | MutableCullFace.SOUTH | MutableCullFace.WEST | MutableCullFace.EAST;
@@ -215,80 +205,66 @@ public final class Blockbench_GroupModel {
     return List.copyOf(result);
   }
 
-  private static Metadata readMetadata(String name) {
-    Matcher moveMatcher = MOVE_METADATA.matcher(name);
-    MoveMetadata move = null;
-    if (moveMatcher.find()) {
-      move = new MoveMetadata(
-        Integer.parseInt(moveMatcher.group(1)),
-        Integer.parseInt(moveMatcher.group(2)),
-        Integer.parseInt(moveMatcher.group(3))
-      );
+  private static Map<String, Metadata> readMetadata(ResourceLocation modelLocation, String groupName) {
+    ResourceLocation metadataLocation = modelLocation.withSuffix(".mcmeta");
+    var resource = Minecraft.getInstance().getResourceManager().getResource(metadataLocation).orElse(null);
+    if (resource == null)
+      return Map.of();
+
+    try (var input = resource.open(); var reader = new InputStreamReader(input, StandardCharsets.UTF_8)) {
+      JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
+      JsonObject section = root.getAsJsonObject(METADATA_SECTION);
+      if (section == null || !section.has(groupName))
+        return Map.of();
+
+      JsonObject group = section.getAsJsonObject(groupName);
+      Map<String, Metadata> result = new java.util.HashMap<>();
+      for (Map.Entry<String, JsonElement> entry : group.entrySet()) {
+        JsonArray operationsJson = entry.getValue().getAsJsonArray();
+        List<MetadataOperation> operations = new ArrayList<>();
+
+        for (JsonElement operationElement : operationsJson) {
+          JsonObject operation = operationElement.getAsJsonObject();
+          String type = operation.get("type").getAsString();
+          switch (type) {
+            case "move" -> operations.add(new MoveOperation(
+              operation.get("x").getAsFloat(),
+              operation.get("y").getAsFloat(),
+              operation.get("z").getAsFloat()
+            ));
+            case "uv_side" -> operations.add(new UvSideOperation(
+              readDirection(operation, "current_dir"),
+              readDirection(operation, "second_dir")
+            ));
+            case "uv_scale" -> {
+              JsonArray pivot = operation.getAsJsonArray("pivot");
+              JsonArray scale = operation.getAsJsonArray("scale");
+              operations.add(new UvScaleOperation(
+                readDirection(operation, "direction"),
+                pivot.get(0).getAsFloat(),
+                pivot.get(1).getAsFloat(),
+                scale.get(0).getAsFloat(),
+                scale.get(1).getAsFloat()
+              ));
+            }
+            default -> throw new IllegalStateException(
+              "Unknown metadata operation '" + type + "' in " + metadataLocation + " for " + entry.getKey()
+            );
+          }
+        }
+        result.put(entry.getKey(), new Metadata(List.copyOf(operations)));
+      }
+      return Map.copyOf(result);
+    } catch (Exception exception) {
+      throw new IllegalStateException("Failed to load model metadata " + metadataLocation, exception);
     }
-
-    Matcher uvMatcher = UV_METADATA.matcher(name);
-    UvMetadata uv = null;
-    if (uvMatcher.find()) {
-      Direction source = Direction.byName(uvMatcher.group(1).toLowerCase(Locale.ROOT));
-      Direction target = Direction.byName(uvMatcher.group(2).toLowerCase(Locale.ROOT));
-      int angle = Integer.parseInt(uvMatcher.group(3));
-      uv = new UvMetadata(source, target, angle);
-    }
-
-    List<UvScaleMetadata> uvScales = new ArrayList<>();
-    for (String part : name.split(",")) {
-      Matcher uvScaleMatcher = UV_SCALE_METADATA.matcher(part.trim());
-      if (!uvScaleMatcher.matches())
-        continue;
-
-      Direction direction = Direction.byName(uvScaleMatcher.group(1).toLowerCase(Locale.ROOT));
-      uvScales.add(new UvScaleMetadata(
-        direction,
-        Float.parseFloat(uvScaleMatcher.group(2)),
-        Float.parseFloat(uvScaleMatcher.group(3)),
-        Float.parseFloat(uvScaleMatcher.group(4)),
-        Float.parseFloat(uvScaleMatcher.group(5))
-      ));
-    }
-
-    return new Metadata(move, uv, List.copyOf(uvScales));
   }
 
-  private static void logModelMetadata(
-    ResourceLocation modelLocation,
-    List<Piece> originalPieces,
-    List<Piece> copycatPieces
-  ) {
-    System.out.println("[Copycats Extended] Loaded Blockbench model: " + modelLocation);
-    logPieceMetadata("original", originalPieces);
-    logPieceMetadata("copycat", copycatPieces);
-  }
-
-  private static void logPieceMetadata(String groupName, List<Piece> pieces) {
-    for (Piece piece : pieces) {
-      Metadata metadata = piece.metadata();
-      if (metadata.move() == null && metadata.uv() == null && metadata.uvScales().isEmpty())
-        continue;
-
-      System.out.println("  [" + groupName + "] " + piece.name());
-      if (metadata.move() != null) {
-        MoveMetadata move = metadata.move();
-        System.out.println(
-          "    move = " + move.x() + ":" + move.y() + ":" + move.z()
-        );
-      }
-      if (metadata.uv() != null) {
-        UvMetadata uv = metadata.uv();
-        System.out.println("    uv = " + uv.sourceFace() + ":" + uv.textureFace() + ":" + uv.angle());
-      }
-      for (UvScaleMetadata uvScale : metadata.uvScales()) {
-        System.out.println(
-          "    uv_scale = " + uvScale.direction() + ":" +
-            uvScale.pivotU() + ":" + uvScale.pivotV() + ":" +
-            uvScale.scaleU() + ":" + uvScale.scaleV()
-        );
-      }
-    }
+  private static Direction readDirection(JsonObject object, String key) {
+    Direction direction = Direction.byName(object.get(key).getAsString().toLowerCase(Locale.ROOT));
+    if (direction == null)
+      throw new IllegalStateException("Invalid direction '" + object.get(key).getAsString() + "' for " + key);
+    return direction;
   }
 
   private static Map<Direction, FaceUV> readCopycatFaceUVs(
@@ -574,26 +550,26 @@ public final class Blockbench_GroupModel {
     }
   }
 
-  public record Metadata(
-    MoveMetadata move,
-    UvMetadata uv,
-    List<UvScaleMetadata> uvScales
-  ) {
+  public record Metadata(List<MetadataOperation> operations) {
+    private static final Metadata EMPTY = new Metadata(List.of());
   }
 
-  public record MoveMetadata(int x, int y, int z) {
+  public sealed interface MetadataOperation permits MoveOperation, UvSideOperation, UvScaleOperation {
   }
 
-  public record UvMetadata(Direction sourceFace, Direction textureFace, int angle) {
+  public record MoveOperation(float x, float y, float z) implements MetadataOperation {
   }
 
-  public record UvScaleMetadata(
+  public record UvSideOperation(Direction currentDir, Direction secondDir) implements MetadataOperation {
+  }
+
+  public record UvScaleOperation(
     Direction direction,
     float pivotU,
     float pivotV,
     float scaleU,
     float scaleV
-  ) {
+  ) implements MetadataOperation {
   }
 
   public record Piece(
@@ -645,30 +621,69 @@ public final class Blockbench_GroupModel {
       return new double[] {px + originX, py + originY, pz + originZ};
     }
 
-    public QuadTransform rotationTransform(boolean useJsonUV) {
-      QuadTransform elementRotation = rotationAxis == null || rotationAngle == 0
-        ? (quad, sprite) -> true
-        : rotate(
-          pivot(originX, originY, originZ),
-          angle(
-            rotationAxis == Direction.Axis.X ? rotationAngle : 0,
-            rotationAxis == Direction.Axis.Y ? rotationAngle : 0,
-            rotationAxis == Direction.Axis.Z ? rotationAngle : 0
-          )
-        );
-
+    public QuadTransform transform() {
       return (quad, sprite) -> {
-        Direction originalFace = quad.computeLightFace();
-        if (!elementRotation.transformQuad(quad, sprite))
-          return false;
-
-        if (useJsonUV) {
-          FaceUV faceUV = faceUVs.get(originalFace);
-          if (faceUV != null)
-            faceUV.apply(quad, sprite);
+        for (MetadataOperation operation : metadata.operations()) {
+          if (operation instanceof MoveOperation move) {
+            translate(move.x(), move.y(), move.z()).transformQuad(quad, sprite);
+          } else if (operation instanceof UvSideOperation uvSide) {
+            applyUvSide(quad, sprite, uvSide);
+          } else if (operation instanceof UvScaleOperation uvScale) {
+            applyUvScale(quad, sprite, uvScale);
+          }
         }
         return true;
       };
+    }
+
+    private static void applyUvSide(MutableQuad quad, TextureAtlasSprite sprite, UvSideOperation operation) {
+      if (quad.computeLightFace() != operation.currentDir())
+        return;
+
+      int quarterTurns = uvQuarterTurns(operation.currentDir(), operation.secondDir());
+      if (quarterTurns == 0)
+        return;
+
+      float uRange = sprite.getU1() - sprite.getU0();
+      float vRange = sprite.getV1() - sprite.getV0();
+      for (var vertex : quad.vertices) {
+        float u = (vertex.uv.u - sprite.getU0()) / uRange * 16;
+        float v = (vertex.uv.v - sprite.getV0()) / vRange * 16;
+        for (int i = 0; i < quarterTurns; i++) {
+          float nextU = 16 - v;
+          v = u;
+          u = nextU;
+        }
+        vertex.uv.u = sprite.getU(u / 16);
+        vertex.uv.v = sprite.getV(v / 16);
+      }
+    }
+
+    private static int uvQuarterTurns(Direction from, Direction to) {
+      if (from == to)
+        return 0;
+      if (from.getAxis() == to.getAxis())
+        return 2;
+      return switch (from) {
+        case UP, DOWN, NORTH, SOUTH -> to.getAxis() == Direction.Axis.X ? 1 : 3;
+        case EAST, WEST -> to.getAxis() == Direction.Axis.Y ? 1 : 3;
+      };
+    }
+
+    private static void applyUvScale(MutableQuad quad, TextureAtlasSprite sprite, UvScaleOperation operation) {
+      if (quad.computeLightFace() != operation.direction())
+        return;
+
+      float uRange = sprite.getU1() - sprite.getU0();
+      float vRange = sprite.getV1() - sprite.getV0();
+      for (var vertex : quad.vertices) {
+        float u = (vertex.uv.u - sprite.getU0()) / uRange * 16;
+        float v = (vertex.uv.v - sprite.getV0()) / vRange * 16;
+        u = operation.pivotU() + (u - operation.pivotU()) * operation.scaleU();
+        v = operation.pivotV() + (v - operation.pivotV()) * operation.scaleV();
+        vertex.uv.u = sprite.getU(u / 16);
+        vertex.uv.v = sprite.getV(v / 16);
+      }
     }
 
     public QuadTransform uvTransform() {
