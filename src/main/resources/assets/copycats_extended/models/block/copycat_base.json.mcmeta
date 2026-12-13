@@ -1,0 +1,13 @@
+{
+  "copycats_extended:model_metadata": {
+    "copycat": {
+      "CopycatBase": [
+        {
+          "type": "texture_side",
+          "current_dir": "north",
+          "second_dir": "up"
+        }
+      ]
+    }
+  }
+}
