@@ -1,6 +1,5 @@
 package net.ziftech.copycats_extended.client.model.FUNCTIONALS;
 
-import net.ziftech.copycats_extended.block.FunctionalCopycats.CHAIN_CONVEYOR.CopycatChainConveyorBlock;
 import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel.GroupModel;
 import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel.Piece;
 
@@ -13,7 +12,7 @@ import static com.copycatsplus.copycats.foundation.copycat.model.assembly.Copyca
 
 public class CopycatChainConveyorModelCore extends _CopycatFunctionalModelCore {
   public CopycatChainConveyorModelCore(GroupModel groups) {
-    super(groups, CopycatChainConveyorBlock.TRUE_UV, null, null);
+    super(groups, null, null);
   }
 
   @Override
