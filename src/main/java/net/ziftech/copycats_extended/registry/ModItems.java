@@ -50,7 +50,7 @@ public final class ModItems {
     });
   }
 
-  public static final DeferredItem<BlockItem> BASE_BLOCK = newItem("base_block", ModBlocks.BASE_BLOCK);
+  public static final DeferredItem<BlockItem> BASE_BLOCK = newItem("base_block", ModBlocks.BASE_BLOCK);\n  public static final DeferredItem<BlockItem> COPYCAT_BASE = newItem("copycat_base", ModBlocks.COPYCAT_BASE,\n    CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
   public static final DeferredItem<BlockItem> COPYCAT_PYRAMID = newItem("copycat_pyramid", ModBlocks.COPYCAT_PYRAMID,
     CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
   public static final DeferredItem<BlockItem> COPYCAT_PYRAMID_LAYER = newItem("copycat_pyramid_layer", ModBlocks.COPYCAT_PYRAMID_LAYER,
@@ -99,7 +99,7 @@ public final class ModItems {
   );
 
   public static List<Item> getCreativeTabItems() {
-    return List.of(BASE_BLOCK.get(), COPYCAT_PYRAMID.get(), COPYCAT_PYRAMID_LAYER.get(),
+    return List.of(BASE_BLOCK.get(), COPYCAT_BASE.get(), COPYCAT_PYRAMID.get(), COPYCAT_PYRAMID_LAYER.get(),
       DOUBLE_COPYCAT.get(), COPYCAT_CHAIN_CONVEYOR.get(), COPYCAT_DRILL.get(), COPYCAT_SAW.get(), COPYCAT_GEARBOX.get(),
       VERTICAL_COPYCAT_GEARBOX.get(), COPYCAT_CLUTCH.get(), COPYCAT_CHAIN_DRIVE.get(), COPYCAT_ADJUSTABLE_CHAIN_GEARSHIFT.get(), COPYCAT_GEARSHIFT.get(), COPYCAT_MECHANICAL_PRESS.get(), COPYCAT_MECHANICAL_MIXER.get());
   }
