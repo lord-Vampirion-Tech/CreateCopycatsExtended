@@ -1,0 +1,31 @@
+{
+  "format_version": "1.9.0",
+  "credit": "Copycat base test model",
+  "textures": {
+    "CopycatBase": "copycats_extended:block/copycat",
+    "particle": "copycats_extended:block/copycat"
+  },
+  "elements": [
+    {
+      "name": "CopycatBase",
+      "from": [0, 0, 0],
+      "to": [16, 16, 16],
+      "faces": {
+        "north": { "uv": [0, 0, 16, 16], "texture": "#CopycatBase" },
+        "east": { "uv": [0, 0, 16, 16], "texture": "#CopycatBase" },
+        "south": { "uv": [0, 0, 16, 16], "texture": "#CopycatBase" },
+        "west": { "uv": [0, 0, 16, 16], "texture": "#CopycatBase" },
+        "up": { "uv": [0, 0, 16, 16], "texture": "#CopycatBase" },
+        "down": { "uv": [0, 0, 16, 16], "texture": "#CopycatBase" }
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "copycat",
+      "origin": [8, 8, 8],
+      "color": 0,
+      "children": [0]
+    }
+  ]
+}
