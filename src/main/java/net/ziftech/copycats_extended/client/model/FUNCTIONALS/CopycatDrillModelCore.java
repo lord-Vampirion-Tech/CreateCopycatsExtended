@@ -32,8 +32,7 @@ public class CopycatDrillModelCore extends _CopycatFunctionalModelCore {
   };
 
   public CopycatDrillModelCore(GroupModel groups) {
-    super(groups, CopycatDrillBlock.TRUE_UV,
-      CopycatDrillModelCore::getFacingQuadTransform,
+    super(groups, CopycatDrillModelCore::getFacingQuadTransform,
       CopycatDrillModelCore::getFacingTransform);
   }
 
