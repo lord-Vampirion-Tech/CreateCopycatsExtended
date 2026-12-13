@@ -261,6 +261,10 @@ public final class Blockbench_GroupModel {
               readDirection(operation, "current_dir"),
               readDirection(operation, "second_dir")
             ));
+            case "texture_side" -> operations.add(new TextureSideOperation(
+              readDirection(operation, "current_dir"),
+              readDirection(operation, "second_dir")
+            ));
             case "uv_scale" -> {
               JsonArray pivot = operation.getAsJsonArray("pivot");
               JsonArray scale = operation.getAsJsonArray("scale");
@@ -691,13 +695,16 @@ public final class Blockbench_GroupModel {
     private static final Metadata EMPTY = new Metadata(List.of());
   }
 
-  public sealed interface MetadataOperation permits MoveOperation, UvSideOperation, UvScaleOperation {
+  public sealed interface MetadataOperation permits MoveOperation, UvSideOperation, TextureSideOperation, UvScaleOperation {
   }
 
   public record MoveOperation(float x, float y, float z) implements MetadataOperation {
   }
 
   public record UvSideOperation(Direction currentDir, Direction secondDir) implements MetadataOperation {
+  }
+
+  public record TextureSideOperation(Direction currentDir, Direction secondDir) implements MetadataOperation {
   }
 
   public record UvScaleOperation(
