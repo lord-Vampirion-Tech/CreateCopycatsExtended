@@ -52,17 +52,14 @@ public class CopycatChainDriveBlock extends ChainDriveBlock implements ICopycatB
   public static final net.minecraft.world.level.block.state.properties.Property<ChainDriveBlock.Part> PART = ChainDriveBlock.PART;
   public static final net.minecraft.world.level.block.state.properties.BooleanProperty CONNECTED_ALONG_FIRST_COORDINATE =
       ChainDriveBlock.CONNECTED_ALONG_FIRST_COORDINATE;
-  public static final net.minecraft.world.level.block.state.properties.BooleanProperty TRUE_UV =
-      FunctionalCopycatProperties.TRUE_UV;
 
   public CopycatChainDriveBlock(Properties properties) {
     super(properties);
-    registerDefaultState(defaultBlockState().setValue(TRUE_UV, false));
   }
 
   @Override
   protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
-    super.createBlockStateDefinition(builder.add(TRUE_UV));
+    super.createBlockStateDefinition(builder);
   }
 
   @SuppressWarnings("unchecked")
@@ -179,7 +176,7 @@ public class CopycatChainDriveBlock extends ChainDriveBlock implements ICopycatB
   @Override
   public BlockState updateAfterWrenched(BlockState newState, UseOnContext context) {
     Axis axis = newState.getValue(AXIS);
-    newState = defaultBlockState().setValue(AXIS, axis).setValue(TRUE_UV, newState.getValue(TRUE_UV));
+    newState = defaultBlockState().setValue(AXIS, axis);
     if (newState.hasProperty(BlockStateProperties.POWERED))
       newState = newState.setValue(BlockStateProperties.POWERED, context.getLevel().hasNeighborSignal(context.getClickedPos()));
     for (Direction facing : Iterate.directions) {
