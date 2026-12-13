@@ -12,7 +12,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import net.ziftech.copycats_extended.CopycatsExtended;
-import net.ziftech.copycats_extended.block.DoubleBlock_Entity;
+import net.ziftech.copycats_extended.block.DoubleBlock_Entity;\nimport net.ziftech.copycats_extended.block.CopycatBaseBlockEntity;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.ADJUSTABLE_CHAIN_GEARSHIFT.CopycatAdjustableChainGearshiftBlockEntity;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.CHAIN_CONVEYOR.CopycatChainConveyorBlockEntity;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.CLUTCH.CopycatClutchEntity;
@@ -43,7 +43,7 @@ public final class ModBlockEntities {
   public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatPyramid_Entity>> COPYCAT_PYRAMID =
     registerBlockEntity("copycat_pyramid", CopycatPyramid_Entity::new,
       ModBlocks.COPYCAT_PYRAMID, ModBlocks.COPYCAT_PYRAMID_LAYER);
-  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DoubleBlock_Entity>> DOUBLE_COPYCAT =
+  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatBaseBlockEntity>> COPYCAT_BASE =\n    registerBlockEntity("copycat_base", CopycatBaseBlockEntity::new, ModBlocks.COPYCAT_BASE);\n  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DoubleBlock_Entity>> DOUBLE_COPYCAT =
     registerBlockEntity("double_copycat", DoubleBlock_Entity::new, ModBlocks.DOUBLE_BLOCK);
   public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatChainConveyorBlockEntity>> COPYCAT_CHAIN_CONVEYOR =
     registerBlockEntity("chain_conveyor", CopycatChainConveyorBlockEntity::new, ModBlocks.COPYCAT_CHAIN_CONVEYOR);
