@@ -35,7 +35,9 @@ public class ModBlocks {
     return BLOCKS.register(name, () -> factory.apply(BlockBehaviour.Properties.of().strength(1.5F, 6.0F).noOcclusion()));
   }
 
-  public static final DeferredBlock<Block> BASE_BLOCK = registerBlock("base_block", Block::new);\n  public static final DeferredBlock<CopycatBaseBlock> COPYCAT_BASE =\n    registerCopycatBlock("copycat_base", CopycatBaseBlock::new);
+  public static final DeferredBlock<Block> BASE_BLOCK = registerBlock("base_block", Block::new);
+  public static final DeferredBlock<CopycatBaseBlock> COPYCAT_BASE =
+    registerCopycatBlock("copycat_base", CopycatBaseBlock::new);
   public static final DeferredBlock<BASE_CopycatPyramidBlock> COPYCAT_PYRAMID =
     registerCopycatBlock("copycat_pyramid", CopycatPyramidBase::new);
   public static final DeferredBlock<BASE_CopycatPyramidBlock> COPYCAT_PYRAMID_LAYER =

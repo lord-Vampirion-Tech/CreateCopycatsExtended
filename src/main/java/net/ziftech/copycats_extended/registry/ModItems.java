@@ -50,7 +50,9 @@ public final class ModItems {
     });
   }
 
-  public static final DeferredItem<BlockItem> BASE_BLOCK = newItem("base_block", ModBlocks.BASE_BLOCK);\n  public static final DeferredItem<BlockItem> COPYCAT_BASE = newItem("copycat_base", ModBlocks.COPYCAT_BASE,\n    CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
+  public static final DeferredItem<BlockItem> BASE_BLOCK = newItem("base_block", ModBlocks.BASE_BLOCK);
+  public static final DeferredItem<BlockItem> COPYCAT_BASE = newItem("copycat_base", ModBlocks.COPYCAT_BASE,
+    CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
   public static final DeferredItem<BlockItem> COPYCAT_PYRAMID = newItem("copycat_pyramid", ModBlocks.COPYCAT_PYRAMID,
     CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
   public static final DeferredItem<BlockItem> COPYCAT_PYRAMID_LAYER = newItem("copycat_pyramid_layer", ModBlocks.COPYCAT_PYRAMID_LAYER,
