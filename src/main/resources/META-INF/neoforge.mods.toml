@@ -1,4 +1,7 @@
 modLoader="javafml"
+
+[[mixins]]
+config="copycats_extended.mixins.json"
 loaderVersion="[4,)"
 license="${mod_license}"
 
