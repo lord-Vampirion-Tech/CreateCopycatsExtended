@@ -59,26 +59,23 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
   private void emitOriginal(CopycatRenderContext context, BlockState state) {
     for (Piece piece : groups.originalPieces()) {
       var offset = vec3(piece.pos_x(), piece.pos_y(), piece.pos_z());
-      var selection = aabb(piece.size_x(), piece.size_y(), piece.size_z());
-      var selection_offset = selection.move(piece.move_x(), piece.move_y(), piece.move_z());
+      var selection = aabb(piece.size_x(), piece.size_y(), piece.size_z())
+        .move(piece.pos_x(), piece.pos_y(), piece.pos_z());
 
       if (originalRotation == null) {
         context.assemblePiece(
           AssemblyTransform.IDENTITY,
           offset,
-          selection_offset,
-          cull(piece.cullMask()),
-          piece.transform(false));
+          selection,
+          cull(piece.cullMask())
+        );
       } else {
-        QuadTransform pieceTransform = piece.transform(false);
-        QuadTransform stateRotation = originalRotation.apply(state);
         context.assemblePiece(
           AssemblyTransform.IDENTITY,
           offset,
-          selection_offset,
+          selection,
           cull(piece.cullMask()),
-          (quad, sprite) ->
-            pieceTransform.transformQuad(quad, sprite) && stateRotation.transformQuad(quad, sprite)
+          originalRotation.apply(state)
         );
       }
     }
