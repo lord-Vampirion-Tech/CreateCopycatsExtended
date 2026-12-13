@@ -11,12 +11,9 @@ import net.ziftech.copycats_extended.block.FunctionalCopycats.FunctionalCopycatP
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
 
 public class CopycatChainConveyorBlock extends CCWaterloggedCopycatBlock {
-  public static final net.minecraft.world.level.block.state.properties.BooleanProperty TRUE_UV =
-    FunctionalCopycatProperties.TRUE_UV;
 
   public CopycatChainConveyorBlock(Properties properties) {
     super(properties);
-    registerDefaultState(defaultBlockState().setValue(TRUE_UV, false));
   }
 
   @Override
@@ -25,7 +22,7 @@ public class CopycatChainConveyorBlock extends CCWaterloggedCopycatBlock {
   }
 
   protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
-    super.createBlockStateDefinition(builder.add(TRUE_UV));
+    super.createBlockStateDefinition(builder);
   }
 
   @Override
