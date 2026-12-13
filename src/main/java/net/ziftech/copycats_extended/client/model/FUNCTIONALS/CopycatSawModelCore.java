@@ -14,8 +14,7 @@ import static com.copycatsplus.copycats.foundation.copycat.model.assembly.Copyca
 
 public class CopycatSawModelCore extends _CopycatFunctionalModelCore {
   public CopycatSawModelCore(GroupModel groups) {
-    super(groups, CopycatSawBlock.TRUE_UV,
-      CopycatSawModelCore::getOriginalRotation,
+    super(groups, CopycatSawModelCore::getOriginalRotation,
       CopycatSawModelCore::getCopycatRotation);
   }
 
