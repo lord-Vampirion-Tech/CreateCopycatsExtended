@@ -328,7 +328,7 @@ public final class CopycatsExtendedClientEvents {
     event.enqueueWork(() -> {
       SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_CHAIN_CONVEYOR.get())
         .factory(ChainConveyorVisual::new)
-        .skipVanillaRender(be -> true)
+        .skipVanillaRender(be -> false)
         .apply();
 
       SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_SAW.get())
