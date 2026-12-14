@@ -109,12 +109,16 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
               && stateRotation.transformQuad(quad, sprite)
         ));
       } else {
+        QuadTransform elementRotation = piece.rotationTransform();
+        QuadTransform pieceTransform = piece.transform(false);
         assemblePieceWithTextureSides(context, piece, () -> context.assemblePiece(
           transform,
           offset,
           selection_offset,
           cull(piece.cullMask()),
-          piece.transform(false)
+          (quad, sprite) ->
+            elementRotation.transformQuad(quad, sprite)
+              && pieceTransform.transformQuad(quad, sprite)
         ));
       }
     }
