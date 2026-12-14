@@ -110,7 +110,7 @@ public class CopycatChainConveyorBlock extends ChainConveyorBlock implements ICo
 
   @Override
   public float getEnchantPowerBonus(BlockState state, LevelReader level, BlockPos pos) {
-    return (int) ICopycatBlock.getMaterial(level, pos).getEnchantPowerBonus(level, pos);
+    return ICopycatBlock.getMaterial(level, pos).getEnchantPowerBonus(level, pos);
   }
 
   @Override
