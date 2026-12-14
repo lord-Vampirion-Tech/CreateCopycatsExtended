@@ -207,6 +207,7 @@ public final class Blockbench_GroupModel {
         ? Direction.Axis.valueOf(rotation.get("axis").getAsString().toUpperCase(Locale.ROOT))
         : null;
       float rotationAngle = rotation != null ? rotation.get("angle").getAsFloat() : 0;
+      boolean rotationRescale = rotation != null && rotation.has("rescale") && rotation.get("rescale").getAsBoolean();
 
       float moveX = 0;
       float moveY = 0;
@@ -224,7 +225,7 @@ public final class Blockbench_GroupModel {
         posX, posY, posZ, originX, originY, originZ,
         sizeX, sizeY, sizeZ,
         moveX, moveY, moveZ,
-        rotationAxis, rotationAngle, cullMask, faceUVs, faceUvCoordinates
+        rotationAxis, rotationAngle, rotationRescale, cullMask, faceUVs, faceUvCoordinates
       ));
     }
     return List.copyOf(result);
@@ -733,6 +734,7 @@ public final class Blockbench_GroupModel {
     float move_z,
     Direction.Axis rotationAxis,
     float rotationAngle,
+    boolean rotationRescale,
     int cullMask,
     Map<Direction, FaceUV> faceUVs,
     Map<Direction, float[]> faceUvCoordinates
@@ -745,6 +747,14 @@ public final class Blockbench_GroupModel {
       double py = y - originY;
       double pz = z - originZ;
       double radians = Math.toRadians(rotationAngle);
+      if (rotationRescale) {
+        double factor = 1.0 / Math.cos(radians);
+        switch (rotationAxis) {
+          case X -> { py *= factor; pz *= factor; }
+          case Y -> { px *= factor; pz *= factor; }
+          case Z -> { px *= factor; py *= factor; }
+        }
+      }
       double sin = Math.sin(radians);
       double cos = Math.cos(radians);
 
@@ -785,8 +795,42 @@ public final class Blockbench_GroupModel {
             applyUvScale(quad, sprite, uvScale);
           }
         }
+        applyElementRotation(quad);
         return true;
       };
+    }
+
+    private void applyElementRotation(MutableQuad quad) {
+      if (rotationAxis == null || rotationAngle == 0)
+        return;
+
+      if (rotationRescale) {
+        float factor = (float) (1.0 / Math.cos(Math.toRadians(rotationAngle)));
+        float pivotX = (float) (originX / 16.0);
+        float pivotY = (float) (originY / 16.0);
+        float pivotZ = (float) (originZ / 16.0);
+        for (var vertex : quad.vertices) {
+          switch (rotationAxis) {
+            case X -> {
+              vertex.xyz.y = pivotY + (vertex.xyz.y - pivotY) * factor;
+              vertex.xyz.z = pivotZ + (vertex.xyz.z - pivotZ) * factor;
+            }
+            case Y -> {
+              vertex.xyz.x = pivotX + (vertex.xyz.x - pivotX) * factor;
+              vertex.xyz.z = pivotZ + (vertex.xyz.z - pivotZ) * factor;
+            }
+            case Z -> {
+              vertex.xyz.x = pivotX + (vertex.xyz.x - pivotX) * factor;
+              vertex.xyz.y = pivotY + (vertex.xyz.y - pivotY) * factor;
+            }
+          }
+        }
+      }
+
+      float x = rotationAxis == Direction.Axis.X ? rotationAngle : 0;
+      float y = rotationAxis == Direction.Axis.Y ? rotationAngle : 0;
+      float z = rotationAxis == Direction.Axis.Z ? rotationAngle : 0;
+      rotate(pivot(originX, originY, originZ), angle(x, y, z)).transformQuad(quad, null);
     }
 
     private static void applyUvSide(
