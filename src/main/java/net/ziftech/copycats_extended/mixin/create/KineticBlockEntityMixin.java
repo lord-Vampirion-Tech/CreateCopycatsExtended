@@ -17,7 +17,8 @@ public abstract class KineticBlockEntityMixin {
 
   @Inject(method = "getStressConfigKey", at = @At("HEAD"), cancellable = true)
   private void copycatsExtended$useChainConveyorStressValues(CallbackInfoReturnable<Block> cir) {
-    if (getBlockState().getBlock() == ModBlocks.COPYCAT_CHAIN_CONVEYOR.get())
+    if (((KineticBlockEntity) (Object) this).getBlockState().getBlock()
+      == ModBlocks.COPYCAT_CHAIN_CONVEYOR.get())
       cir.setReturnValue(AllBlocks.CHAIN_CONVEYOR.get());
   }
 }
