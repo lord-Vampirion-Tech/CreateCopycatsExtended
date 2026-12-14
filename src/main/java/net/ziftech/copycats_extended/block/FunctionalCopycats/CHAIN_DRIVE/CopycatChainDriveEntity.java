@@ -6,7 +6,6 @@ import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.schematics.requirement.ItemRequirement;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
@@ -32,26 +31,6 @@ public class CopycatChainDriveEntity extends KineticBlockEntity implements ICopy
   @Override public void setConsumedItemInternal(ItemStack value) { consumedItem = value; }
   @Override public void setCTEnabledInternal(boolean value) { enableCT = value; }
   @Override public void onLoad() { super.onLoad(); ICopycatBlockEntity.super.onLoad(); }
-
-  @Override
-  public float propagateRotationTo(KineticBlockEntity target, BlockState stateFrom, BlockState stateTo,
-      BlockPos diff, boolean connectedViaAxes, boolean connectedViaCogs) {
-    if (!(target instanceof CopycatChainDriveEntity))
-      return 0;
-    Direction direction = Direction.getNearest(diff.getX(), diff.getY(), diff.getZ());
-    return com.simibubi.create.content.kinetics.chainDrive.ChainDriveBlock.areBlocksConnected(
-        stateFrom, stateTo, direction) ? 1 : 0;
-  }
-
-  @Override
-  public boolean isCustomConnection(KineticBlockEntity other, BlockState state, BlockState otherState) {
-    return other instanceof CopycatChainDriveEntity
-        && com.simibubi.create.content.kinetics.chainDrive.ChainDriveBlock.areBlocksConnected(
-            state, otherState, Direction.getNearest(
-                other.getBlockPos().getX() - getBlockPos().getX(),
-                other.getBlockPos().getY() - getBlockPos().getY(),
-                other.getBlockPos().getZ() - getBlockPos().getZ()));
-  }
 
   @Override
   public ItemRequirement getRequiredItems(BlockState state) {
