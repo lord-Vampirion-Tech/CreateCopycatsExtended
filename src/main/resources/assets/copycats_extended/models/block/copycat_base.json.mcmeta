@@ -2,26 +2,82 @@
   "copycats_extended:model_metadata": {
     "original": {},
     "copycat": {
-      "CopycatBase": [
+      "1": [
         {
           "type": "texture_side",
           "current_dir": "north",
           "second_dir": "up"
         },
         {
+          "type": "move",
+          "x": 8,
+          "y": 8,
+          "z": 0
+        }
+      ],
+      "2": [
+        {
+          "type": "move",
+          "x": 8,
+          "y": 8,
+          "z": 8
+        }
+      ],
+      "3": [
+        {
           "type": "texture_side",
-          "current_dir": "south",
+          "current_dir": "north",
           "second_dir": "up"
         },
         {
+          "type": "move",
+          "x": 0,
+          "y": 8,
+          "z": 0
+        }
+      ],
+      "4": [
+        {
+          "type": "move",
+          "x": 0,
+          "y": 8,
+          "z": 8
+        }
+      ],
+      "5": [
+        {
           "type": "texture_side",
-          "current_dir": "east",
+          "current_dir": "north",
           "second_dir": "up"
         },
         {
+          "type": "move",
+          "x": 8,
+          "y": 0,
+          "z": 0
+        }
+      ],
+      "6": [
+        {
+          "type": "move",
+          "x": 8,
+          "y": 0,
+          "z": 8
+        }
+      ],
+      "7": [
+        {
           "type": "texture_side",
-          "current_dir": "west",
+          "current_dir": "north",
           "second_dir": "up"
+        }
+      ],
+      "8": [
+        {
+          "type": "move",
+          "x": 0,
+          "y": 0,
+          "z": 8
         }
       ]
     }
