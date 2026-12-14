@@ -1,3 +1,4 @@
+/*
 package net.ziftech.copycats_extended.block.FunctionalCopycats.CHAIN_CONVEYOR;
 
 import com.copycatsplus.copycats.foundation.copycat.ICopycatBlockEntity;
@@ -135,3 +136,5 @@ public class CopycatChainConveyorBlockEntity extends ChainConveyorBlockEntity im
     ICopycatBlockEntity.super.transform(blockEntity, transform);
   }
 }
+
+*/
