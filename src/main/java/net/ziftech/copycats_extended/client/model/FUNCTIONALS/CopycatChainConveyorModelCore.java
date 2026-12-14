@@ -22,8 +22,11 @@ public class CopycatChainConveyorModelCore extends _CopycatFunctionalModelCore {
     CopycatRenderContext context,
     BlockState material
   ) {
-    if (MATERIAL_KEY.equals(key))
+    if (ORIGINAL_KEY.equals(key)) {
+      super.emitCopycatQuads(key, state, context, material);
+    } else if (MATERIAL_KEY.equals(key)) {
       emitCopycat(context, state);
+    }
   }
 
   @Override
