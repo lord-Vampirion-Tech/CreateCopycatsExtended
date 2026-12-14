@@ -5,7 +5,8 @@
   "compatibilityLevel": "JAVA_21",
   "refmap": "copycats_extended.refmap.json",
   "mixins": [
-    "create.ChainConveyorConnectionHandlerMixin"
+    "create.ChainConveyorConnectionHandlerMixin",
+    "create.KineticBlockEntityMixin"
   ],
   "injectors": {
     "defaultRequire": 1
