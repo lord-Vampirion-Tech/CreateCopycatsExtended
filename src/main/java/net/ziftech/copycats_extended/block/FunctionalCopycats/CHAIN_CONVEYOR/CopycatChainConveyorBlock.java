@@ -1,3 +1,4 @@
+/*
 package net.ziftech.copycats_extended.block.FunctionalCopycats.CHAIN_CONVEYOR;
 
 import com.copycatsplus.copycats.foundation.copycat.ICopycatBlock;
@@ -181,3 +182,5 @@ public class CopycatChainConveyorBlock extends ChainConveyorBlock implements ICo
       (oldState, world, blockPos, replacement, moving) -> super.onRemove(oldState, world, blockPos, replacement, moving));
   }
 }
+
+*/
