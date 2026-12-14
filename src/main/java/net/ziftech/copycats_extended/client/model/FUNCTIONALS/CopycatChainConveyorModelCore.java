@@ -16,6 +16,17 @@ public class CopycatChainConveyorModelCore extends _CopycatFunctionalModelCore {
   }
 
   @Override
+  public void emitCopycatQuads(
+    String key,
+    BlockState state,
+    CopycatRenderContext context,
+    BlockState material
+  ) {
+    if (MATERIAL_KEY.equals(key))
+      emitCopycat(context, state);
+  }
+
+  @Override
   protected void emitCopycat(CopycatRenderContext context, BlockState state) {
     for (Piece piece : groups.copycatPieces()) {
       var offset = vec3(piece.pos_x(), piece.pos_y(), piece.pos_z());
