@@ -108,7 +108,7 @@ public class CopycatChainConveyorBlockEntity extends ChainConveyorBlockEntity im
 
   @Override
   public ItemRequirement getRequiredItems(BlockState state) {
-    return ICopycatBlockEntity.super.getRequiredItems(state);
+    return ICopycatBlockEntity.super.getRequiredItems(state).union(super.getRequiredItems(state));
   }
 
   @Override
