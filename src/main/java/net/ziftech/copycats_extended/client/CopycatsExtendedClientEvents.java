@@ -60,6 +60,7 @@ public final class CopycatsExtendedClientEvents {
 
   public static void modifyBakingResult(ModelEvent.ModifyBakingResult event) {
     registerCopycatBaseModel(event);
+    registerChainConveyorModel(event);
     registerDrillModel(event);
     registerSawModel(event);
     registerGearboxModel(event);
@@ -79,6 +80,16 @@ public final class CopycatsExtendedClientEvents {
     var groups = Blockbench_GroupModel.loadModel(model, event.getTextureGetter());
 
     registerModel(event, block, new CopycatBaseModelCore(groups));
+  }
+
+  private static void registerChainConveyorModel(ModelEvent.ModifyBakingResult event) {
+    var block = ModBlocks.COPYCAT_CHAIN_CONVEYOR.get();
+    ResourceLocation model = ResourceLocation.fromNamespaceAndPath(
+      CopycatsExtended.MOD_ID, "models/block/chain_conveyor/block.json"
+    );
+    var groups = Blockbench_GroupModel.loadModel(model, event.getTextureGetter());
+
+    registerModel(event, block, new CopycatChainConveyorModelCore(groups));
   }
 
   private static void registerDrillModel(ModelEvent.ModifyBakingResult event) {
@@ -388,6 +399,7 @@ public final class CopycatsExtendedClientEvents {
   public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
     event.register(ICopycatBlock.wrappedColor(),
       ModBlocks.COPYCAT_BASE.get(),
+      ModBlocks.COPYCAT_CHAIN_CONVEYOR.get(),
       ModBlocks.COPYCAT_DRILL.get(),
       ModBlocks.COPYCAT_SAW.get(),
       ModBlocks.COPYCAT_GEARBOX.get(),
