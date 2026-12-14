@@ -129,9 +129,10 @@ public class CopycatChainConveyorBlock extends ChainConveyorBlock implements ICo
     return ICopycatBlock.getMaterial(level, pos).getDestroyProgress(player, level, pos);
   }
 
+  @SuppressWarnings("unchecked")
   @Override
   public Class<ChainConveyorBlockEntity> getBlockEntityClass() {
-    return ChainConveyorBlockEntity.class;
+    return (Class<ChainConveyorBlockEntity>) (Class<?>) CopycatChainConveyorBlockEntity.class;
   }
 
   @Override
