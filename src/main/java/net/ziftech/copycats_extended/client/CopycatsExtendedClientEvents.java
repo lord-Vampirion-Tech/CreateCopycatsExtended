@@ -8,8 +8,6 @@ import com.simibubi.create.content.kinetics.base.OrientedRotatingVisual;
 import com.simibubi.create.content.kinetics.base.SingleAxisRotatingVisual;
 import com.simibubi.create.content.kinetics.base.ShaftRenderer;
 import com.simibubi.create.content.kinetics.chainDrive.ChainDriveBlock;
-import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorRenderer;
-import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorVisual;
 import com.simibubi.create.content.kinetics.drill.DrillRenderer;
 import com.simibubi.create.content.kinetics.gearbox.GearboxRenderer;
 import com.simibubi.create.content.kinetics.gearbox.GearboxVisual;
@@ -62,7 +60,6 @@ public final class CopycatsExtendedClientEvents {
 
   public static void modifyBakingResult(ModelEvent.ModifyBakingResult event) {
     registerCopycatBaseModel(event);
-    registerChainConveyorModel(event);
     registerDrillModel(event);
     registerSawModel(event);
     registerGearboxModel(event);
@@ -82,16 +79,6 @@ public final class CopycatsExtendedClientEvents {
     var groups = Blockbench_GroupModel.loadModel(model, event.getTextureGetter());
 
     registerModel(event, block, new CopycatBaseModelCore(groups));
-  }
-
-  private static void registerChainConveyorModel(ModelEvent.ModifyBakingResult event) {
-    var block = ModBlocks.COPYCAT_CHAIN_CONVEYOR.get();
-    ResourceLocation model = ResourceLocation.fromNamespaceAndPath(
-      CopycatsExtended.MOD_ID, "models/block/chain_conveyor/block.json"
-    );
-    var groups = Blockbench_GroupModel.loadModel(model, event.getTextureGetter());
-
-    registerModel(event, block, new CopycatChainConveyorModelCore(groups));
   }
 
   private static void registerDrillModel(ModelEvent.ModifyBakingResult event) {
@@ -310,7 +297,6 @@ public final class CopycatsExtendedClientEvents {
 
 
   public static void registerBlockEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
-    event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_CHAIN_CONVEYOR.get(), ChainConveyorRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_DRILL.get(), DrillRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_SAW.get(), CopycatSawRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_GEARBOX.get(), GearboxRenderer::new);
@@ -326,11 +312,6 @@ public final class CopycatsExtendedClientEvents {
     PonderIndex.addPlugin(new CopycatsExtendedPonderPlugin());
 
     event.enqueueWork(() -> {
-      SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_CHAIN_CONVEYOR.get())
-        .factory(ChainConveyorVisual::new)
-        .skipVanillaRender(be -> false)
-        .apply();
-
       SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_SAW.get())
         .factory(SawVisual::new)
         .skipVanillaRender(be -> false)
@@ -407,7 +388,6 @@ public final class CopycatsExtendedClientEvents {
   public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
     event.register(ICopycatBlock.wrappedColor(),
       ModBlocks.COPYCAT_BASE.get(),
-      ModBlocks.COPYCAT_CHAIN_CONVEYOR.get(),
       ModBlocks.COPYCAT_DRILL.get(),
       ModBlocks.COPYCAT_SAW.get(),
       ModBlocks.COPYCAT_GEARBOX.get(),
