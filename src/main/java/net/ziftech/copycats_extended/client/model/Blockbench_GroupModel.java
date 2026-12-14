@@ -795,6 +795,12 @@ public final class Blockbench_GroupModel {
             applyUvScale(quad, sprite, uvScale);
           }
         }
+        return true;
+      };
+    }
+
+    public QuadTransform rotationTransform() {
+      return (quad, sprite) -> {
         applyElementRotation(quad);
         return true;
       };
