@@ -53,8 +53,6 @@ public final class ModItems {
   public static final DeferredItem<BlockItem> BASE_BLOCK = newItem("base_block", ModBlocks.BASE_BLOCK);
   public static final DeferredItem<BlockItem> COPYCAT_BASE = newItem("copycat_base", ModBlocks.COPYCAT_BASE,
     CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
-  public static final DeferredItem<BlockItem> COPYCAT_CHAIN_CONVEYOR = newItem("chain_conveyor", ModBlocks.COPYCAT_CHAIN_CONVEYOR,
-    CopycatCharacteristics.COPYCAT, CopycatCharacteristics.FUNCTIONAL);
   public static final DeferredItem<BlockItem> COPYCAT_DRILL = newItem("copycat_drill", ModBlocks.COPYCAT_DRILL,
     CopycatCharacteristics.COPYCAT, CopycatCharacteristics.FUNCTIONAL);
   public static final DeferredItem<BlockItem> COPYCAT_SAW = newItem("copycat_saw", ModBlocks.COPYCAT_SAW,
