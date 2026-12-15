@@ -4,7 +4,7 @@
     "copycat": {
       "Top": [
         {
-          "type": "move",
+          "type": "texture_move",
           "x": 0,
           "y": 14,
           "z": 0
@@ -12,7 +12,7 @@
       ],
       "Side": [
         {
-          "type": "move",
+          "type": "texture_move",
           "x": 0,
           "y": 2,
           "z": 14
