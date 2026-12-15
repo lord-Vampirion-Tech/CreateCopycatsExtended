@@ -260,10 +260,10 @@ public final class Blockbench_GroupModel {
               readDirection(operation, "second_dir")
             ));
             case "texture_rotate" -> {
-              int angle = operation.get("angle").getAsInt();
-              if (angle != 0 && angle != 90 && angle != 180 && angle != 270)
-                throw new IllegalStateException("Invalid texture rotation angle " + angle + " in " + metadataLocation);
-              operations.add(new TextureRotateOperation(readDirection(operation, "direction"), angle));
+              int rotation = operation.get("rot").getAsInt();
+              if (rotation != 0 && rotation != 90 && rotation != 180 && rotation != 270)
+                throw new IllegalStateException("Invalid texture rotation angle " + rotation + " in " + metadataLocation);
+              operations.add(new TextureRotateOperation(readDirection(operation, "dir"), rotation));
             }
             default -> throw new IllegalStateException(
               "Unknown metadata operation '" + type + "' in " + metadataLocation + " for " + entry.getKey()
