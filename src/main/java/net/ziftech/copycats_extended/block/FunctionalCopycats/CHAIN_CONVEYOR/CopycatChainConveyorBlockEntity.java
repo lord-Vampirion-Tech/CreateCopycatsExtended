@@ -20,7 +20,7 @@ public class CopycatChainConveyorBlockEntity extends ChainConveyorBlockEntity im
   protected boolean enableCT = true;
 
   public CopycatChainConveyorBlockEntity(BlockPos pos, BlockState state) {
-    super(ModBlockEntities.COPYCAT_CHAIN_CONVEYOR_TEST.get(), pos, state);
+    super(ModBlockEntities.COPYCAT_CHAIN_CONVEYOR.get(), pos, state);
     ICopycatBlockEntity.super.init();
   }
 
