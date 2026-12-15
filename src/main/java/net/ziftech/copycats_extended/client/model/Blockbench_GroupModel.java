@@ -318,7 +318,7 @@ public final class Blockbench_GroupModel {
         posX, posY, posZ, originX, originY, originZ,
         sizeX, sizeY, sizeZ,
         moveX, moveY, moveZ,
-        rotationAxis, rotationAngle, rotationRescale, cullMask
+        rotationAxis, rotationAngle, rotationRescale, cullMask, faceUVs
       ));
     }
     return List.copyOf(result);
@@ -792,6 +792,16 @@ public final class Blockbench_GroupModel {
       float z = rotationAxis == Direction.Axis.Z ? rotationAngle : 0;
       rotate(pivot(originX, originY, originZ), angle(x, y, z)).transformQuad(quad, null);
     }
+
+    public QuadTransform uvTransform() {
+      return (quad, sprite) -> {
+        FaceUV faceUV = faceUVs.get(quad.computeLightFace());
+        if (faceUV != null)
+          faceUV.apply(quad, sprite);
+        return true;
+      };
+    }
+  }
 
   public record FaceUV(float[] positions, float[] uv) {
     public void apply(MutableQuad quad, TextureAtlasSprite sprite) {
