@@ -18,7 +18,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
@@ -48,11 +47,6 @@ public class CopycatChainConveyorBlock extends ChainConveyorBlock implements ICo
   public BlockState getAppearance(BlockState state, BlockAndTintGetter level, BlockPos pos, Direction side,
       @Nullable BlockState queryState, @Nullable BlockPos queryPos) {
     return ICopycatBlock.getAppearance(this, state, level, pos, side, queryState, queryPos);
-  }
-
-  @Override
-  public InteractionResult onSneakWrenched(BlockState state, UseOnContext context) {
-    return ICopycatBlock.super.onWrenched(state, context);
   }
 
   @Override
