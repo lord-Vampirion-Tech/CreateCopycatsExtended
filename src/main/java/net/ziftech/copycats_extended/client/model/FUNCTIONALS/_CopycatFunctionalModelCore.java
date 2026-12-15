@@ -81,6 +81,7 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
         (quad, sprite) ->
           elementRotation.transformQuad(quad, sprite)
             && pieceTransform.transformQuad(quad, sprite)
+            && piece.uvScaleTransform().transformQuad(quad, sprite)
       ));
     }
   }
