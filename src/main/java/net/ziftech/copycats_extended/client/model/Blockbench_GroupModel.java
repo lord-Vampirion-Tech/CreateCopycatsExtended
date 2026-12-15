@@ -653,10 +653,6 @@ public final class Blockbench_GroupModel {
             faceUV.apply(quad, sprite);
         }
 
-        for (MetadataOperation operation : metadata.operations()) {
-          if (operation instanceof TextureRotateOperation textureRotate)
-            applyTextureRotate(quad, sprite, textureRotate);
-        }
         return true;
       };
     }
@@ -699,31 +695,6 @@ public final class Blockbench_GroupModel {
       float y = rotationAxis == Direction.Axis.Y ? rotationAngle : 0;
       float z = rotationAxis == Direction.Axis.Z ? rotationAngle : 0;
       rotate(pivot(originX, originY, originZ), angle(x, y, z)).transformQuad(quad, null);
-    }
-
-    private static void applyTextureRotate(MutableQuad quad, TextureAtlasSprite sprite, TextureRotateOperation operation) {
-      if (quad.computeLightFace() != operation.direction() || operation.angle() == 0) return;
-      float uRange = sprite.getU1() - sprite.getU0(), vRange = sprite.getV1() - sprite.getV0();
-      float minU = Float.POSITIVE_INFINITY, maxU = Float.NEGATIVE_INFINITY;
-      float minV = Float.POSITIVE_INFINITY, maxV = Float.NEGATIVE_INFINITY;
-      for (var vertex : quad.vertices) {
-        float u = (vertex.uv.u - sprite.getU0()) / uRange * 16, v = (vertex.uv.v - sprite.getV0()) / vRange * 16;
-        minU = Math.min(minU, u); maxU = Math.max(maxU, u); minV = Math.min(minV, v); maxV = Math.max(maxV, v);
-      }
-      float centerU = (minU + maxU) * 0.5f, centerV = (minV + maxV) * 0.5f;
-      for (var vertex : quad.vertices) {
-        float u = (vertex.uv.u - sprite.getU0()) / uRange * 16 - centerU;
-        float v = (vertex.uv.v - sprite.getV0()) / vRange * 16 - centerV;
-        float ru, rv;
-        switch (operation.angle()) {
-          case 90 -> { ru = -v; rv = u; }
-          case 180 -> { ru = -u; rv = -v; }
-          case 270 -> { ru = v; rv = -u; }
-          default -> throw new IllegalStateException("Unsupported texture rotation: " + operation.angle());
-        }
-        vertex.uv.u = sprite.getU((centerU + ru) / 16);
-        vertex.uv.v = sprite.getV((centerV + rv) / 16);
-      }
     }
 
     public QuadTransform uvTransform() {
