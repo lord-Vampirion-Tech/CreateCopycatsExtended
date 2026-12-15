@@ -213,7 +213,7 @@ public final class Blockbench_GroupModel {
       float moveY = 0;
       float moveZ = 0;
       for (MetadataOperation operation : metadata.operations()) {
-        if (operation instanceof MoveOperation move) {
+        if (operation instanceof TextureMoveOperation move) {
           moveX += move.x();
           moveY += move.y();
           moveZ += move.z();
@@ -253,29 +253,20 @@ public final class Blockbench_GroupModel {
           JsonObject operation = operationElement.getAsJsonObject();
           String type = operation.get("type").getAsString();
           switch (type) {
-            case "move" -> operations.add(new MoveOperation(
+            case "texture_move" -> operations.add(new TextureMoveOperation(
               operation.get("x").getAsFloat(),
               operation.get("y").getAsFloat(),
               operation.get("z").getAsFloat()
             ));
-            case "uv_side" -> operations.add(new UvSideOperation(
+                        case "texture_side" -> operations.add(new TextureSideOperation(
               readDirection(operation, "current_dir"),
               readDirection(operation, "second_dir")
             ));
-            case "texture_side" -> operations.add(new TextureSideOperation(
-              readDirection(operation, "current_dir"),
-              readDirection(operation, "second_dir")
-            ));
-            case "uv_scale" -> {
-              JsonArray pivot = operation.getAsJsonArray("pivot");
-              JsonArray scale = operation.getAsJsonArray("scale");
-              operations.add(new UvScaleOperation(
-                readDirection(operation, "direction"),
-                pivot.get(0).getAsFloat(),
-                pivot.get(1).getAsFloat(),
-                scale.get(0).getAsFloat(),
-                scale.get(1).getAsFloat()
-              ));
+            case "texture_rotate" -> {
+              int angle = operation.get("angle").getAsInt();
+              if (angle != 0 && angle != 90 && angle != 180 && angle != 270)
+                throw new IllegalStateException("Invalid texture rotation angle " + angle + " in " + metadataLocation);
+              operations.add(new TextureRotateOperation(readDirection(operation, "direction"), angle));
             }
             default -> throw new IllegalStateException(
               "Unknown metadata operation '" + type + "' in " + metadataLocation + " for " + entry.getKey()
@@ -696,27 +687,17 @@ public final class Blockbench_GroupModel {
     private static final Metadata EMPTY = new Metadata(List.of());
   }
 
-  public sealed interface MetadataOperation permits MoveOperation, UvSideOperation, TextureSideOperation, UvScaleOperation {
+  public sealed interface MetadataOperation permits TextureMoveOperation, TextureSideOperation, TextureRotateOperation {
   }
 
-  public record MoveOperation(float x, float y, float z) implements MetadataOperation {
-  }
-
-  public record UvSideOperation(Direction currentDir, Direction secondDir) implements MetadataOperation {
+  public record TextureMoveOperation(float x, float y, float z) implements MetadataOperation {
   }
 
   public record TextureSideOperation(Direction currentDir, Direction secondDir) implements MetadataOperation {
   }
 
-  public record UvScaleOperation(
-    Direction direction,
-    float pivotU,
-    float pivotV,
-    float scaleU,
-    float scaleV
-  ) implements MetadataOperation {
+  public record TextureRotateOperation(Direction direction, int angle) implements MetadataOperation {
   }
-
   public record Piece(
     String name,
     Metadata metadata,
@@ -789,11 +770,8 @@ public final class Blockbench_GroupModel {
         }
 
         for (MetadataOperation operation : metadata.operations()) {
-          if (operation instanceof UvSideOperation uvSide) {
-            applyUvSide(quad, sprite, uvSide, faceUvCoordinates);
-          } else if (operation instanceof UvScaleOperation uvScale) {
-            applyUvScale(quad, sprite, uvScale);
-          }
+          if (operation instanceof TextureRotateOperation textureRotate)
+            applyTextureRotate(quad, sprite, textureRotate);
         }
         return true;
       };
@@ -839,56 +817,28 @@ public final class Blockbench_GroupModel {
       rotate(pivot(originX, originY, originZ), angle(x, y, z)).transformQuad(quad, null);
     }
 
-    private static void applyUvSide(
-      MutableQuad quad,
-      TextureAtlasSprite sprite,
-      UvSideOperation operation,
-      Map<Direction, float[]> faceUvCoordinates
-    ) {
-      if (quad.computeLightFace() != operation.currentDir())
-        return;
-
-      float[] sourceUv = faceUvCoordinates.get(operation.secondDir());
-      if (sourceUv == null)
-        return;
-
-      double minU = Double.POSITIVE_INFINITY;
-      double maxU = Double.NEGATIVE_INFINITY;
-      double minV = Double.POSITIVE_INFINITY;
-      double maxV = Double.NEGATIVE_INFINITY;
-
+    private static void applyTextureRotate(MutableQuad quad, TextureAtlasSprite sprite, TextureRotateOperation operation) {
+      if (quad.computeLightFace() != operation.direction() || operation.angle() == 0) return;
+      float uRange = sprite.getU1() - sprite.getU0(), vRange = sprite.getV1() - sprite.getV0();
+      float minU = Float.POSITIVE_INFINITY, maxU = Float.NEGATIVE_INFINITY;
+      float minV = Float.POSITIVE_INFINITY, maxV = Float.NEGATIVE_INFINITY;
       for (var vertex : quad.vertices) {
-        double faceU = faceU(operation.currentDir(), vertex.xyz.x, vertex.xyz.y, vertex.xyz.z);
-        double faceV = faceV(operation.currentDir(), vertex.xyz.x, vertex.xyz.y, vertex.xyz.z);
-        minU = Math.min(minU, faceU);
-        maxU = Math.max(maxU, faceU);
-        minV = Math.min(minV, faceV);
-        maxV = Math.max(maxV, faceV);
+        float u = (vertex.uv.u - sprite.getU0()) / uRange * 16, v = (vertex.uv.v - sprite.getV0()) / vRange * 16;
+        minU = Math.min(minU, u); maxU = Math.max(maxU, u); minV = Math.min(minV, v); maxV = Math.max(maxV, v);
       }
-
+      float centerU = (minU + maxU) * 0.5f, centerV = (minV + maxV) * 0.5f;
       for (var vertex : quad.vertices) {
-        int corner = faceCorner(
-          operation.currentDir(), vertex.xyz.x, vertex.xyz.y, vertex.xyz.z,
-          minU, maxU, minV, maxV
-        );
-        vertex.uv.u = sprite.getU(sourceUv[corner * 2] / 16);
-        vertex.uv.v = sprite.getV(sourceUv[corner * 2 + 1] / 16);
-      }
-    }
-
-    private static void applyUvScale(MutableQuad quad, TextureAtlasSprite sprite, UvScaleOperation operation) {
-      if (quad.computeLightFace() != operation.direction())
-        return;
-
-      float uRange = sprite.getU1() - sprite.getU0();
-      float vRange = sprite.getV1() - sprite.getV0();
-      for (var vertex : quad.vertices) {
-        float u = (vertex.uv.u - sprite.getU0()) / uRange * 16;
-        float v = (vertex.uv.v - sprite.getV0()) / vRange * 16;
-        u = operation.pivotU() + (u - operation.pivotU()) * operation.scaleU();
-        v = operation.pivotV() + (v - operation.pivotV()) * operation.scaleV();
-        vertex.uv.u = sprite.getU(u / 16);
-        vertex.uv.v = sprite.getV(v / 16);
+        float u = (vertex.uv.u - sprite.getU0()) / uRange * 16 - centerU;
+        float v = (vertex.uv.v - sprite.getV0()) / vRange * 16 - centerV;
+        float ru, rv;
+        switch (operation.angle()) {
+          case 90 -> { ru = -v; rv = u; }
+          case 180 -> { ru = -u; rv = -v; }
+          case 270 -> { ru = v; rv = -u; }
+          default -> throw new IllegalStateException("Unsupported texture rotation: " + operation.angle());
+        }
+        vertex.uv.u = sprite.getU((centerU + ru) / 16);
+        vertex.uv.v = sprite.getV((centerV + rv) / 16);
       }
     }
 
