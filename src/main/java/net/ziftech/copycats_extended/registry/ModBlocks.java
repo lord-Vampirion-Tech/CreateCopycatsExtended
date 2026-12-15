@@ -39,7 +39,7 @@ public class ModBlocks {
 
   public static final DeferredBlock<CopycatChainConveyorBlock> COPYCAT_CHAIN_CONVEYOR_TEST = BLOCKS.register(
     "copycat_chain_conveyor_test",
-    () -> new CopycatChainConveyorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL).strength(1.5F, 6.0F))
+    () -> new CopycatChainConveyorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL).strength(1.5F, 6.0F).noOcclusion())
   );
 
   public static final DeferredBlock<CopycatDrillBlock> COPYCAT_DRILL = BLOCKS.register(
