@@ -296,7 +296,7 @@ public final class Blockbench_GroupModel {
         ? readCopycatFaceUVs(element, textures, textureGetter)
         : Map.of();
       Map<Direction, UvScale> uvScales = copycatGroup
-        ? createUvScales(faceUVs, posX, posY, posZ)
+        ? createUvScales(faceUVs)
         : Map.of();
 
       Direction.Axis rotationAxis = rotation != null
@@ -384,12 +384,7 @@ public final class Blockbench_GroupModel {
     return direction;
   }
 
-  private static Map<Direction, UvScale> createUvScales(
-    Map<Direction, FaceUV> faceUVs,
-    double pivotX,
-    double pivotY,
-    double pivotZ
-  ) {
+  private static Map<Direction, UvScale> createUvScales(Map<Direction, FaceUV> faceUVs) {
     Map<Direction, UvScale> result = new java.util.EnumMap<>(Direction.class);
     for (Map.Entry<Direction, FaceUV> entry : faceUVs.entrySet()) {
       Direction direction = entry.getKey();
