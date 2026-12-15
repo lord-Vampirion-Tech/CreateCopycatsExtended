@@ -85,16 +85,19 @@ public final class Blockbench_GroupModel {
 
       List<Integer> originalIndices = readGroupIndices(groups, "original", elements.size(), modelLocation, false);
       List<Integer> copycatIndices = readGroupIndices(groups, "copycat", elements.size(), modelLocation, true);
+      Map<Integer, String> originalElementPaths = readGroupElementPaths(
+        groups, "original", elements, elements.size(), modelLocation
+      );
       Map<Integer, String> copycatElementPaths = readGroupElementPaths(
         groups, "copycat", elements, elements.size(), modelLocation
       );
 
       Map<String, Metadata> originalMetadata = readMetadata(modelLocation, "original");
       Map<String, Metadata> copycatMetadata = readMetadata(modelLocation, "copycat");
-      validateMetadataKeys(originalMetadata, originalIndices, elements, Map.of(), "original", modelLocation);
+      validateMetadataKeys(originalMetadata, originalIndices, elements, originalElementPaths, "original", modelLocation);
       validateMetadataKeys(copycatMetadata, copycatIndices, elements, copycatElementPaths, "copycat", modelLocation);
       JsonObject textures = root.getAsJsonObject("textures");
-      List<Piece> originalPieces = createPieces(originalIndices, elements, false, textures, modelLocation, textureGetter, originalMetadata, Map.of());
+      List<Piece> originalPieces = createPieces(originalIndices, elements, false, textures, modelLocation, textureGetter, originalMetadata, originalElementPaths);
       List<Piece> copycatPieces = createPieces(copycatIndices, elements, true, textures, modelLocation, textureGetter, copycatMetadata, copycatElementPaths);
       BakedModel originalModel = bakeGroup(root, elements, originalIndices, modelLocation, textureGetter);
       if (translucentOriginal)
@@ -145,7 +148,7 @@ public final class Blockbench_GroupModel {
       if (index < 0 || index >= elementCount)
         throw new IllegalStateException("Blockbench element index out of bounds: " + index);
       if (!unique.add(index))
-        throw new IllegalStateException("Duplicate Blockbench element index " + index + " while resolving nested group paths in " + modelLocation);
+        throw new IllegalStateException("Duplicate Blockbench element index " + index + " in group '" + groupName + "'");
     }
 
     return List.copyOf(indices);
@@ -232,6 +235,7 @@ public final class Blockbench_GroupModel {
     for (int index : indices) {
       JsonObject element = elements.get(index).getAsJsonObject();
       String name = element.has("name") ? element.get("name").getAsString() : "<unnamed:" + index + ">";
+      availableKeys.add(name);
       availableKeys.add(elementPaths.getOrDefault(index, name));
     }
 
@@ -259,7 +263,11 @@ public final class Blockbench_GroupModel {
       JsonObject element = elements.get(index).getAsJsonObject();
       String name = element.has("name") ? element.get("name").getAsString() : "<unnamed:" + index + ">";
       String metadataPath = metadataPathByIndex.getOrDefault(index, name);
-      Metadata metadata = metadataByName.getOrDefault(metadataPath, Metadata.EMPTY);
+      Metadata metadata = metadataByName.get(metadataPath);
+      if (metadata == null && !metadataPath.equals(name))
+        metadata = metadataByName.get(name);
+      if (metadata == null)
+        metadata = Metadata.EMPTY;
       JsonObject faces = element.getAsJsonObject("faces");
       int cullMask = MutableCullFace.DOWN | MutableCullFace.UP | MutableCullFace.NORTH
         | MutableCullFace.SOUTH | MutableCullFace.WEST | MutableCullFace.EAST;
