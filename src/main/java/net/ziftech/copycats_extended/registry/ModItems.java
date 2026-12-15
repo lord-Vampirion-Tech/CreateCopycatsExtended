@@ -92,7 +92,8 @@ public final class ModItems {
     }
   );
   public static final DeferredItem<BlockItem> COPYCAT_CHAIN_CONVEYOR_TEST = newItem(
-    "copycat_chain_conveyor_test", ModBlocks.COPYCAT_CHAIN_CONVEYOR_TEST
+    "copycat_chain_conveyor_test", ModBlocks.COPYCAT_CHAIN_CONVEYOR_TEST,
+    CopycatCharacteristics.COPYCAT, CopycatCharacteristics.FUNCTIONAL
   );
 
   public static List<Item> getCreativeTabItems() {
