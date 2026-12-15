@@ -39,8 +39,8 @@ public final class ModBlockEntities {
     });
   }
 
-  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatChainConveyorBlockEntity>> COPYCAT_CHAIN_CONVEYOR_TEST =
-    registerBlockEntity("copycat_chain_conveyor_test", CopycatChainConveyorBlockEntity::new, ModBlocks.COPYCAT_CHAIN_CONVEYOR_TEST);
+  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatChainConveyorBlockEntity>> COPYCAT_CHAIN_CONVEYOR =
+    registerBlockEntity("copycat_chain_conveyor", CopycatChainConveyorBlockEntity::new, ModBlocks.COPYCAT_CHAIN_CONVEYOR);
 
   public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatBaseBlockEntity>> COPYCAT_BASE =
     registerBlockEntity("copycat_base", CopycatBaseBlockEntity::new, ModBlocks.COPYCAT_BASE);
