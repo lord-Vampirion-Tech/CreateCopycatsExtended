@@ -205,7 +205,7 @@ public final class Blockbench_GroupModel {
         String name = element.has("name") ? element.get("name").getAsString() : "<unnamed:" + index + ">";
         String path = parentPath.isEmpty() ? name : parentPath + "/" + name;
         if (paths.putIfAbsent(index, path) != null)
-          throw new IllegalStateException("Duplicate Blockbench element index " + index + " in group '" + groupName + "'");
+          throw new IllegalStateException("Duplicate Blockbench element index " + index + " while resolving nested group paths in " + modelLocation);
       } else if (child.isJsonObject()) {
         JsonObject nestedGroup = child.getAsJsonObject();
         JsonArray nestedChildren = nestedGroup.getAsJsonArray("children");
