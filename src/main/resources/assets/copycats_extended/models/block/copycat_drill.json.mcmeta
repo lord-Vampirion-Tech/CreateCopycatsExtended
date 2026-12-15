@@ -4,7 +4,7 @@
     "copycat": {
       "R_B": [
         {
-          "type": "move",
+          "type": "texture_move",
           "x": 13,
           "y": 7,
           "z": 13
@@ -12,7 +12,7 @@
       ],
       "L_B": [
         {
-          "type": "move",
+          "type": "texture_move",
           "x": 0,
           "y": 7,
           "z": 13
@@ -20,7 +20,7 @@
       ],
       "L_F": [
         {
-          "type": "move",
+          "type": "texture_move",
           "x": 0,
           "y": 7,
           "z": 0
@@ -28,7 +28,7 @@
       ],
       "R_F": [
         {
-          "type": "move",
+          "type": "texture_move",
           "x": 13,
           "y": 7,
           "z": 0
@@ -36,7 +36,7 @@
       ],
       "B": [
         {
-          "type": "move",
+          "type": "texture_move",
           "x": 2,
           "y": 0,
           "z": 14
@@ -44,7 +44,7 @@
       ],
       "R": [
         {
-          "type": "move",
+          "type": "texture_move",
           "x": 14,
           "y": 0,
           "z": 0
@@ -52,7 +52,7 @@
       ],
       "F": [
         {
-          "type": "move",
+          "type": "texture_move",
           "x": 2,
           "y": 0,
           "z": 0
