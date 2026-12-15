@@ -154,7 +154,7 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
           v[vertex] = BakedQuadHelper.getV(vertices, vertex);
         }
         for (int vertex = 0; vertex < 4; vertex++) {
-          int sourceVertex = (vertex - turns + 4) % 4;
+          int sourceVertex = (vertex + turns) % 4;
           BakedQuadHelper.setU(vertices, vertex, u[sourceVertex]);
           BakedQuadHelper.setV(vertices, vertex, v[sourceVertex]);
         }
