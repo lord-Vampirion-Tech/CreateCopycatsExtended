@@ -29,29 +29,14 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
   protected final GroupModel groups;
   private final Function<BlockState, QuadTransform> originalRotation;
   private final Function<BlockState, AssemblyTransform> copycatRotation;
-  private final boolean copycatRotationAfterCull;
-  private final Function<BlockState, QuadTransform> copycatPostCullRotation;
-
   protected _CopycatFunctionalModelCore(
     GroupModel groups,
     Function<BlockState, QuadTransform> originalRotation,
     Function<BlockState, AssemblyTransform> copycatRotation
   ) {
-    this(groups, originalRotation, copycatRotation, false, null);
-  }
-
-  protected _CopycatFunctionalModelCore(
-    GroupModel groups,
-    Function<BlockState, QuadTransform> originalRotation,
-    Function<BlockState, AssemblyTransform> copycatRotation,
-    boolean copycatRotationAfterCull,
-    Function<BlockState, QuadTransform> copycatPostCullRotation
-  ) {
     this.groups = groups;
     this.originalRotation = originalRotation;
     this.copycatRotation = copycatRotation;
-    this.copycatRotationAfterCull = copycatRotationAfterCull;
-    this.copycatPostCullRotation = copycatPostCullRotation;
   }
 
   protected BakedModel getOriginalModel(BlockState state) {
@@ -64,22 +49,16 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
       var selection = aabb(piece.size_x(), piece.size_y(), piece.size_z())
         .move(piece.pos_x(), piece.pos_y(), piece.pos_z());
 
-      if (originalRotation == null) {
-        context.assemblePiece(
-          AssemblyTransform.IDENTITY,
-          offset,
-          selection,
-          cull(piece.cullMask())
-        );
-      } else {
-        context.assemblePiece(
-          AssemblyTransform.IDENTITY,
-          offset,
-          selection,
-          cull(piece.cullMask()),
-          originalRotation.apply(state)
-        );
-      }
+      QuadTransform rotation = originalRotation == null
+        ? (quad, sprite) -> true
+        : originalRotation.apply(state);
+      context.assemblePiece(
+        AssemblyTransform.IDENTITY,
+        offset,
+        selection,
+        cull(piece.cullMask()),
+        rotation
+      );
     }
   }
 
@@ -92,35 +71,17 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
       var selection = aabb(piece.size_x(), piece.size_y(), piece.size_z());
       var selection_offset = selection.move(piece.move_x(), piece.move_y(), piece.move_z());
 
-      if (copycatRotationAfterCull) {
-        QuadTransform stateRotation = copycatPostCullRotation == null
-          ? (quad, sprite) -> true
-          : copycatPostCullRotation.apply(state);
-        QuadTransform elementRotation = piece.rotationTransform();
-        QuadTransform pieceTransform = piece.transform(false);
-        assemblePieceWithTextureSides(context, piece, () -> context.assemblePiece(
-          AssemblyTransform.IDENTITY,
-          offset,
-          selection_offset,
-          cull(piece.cullMask()),
-          (quad, sprite) ->
-            elementRotation.transformQuad(quad, sprite)
-              && pieceTransform.transformQuad(quad, sprite)
-              && stateRotation.transformQuad(quad, sprite)
-        ));
-      } else {
-        QuadTransform elementRotation = piece.rotationTransform();
-        QuadTransform pieceTransform = piece.transform(false);
-        assemblePieceWithTextureSides(context, piece, () -> context.assemblePiece(
-          transform,
-          offset,
-          selection_offset,
-          cull(piece.cullMask()),
-          (quad, sprite) ->
-            elementRotation.transformQuad(quad, sprite)
-              && pieceTransform.transformQuad(quad, sprite)
-        ));
-      }
+      QuadTransform elementRotation = piece.rotationTransform();
+      QuadTransform pieceTransform = piece.transform(false);
+      assemblePieceWithTextureSides(context, piece, () -> context.assemblePiece(
+        transform,
+        offset,
+        selection_offset,
+        cull(piece.cullMask()),
+        (quad, sprite) ->
+          elementRotation.transformQuad(quad, sprite)
+            && pieceTransform.transformQuad(quad, sprite)
+      ));
     }
   }
 
