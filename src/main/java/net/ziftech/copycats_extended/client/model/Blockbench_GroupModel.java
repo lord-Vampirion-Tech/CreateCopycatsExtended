@@ -255,7 +255,7 @@ public final class Blockbench_GroupModel {
               operation.get("y").getAsFloat(),
               operation.get("z").getAsFloat()
             ));
-                        case "texture_side" -> operations.add(new TextureSideOperation(
+            case "texture_side" -> operations.add(new TextureSideOperation(
               readDirection(operation, "current_dir"),
               readDirection(operation, "second_dir")
             ));
