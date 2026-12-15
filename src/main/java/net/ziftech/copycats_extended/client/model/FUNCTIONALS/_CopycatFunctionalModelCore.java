@@ -91,12 +91,15 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
     Runnable assembly
   ) {
     Map<Direction, Direction> textureSides = new EnumMap<>(Direction.class);
+    Map<Direction, Integer> textureRotations = new EnumMap<>(Direction.class);
     for (var operation : piece.metadata().operations()) {
       if (operation instanceof Blockbench_GroupModel.TextureSideOperation textureSide)
         textureSides.put(textureSide.currentDir(), textureSide.secondDir());
+      else if (operation instanceof Blockbench_GroupModel.TextureRotateOperation textureRotate)
+        textureRotations.put(textureRotate.direction(), textureRotate.angle());
     }
 
-    if (textureSides.isEmpty()) {
+    if (textureSides.isEmpty() && textureRotations.isEmpty()) {
       assembly.run();
       return;
     }
@@ -120,31 +123,41 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
       Direction sourceSide = textureSides.get(currentSide);
       var sourceQuad = sourceSide == null ? null : sourceQuadBySide.get(sourceSide);
 
-      if (sourceQuad == null) {
-        remapped.add(quad);
-        continue;
-      }
-
       var oldSprite = quad.getSprite();
-      var newSprite = sourceQuad.getSprite();
-      if (oldSprite == newSprite) {
-        remapped.add(quad);
-        continue;
-      }
-
-      float oldURange = oldSprite.getU1() - oldSprite.getU0();
-      float oldVRange = oldSprite.getV1() - oldSprite.getV0();
-      if (oldURange == 0 || oldVRange == 0) {
+      var newSprite = sourceQuad == null ? oldSprite : sourceQuad.getSprite();
+      int rotation = textureRotations.getOrDefault(quad.getDirection(), 0);
+      if (oldSprite == newSprite && rotation == 0) {
         remapped.add(quad);
         continue;
       }
 
       int[] vertices = quad.getVertices().clone();
-      for (int vertex = 0; vertex < 4; vertex++) {
-        float normalizedU = (BakedQuadHelper.getU(vertices, vertex) - oldSprite.getU0()) / oldURange;
-        float normalizedV = (BakedQuadHelper.getV(vertices, vertex) - oldSprite.getV0()) / oldVRange;
-        BakedQuadHelper.setU(vertices, vertex, newSprite.getU(normalizedU));
-        BakedQuadHelper.setV(vertices, vertex, newSprite.getV(normalizedV));
+      if (oldSprite != newSprite) {
+        float oldURange = oldSprite.getU1() - oldSprite.getU0();
+        float oldVRange = oldSprite.getV1() - oldSprite.getV0();
+        if (oldURange != 0 && oldVRange != 0) {
+          for (int vertex = 0; vertex < 4; vertex++) {
+            float normalizedU = (BakedQuadHelper.getU(vertices, vertex) - oldSprite.getU0()) / oldURange;
+            float normalizedV = (BakedQuadHelper.getV(vertices, vertex) - oldSprite.getV0()) / oldVRange;
+            BakedQuadHelper.setU(vertices, vertex, newSprite.getU(normalizedU));
+            BakedQuadHelper.setV(vertices, vertex, newSprite.getV(normalizedV));
+          }
+        }
+      }
+
+      if (rotation != 0) {
+        int turns = rotation / 90;
+        float[] u = new float[4];
+        float[] v = new float[4];
+        for (int vertex = 0; vertex < 4; vertex++) {
+          u[vertex] = BakedQuadHelper.getU(vertices, vertex);
+          v[vertex] = BakedQuadHelper.getV(vertices, vertex);
+        }
+        for (int vertex = 0; vertex < 4; vertex++) {
+          int sourceVertex = (vertex - turns + 4) % 4;
+          BakedQuadHelper.setU(vertices, vertex, u[sourceVertex]);
+          BakedQuadHelper.setV(vertices, vertex, v[sourceVertex]);
+        }
       }
 
       remapped.add(new CopycatRenderContextNeoForge.CopycatBakedQuad(
