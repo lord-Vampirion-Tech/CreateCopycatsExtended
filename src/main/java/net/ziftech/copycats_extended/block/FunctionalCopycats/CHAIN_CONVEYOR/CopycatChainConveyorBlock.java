@@ -17,6 +17,8 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -26,6 +28,7 @@ import net.ziftech.copycats_extended.block.FunctionalCopycats.FunctionalCopycatP
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
 import net.ziftech.copycats_extended.registry.ModItems;
 
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class CopycatChainConveyorBlock extends ChainConveyorBlock implements ICopycatBlock {
@@ -98,6 +101,16 @@ public class CopycatChainConveyorBlock extends ChainConveyorBlock implements ICo
     super.playerWillDestroy(level, pos, state, player);
     ICopycatBlock.super.playerWillDestroy(level, pos, state, player);
     return state;
+  }
+
+  @Override
+  public @NotNull BlockState rotate(@NotNull BlockState pState, Rotation pRot) {
+    return ICopycatBlock.super.rotate(pState, pRot);
+  }
+
+  @Override
+  public BlockState mirror(BlockState pState, Mirror pMirror) {
+    return ICopycatBlock.super.mirror(pState, pMirror);
   }
 
   @Override

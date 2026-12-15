@@ -7,6 +7,12 @@
           "type": "texture_rotate",
           "dir": "up",
           "rot": 90
+        },
+        {
+          "type": "texture_move",
+          "x": 6,
+          "y": 10,
+          "z": 1
         }
       ],
       "top/cube_2": [
@@ -14,6 +20,12 @@
           "type": "texture_rotate",
           "dir": "up",
           "rot": 180
+        },
+        {
+          "type": "texture_move",
+          "x": 1,
+          "y": 10,
+          "z": 6
         }
       ],
       "top/cube_3": [
@@ -21,6 +33,52 @@
           "type": "texture_rotate",
           "dir": "up",
           "rot": 270
+        },
+        {
+          "type": "texture_move",
+          "x": 0,
+          "y": 10,
+          "z": 1
+        }
+      ],
+      "top/cube_4": [
+        {
+          "type": "texture_move",
+          "x": 1,
+          "y": 10,
+          "z": 0
+        }
+      ],
+      "bottom/cube_1": [
+        {
+          "type": "texture_move",
+          "x": 6,
+          "y": 0,
+          "z": 1
+        }
+      ],
+      "bottom/cube_2": [
+        {
+          "type": "texture_move",
+          "x": 1,
+          "y": 0,
+          "z": 6
+        }
+      ],
+      "bottom/cube_3": [
+        {
+          "type": "texture_move",
+          "x": 0,
+          "y": 0,
+          "z": 1
+        }
+      ],
+      "bottom/cube_4": [
+        {
+          "type": "texture_move",
+          "x": 1,
+          "y": 0,
+          "z": 0
         }
       ]
     }
