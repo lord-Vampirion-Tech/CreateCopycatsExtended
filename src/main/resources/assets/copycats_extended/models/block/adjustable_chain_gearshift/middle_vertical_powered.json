@@ -22,6 +22,16 @@
 			}
 		},
 		{
+			"name": "Signal_H",
+			"from": [-0.001, 0, 0],
+			"to": [16.001, 16, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0.049, 0, 0.05]},
+			"faces": {
+				"east": {"uv": [0, 0, 16, 16], "texture": "#5"},
+				"west": {"uv": [0, 0, 16, 16], "texture": "#5"}
+			}
+		},
+		{
 			"name": "Base",
 			"from": [0, 0, 0],
 			"to": [2, 16, 16],
@@ -46,16 +56,6 @@
 				"up": {"uv": [14, 0, 16, 16], "texture": "#3"},
 				"down": {"uv": [14, 0, 16, 16], "texture": "#3"}
 			}
-		},
-		{
-			"name": "Signal_H",
-			"from": [-0.001, 0, 0],
-			"to": [16.001, 16, 16],
-			"rotation": {"angle": 0, "axis": "y", "origin": [0.049, 0, 0.05]},
-			"faces": {
-				"east": {"uv": [0, 0, 16, 16], "texture": "#5"},
-				"west": {"uv": [0, 0, 16, 16], "texture": "#5"}
-			}
 		}
 	],
 	"groups": [
@@ -64,15 +64,14 @@
 			"origin": [0, 0, 0],
 			"scope": 0,
 			"color": 0,
-			"children": [0]
+			"children": [0, 1]
 		},
 		{
 			"name": "copycat",
 			"origin": [0, 0, 0],
 			"scope": 0,
 			"color": 0,
-			"children": [1, 2]
-		},
-		3
+			"children": [2, 3]
+		}
 	]
 }
