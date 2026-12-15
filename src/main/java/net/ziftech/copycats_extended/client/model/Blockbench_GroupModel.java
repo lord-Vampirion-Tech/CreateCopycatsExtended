@@ -437,18 +437,7 @@ public final class Blockbench_GroupModel {
       if (geometryU <= 1.0e-6 || geometryV <= 1.0e-6)
         continue;
 
-      float pivotU = switch (direction) {
-        case DOWN, UP, NORTH, SOUTH -> (float) pivotX;
-        case WEST, EAST -> (float) pivotZ;
-      };
-      float pivotV = switch (direction) {
-        case DOWN, UP -> (float) pivotZ;
-        case NORTH, SOUTH, WEST, EAST -> (float) pivotY;
-      };
-
       result.put(direction, new UvScale(
-        pivotU,
-        pivotV,
         (float) (uvRangeU / geometryU),
         (float) (uvRangeV / geometryV)
       ));
@@ -890,7 +879,7 @@ public final class Blockbench_GroupModel {
     }
   }
 
-  public record UvScale(float pivotU, float pivotV, float scaleU, float scaleV) {
+  public record UvScale(float scaleU, float scaleV) {
   }
 
   public record FaceUV(float[] positions, float[] uv) {
