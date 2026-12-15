@@ -19,6 +19,7 @@ import net.ziftech.copycats_extended.block.FunctionalCopycats.GEARBOX.CopycatGea
 import net.ziftech.copycats_extended.block.FunctionalCopycats.MECHANICAL_PRESS.CopycatMechanicalPressBlock;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.MECHANICAL_MIXER.CopycatMechanicalMixerBlock;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.SAW.CopycatSawBlock;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.CHAIN_CONVEYOR.CopycatChainConveyorBlock;
 import net.ziftech.copycats_extended.block.CopycatBaseBlock;
 
 public class ModBlocks {
@@ -35,6 +36,11 @@ public class ModBlocks {
   public static final DeferredBlock<Block> BASE_BLOCK = registerBlock("base_block", Block::new);
   public static final DeferredBlock<CopycatBaseBlock> COPYCAT_BASE =
     registerCopycatBlock("copycat_base", CopycatBaseBlock::new);
+
+  public static final DeferredBlock<CopycatChainConveyorBlock> COPYCAT_CHAIN_CONVEYOR_TEST = BLOCKS.register(
+    "copycat_chain_conveyor_test",
+    () -> new CopycatChainConveyorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL).strength(1.5F, 6.0F))
+  );
 
   public static final DeferredBlock<CopycatDrillBlock> COPYCAT_DRILL = BLOCKS.register(
     "copycat_drill",
