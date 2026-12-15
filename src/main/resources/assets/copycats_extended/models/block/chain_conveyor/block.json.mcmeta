@@ -1,0 +1,28 @@
+{
+  "copycats_extended:model_metadata": {
+    "original": {},
+    "copycat": {
+      "top/cube_1": [
+        {
+          "type": "texture_rotate",
+          "dir": "up",
+          "rot": 90
+        }
+      ],
+      "top/cube_2": [
+        {
+          "type": "texture_rotate",
+          "dir": "up",
+          "rot": 180
+        }
+      ],
+      "top/cube_3": [
+        {
+          "type": "texture_rotate",
+          "dir": "up",
+          "rot": 270
+        }
+      ]
+    }
+  }
+}

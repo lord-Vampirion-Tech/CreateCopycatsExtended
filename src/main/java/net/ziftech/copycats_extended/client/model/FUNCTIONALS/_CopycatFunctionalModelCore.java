@@ -93,10 +93,10 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
     Map<Direction, Direction> textureSides = new EnumMap<>(Direction.class);
     Map<Direction, Integer> textureRotations = new EnumMap<>(Direction.class);
     for (var operation : piece.metadata().operations()) {
-      if (operation instanceof Blockbench_GroupModel.TextureSideOperation textureSide)
-        textureSides.put(textureSide.currentDir(), textureSide.secondDir());
-      else if (operation instanceof Blockbench_GroupModel.TextureRotateOperation textureRotate)
-        textureRotations.merge(textureRotate.direction(), textureRotate.angle(), (current, next) -> (current + next) % 360);
+      if (operation instanceof Blockbench_GroupModel.TextureSideOperation(Direction currentDir, Direction secondDir))
+        textureSides.put(currentDir, secondDir);
+      else if (operation instanceof Blockbench_GroupModel.TextureRotateOperation(Direction direction, int angle))
+        textureRotations.merge(direction, angle, (current, next) -> (current + next) % 360);
     }
 
     if (textureSides.isEmpty() && textureRotations.isEmpty()) {
