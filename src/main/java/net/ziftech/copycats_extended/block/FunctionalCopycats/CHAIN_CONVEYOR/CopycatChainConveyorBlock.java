@@ -105,7 +105,7 @@ public class CopycatChainConveyorBlock extends ChainConveyorBlock implements ICo
       @Nullable Player player) {
     BlockState material = ICopycatBlock.getMaterial(level, pos);
     if (com.simibubi.create.AllBlocks.COPYCAT_BASE.has(material) || player != null && player.isShiftKeyDown())
-      return new ItemStack(ModItems.COPYCAT_CHAIN_CONVEYOR_TEST.get());
+      return new ItemStack(ModItems.COPYCAT_CHAIN_CONVEYOR.get());
     return material.getCloneItemStack(target, level, pos, player);
   }
 
