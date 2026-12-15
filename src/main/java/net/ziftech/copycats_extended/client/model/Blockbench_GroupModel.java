@@ -801,6 +801,40 @@ public final class Blockbench_GroupModel {
         return true;
       };
     }
+
+    public QuadTransform uvScaleTransform() {
+      FaceUV northUV = faceUVs.get(Direction.NORTH);
+      if (northUV == null)
+        return (quad, sprite) -> true;
+
+      float minU = Float.POSITIVE_INFINITY;
+      float maxU = Float.NEGATIVE_INFINITY;
+      float minV = Float.POSITIVE_INFINITY;
+      float maxV = Float.NEGATIVE_INFINITY;
+      for (int i = 0; i < 4; i++) {
+        float u = northUV.uv()[i * 2];
+        float v = northUV.uv()[i * 2 + 1];
+        minU = Math.min(minU, u);
+        maxU = Math.max(maxU, u);
+        minV = Math.min(minV, v);
+        maxV = Math.max(maxV, v);
+      }
+
+      float uvWidth = maxU - minU;
+      float uvHeight = maxV - minV;
+      if (uvWidth <= 0 || uvHeight <= 0)
+        return (quad, sprite) -> true;
+
+      float scaleU = (float) (size_x / uvWidth);
+      float scaleV = (float) (size_y / uvHeight);
+      return (quad, sprite) -> uvScale(
+        Direction.NORTH,
+        move_x,
+        move_y,
+        scaleU,
+        scaleV
+      ).transformQuad(quad, sprite);
+    }
   }
 
   public record FaceUV(float[] positions, float[] uv) {
