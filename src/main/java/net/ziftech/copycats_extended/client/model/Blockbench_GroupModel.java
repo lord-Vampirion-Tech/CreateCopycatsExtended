@@ -145,7 +145,7 @@ public final class Blockbench_GroupModel {
       if (index < 0 || index >= elementCount)
         throw new IllegalStateException("Blockbench element index out of bounds: " + index);
       if (!unique.add(index))
-        throw new IllegalStateException("Duplicate Blockbench element index " + index + " in group '" + groupName + "'");
+        throw new IllegalStateException("Duplicate Blockbench element index " + index + " while resolving nested group paths in " + modelLocation);
     }
 
     return List.copyOf(indices);
