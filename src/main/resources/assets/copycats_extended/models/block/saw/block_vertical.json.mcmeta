@@ -4,7 +4,7 @@
     "copycat": {
       "L_T": [
         {
-          "type": "move",
+          "type": "texture_move",
           "x": 0,
           "y": 10,
           "z": 0
@@ -12,7 +12,7 @@
       ],
       "L_B": [
         {
-          "type": "move",
+          "type": "texture_move",
           "x": 0,
           "y": 2,
           "z": 0
@@ -20,7 +20,7 @@
       ],
       "R_T": [
         {
-          "type": "move",
+          "type": "texture_move",
           "x": 14,
           "y": 10,
           "z": 0
@@ -28,7 +28,7 @@
       ],
       "R_B": [
         {
-          "type": "move",
+          "type": "texture_move",
           "x": 14,
           "y": 2,
           "z": 0
