@@ -9,7 +9,7 @@
           "second_dir": "up"
         },
         {
-          "type": "move",
+          "type": "texture_move",
           "x": 8,
           "y": 8,
           "z": 0
@@ -17,7 +17,7 @@
       ],
       "2": [
         {
-          "type": "move",
+          "type": "texture_move",
           "x": 8,
           "y": 8,
           "z": 8
@@ -30,7 +30,7 @@
           "second_dir": "up"
         },
         {
-          "type": "move",
+          "type": "texture_move",
           "x": 0,
           "y": 8,
           "z": 0
@@ -38,7 +38,7 @@
       ],
       "4": [
         {
-          "type": "move",
+          "type": "texture_move",
           "x": 0,
           "y": 8,
           "z": 8
@@ -51,7 +51,7 @@
           "second_dir": "up"
         },
         {
-          "type": "move",
+          "type": "texture_move",
           "x": 8,
           "y": 0,
           "z": 0
@@ -59,7 +59,7 @@
       ],
       "6": [
         {
-          "type": "move",
+          "type": "texture_move",
           "x": 8,
           "y": 0,
           "z": 8
@@ -74,7 +74,7 @@
       ],
       "8": [
         {
-          "type": "move",
+          "type": "texture_move",
           "x": 0,
           "y": 0,
           "z": 8
