@@ -295,9 +295,6 @@ public final class Blockbench_GroupModel {
       Map<Direction, FaceUV> faceUVs = copycatGroup
         ? readCopycatFaceUVs(element, textures, textureGetter)
         : Map.of();
-      Map<Direction, UvScale> uvScales = copycatGroup
-        ? createUvScales(faceUVs)
-        : Map.of();
 
       Direction.Axis rotationAxis = rotation != null
         ? Direction.Axis.valueOf(rotation.get("axis").getAsString().toUpperCase(Locale.ROOT))
@@ -321,7 +318,7 @@ public final class Blockbench_GroupModel {
         posX, posY, posZ, originX, originY, originZ,
         sizeX, sizeY, sizeZ,
         moveX, moveY, moveZ,
-        rotationAxis, rotationAngle, rotationRescale, cullMask, faceUVs, uvScales
+        rotationAxis, rotationAngle, rotationRescale, cullMask
       ));
     }
     return List.copyOf(result);
@@ -382,62 +379,6 @@ public final class Blockbench_GroupModel {
     if (direction == null)
       throw new IllegalStateException("Invalid direction '" + object.get(key).getAsString() + "' for " + key);
     return direction;
-  }
-
-  private static Map<Direction, UvScale> createUvScales(Map<Direction, FaceUV> faceUVs) {
-    Map<Direction, UvScale> result = new java.util.EnumMap<>(Direction.class);
-    for (Map.Entry<Direction, FaceUV> entry : faceUVs.entrySet()) {
-      Direction direction = entry.getKey();
-      FaceUV faceUV = entry.getValue();
-
-      double minX = Double.POSITIVE_INFINITY;
-      double maxX = Double.NEGATIVE_INFINITY;
-      double minY = Double.POSITIVE_INFINITY;
-      double maxY = Double.NEGATIVE_INFINITY;
-      double minZ = Double.POSITIVE_INFINITY;
-      double maxZ = Double.NEGATIVE_INFINITY;
-      float minU = Float.POSITIVE_INFINITY;
-      float maxU = Float.NEGATIVE_INFINITY;
-      float minV = Float.POSITIVE_INFINITY;
-      float maxV = Float.NEGATIVE_INFINITY;
-
-      for (int vertex = 0; vertex < 4; vertex++) {
-        int positionIndex = vertex * 3;
-        int uvIndex = vertex * 2;
-        double x = faceUV.positions()[positionIndex];
-        double y = faceUV.positions()[positionIndex + 1];
-        double z = faceUV.positions()[positionIndex + 2];
-        minX = Math.min(minX, x);
-        maxX = Math.max(maxX, x);
-        minY = Math.min(minY, y);
-        maxY = Math.max(maxY, y);
-        minZ = Math.min(minZ, z);
-        maxZ = Math.max(maxZ, z);
-        minU = Math.min(minU, faceUV.uv()[uvIndex]);
-        maxU = Math.max(maxU, faceUV.uv()[uvIndex]);
-        minV = Math.min(minV, faceUV.uv()[uvIndex + 1]);
-        maxV = Math.max(maxV, faceUV.uv()[uvIndex + 1]);
-      }
-
-      double geometryU = switch (direction) {
-        case DOWN, UP, NORTH, SOUTH -> maxX - minX;
-        case WEST, EAST -> maxZ - minZ;
-      };
-      double geometryV = switch (direction) {
-        case DOWN, UP -> maxZ - minZ;
-        case NORTH, SOUTH, WEST, EAST -> maxY - minY;
-      };
-      double uvRangeU = maxU - minU;
-      double uvRangeV = maxV - minV;
-      if (geometryU <= 1.0e-6 || geometryV <= 1.0e-6)
-        continue;
-
-      result.put(direction, new UvScale(
-        (float) (uvRangeU / geometryU),
-        (float) (uvRangeV / geometryV)
-      ));
-    }
-    return Map.copyOf(result);
   }
 
   private static Map<Direction, FaceUV> readCopycatFaceUVs(
@@ -757,8 +698,7 @@ public final class Blockbench_GroupModel {
     float rotationAngle,
     boolean rotationRescale,
     int cullMask,
-    Map<Direction, FaceUV> faceUVs,
-    Map<Direction, UvScale> uvScales
+    Map<Direction, FaceUV> faceUVs
   ) {
     private double[] rotatePoint(double x, double y, double z) {
       if (rotationAxis == null || rotationAngle == 0)
@@ -852,30 +792,6 @@ public final class Blockbench_GroupModel {
       float z = rotationAxis == Direction.Axis.Z ? rotationAngle : 0;
       rotate(pivot(originX, originY, originZ), angle(x, y, z)).transformQuad(quad, null);
     }
-
-    public QuadTransform uvScaleTransform() {
-      return (quad, sprite) -> {
-        UvScale uvScale = uvScales.get(quad.computeLightFace());
-        if (uvScale != null) {
-          Direction direction = quad.computeLightFace();
-          float pivotU = switch (direction) {
-            case DOWN, UP, NORTH, SOUTH -> (float) pos_x;
-            case WEST, EAST -> (float) pos_z;
-          };
-          float pivotV = switch (direction) {
-            case DOWN, UP -> (float) pos_z;
-            case NORTH, SOUTH, WEST, EAST -> (float) pos_y;
-          };
-          uvScale(direction, pivotU, pivotV, uvScale.scaleU(), uvScale.scaleV())
-            .transformQuad(quad, sprite);
-        }
-        return true;
-      };
-    }
-  }
-
-  public record UvScale(float scaleU, float scaleV) {
-  }
 
   public record FaceUV(float[] positions, float[] uv) {
     public void apply(MutableQuad quad, TextureAtlasSprite sprite) {
