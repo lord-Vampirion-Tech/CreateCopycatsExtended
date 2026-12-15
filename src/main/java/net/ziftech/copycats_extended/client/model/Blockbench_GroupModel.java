@@ -85,12 +85,17 @@ public final class Blockbench_GroupModel {
 
       List<Integer> originalIndices = readGroupIndices(groups, "original", elements.size(), modelLocation, false);
       List<Integer> copycatIndices = readGroupIndices(groups, "copycat", elements.size(), modelLocation, true);
+      Map<Integer, String> copycatElementPaths = readGroupElementPaths(
+        groups, "copycat", elements, elements.size(), modelLocation
+      );
 
       Map<String, Metadata> originalMetadata = readMetadata(modelLocation, "original");
       Map<String, Metadata> copycatMetadata = readMetadata(modelLocation, "copycat");
+      validateMetadataKeys(originalMetadata, originalIndices, elements, Map.of(), "original", modelLocation);
+      validateMetadataKeys(copycatMetadata, copycatIndices, elements, copycatElementPaths, "copycat", modelLocation);
       JsonObject textures = root.getAsJsonObject("textures");
-      List<Piece> originalPieces = createPieces(originalIndices, elements, false, textures, modelLocation, textureGetter, originalMetadata);
-      List<Piece> copycatPieces = createPieces(copycatIndices, elements, true, textures, modelLocation, textureGetter, copycatMetadata);
+      List<Piece> originalPieces = createPieces(originalIndices, elements, false, textures, modelLocation, textureGetter, originalMetadata, Map.of());
+      List<Piece> copycatPieces = createPieces(copycatIndices, elements, true, textures, modelLocation, textureGetter, copycatMetadata, copycatElementPaths);
       BakedModel originalModel = bakeGroup(root, elements, originalIndices, modelLocation, textureGetter);
       if (translucentOriginal)
         originalModel = new TranslucentBakedModel(originalModel);
@@ -158,6 +163,87 @@ public final class Blockbench_GroupModel {
     }
   }
 
+  private static Map<Integer, String> readGroupElementPaths(
+    JsonArray groups,
+    String groupName,
+    JsonArray elements,
+    int elementCount,
+    ResourceLocation modelLocation
+  ) {
+    JsonObject selectedGroup = null;
+    for (JsonElement element : groups) {
+      JsonObject group = element.getAsJsonObject();
+      if (groupName.equals(group.get("name").getAsString())) {
+        selectedGroup = group;
+        break;
+      }
+    }
+
+    if (selectedGroup == null)
+      return Map.of();
+
+    Map<Integer, String> paths = new java.util.HashMap<>();
+    collectElementPaths(selectedGroup.getAsJsonArray("children"), "", elements, elementCount, paths, modelLocation);
+    return Map.copyOf(paths);
+  }
+
+  private static void collectElementPaths(
+    JsonArray children,
+    String parentPath,
+    JsonArray elements,
+    int elementCount,
+    Map<Integer, String> paths,
+    ResourceLocation modelLocation
+  ) {
+    for (JsonElement child : children) {
+      if (child.isJsonPrimitive() && child.getAsJsonPrimitive().isNumber()) {
+        int index = child.getAsInt();
+        if (index < 0 || index >= elementCount)
+          throw new IllegalStateException("Blockbench element index out of bounds: " + index + " in " + modelLocation);
+
+        JsonObject element = elements.get(index).getAsJsonObject();
+        String name = element.has("name") ? element.get("name").getAsString() : "<unnamed:" + index + ">";
+        String path = parentPath.isEmpty() ? name : parentPath + "/" + name;
+        if (paths.putIfAbsent(index, path) != null)
+          throw new IllegalStateException("Duplicate Blockbench element index " + index + " in group '" + groupName + "'");
+      } else if (child.isJsonObject()) {
+        JsonObject nestedGroup = child.getAsJsonObject();
+        JsonArray nestedChildren = nestedGroup.getAsJsonArray("children");
+        if (nestedChildren == null)
+          continue;
+
+        String groupName = nestedGroup.has("name") ? nestedGroup.get("name").getAsString() : "";
+        String path = parentPath.isEmpty() ? groupName
+          : groupName.isEmpty() ? parentPath : parentPath + "/" + groupName;
+        collectElementPaths(nestedChildren, path, elements, elementCount, paths, modelLocation);
+      }
+    }
+  }
+
+  private static void validateMetadataKeys(
+    Map<String, Metadata> metadata,
+    List<Integer> indices,
+    JsonArray elements,
+    Map<Integer, String> elementPaths,
+    String groupName,
+    ResourceLocation modelLocation
+  ) {
+    Set<String> availableKeys = new HashSet<>();
+    for (int index : indices) {
+      JsonObject element = elements.get(index).getAsJsonObject();
+      String name = element.has("name") ? element.get("name").getAsString() : "<unnamed:" + index + ">";
+      availableKeys.add(elementPaths.getOrDefault(index, name));
+    }
+
+    for (String key : metadata.keySet()) {
+      if (!availableKeys.contains(key))
+        throw new IllegalStateException(
+          "Metadata target '" + key + "' does not match any element path in Blockbench group '"
+            + groupName + "' of " + modelLocation
+        );
+    }
+  }
+
   private static List<Piece> createPieces(
     List<Integer> indices,
     JsonArray elements,
@@ -165,13 +251,15 @@ public final class Blockbench_GroupModel {
     JsonObject textures,
     ResourceLocation modelLocation,
     Function<Material, TextureAtlasSprite> textureGetter,
-    Map<String, Metadata> metadataByName
+    Map<String, Metadata> metadataByName,
+    Map<Integer, String> metadataPathByIndex
   ) {
     List<Piece> result = new ArrayList<>(indices.size());
     for (int index : indices) {
       JsonObject element = elements.get(index).getAsJsonObject();
       String name = element.has("name") ? element.get("name").getAsString() : "<unnamed:" + index + ">";
-      Metadata metadata = metadataByName.getOrDefault(name, Metadata.EMPTY);
+      String metadataPath = metadataPathByIndex.getOrDefault(index, name);
+      Metadata metadata = metadataByName.getOrDefault(metadataPath, Metadata.EMPTY);
       JsonObject faces = element.getAsJsonObject("faces");
       int cullMask = MutableCullFace.DOWN | MutableCullFace.UP | MutableCullFace.NORTH
         | MutableCullFace.SOUTH | MutableCullFace.WEST | MutableCullFace.EAST;
