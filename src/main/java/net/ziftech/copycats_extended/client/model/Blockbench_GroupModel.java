@@ -199,9 +199,6 @@ public final class Blockbench_GroupModel {
       Map<Direction, FaceUV> faceUVs = copycatGroup
         ? readCopycatFaceUVs(element, textures, textureGetter)
         : Map.of();
-      Map<Direction, float[]> faceUvCoordinates = copycatGroup
-        ? readFaceUvCoordinates(element, textures, textureGetter)
-        : Map.of();
 
       Direction.Axis rotationAxis = rotation != null
         ? Direction.Axis.valueOf(rotation.get("axis").getAsString().toUpperCase(Locale.ROOT))
@@ -225,7 +222,7 @@ public final class Blockbench_GroupModel {
         posX, posY, posZ, originX, originY, originZ,
         sizeX, sizeY, sizeZ,
         moveX, moveY, moveZ,
-        rotationAxis, rotationAngle, rotationRescale, cullMask, faceUVs, faceUvCoordinates
+        rotationAxis, rotationAngle, rotationRescale, cullMask, faceUVs
       ));
     }
     return List.copyOf(result);
@@ -354,87 +351,6 @@ public final class Blockbench_GroupModel {
       }
 
       result.put(direction, new FaceUV(positions, normalizedUV));
-    }
-
-    return Map.copyOf(result);
-  }
-
-  private static Map<Direction, float[]> readFaceUvCoordinates(
-    JsonObject element,
-    JsonObject textures,
-    Function<Material, TextureAtlasSprite> textureGetter
-  ) {
-    JsonObject faces = element.getAsJsonObject("faces");
-    Map<Direction, float[]> result = new java.util.EnumMap<>(Direction.class);
-    FaceBakery bakery = new FaceBakery();
-    Vector3f from = vector(element.getAsJsonArray("from"));
-    Vector3f to = vector(element.getAsJsonArray("to"));
-    BlockElementRotation rotation = readRotation(element.getAsJsonObject("rotation"));
-    boolean shade = !element.has("shade") || element.get("shade").getAsBoolean();
-
-    for (Map.Entry<String, JsonElement> entry : faces.entrySet()) {
-      Direction direction = Direction.byName(entry.getKey());
-      if (direction == null)
-        continue;
-
-      JsonObject faceJson = entry.getValue().getAsJsonObject();
-      ResourceLocation textureLocation = resolveTexture(textures, faceJson.get("texture").getAsString());
-      TextureAtlasSprite sourceSprite = textureGetter.apply(
-        new Material(InventoryMenu.BLOCK_ATLAS, textureLocation)
-      );
-      JsonArray uvJson = faceJson.getAsJsonArray("uv");
-      float[] uv = {
-        uvJson.get(0).getAsFloat(),
-        uvJson.get(1).getAsFloat(),
-        uvJson.get(2).getAsFloat(),
-        uvJson.get(3).getAsFloat()
-      };
-      int uvRotation = faceJson.has("rotation") ? faceJson.get("rotation").getAsInt() : 0;
-      Direction cullFace = faceJson.has("cullface")
-        ? Direction.byName(faceJson.get("cullface").getAsString())
-        : null;
-      BlockElementFace face = new BlockElementFace(
-        cullFace,
-        BlockElementFace.NO_TINT,
-        faceJson.get("texture").getAsString(),
-        new BlockFaceUV(uv, uvRotation)
-      );
-      var baked = bakery.bakeQuad(
-        from, to, face, sourceSprite, direction,
-        BlockModelRotation.X0_Y0, rotation, shade
-      );
-
-      int[] vertices = baked.getVertices();
-      float[] coordinates = new float[8];
-      float uRange = sourceSprite.getU1() - sourceSprite.getU0();
-      float vRange = sourceSprite.getV1() - sourceSprite.getV0();
-      double minU = Double.POSITIVE_INFINITY;
-      double maxU = Double.NEGATIVE_INFINITY;
-      double minV = Double.POSITIVE_INFINITY;
-      double maxV = Double.NEGATIVE_INFINITY;
-
-      for (int vertex = 0; vertex < 4; vertex++) {
-        var position = BakedQuadHelper.getXYZ(vertices, vertex);
-        double faceU = faceU(direction, position.x, position.y, position.z);
-        double faceV = faceV(direction, position.x, position.y, position.z);
-        minU = Math.min(minU, faceU);
-        maxU = Math.max(maxU, faceU);
-        minV = Math.min(minV, faceV);
-        maxV = Math.max(maxV, faceV);
-      }
-
-      for (int vertex = 0; vertex < 4; vertex++) {
-        var position = BakedQuadHelper.getXYZ(vertices, vertex);
-        int corner = faceCorner(
-          direction, position.x, position.y, position.z,
-          minU, maxU, minV, maxV
-        );
-        coordinates[corner * 2] =
-          (BakedQuadHelper.getU(vertices, vertex) - sourceSprite.getU0()) / uRange * 16;
-        coordinates[corner * 2 + 1] =
-          (BakedQuadHelper.getV(vertices, vertex) - sourceSprite.getV0()) / vRange * 16;
-      }
-      result.put(direction, coordinates);
     }
 
     return Map.copyOf(result);
@@ -590,37 +506,6 @@ public final class Blockbench_GroupModel {
     }
   }
 
-  private static double faceU(Direction direction, double x, double y, double z) {
-    return switch (direction) {
-      case DOWN, UP, NORTH, SOUTH -> x;
-      case WEST, EAST -> z;
-    };
-  }
-
-  private static double faceV(Direction direction, double x, double y, double z) {
-    return switch (direction) {
-      case DOWN, UP -> z;
-      case NORTH, SOUTH, WEST, EAST -> y;
-    };
-  }
-
-  private static int faceCorner(
-    Direction direction,
-    double x,
-    double y,
-    double z,
-    double minU,
-    double maxU,
-    double minV,
-    double maxV
-  ) {
-    double u = faceU(direction, x, y, z);
-    double v = faceV(direction, x, y, z);
-    int uSide = u > (minU + maxU) * 0.5 ? 1 : 0;
-    int vSide = v > (minV + maxV) * 0.5 ? 1 : 0;
-    return (uSide << 1) | vSide;
-  }
-
   private static int faceFlag(Direction direction) {
     return switch (direction) {
       case DOWN -> MutableCullFace.DOWN;
@@ -717,8 +602,7 @@ public final class Blockbench_GroupModel {
     float rotationAngle,
     boolean rotationRescale,
     int cullMask,
-    Map<Direction, FaceUV> faceUVs,
-    Map<Direction, float[]> faceUvCoordinates
+    Map<Direction, FaceUV> faceUVs
   ) {
     private double[] rotatePoint(double x, double y, double z) {
       if (rotationAxis == null || rotationAngle == 0)
