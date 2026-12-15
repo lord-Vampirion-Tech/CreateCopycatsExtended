@@ -4,7 +4,7 @@
     "copycat": {
       "Side_2": [
         {
-          "type": "move",
+          "type": "texture_move",
           "x": 2,
           "y": 0,
           "z": 0
@@ -12,7 +12,7 @@
       ],
       "Side_3": [
         {
-          "type": "move",
+          "type": "texture_move",
           "x": 14,
           "y": 0,
           "z": 0
