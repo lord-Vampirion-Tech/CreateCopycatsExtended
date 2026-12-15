@@ -96,7 +96,7 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
       if (operation instanceof Blockbench_GroupModel.TextureSideOperation textureSide)
         textureSides.put(textureSide.currentDir(), textureSide.secondDir());
       else if (operation instanceof Blockbench_GroupModel.TextureRotateOperation textureRotate)
-        textureRotations.put(textureRotate.direction(), textureRotate.angle());
+        textureRotations.merge(textureRotate.direction(), textureRotate.angle(), (current, next) -> (current + next) % 360);
     }
 
     if (textureSides.isEmpty() && textureRotations.isEmpty()) {
