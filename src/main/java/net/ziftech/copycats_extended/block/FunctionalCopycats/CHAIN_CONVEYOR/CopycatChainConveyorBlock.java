@@ -13,6 +13,7 @@ import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
@@ -21,6 +22,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
+import net.ziftech.copycats_extended.block.FunctionalCopycats.FunctionalCopycatProperties;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
 import net.ziftech.copycats_extended.registry.ModItems;
 
@@ -40,13 +42,30 @@ public class CopycatChainConveyorBlock extends ChainConveyorBlock implements ICo
 
   @Override
   public BlockEntityType<? extends ChainConveyorBlockEntity> getBlockEntityType() {
-    return ModBlockEntities.COPYCAT_CHAIN_CONVEYOR_TEST.get();
+    return ModBlockEntities.COPYCAT_CHAIN_CONVEYOR.get();
   }
 
   @Override
   public BlockState getAppearance(BlockState state, BlockAndTintGetter level, BlockPos pos, Direction side,
       @Nullable BlockState queryState, @Nullable BlockPos queryPos) {
     return ICopycatBlock.getAppearance(this, state, level, pos, side, queryState, queryPos);
+  }
+
+  @Override
+  public InteractionResult onWrenched(BlockState state, UseOnContext context) {
+    return FunctionalCopycatProperties.onWrenched(
+      () -> super.onWrenched(state, context)
+    );
+  }
+
+  @Override
+  public InteractionResult onSneakWrenched(BlockState state, UseOnContext context) {
+    return FunctionalCopycatProperties.onSneakWrenched(
+      state,
+      context,
+      () -> ICopycatBlock.super.onWrenched(state, context),
+      () -> super.onSneakWrenched(state, context)
+    );
   }
 
   @Override
