@@ -805,21 +805,18 @@ public final class Blockbench_GroupModel {
     }
 
     public QuadTransform geometryScaleTransform() {
-      float scaleX = (float) Math.max(1.0, size_x / 16.0);
-      float scaleY = (float) Math.max(1.0, size_y / 16.0);
-      float scaleZ = (float) Math.max(1.0, size_z / 16.0);
-      float pivotX = (float) (pos_x / 16.0);
-      float pivotY = (float) (pos_y / 16.0);
-      float pivotZ = (float) (pos_z / 16.0);
+      float scaleX = (float) (size_x / 16.0);
+      float scaleY = (float) (size_y / 16.0);
+      float scaleZ = (float) (size_z / 16.0);
+      float offsetX = (float) (pos_x / 16.0);
+      float offsetY = (float) (pos_y / 16.0);
+      float offsetZ = (float) (pos_z / 16.0);
 
       return (quad, sprite) -> {
-        if (scaleX == 1 && scaleY == 1 && scaleZ == 1)
-          return true;
-
         for (var vertex : quad.vertices) {
-          vertex.xyz.x = pivotX + (vertex.xyz.x - pivotX) * scaleX;
-          vertex.xyz.y = pivotY + (vertex.xyz.y - pivotY) * scaleY;
-          vertex.xyz.z = pivotZ + (vertex.xyz.z - pivotZ) * scaleZ;
+          vertex.xyz.x = vertex.xyz.x * scaleX + offsetX;
+          vertex.xyz.y = vertex.xyz.y * scaleY + offsetY;
+          vertex.xyz.z = vertex.xyz.z * scaleZ + offsetZ;
         }
         return true;
       };
