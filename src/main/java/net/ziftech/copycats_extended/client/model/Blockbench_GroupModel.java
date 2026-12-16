@@ -809,37 +809,10 @@ public final class Blockbench_GroupModel {
       if (faceUV == null)
         return (quad, sprite) -> true;
 
-      float minU = Float.POSITIVE_INFINITY;
-      float maxU = Float.NEGATIVE_INFINITY;
-      for (int vertex = 0; vertex < 4; vertex++) {
-        float u = faceUV.uv()[vertex * 2];
-        minU = Math.min(minU, u);
-        maxU = Math.max(maxU, u);
-      }
-
-      float uvWidth = maxU - minU;
-      if (uvWidth == 0)
-        return (quad, sprite) -> true;
-
-      float scaleU = (float) (size_x / uvWidth);
-      float anchorU = minU;
-
       return (quad, sprite) -> {
-        if (quad.computeLightFace() != Direction.NORTH)
-          return true;
+        if (quad.computeLightFace() == Direction.NORTH)
+          faceUV.apply(quad, sprite);
 
-        faceUV.apply(quad, sprite);
-        float uRange = sprite.getU1() - sprite.getU0();
-        if (uRange == 0)
-          return true;
-
-        float anchor = sprite.getU(anchorU / 16.0f);
-        for (var vertex : quad.vertices) {
-          float normalizedU = (vertex.uv.u - sprite.getU0()) / uRange;
-          float anchorNormalized = (anchor - sprite.getU0()) / uRange;
-          float transformedU = anchorNormalized + (normalizedU - anchorNormalized) * scaleU;
-          vertex.uv.u = sprite.getU(transformedU);
-        }
         return true;
       };
     }
