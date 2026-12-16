@@ -28,9 +28,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.InventoryMenu;
 
-import com.copycatsplus.copycats.foundation.copycat.model.assembly.AssemblyTransform;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableCullFace;
-import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableVec3;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableQuad;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadTransform;
 import com.simibubi.create.foundation.model.BakedQuadHelper;
@@ -787,8 +785,8 @@ public final class Blockbench_GroupModel {
     }
 
 
-    public QuadTransform uvScaleTransform(Direction localFace, AssemblyTransform transform) {
-      FaceUV faceUV = faceUVs.get(localFace);
+    public QuadTransform uvScaleNorthTransform() {
+      FaceUV faceUV = faceUVs.get(Direction.NORTH);
       if (faceUV == null)
         return (quad, sprite) -> true;
 
@@ -813,101 +811,7 @@ public final class Blockbench_GroupModel {
       if (coeffU == 0 || coeffV == 0)
         return (quad, sprite) -> true;
 
-      FaceUVBasis localBasis = faceUVBasis(localFace);
-      float[] transformedNormal = transformDirection(transform, localFace.getStepX(), localFace.getStepY(), localFace.getStepZ());
-      float[] transformedU = transformDirection(
-        transform,
-        localBasis.uDirection()[0], localBasis.uDirection()[1], localBasis.uDirection()[2]
-      );
-      float[] transformedV = transformDirection(
-        transform,
-        localBasis.vDirection()[0], localBasis.vDirection()[1], localBasis.vDirection()[2]
-      );
-
-      Direction worldFace = Direction.getNearest(
-        transformedNormal[0], transformedNormal[1], transformedNormal[2]
-      );
-      FaceUVBasis worldBasis = faceUVBasis(worldFace);
-      float[] worldU = worldBasis.uDirection();
-      float[] worldV = worldBasis.vDirection();
-
-      float dotLocalUWorldU = dot(transformedU, worldU);
-      float dotLocalUWorldV = dot(transformedU, worldV);
-      float dotLocalVWorldU = dot(transformedV, worldU);
-      float dotLocalVWorldV = dot(transformedV, worldV);
-
-      boolean worldUFromLocalU = Math.abs(dotLocalUWorldU) > 0.5f;
-      boolean worldVFromLocalU = Math.abs(dotLocalVWorldU) > 0.5f;
-
-      float worldCoeffU = worldUFromLocalU ? coeffU : coeffV;
-      float worldCoeffV = worldVFromLocalU ? coeffU : coeffV;
-
-      float worldUOrientation = worldUFromLocalU ? dotLocalUWorldU : dotLocalVWorldU;
-      float worldVOrientation = worldVFromLocalU ? dotLocalUWorldV : dotLocalVWorldV;
-
-      float pivotU = worldUOrientation < 0 ? 16 : 0;
-      float pivotV = worldVOrientation < 0 ? 16 : 0;
-
-      return uvScale(worldFace, pivotU, pivotV, worldCoeffU, worldCoeffV);
-    }
-
-    private static FaceUVBasis faceUVBasis(Direction face) {
-      return switch (face) {
-        case NORTH -> new FaceUVBasis(1, 1, 1, 0, 0, 0, 1, 0);
-        case SOUTH -> new FaceUVBasis(0, 1, 1, 0, 0, 0, 1, 0);
-        case WEST -> new FaceUVBasis(0, 1, 0, 0, 1, 0, 1, 0);
-        case EAST -> new FaceUVBasis(1, 1, 0, 0, 1, 0, 1, 0);
-        case UP -> new FaceUVBasis(0, 0, 1, 0, 0, 0, 0, 1);
-        case DOWN -> new FaceUVBasis(0, 1, 1, 0, 0, 0, 0, 1);
-      };
-    }
-
-    private static float[] transformDirection(
-      AssemblyTransform transform,
-      double x,
-      double y,
-      double z
-    ) {
-      MutableVec3 center = new MutableVec3(0.5, 0.5, 0.5);
-      MutableVec3 endpoint = new MutableVec3(
-        0.5 + x * 0.5,
-        0.5 + y * 0.5,
-        0.5 + z * 0.5
-      );
-
-      transform.apply(center);
-      transform.apply(endpoint);
-
-      return new float[]{
-        (float) (endpoint.x - center.x),
-        (float) (endpoint.y - center.y),
-        (float) (endpoint.z - center.z)
-      };
-    }
-
-    private static float dot(float[] a, float[] b) {
-      return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-    }
-
-    private record FaceUVBasis(
-      float originU,
-      float originV,
-      float uX,
-      float uY,
-      float uZ,
-      float vX,
-      float vY,
-      float vZ
-    ) {
-      private float[] uDirection() {
-        float sign = originU == 0 ? 1 : -1;
-        return new float[]{uX * sign, uY * sign, uZ * sign};
-      }
-
-      private float[] vDirection() {
-        float sign = originV == 0 ? 1 : -1;
-        return new float[]{vX * sign, vY * sign, vZ * sign};
-      }
+      return uvScale(Direction.NORTH, 0, 0, coeffU, coeffV);
     }
 
     public QuadTransform uvTranslateNorth() {
