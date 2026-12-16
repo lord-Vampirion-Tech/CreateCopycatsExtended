@@ -833,8 +833,36 @@ public final class Blockbench_GroupModel {
     }
 
     public QuadTransform uvScaleTransform() {
-      FaceUV northUV = faceUVs.get(Direction.NORTH);
-      if (northUV == null)
+      QuadTransform northTransform = uvScaleForFace(
+        Direction.NORTH,
+        faceUVs.get(Direction.NORTH),
+        (16.0f - move_x) / 16.0f,
+        (16.0f - move_y) / 16.0f
+      );
+      QuadTransform southTransform = uvScaleForFace(
+        Direction.SOUTH,
+        faceUVs.get(Direction.SOUTH),
+        move_x / 16.0f,
+        (16.0f - move_y) / 16.0f
+      );
+
+      return (quad, sprite) -> {
+        Direction face = quad.computeLightFace();
+        if (face == Direction.NORTH)
+          return northTransform.transformQuad(quad, sprite);
+        if (face == Direction.SOUTH)
+          return southTransform.transformQuad(quad, sprite);
+        return true;
+      };
+    }
+
+    private QuadTransform uvScaleForFace(
+      Direction face,
+      FaceUV faceUV,
+      float pivotU,
+      float pivotV
+    ) {
+      if (faceUV == null)
         return (quad, sprite) -> true;
 
       float minU = Float.POSITIVE_INFINITY;
@@ -842,8 +870,8 @@ public final class Blockbench_GroupModel {
       float minV = Float.POSITIVE_INFINITY;
       float maxV = Float.NEGATIVE_INFINITY;
       for (int i = 0; i < 4; i++) {
-        float u = northUV.uv()[i * 2];
-        float v = northUV.uv()[i * 2 + 1];
+        float u = faceUV.uv()[i * 2];
+        float v = faceUV.uv()[i * 2 + 1];
         minU = Math.min(minU, u);
         maxU = Math.max(maxU, u);
         minV = Math.min(minV, v);
@@ -859,9 +887,9 @@ public final class Blockbench_GroupModel {
       float scaleV = uvHeight / (float) Math.min(size_y, 16.0);
 
       return (quad, sprite) -> uvScale(
-        Direction.NORTH,
-        (16.0f - move_x) / 16.0f,
-        (16.0f - move_y) / 16.0f,
+        face,
+        pivotU,
+        pivotV,
         scaleU,
         scaleV
       ).transformQuad(quad, sprite);
