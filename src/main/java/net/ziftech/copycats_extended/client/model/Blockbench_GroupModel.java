@@ -784,16 +784,33 @@ public final class Blockbench_GroupModel {
       rotate(pivot(originX, originY, originZ), angle(x, y, z)).transformQuad(quad, null);
     }
 
-    public QuadTransform uvScaleNorthXTransform() {
+    public QuadTransform uvScaleNorthTransform() {
       FaceUV faceUV = faceUVs.get(Direction.NORTH);
       if (faceUV == null)
         return (quad, sprite) -> true;
 
-      return (quad, sprite) -> {
-        //TODO прописать логику масштабирования текстур
+      float minU = Float.POSITIVE_INFINITY;
+      float maxU = Float.NEGATIVE_INFINITY;
+      float minV = Float.POSITIVE_INFINITY;
+      float maxV = Float.NEGATIVE_INFINITY;
 
-        return true;
-      };
+      for (int vertex = 0; vertex < 4; vertex++) {
+        float u = faceUV.uv()[vertex * 2];
+        float v = faceUV.uv()[vertex * 2 + 1];
+
+        minU = Math.min(minU, u);
+        maxU = Math.max(maxU, u);
+        minV = Math.min(minV, v);
+        maxV = Math.max(maxV, v);
+      }
+
+      float coeffU = (maxU - minU) / 16.0f;
+      float coeffV = (maxV - minV) / 16.0f;
+
+      if (coeffU == 0 || coeffV == 0)
+        return (quad, sprite) -> true;
+
+      return uvScale(Direction.NORTH, 0, 0, coeffU, coeffV);
     }
 
     public QuadTransform geometryScaleTransform() {
