@@ -802,6 +802,27 @@ public final class Blockbench_GroupModel {
       };
     }
 
+    public QuadTransform geometryScaleTransform() {
+      float scaleX = (float) Math.max(1.0, size_x / 16.0);
+      float scaleY = (float) Math.max(1.0, size_y / 16.0);
+      float scaleZ = (float) Math.max(1.0, size_z / 16.0);
+      float pivotX = (float) (pos_x / 16.0);
+      float pivotY = (float) (pos_y / 16.0);
+      float pivotZ = (float) (pos_z / 16.0);
+
+      return (quad, sprite) -> {
+        if (scaleX == 1 && scaleY == 1 && scaleZ == 1)
+          return true;
+
+        for (var vertex : quad.vertices) {
+          vertex.xyz.x = pivotX + (vertex.xyz.x - pivotX) * scaleX;
+          vertex.xyz.y = pivotY + (vertex.xyz.y - pivotY) * scaleY;
+          vertex.xyz.z = pivotZ + (vertex.xyz.z - pivotZ) * scaleZ;
+        }
+        return true;
+      };
+    }
+
     public QuadTransform uvScaleTransform() {
       FaceUV northUV = faceUVs.get(Direction.NORTH);
       if (northUV == null)
@@ -825,8 +846,8 @@ public final class Blockbench_GroupModel {
       if (uvWidth <= 0 || uvHeight <= 0)
         return (quad, sprite) -> true;
 
-      float scaleU = (float) (size_x / uvWidth);
-      float scaleV = (float) (size_y / uvHeight);
+      float scaleU = uvWidth / (float) size_x;
+      float scaleV = uvHeight / (float) size_y;
       return (quad, sprite) -> uvScale(
         Direction.NORTH,
         move_x,
