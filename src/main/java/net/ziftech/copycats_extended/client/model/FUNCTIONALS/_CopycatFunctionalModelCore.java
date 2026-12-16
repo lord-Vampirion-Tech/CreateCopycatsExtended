@@ -71,6 +71,7 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
       var selection = aabb(piece.size_x(), piece.size_y(), piece.size_z());
       var selection_offset = selection.move(piece.move_x(), piece.move_y(), piece.move_z());
 
+      QuadTransform geometryScale = piece.geometryScaleTransform();
       QuadTransform elementRotation = piece.rotationTransform();
       QuadTransform pieceTransform = piece.transform(false);
       QuadTransform uvScale = piece.uvScaleTransform();
@@ -80,7 +81,8 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
         selection_offset,
         cull(piece.cullMask()),
         (quad, sprite) ->
-          elementRotation.transformQuad(quad, sprite)
+          geometryScale.transformQuad(quad, sprite)
+            && elementRotation.transformQuad(quad, sprite)
             && pieceTransform.transformQuad(quad, sprite)
             && uvScale.transformQuad(quad, sprite)
       ));
