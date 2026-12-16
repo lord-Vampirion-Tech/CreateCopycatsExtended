@@ -73,7 +73,7 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
 
       QuadTransform geometryScale = piece.geometryScaleTransform();
       QuadTransform uvScale = piece.uvScaleNorthTransform();
-      QuadTransform uvTransform = uvTransform(Direction.UP, 1, 1);
+      QuadTransform uvTranslate = piece.uvTranslateNorth();
       QuadTransform elementRotation = piece.rotationTransform();
       assemblePieceWithTextureSides(context, piece, () -> context.assemblePiece(
         transform,
@@ -83,7 +83,7 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
         (quad, sprite) ->
           geometryScale.transformQuad(quad, sprite)
             && uvScale.transformQuad(quad, sprite)
-            && uvTransform.transformQuad(quad, sprite)
+            && uvTranslate.transformQuad(quad, sprite)
             && elementRotation.transformQuad(quad, sprite)
       ));
     }

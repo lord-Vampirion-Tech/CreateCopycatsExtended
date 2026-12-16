@@ -784,6 +784,7 @@ public final class Blockbench_GroupModel {
       rotate(pivot(originX, originY, originZ), angle(x, y, z)).transformQuad(quad, null);
     }
 
+
     public QuadTransform uvScaleNorthTransform() {
       FaceUV faceUV = faceUVs.get(Direction.NORTH);
       if (faceUV == null)
@@ -811,6 +812,14 @@ public final class Blockbench_GroupModel {
         return (quad, sprite) -> true;
 
       return uvScale(Direction.NORTH, 0, 0, coeffU, coeffV);
+    }
+
+    public QuadTransform uvTranslateNorth(){
+      FaceUV faceUV = faceUVs.get(Direction.NORTH);
+      if (faceUV == null)
+        return (quad, sprite) -> true;
+
+      return uvTranslate(Direction.NORTH, 1.0f /16.0f, 1.0f /16.0f);
     }
 
     public QuadTransform geometryScaleTransform() {
