@@ -822,67 +822,6 @@ public final class Blockbench_GroupModel {
       };
     }
 
-    public QuadTransform uvScaleTransform() {
-      QuadTransform northTransform = uvScaleForFace(
-        Direction.NORTH,
-        faceUVs.get(Direction.NORTH)
-      );
-      QuadTransform southTransform = uvScaleForFace(
-        Direction.SOUTH,
-        faceUVs.get(Direction.SOUTH)
-      );
-
-      return (quad, sprite) -> {
-        Direction face = quad.computeLightFace();
-        if (face == Direction.NORTH)
-          return northTransform.transformQuad(quad, sprite);
-        if (face == Direction.SOUTH)
-          return southTransform.transformQuad(quad, sprite);
-        return true;
-      };
-    }
-
-    private QuadTransform uvScaleForFace(
-      Direction face,
-      FaceUV faceUV
-    ) {
-      if (faceUV == null)
-        return (quad, sprite) -> true;
-
-      float minU = Float.POSITIVE_INFINITY;
-      float maxU = Float.NEGATIVE_INFINITY;
-      float minV = Float.POSITIVE_INFINITY;
-      float maxV = Float.NEGATIVE_INFINITY;
-      for (int i = 0; i < 4; i++) {
-        float u = faceUV.uv()[i * 2];
-        float v = faceUV.uv()[i * 2 + 1];
-        minU = Math.min(minU, u);
-        maxU = Math.max(maxU, u);
-        minV = Math.min(minV, v);
-        maxV = Math.max(maxV, v);
-      }
-
-      float uvWidth = maxU - minU;
-      float uvHeight = maxV - minV;
-      if (uvWidth <= 0 || uvHeight <= 0)
-        return (quad, sprite) -> true;
-
-      float scaleU = Math.min(1.0f, uvWidth / (float) Math.min(size_x, 16.0));
-      float scaleV = Math.min(1.0f, uvHeight / (float) Math.min(size_y, 16.0));
-
-      // QuadUVScale and QuadUVTranslate operate on un-interpolated sprite
-      // coordinates (0..1 here), while Blockbench UV values are 0..16.
-      // Convert the anchor compensation to the same 0..1 coordinate space.
-      float offsetU = (minU / 8.0f) * (1.0f - scaleU);
-      float offsetV = (minV / 16.0f) * (1.0f - scaleV);
-
-      return (quad, sprite) -> {
-        uvScale(face, 0.0f, 0.0f, scaleU, scaleV).transformQuad(quad, sprite);
-        uvTranslate(face, offsetU, offsetV).transformQuad(quad, sprite);
-        return true;
-      };
-    }
-  }
 
   public record FaceUV(float[] positions, float[] uv) {
     public void apply(MutableQuad quad, TextureAtlasSprite sprite) {
