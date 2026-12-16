@@ -821,7 +821,7 @@ public final class Blockbench_GroupModel {
         return true;
       };
     }
-    }
+  }
 
   public record FaceUV(float[] positions, float[] uv) {
     public void apply(MutableQuad quad, TextureAtlasSprite sprite) {
