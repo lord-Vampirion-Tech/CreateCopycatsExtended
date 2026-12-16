@@ -850,8 +850,8 @@ public final class Blockbench_GroupModel {
       float scaleV = size_y < 16.0 ? uvHeight / (float) size_y : 1.0f;
       return (quad, sprite) -> uvScale(
         Direction.NORTH,
-        16.0f - move_x - (float) size_x,
-        move_y,
+        16.0f - move_x,
+        16.0f - move_y,
         scaleU,
         scaleV
       ).transformQuad(quad, sprite);
