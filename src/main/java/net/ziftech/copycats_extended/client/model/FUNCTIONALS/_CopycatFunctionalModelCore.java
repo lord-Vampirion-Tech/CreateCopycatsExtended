@@ -72,7 +72,7 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
       var selection = aabb(16, 16, 16);
 
       QuadTransform geometryScale = piece.geometryScaleTransform();
-      QuadTransform uvScale = piece.uvScaleNorthXTransform();
+      QuadTransform uvScale = piece.uvScaleNorthTransform();
       QuadTransform elementRotation = piece.rotationTransform();
       assemblePieceWithTextureSides(context, piece, () -> context.assemblePiece(
         transform,
