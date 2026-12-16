@@ -71,6 +71,7 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
       var selection = aabb(16, 16, 16);
 
       QuadTransform geometryScale = piece.geometryScaleTransform();
+      QuadTransform uvScale = piece.uvScaleNorthXTransform();
       QuadTransform elementRotation = piece.rotationTransform();
       QuadTransform pieceTransform = piece.transform(false);
       assemblePieceWithTextureSides(context, piece, () -> context.assemblePiece(
@@ -80,6 +81,7 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
         cull(piece.cullMask()),
         (quad, sprite) ->
           geometryScale.transformQuad(quad, sprite)
+            && uvScale.transformQuad(quad, sprite)
             && elementRotation.transformQuad(quad, sprite)
             && pieceTransform.transformQuad(quad, sprite)
       ));
