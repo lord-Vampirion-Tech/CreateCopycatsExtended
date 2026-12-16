@@ -855,8 +855,9 @@ public final class Blockbench_GroupModel {
       if (uvWidth <= 0 || uvHeight <= 0)
         return (quad, sprite) -> true;
 
-      float scaleU = size_x < 16.0 ? uvWidth / (float) size_x : 1.0f;
-      float scaleV = size_y < 16.0 ? uvHeight / (float) size_y : 1.0f;
+      float scaleU = size_x < 16.0 ? uvWidth / (float) size_x : 1;
+      float scaleV = size_y < 16.0 ? uvHeight / (float) size_y : 1;
+
       return (quad, sprite) -> uvScale(
         Direction.NORTH,
         (16.0f - move_x) / 16.0f,
