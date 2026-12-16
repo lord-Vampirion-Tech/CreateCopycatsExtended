@@ -305,13 +305,6 @@ public final class Blockbench_GroupModel {
       float moveX = 0;
       float moveY = 0;
       float moveZ = 0;
-      for (MetadataOperation operation : metadata.operations()) {
-        if (operation instanceof TextureMoveOperation move) {
-          moveX += move.x();
-          moveY += move.y();
-          moveZ += move.z();
-        }
-      }
 
       result.add(new Piece(
         name, metadata,
@@ -886,13 +879,20 @@ public final class Blockbench_GroupModel {
       float scaleU = uvWidth / (float) Math.min(size_x, 16.0);
       float scaleV = uvHeight / (float) Math.min(size_y, 16.0);
 
-      return (quad, sprite) -> uvScale(
-        face,
-        pivotU,
-        pivotV,
-        scaleU,
-        scaleV
-      ).transformQuad(quad, sprite);
+      float anchorU = face == Direction.NORTH ? maxU : minU;
+      float anchorV = maxV;
+      float targetU = face == Direction.NORTH ? 16.0f : 0.0f;
+      float targetV = 16.0f;
+      float scaledAnchorU = pivotU + (anchorU - pivotU) * scaleU;
+      float scaledAnchorV = pivotV + (anchorV - pivotV) * scaleV;
+      float offsetU = targetU - scaledAnchorU;
+      float offsetV = targetV - scaledAnchorV;
+
+      return (quad, sprite) -> {
+        uvScale(face, pivotU, pivotV, scaleU, scaleV).transformQuad(quad, sprite);
+        uvTranslate(face, offsetU, offsetV).transformQuad(quad, sprite);
+        return true;
+      };
     }
   }
 
