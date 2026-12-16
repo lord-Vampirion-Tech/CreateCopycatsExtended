@@ -828,15 +828,11 @@ public final class Blockbench_GroupModel {
     public QuadTransform uvScaleTransform() {
       QuadTransform northTransform = uvScaleForFace(
         Direction.NORTH,
-        faceUVs.get(Direction.NORTH),
-        (16.0f - move_x) / 16.0f,
-        (16.0f - move_y) / 16.0f
+        faceUVs.get(Direction.NORTH)
       );
       QuadTransform southTransform = uvScaleForFace(
         Direction.SOUTH,
-        faceUVs.get(Direction.SOUTH),
-        move_x / 16.0f,
-        (16.0f - move_y) / 16.0f
+        faceUVs.get(Direction.SOUTH)
       );
 
       return (quad, sprite) -> {
@@ -851,9 +847,7 @@ public final class Blockbench_GroupModel {
 
     private QuadTransform uvScaleForFace(
       Direction face,
-      FaceUV faceUV,
-      float pivotU,
-      float pivotV
+      FaceUV faceUV
     ) {
       if (faceUV == null)
         return (quad, sprite) -> true;
@@ -879,17 +873,13 @@ public final class Blockbench_GroupModel {
       float scaleU = uvWidth / (float) Math.min(size_x, 16.0);
       float scaleV = uvHeight / (float) Math.min(size_y, 16.0);
 
-      float anchorU = face == Direction.NORTH ? maxU : minU;
-      float anchorV = maxV;
-      float targetU = face == Direction.NORTH ? 16.0f : 0.0f;
-      float targetV = 16.0f;
-      float scaledAnchorU = pivotU + (anchorU - pivotU) * scaleU;
-      float scaledAnchorV = pivotV + (anchorV - pivotV) * scaleV;
-      float offsetU = targetU - scaledAnchorU;
-      float offsetV = targetV - scaledAnchorV;
+      // Scale from the standard UV origin (0, 0), then compensate the
+      // minimum UV corner so the texture region keeps its original offset.
+      float offsetU = minU * (1.0f - scaleU);
+      float offsetV = minV * (1.0f - scaleV);
 
       return (quad, sprite) -> {
-        uvScale(face, pivotU, pivotV, scaleU, scaleV).transformQuad(quad, sprite);
+        uvScale(face, 0.0f, 0.0f, scaleU, scaleV).transformQuad(quad, sprite);
         uvTranslate(face, offsetU, offsetV).transformQuad(quad, sprite);
         return true;
       };
