@@ -814,12 +814,23 @@ public final class Blockbench_GroupModel {
       return uvScale(Direction.NORTH, 0, 0, coeffU, coeffV);
     }
 
-    public QuadTransform uvTranslateNorth(){
+    public QuadTransform uvTranslateNorth() {
       FaceUV faceUV = faceUVs.get(Direction.NORTH);
       if (faceUV == null)
         return (quad, sprite) -> true;
 
-      return uvTranslate(Direction.NORTH, 1.0f /16.0f, 1.0f /16.0f);
+      float shiftU = Float.POSITIVE_INFINITY;
+      float shiftV = Float.POSITIVE_INFINITY;
+
+      for (int vertex = 0; vertex < 4; vertex++) {
+        float u = faceUV.uv()[vertex * 2];
+        float v = faceUV.uv()[vertex * 2 + 1];
+
+        shiftU = Math.min(shiftU, u);
+        shiftV = Math.min(shiftV, v);
+      }
+
+      return uvTranslate(Direction.NORTH, shiftU / 16.0f, shiftV / 16.0f);
     }
 
     public QuadTransform geometryScaleTransform() {
