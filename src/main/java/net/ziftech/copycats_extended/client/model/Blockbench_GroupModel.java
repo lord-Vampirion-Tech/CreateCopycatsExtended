@@ -870,13 +870,14 @@ public final class Blockbench_GroupModel {
       if (uvWidth <= 0 || uvHeight <= 0)
         return (quad, sprite) -> true;
 
-      float scaleU = uvWidth / (float) Math.min(size_x, 16.0);
-      float scaleV = uvHeight / (float) Math.min(size_y, 16.0);
+      float scaleU = Math.min(1.0f, uvWidth / (float) Math.min(size_x, 16.0));
+      float scaleV = Math.min(1.0f, uvHeight / (float) Math.min(size_y, 16.0));
 
-      // Scale from the standard UV origin (0, 0), then compensate the
-      // minimum UV corner so the texture region keeps its original offset.
-      float offsetU = minU * (1.0f - scaleU);
-      float offsetV = minV * (1.0f - scaleV);
+      // QuadUVScale and QuadUVTranslate operate on un-interpolated sprite
+      // coordinates (0..1 here), while Blockbench UV values are 0..16.
+      // Convert the anchor compensation to the same 0..1 coordinate space.
+      float offsetU = (minU / 16.0f) * (1.0f - scaleU);
+      float offsetV = (minV / 16.0f) * (1.0f - scaleV);
 
       return (quad, sprite) -> {
         uvScale(face, 0.0f, 0.0f, scaleU, scaleV).transformQuad(quad, sprite);
