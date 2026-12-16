@@ -817,19 +817,19 @@ public final class Blockbench_GroupModel {
       float[] transformedNormal = transformDirection(transform, localFace.getStepX(), localFace.getStepY(), localFace.getStepZ());
       float[] transformedU = transformDirection(
         transform,
-        localBasis.uX(), localBasis.uY(), localBasis.uZ()
+        localBasis.uDirection()[0], localBasis.uDirection()[1], localBasis.uDirection()[2]
       );
       float[] transformedV = transformDirection(
         transform,
-        localBasis.vX(), localBasis.vY(), localBasis.vZ()
+        localBasis.vDirection()[0], localBasis.vDirection()[1], localBasis.vDirection()[2]
       );
 
       Direction worldFace = Direction.getNearest(
         transformedNormal[0], transformedNormal[1], transformedNormal[2]
       );
       FaceUVBasis worldBasis = faceUVBasis(worldFace);
-      float[] worldU = new float[]{worldBasis.uX(), worldBasis.uY(), worldBasis.uZ()};
-      float[] worldV = new float[]{worldBasis.vX(), worldBasis.vY(), worldBasis.vZ()};
+      float[] worldU = worldBasis.uDirection();
+      float[] worldV = worldBasis.vDirection();
 
       float dotLocalUWorldU = dot(transformedU, worldU);
       float dotLocalUWorldV = dot(transformedU, worldV);
@@ -853,12 +853,12 @@ public final class Blockbench_GroupModel {
 
     private static FaceUVBasis faceUVBasis(Direction face) {
       return switch (face) {
-        case NORTH -> new FaceUVBasis(1, 1, -1, 0, 0, 0, -1, 0);
-        case SOUTH -> new FaceUVBasis(0, 1, 1, 0, 0, 0, -1, 0);
-        case WEST -> new FaceUVBasis(0, 1, 0, 0, -1, 0, -1, 0);
-        case EAST -> new FaceUVBasis(1, 1, 0, 0, 1, 0, -1, 0);
+        case NORTH -> new FaceUVBasis(1, 1, 1, 0, 0, 0, 1, 0);
+        case SOUTH -> new FaceUVBasis(0, 1, 1, 0, 0, 0, 1, 0);
+        case WEST -> new FaceUVBasis(0, 1, 0, 0, 1, 0, 1, 0);
+        case EAST -> new FaceUVBasis(1, 1, 0, 0, 1, 0, 1, 0);
         case UP -> new FaceUVBasis(0, 0, 1, 0, 0, 0, 0, 1);
-        case DOWN -> new FaceUVBasis(0, 1, 1, 0, 0, 0, 0, -1);
+        case DOWN -> new FaceUVBasis(0, 1, 1, 0, 0, 0, 0, 1);
       };
     }
 
@@ -899,6 +899,15 @@ public final class Blockbench_GroupModel {
       float vY,
       float vZ
     ) {
+      private float[] uDirection() {
+        float sign = originU == 0 ? 1 : -1;
+        return new float[]{uX * sign, uY * sign, uZ * sign};
+      }
+
+      private float[] vDirection() {
+        float sign = originV == 0 ? 1 : -1;
+        return new float[]{vX * sign, vY * sign, vZ * sign};
+      }
     }
 
     public QuadTransform uvTranslateNorth() {
