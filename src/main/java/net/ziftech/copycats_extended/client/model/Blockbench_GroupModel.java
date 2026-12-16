@@ -804,6 +804,27 @@ public final class Blockbench_GroupModel {
       };
     }
 
+    public QuadTransform uvScaleNorthXTransform() {
+      float scaleU = (float) (size_x / 16.0);
+      float offsetU = (float) (pos_x / 16.0);
+
+      return (quad, sprite) -> {
+        if (quad.computeLightFace() != Direction.NORTH)
+          return true;
+
+        float uRange = sprite.getU1() - sprite.getU0();
+        if (uRange == 0)
+          return true;
+
+        for (var vertex : quad.vertices) {
+          float normalizedU = (vertex.uv.u - sprite.getU0()) / uRange;
+          float transformedU = normalizedU * scaleU + (1.0f - offsetU - scaleU);
+          vertex.uv.u = sprite.getU(transformedU);
+        }
+        return true;
+      };
+    }
+
     public QuadTransform geometryScaleTransform() {
       float scaleX = (float) (size_x / 16.0);
       float scaleY = (float) (size_y / 16.0);
