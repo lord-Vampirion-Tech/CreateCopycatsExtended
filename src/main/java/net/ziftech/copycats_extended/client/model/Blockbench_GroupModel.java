@@ -785,27 +785,8 @@ public final class Blockbench_GroupModel {
     }
 
 
-    public QuadTransform uvScaleTransform() {
-      QuadTransform[] transforms = {
-        uvScaleFaceTransform(Direction.NORTH, true, true),
-        uvScaleFaceTransform(Direction.SOUTH, false, true),
-        uvScaleFaceTransform(Direction.WEST, false, true),
-        uvScaleFaceTransform(Direction.EAST, true, true),
-        uvScaleFaceTransform(Direction.UP, false, false),
-        uvScaleFaceTransform(Direction.DOWN, false, true)
-      };
-
-      return (quad, sprite) -> {
-        for (QuadTransform transform : transforms) {
-          if (!transform.transformQuad(quad, sprite))
-            return false;
-        }
-        return true;
-      };
-    }
-
-    private QuadTransform uvScaleFaceTransform(Direction direction, boolean invertU, boolean invertV) {
-      FaceUV faceUV = faceUVs.get(direction);
+    public QuadTransform uvScaleNorthTransform() {
+      FaceUV faceUV = faceUVs.get(Direction.NORTH);
       if (faceUV == null)
         return (quad, sprite) -> true;
 
@@ -830,14 +811,8 @@ public final class Blockbench_GroupModel {
       if (coeffU == 0 || coeffV == 0)
         return (quad, sprite) -> true;
 
-      if (invertU)
-        coeffU = 1.0f / coeffU;
-      if (invertV)
-        coeffV = 1.0f / coeffV;
-
-      return uvScale(direction, 0, 0, coeffU, coeffV);
+      return uvScale(Direction.NORTH, 0, 0, coeffU, coeffV);
     }
-
     public QuadTransform uvTranslateNorth() {
       FaceUV faceUV = faceUVs.get(Direction.NORTH);
       if (faceUV == null)
