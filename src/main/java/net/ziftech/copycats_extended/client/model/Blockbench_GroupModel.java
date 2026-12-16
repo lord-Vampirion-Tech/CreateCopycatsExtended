@@ -33,6 +33,8 @@ import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableQuad;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadTransform;
 import com.simibubi.create.foundation.model.BakedQuadHelper;
 
+import org.jetbrains.annotations.Contract;
+import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3f;
 
 import java.io.InputStreamReader;
@@ -742,19 +744,6 @@ public final class Blockbench_GroupModel {
       return new double[]{px + originX, py + originY, pz + originZ};
     }
 
-    public QuadTransform transform(boolean useJsonUV) {
-      return (quad, sprite) -> {
-        Direction originalFace = quad.computeLightFace();
-        if (useJsonUV) {
-          FaceUV faceUV = faceUVs.get(originalFace);
-          if (faceUV != null)
-            faceUV.apply(quad, sprite);
-        }
-
-        return true;
-      };
-    }
-
     public QuadTransform rotationTransform() {
       return (quad, sprite) -> {
         applyElementRotation(quad);
@@ -795,23 +784,13 @@ public final class Blockbench_GroupModel {
       rotate(pivot(originX, originY, originZ), angle(x, y, z)).transformQuad(quad, null);
     }
 
-    public QuadTransform uvTransform() {
-      return (quad, sprite) -> {
-        FaceUV faceUV = faceUVs.get(quad.computeLightFace());
-        if (faceUV != null)
-          faceUV.apply(quad, sprite);
-        return true;
-      };
-    }
-
     public QuadTransform uvScaleNorthXTransform() {
       FaceUV faceUV = faceUVs.get(Direction.NORTH);
       if (faceUV == null)
         return (quad, sprite) -> true;
 
       return (quad, sprite) -> {
-        if (quad.computeLightFace() == Direction.NORTH)
-          faceUV.apply(quad, sprite);
+        //TODO прописать логику масштабирования текстур
 
         return true;
       };

@@ -29,6 +29,7 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
   protected final GroupModel groups;
   private final Function<BlockState, QuadTransform> originalRotation;
   private final Function<BlockState, AssemblyTransform> copycatRotation;
+
   protected _CopycatFunctionalModelCore(
     GroupModel groups,
     Function<BlockState, QuadTransform> originalRotation,
@@ -73,7 +74,6 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
       QuadTransform geometryScale = piece.geometryScaleTransform();
       QuadTransform uvScale = piece.uvScaleNorthXTransform();
       QuadTransform elementRotation = piece.rotationTransform();
-      QuadTransform pieceTransform = piece.transform(false);
       assemblePieceWithTextureSides(context, piece, () -> context.assemblePiece(
         transform,
         offset,
@@ -83,7 +83,6 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
           geometryScale.transformQuad(quad, sprite)
             && uvScale.transformQuad(quad, sprite)
             && elementRotation.transformQuad(quad, sprite)
-            && pieceTransform.transformQuad(quad, sprite)
       ));
     }
   }
