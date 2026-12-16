@@ -575,7 +575,6 @@ public final class Blockbench_GroupModel {
   }
 
 
-
   private static final class TranslucentBakedModel extends BakedModelWrapperWithData {
     private TranslucentBakedModel(BakedModel originalModel) {
       super(originalModel);
@@ -679,6 +678,7 @@ public final class Blockbench_GroupModel {
 
   public record TextureRotateOperation(Direction direction, int angle) implements MetadataOperation {
   }
+
   public record Piece(
     String name,
     Metadata metadata,
@@ -702,7 +702,7 @@ public final class Blockbench_GroupModel {
   ) {
     private double[] rotatePoint(double x, double y, double z) {
       if (rotationAxis == null || rotationAngle == 0)
-        return new double[] {x, y, z};
+        return new double[]{x, y, z};
 
       double px = x - originX;
       double py = y - originY;
@@ -711,9 +711,18 @@ public final class Blockbench_GroupModel {
       if (rotationRescale) {
         double factor = 1.0 / Math.cos(radians);
         switch (rotationAxis) {
-          case X -> { py *= factor; pz *= factor; }
-          case Y -> { px *= factor; pz *= factor; }
-          case Z -> { px *= factor; py *= factor; }
+          case X -> {
+            py *= factor;
+            pz *= factor;
+          }
+          case Y -> {
+            px *= factor;
+            pz *= factor;
+          }
+          case Z -> {
+            px *= factor;
+            py *= factor;
+          }
         }
       }
       double sin = Math.sin(radians);
@@ -737,7 +746,7 @@ public final class Blockbench_GroupModel {
         }
       }
 
-      return new double[] {px + originX, py + originY, pz + originZ};
+      return new double[]{px + originX, py + originY, pz + originZ};
     }
 
     public QuadTransform transform(boolean useJsonUV) {
@@ -850,8 +859,8 @@ public final class Blockbench_GroupModel {
       float scaleV = size_y < 16.0 ? uvHeight / (float) size_y : 1.0f;
       return (quad, sprite) -> uvScale(
         Direction.NORTH,
-        16.0f - move_x,
-        16.0f - move_y,
+        (16.0f - move_x) / 16.0f,
+        (16.0f - move_y) / 16.0f,
         scaleU,
         scaleV
       ).transformQuad(quad, sprite);
