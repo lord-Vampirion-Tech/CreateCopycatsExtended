@@ -1,63 +1,60 @@
 {
   "copycats_extended:model_metadata": {
-    "original": {},
-    "copycat": {
-      "R_B": [
-        {
-          "type": "texture_move",
-          "x": 13,
-          "y": 7,
-          "z": 13
-        }
-      ],
-      "L_B": [
-        {
-          "type": "texture_move",
-          "x": 0,
-          "y": 7,
-          "z": 13
-        }
-      ],
-      "L_F": [
-        {
-          "type": "texture_move",
-          "x": 0,
-          "y": 7,
-          "z": 0
-        }
-      ],
-      "R_F": [
-        {
-          "type": "texture_move",
-          "x": 13,
-          "y": 7,
-          "z": 0
-        }
-      ],
-      "B": [
-        {
-          "type": "texture_move",
-          "x": 2,
-          "y": 0,
-          "z": 14
-        }
-      ],
-      "R": [
-        {
-          "type": "texture_move",
-          "x": 14,
-          "y": 0,
-          "z": 0
-        }
-      ],
-      "F": [
-        {
-          "type": "texture_move",
-          "x": 2,
-          "y": 0,
-          "z": 0
-        }
-      ]
-    }
+    "R_B": [
+      {
+        "type": "texture_move",
+        "x": 13,
+        "y": 7,
+        "z": 13
+      }
+    ],
+    "L_B": [
+      {
+        "type": "texture_move",
+        "x": 0,
+        "y": 7,
+        "z": 13
+      }
+    ],
+    "L_F": [
+      {
+        "type": "texture_move",
+        "x": 0,
+        "y": 7,
+        "z": 0
+      }
+    ],
+    "R_F": [
+      {
+        "type": "texture_move",
+        "x": 13,
+        "y": 7,
+        "z": 0
+      }
+    ],
+    "B": [
+      {
+        "type": "texture_move",
+        "x": 2,
+        "y": 0,
+        "z": 14
+      }
+    ],
+    "R": [
+      {
+        "type": "texture_move",
+        "x": 14,
+        "y": 0,
+        "z": 0
+      }
+    ],
+    "F": [
+      {
+        "type": "texture_move",
+        "x": 2,
+        "y": 0,
+        "z": 0
+      }
+    ]
   }
 }
