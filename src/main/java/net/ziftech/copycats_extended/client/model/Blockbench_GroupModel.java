@@ -254,34 +254,51 @@ public final class Blockbench_GroupModel {
     String metadataPath,
     String name
   ) {
-    Metadata exactPath = metadataByName.get(metadataPath);
-    if (exactPath != null)
-      return exactPath;
-
-    List<MetadataOperation> pathWildcardOperations = new ArrayList<>();
+    List<Map.Entry<String, Metadata>> matchingEntries = new ArrayList<>();
     for (Map.Entry<String, Metadata> entry : metadataByName.entrySet()) {
       String pattern = entry.getKey();
-      if (pattern.indexOf('/') >= 0 && isWildcardPattern(pattern)
-        && matchesWildcard(pattern, metadataPath))
-        pathWildcardOperations.addAll(entry.getValue().operations());
-    }
-    if (!pathWildcardOperations.isEmpty())
-      return new Metadata(List.copyOf(pathWildcardOperations));
+      boolean matches = pattern.indexOf('/') >= 0
+        ? (isWildcardPattern(pattern)
+          ? matchesWildcard(pattern, metadataPath)
+          : pattern.equals(metadataPath))
+        : (isWildcardPattern(pattern)
+          ? matchesWildcard(pattern, name)
+          : pattern.equals(name));
 
-    Metadata exactName = metadataByName.get(name);
-    if (exactName != null)
-      return exactName;
-
-    List<MetadataOperation> nameWildcardOperations = new ArrayList<>();
-    for (Map.Entry<String, Metadata> entry : metadataByName.entrySet()) {
-      String pattern = entry.getKey();
-      if (pattern.indexOf('/') < 0 && isWildcardPattern(pattern)
-        && matchesWildcard(pattern, name))
-        nameWildcardOperations.addAll(entry.getValue().operations());
+      if (matches)
+        matchingEntries.add(entry);
     }
-    return nameWildcardOperations.isEmpty()
-      ? Metadata.EMPTY
-      : new Metadata(List.copyOf(nameWildcardOperations));
+
+    // Apply broader wildcard rules first and exact rules last.
+    // List.sort is stable, preserving metadata file order for equal specificity.
+    matchingEntries.sort((first, second) -> {
+      String firstPattern = first.getKey();
+      String secondPattern = second.getKey();
+      boolean firstWildcard = isWildcardPattern(firstPattern);
+      boolean secondWildcard = isWildcardPattern(secondPattern);
+
+      if (firstWildcard != secondWildcard)
+        return firstWildcard ? -1 : 1;
+      if (!firstWildcard)
+        return 0;
+
+      int firstSpecificity = firstPattern.length() - firstPattern.replace("*", "").length();
+      int secondSpecificity = secondPattern.length() - secondPattern.replace("*", "").length();
+      int specificityOrder = Integer.compare(
+        secondPattern.length() - secondSpecificity,
+        firstPattern.length() - firstSpecificity
+      );
+      return specificityOrder;
+    });
+
+    if (matchingEntries.isEmpty())
+      return Metadata.EMPTY;
+
+    List<MetadataOperation> operations = new ArrayList<>();
+    for (Map.Entry<String, Metadata> entry : matchingEntries)
+      operations.addAll(entry.getValue().operations());
+
+    return new Metadata(List.copyOf(operations));
   }
 
   private static boolean isWildcardPattern(String pattern) {
