@@ -70,10 +70,10 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
       var offset = vec3(piece.pos_x(), piece.pos_y(), piece.pos_z());
       var selection = aabb(piece.size_x(), piece.size_y(), piece.size_z());
 
-//      QuadTransform geometryScale = piece.geometryScaleTransform();
+      QuadTransform geometryScale = piece.geometryScaleTransform();
       QuadTransform elementRotation = piece.rotationTransform();
-//      QuadTransform pieceTransform = piece.transform(false);
-//      QuadTransform uvTranslate = piece.uvTranslateNorthTransform();
+      QuadTransform pieceTransform = piece.transform(false);
+      QuadTransform uvTranslate = piece.uvTranslateNorthTransform();
       QuadTransform uvScale = piece.uvScaleTransform();
       assemblePieceWithTextureSides(context, piece, () -> context.assemblePiece(
         transform,
@@ -83,9 +83,9 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
         (quad, sprite) ->
 //          geometryScale.transformQuad(quad, sprite)
              elementRotation.transformQuad(quad, sprite)
-//            && pieceTransform.transformQuad(quad, sprite)
-//            && uvTranslate.transformQuad(quad, sprite)
-            && uvScale.transformQuad(quad, sprite)
+            && pieceTransform.transformQuad(quad, sprite)
+            && uvTranslate.transformQuad(quad, sprite)
+//            && uvScale.transformQuad(quad, sprite)
       ));
     }
   }
