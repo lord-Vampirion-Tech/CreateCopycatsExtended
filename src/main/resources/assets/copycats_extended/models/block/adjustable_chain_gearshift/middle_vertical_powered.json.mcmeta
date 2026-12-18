@@ -1,15 +1,12 @@
 {
   "copycats_extended:model_metadata": {
-    "original": {},
-    "copycat": {
-      "Top": [
-        {
-          "type": "texture_move",
-          "x": 14,
-          "y": 0,
-          "z": 0
-        }
-      ]
-    }
+    "Top": [
+      {
+        "type": "texture_move",
+        "x": 14,
+        "y": 0,
+        "z": 0
+      }
+    ]
   }
 }
