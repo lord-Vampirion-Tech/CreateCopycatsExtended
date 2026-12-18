@@ -401,8 +401,6 @@ public final class Blockbench_GroupModel {
         uvJson.get(2).getAsFloat(),
         uvJson.get(3).getAsFloat()
       };
-      float uvOffsetU = uv[0];
-      float uvOffsetV = uv[1];
       int uvRotation = faceJson.has("rotation") ? faceJson.get("rotation").getAsInt() : 0;
       Direction cullFace = faceJson.has("cullface")
         ? Direction.byName(faceJson.get("cullface").getAsString())
@@ -436,7 +434,7 @@ public final class Blockbench_GroupModel {
           (BakedQuadHelper.getV(vertices, vertex) - sprite.getV0()) / vRange * 16;
       }
 
-      result.put(direction, new FaceUV(positions, normalizedUV, uvOffsetU, uvOffsetV));
+      result.put(direction, new FaceUV(positions, normalizedUV));
     }
 
     return Map.copyOf(result);
@@ -687,6 +685,30 @@ public final class Blockbench_GroupModel {
     int cullMask,
     Map<Direction, FaceUV> faceUVs
   ) {
+    public float textureMoveX() {
+      return (float) metadata.operations().stream()
+        .filter(TextureMoveOperation.class::isInstance)
+        .map(TextureMoveOperation.class::cast)
+        .mapToDouble(TextureMoveOperation::x)
+        .sum();
+    }
+
+    public float textureMoveY() {
+      return (float) metadata.operations().stream()
+        .filter(TextureMoveOperation.class::isInstance)
+        .map(TextureMoveOperation.class::cast)
+        .mapToDouble(TextureMoveOperation::y)
+        .sum();
+    }
+
+    public float textureMoveZ() {
+      return (float) metadata.operations().stream()
+        .filter(TextureMoveOperation.class::isInstance)
+        .map(TextureMoveOperation.class::cast)
+        .mapToDouble(TextureMoveOperation::z)
+        .sum();
+    }
+
     private double[] rotatePoint(double x, double y, double z) {
       if (rotationAxis == null || rotationAngle == 0)
         return new double[]{x, y, z};
@@ -820,20 +842,6 @@ public final class Blockbench_GroupModel {
     }
 
 
-    public QuadTransform uvTranslateNorthTransform() {
-      FaceUV faceUV = faceUVs.get(Direction.NORTH);
-      if (faceUV == null)
-        return (quad, sprite) -> true;
-
-      float offsetU = faceUV.offsetU() / 16.0f;
-      float offsetV = faceUV.offsetV() / 16.0f;
-      return (quad, sprite) -> {
-        if (quad.computeLightFace() == Direction.NORTH)
-          uvTranslate(Direction.NORTH, offsetU, offsetV).transformQuad(quad, sprite);
-        return true;
-      };
-    }
-
     public QuadTransform uvScaleTransform() {
       QuadTransform northTransform = uvScaleForFace(
         Direction.NORTH,
@@ -896,7 +904,7 @@ public final class Blockbench_GroupModel {
     }
   }
 
-  public record FaceUV(float[] positions, float[] uv, float offsetU, float offsetV) {
+  public record FaceUV(float[] positions, float[] uv) {
     public void apply(MutableQuad quad, TextureAtlasSprite sprite) {
       double x0 = positions[0];
       double y0 = positions[1];
