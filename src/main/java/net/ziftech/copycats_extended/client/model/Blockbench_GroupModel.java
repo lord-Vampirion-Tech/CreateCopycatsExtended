@@ -92,12 +92,10 @@ public final class Blockbench_GroupModel {
         groups, "copycat", elements, elements.size(), modelLocation
       );
 
-      Map<String, Metadata> originalMetadata = readMetadata(modelLocation, "original");
-      Map<String, Metadata> copycatMetadata = readMetadata(modelLocation, "copycat");
-      validateMetadataKeys(originalMetadata, originalIndices, elements, originalElementPaths, "original", modelLocation);
+      Map<String, Metadata> copycatMetadata = readMetadata(modelLocation);
       validateMetadataKeys(copycatMetadata, copycatIndices, elements, copycatElementPaths, "copycat", modelLocation);
       JsonObject textures = root.getAsJsonObject("textures");
-      List<Piece> originalPieces = createPieces(originalIndices, elements, false, textures, modelLocation, textureGetter, originalMetadata, originalElementPaths);
+      List<Piece> originalPieces = createPieces(originalIndices, elements, false, textures, modelLocation, textureGetter, Map.of(), originalElementPaths);
       List<Piece> copycatPieces = createPieces(copycatIndices, elements, true, textures, modelLocation, textureGetter, copycatMetadata, copycatElementPaths);
       BakedModel originalModel = bakeGroup(root, elements, originalIndices, modelLocation, textureGetter);
       if (translucentOriginal)
@@ -364,7 +362,7 @@ public final class Blockbench_GroupModel {
     return List.copyOf(result);
   }
 
-  private static Map<String, Metadata> readMetadata(ResourceLocation modelLocation, String groupName) {
+  private static Map<String, Metadata> readMetadata(ResourceLocation modelLocation) {
     ResourceLocation metadataLocation = modelLocation.withSuffix(".mcmeta");
     var resource = Minecraft.getInstance().getResourceManager().getResource(metadataLocation).orElse(null);
     if (resource == null)
@@ -372,11 +370,9 @@ public final class Blockbench_GroupModel {
 
     try (var input = resource.open(); var reader = new InputStreamReader(input, StandardCharsets.UTF_8)) {
       JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
-      JsonObject section = root.getAsJsonObject(METADATA_SECTION);
-      if (section == null || !section.has(groupName))
+      JsonObject group = root.getAsJsonObject(METADATA_SECTION);
+      if (group == null)
         return Map.of();
-
-      JsonObject group = section.getAsJsonObject(groupName);
       Map<String, Metadata> result = new java.util.LinkedHashMap<>();
       for (Map.Entry<String, JsonElement> entry : group.entrySet()) {
         JsonArray operationsJson = entry.getValue().getAsJsonArray();
