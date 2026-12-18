@@ -785,10 +785,14 @@ public final class Blockbench_GroupModel {
     }
 
 
-    public QuadTransform uvScaleNorthTransform() {
+    public boolean hasNorthFaceUV() {
+      return faceUVs.containsKey(Direction.NORTH);
+    }
+
+    public void applyNorthUVTransform(int[] vertices, TextureAtlasSprite sprite) {
       FaceUV faceUV = faceUVs.get(Direction.NORTH);
       if (faceUV == null)
-        return (quad, sprite) -> true;
+        return;
 
       float minU = Float.POSITIVE_INFINITY;
       float maxU = Float.NEGATIVE_INFINITY;
@@ -807,29 +811,26 @@ public final class Blockbench_GroupModel {
 
       float coeffU = (maxU - minU) / 16.0f;
       float coeffV = (maxV - minV) / 16.0f;
-
       if (coeffU == 0 || coeffV == 0)
-        return (quad, sprite) -> true;
+        return;
 
-      return uvScale(Direction.NORTH, 0, 0, coeffU, coeffV);
-    }
-    public QuadTransform uvTranslateNorth() {
-      FaceUV faceUV = faceUVs.get(Direction.NORTH);
-      if (faceUV == null)
-        return (quad, sprite) -> true;
-
-      float shiftU = Float.POSITIVE_INFINITY;
-      float shiftV = Float.POSITIVE_INFINITY;
+      float shiftU = minU / 16.0f;
+      float shiftV = minV / 16.0f;
+      float uRange = sprite.getU1() - sprite.getU0();
+      float vRange = sprite.getV1() - sprite.getV0();
+      if (uRange == 0 || vRange == 0)
+        return;
 
       for (int vertex = 0; vertex < 4; vertex++) {
-        float u = faceUV.uv()[vertex * 2];
-        float v = faceUV.uv()[vertex * 2 + 1];
+        float u = (BakedQuadHelper.getU(vertices, vertex) - sprite.getU0()) / uRange * 16.0f;
+        float v = (BakedQuadHelper.getV(vertices, vertex) - sprite.getV0()) / vRange * 16.0f;
 
-        shiftU = Math.min(shiftU, u);
-        shiftV = Math.min(shiftV, v);
+        u = u * coeffU + shiftU;
+        v = v * coeffV + shiftV;
+
+        BakedQuadHelper.setU(vertices, vertex, sprite.getU(u));
+        BakedQuadHelper.setV(vertices, vertex, sprite.getV(v));
       }
-
-      return uvTranslate(Direction.NORTH, shiftU / 16.0f, shiftV / 16.0f);
     }
 
     public QuadTransform geometryScaleTransform() {
