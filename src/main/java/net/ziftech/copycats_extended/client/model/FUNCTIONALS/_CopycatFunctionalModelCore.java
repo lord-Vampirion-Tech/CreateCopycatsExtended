@@ -72,8 +72,6 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
       var selection = aabb(16, 16, 16);
 
       QuadTransform geometryScale = piece.geometryScaleTransform();
-      QuadTransform uvScale = piece.uvScaleNorthTransform();
-      QuadTransform uvTranslate = piece.uvTranslateNorth();
       QuadTransform elementRotation = piece.rotationTransform();
       assemblePieceWithTextureSides(context, piece, () -> context.assemblePiece(
         transform,
@@ -81,9 +79,7 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
         selection,
         cull(piece.cullMask()),
         (quad, sprite) ->
-          uvScale.transformQuad(quad, sprite)
-            && uvTranslate.transformQuad(quad, sprite)
-            && geometryScale.transformQuad(quad, sprite)
+          geometryScale.transformQuad(quad, sprite)
             && elementRotation.transformQuad(quad, sprite)
       ));
     }
@@ -101,11 +97,6 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
         textureSides.put(currentDir, secondDir);
       else if (operation instanceof Blockbench_GroupModel.TextureRotateOperation(Direction direction, int angle))
         textureRotations.merge(direction, angle, (current, next) -> (current + next) % 360);
-    }
-
-    if (textureSides.isEmpty() && textureRotations.isEmpty()) {
-      assembly.run();
-      return;
     }
 
     if (!(context instanceof CopycatRenderContextNeoForge neoForgeContext))
@@ -130,7 +121,8 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
       var oldSprite = quad.getSprite();
       var newSprite = sourceQuad == null ? oldSprite : sourceQuad.getSprite();
       int rotation = textureRotations.getOrDefault(quad.getDirection(), 0);
-      if (oldSprite == newSprite && rotation == 0) {
+      boolean applyNorthUV = quad.getDirection() == Direction.NORTH && piece.hasNorthFaceUV();
+      if (oldSprite == newSprite && rotation == 0 && !applyNorthUV) {
         remapped.add(quad);
         continue;
       }
@@ -163,6 +155,9 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
           BakedQuadHelper.setV(vertices, vertex, v[sourceVertex]);
         }
       }
+
+      if (applyNorthUV)
+        piece.applyNorthUVTransform(vertices, newSprite);
 
       remapped.add(new CopycatRenderContextNeoForge.CopycatBakedQuad(
         vertices,
