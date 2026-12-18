@@ -284,11 +284,10 @@ public final class Blockbench_GroupModel {
 
       int firstSpecificity = firstPattern.length() - firstPattern.replace("*", "").length();
       int secondSpecificity = secondPattern.length() - secondPattern.replace("*", "").length();
-      int specificityOrder = Integer.compare(
-        secondPattern.length() - secondSpecificity,
-        firstPattern.length() - firstSpecificity
+      return Integer.compare(
+        firstPattern.length() - firstSpecificity,
+        secondPattern.length() - secondSpecificity
       );
-      return specificityOrder;
     });
 
     if (matchingEntries.isEmpty())
