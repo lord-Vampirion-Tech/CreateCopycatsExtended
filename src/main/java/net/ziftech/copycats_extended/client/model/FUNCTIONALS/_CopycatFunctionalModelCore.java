@@ -81,10 +81,10 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
         selection_offset,
         cull(piece.cullMask()),
         (quad, sprite) ->
-          geometryScale.transformQuad(quad, sprite)
-            && elementRotation.transformQuad(quad, sprite)
+//          geometryScale.transformQuad(quad, sprite)
+             elementRotation.transformQuad(quad, sprite)
             && pieceTransform.transformQuad(quad, sprite)
-            && uvScale.transformQuad(quad, sprite)
+//            && uvScale.transformQuad(quad, sprite)
       ));
     }
   }

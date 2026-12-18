@@ -877,7 +877,7 @@ public final class Blockbench_GroupModel {
       // coordinates (0..1 here), while Blockbench UV values are 0..16.
       // Convert the anchor compensation to the same 0..1 coordinate space.
       float offsetU = (minU / 8.0f) * (1.0f - scaleU);
-      float offsetV = (minV / 16.0f) * (1.0f - scaleV);
+      float offsetV = (minV / 8.0f) * (1.0f - scaleV);
 
       return (quad, sprite) -> {
         uvScale(face, 0.0f, 0.0f, scaleU, scaleV).transformQuad(quad, sprite);
