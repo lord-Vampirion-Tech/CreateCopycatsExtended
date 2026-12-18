@@ -240,12 +240,68 @@ public final class Blockbench_GroupModel {
     }
 
     for (String key : metadata.keySet()) {
-      if (!availableKeys.contains(key))
+      boolean matches = isWildcardPattern(key)
+        ? availableKeys.stream().anyMatch(availableKey -> matchesWildcard(key, availableKey))
+        : availableKeys.contains(key);
+      if (!matches)
         throw new IllegalStateException(
           "Metadata target '" + key + "' does not match any element path in Blockbench group '"
             + groupName + "' of " + modelLocation
         );
     }
+  }
+
+  private static Metadata resolveMetadata(
+    Map<String, Metadata> metadataByName,
+    String metadataPath,
+    String name
+  ) {
+    Metadata exactPath = metadataByName.get(metadataPath);
+    if (exactPath != null)
+      return exactPath;
+
+    List<MetadataOperation> pathWildcardOperations = new ArrayList<>();
+    for (Map.Entry<String, Metadata> entry : metadataByName.entrySet()) {
+      String pattern = entry.getKey();
+      if (pattern.indexOf('/') >= 0 && isWildcardPattern(pattern)
+        && matchesWildcard(pattern, metadataPath))
+        pathWildcardOperations.addAll(entry.getValue().operations());
+    }
+    if (!pathWildcardOperations.isEmpty())
+      return new Metadata(List.copyOf(pathWildcardOperations));
+
+    Metadata exactName = metadataByName.get(name);
+    if (exactName != null)
+      return exactName;
+
+    List<MetadataOperation> nameWildcardOperations = new ArrayList<>();
+    for (Map.Entry<String, Metadata> entry : metadataByName.entrySet()) {
+      String pattern = entry.getKey();
+      if (pattern.indexOf('/') < 0 && isWildcardPattern(pattern)
+        && matchesWildcard(pattern, name))
+        nameWildcardOperations.addAll(entry.getValue().operations());
+    }
+    return nameWildcardOperations.isEmpty()
+      ? Metadata.EMPTY
+      : new Metadata(List.copyOf(nameWildcardOperations));
+  }
+
+  private static boolean isWildcardPattern(String pattern) {
+    return pattern.indexOf('*') >= 0;
+  }
+
+  private static boolean matchesWildcard(String pattern, String value) {
+    int firstWildcard = pattern.indexOf('*');
+    int lastWildcard = pattern.lastIndexOf('*');
+    if (firstWildcard == 0 && lastWildcard == pattern.length() - 1) {
+      String middle = pattern.substring(1, pattern.length() - 1);
+      return value.contains(middle);
+    }
+    if (firstWildcard == 0)
+      return value.endsWith(pattern.substring(1));
+    if (lastWildcard == pattern.length() - 1)
+      return value.startsWith(pattern.substring(0, pattern.length() - 1));
+    return false;
   }
 
   private static List<Piece> createPieces(
@@ -263,11 +319,7 @@ public final class Blockbench_GroupModel {
       JsonObject element = elements.get(index).getAsJsonObject();
       String name = element.has("name") ? element.get("name").getAsString() : "<unnamed:" + index + ">";
       String metadataPath = metadataPathByIndex.getOrDefault(index, name);
-      Metadata metadata = metadataByName.get(metadataPath);
-      if (metadata == null && !metadataPath.equals(name))
-        metadata = metadataByName.get(name);
-      if (metadata == null)
-        metadata = Metadata.EMPTY;
+      Metadata metadata = resolveMetadata(metadataByName, metadataPath, name);
       JsonObject faces = element.getAsJsonObject("faces");
       int cullMask = MutableCullFace.DOWN | MutableCullFace.UP | MutableCullFace.NORTH
         | MutableCullFace.SOUTH | MutableCullFace.WEST | MutableCullFace.EAST;
@@ -325,7 +377,7 @@ public final class Blockbench_GroupModel {
         return Map.of();
 
       JsonObject group = section.getAsJsonObject(groupName);
-      Map<String, Metadata> result = new java.util.HashMap<>();
+      Map<String, Metadata> result = new java.util.LinkedHashMap<>();
       for (Map.Entry<String, JsonElement> entry : group.entrySet()) {
         JsonArray operationsJson = entry.getValue().getAsJsonArray();
         List<MetadataOperation> operations = new ArrayList<>();
@@ -356,7 +408,7 @@ public final class Blockbench_GroupModel {
         }
         result.put(entry.getKey(), new Metadata(List.copyOf(operations)));
       }
-      return Map.copyOf(result);
+      return java.util.Collections.unmodifiableMap(result);
     } catch (Exception exception) {
       throw new IllegalStateException("Failed to load model metadata " + metadataLocation, exception);
     }
