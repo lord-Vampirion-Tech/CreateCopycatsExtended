@@ -125,7 +125,7 @@ public final class Blockbench_GroupModel {
     JsonObject selectedGroup = null;
     for (JsonElement element : groups) {
       JsonObject group = element.getAsJsonObject();
-      if (groupName.equals(group.get("name").getAsString())) {
+      if (hasAlias(group.get("name").getAsString(), groupName)) {
         selectedGroup = group;
         break;
       }
@@ -166,7 +166,7 @@ public final class Blockbench_GroupModel {
     }
   }
 
-  private static Map<Integer, String> readGroupElementPaths(
+  private static Map<Integer, List<String>> readGroupElementPaths(
     JsonArray groups,
     String groupName,
     JsonArray elements,
@@ -185,7 +185,7 @@ public final class Blockbench_GroupModel {
     if (selectedGroup == null)
       return Map.of();
 
-    Map<Integer, String> paths = new java.util.HashMap<>();
+    Map<Integer, List<String>> paths = new java.util.HashMap<>();
     collectElementPaths(selectedGroup.getAsJsonArray("children"), "", elements, elementCount, paths, modelLocation);
     return Map.copyOf(paths);
   }
@@ -195,7 +195,7 @@ public final class Blockbench_GroupModel {
     String parentPath,
     JsonArray elements,
     int elementCount,
-    Map<Integer, String> paths,
+    Map<Integer, List<String>> paths,
     ResourceLocation modelLocation
   ) {
     for (JsonElement child : children) {
@@ -205,9 +205,13 @@ public final class Blockbench_GroupModel {
           throw new IllegalStateException("Blockbench element index out of bounds: " + index + " in " + modelLocation);
 
         JsonObject element = elements.get(index).getAsJsonObject();
-        String name = element.has("name") ? element.get("name").getAsString() : "<unnamed:" + index + ">";
-        String path = parentPath.isEmpty() ? name : parentPath + "/" + name;
-        if (paths.putIfAbsent(index, path) != null)
+        List<String> names = readAliases(element.has("name") ? element.get("name").getAsString() : "<unnamed:" + index + ">", modelLocation, "cube " + index);
+        List<String> elementPaths = new ArrayList<>();
+        for (String parent : splitPathAliases(parentPath, modelLocation, "cube " + index)) {
+          for (String name : names)
+            elementPaths.add(parent.isEmpty() ? name : parent + "/" + name);
+        }
+        if (paths.putIfAbsent(index, List.copyOf(new java.util.LinkedHashSet<>(elementPaths))) != null)
           throw new IllegalStateException("Duplicate Blockbench element index " + index + " while resolving nested group paths in " + modelLocation);
       } else if (child.isJsonObject()) {
         JsonObject nestedGroup = child.getAsJsonObject();
@@ -215,28 +219,64 @@ public final class Blockbench_GroupModel {
         if (nestedChildren == null)
           continue;
 
-        String groupName = nestedGroup.has("name") ? nestedGroup.get("name").getAsString() : "";
-        String path = parentPath.isEmpty() ? groupName
-          : groupName.isEmpty() ? parentPath : parentPath + "/" + groupName;
-        collectElementPaths(nestedChildren, path, elements, elementCount, paths, modelLocation);
+        String nestedName = nestedGroup.has("name") ? nestedGroup.get("name").getAsString() : "";
+        List<String> groupAliases = nestedName.isEmpty() ? List.of("")
+          : readAliases(nestedName, modelLocation, "group '" + nestedName + "'");
+        List<String> parentAliases = splitPathAliases(parentPath, modelLocation, "nested group");
+        List<String> nestedPaths = new ArrayList<>();
+        for (String parent : parentAliases) {
+          for (String alias : groupAliases)
+            nestedPaths.add(parent.isEmpty() ? alias : alias.isEmpty() ? parent : parent + "/" + alias);
+        }
+        collectElementPaths(nestedChildren, String.join("\u0000", nestedPaths), elements, elementCount, paths, modelLocation);
       }
     }
+  }
+
+  private static boolean hasAlias(String declaration, String expected) {
+    return readAliases(declaration, null, "group lookup").contains(expected);
+  }
+
+  private static List<String> readAliases(String declaration, ResourceLocation modelLocation, String context) {
+    String[] split = declaration.split("\\|", -1);
+    List<String> aliases = new ArrayList<>();
+    boolean invalid = false;
+    for (String value : split) {
+      String alias = value.trim();
+      if (alias.isEmpty()) {
+        invalid = true;
+        continue;
+      }
+      if (!aliases.contains(alias))
+        aliases.add(alias);
+    }
+    if (invalid) {
+      System.err.println("[CreateCopycatsExtended] Empty alias in " + context + " of model '"
+        + modelLocation + "'. Empty alternatives are ignored.");
+    }
+    return aliases.isEmpty() ? List.of(declaration.trim()) : List.copyOf(aliases);
+  }
+
+  private static List<String> splitPathAliases(String encodedPaths, ResourceLocation modelLocation, String context) {
+    if (encodedPaths.isEmpty())
+      return List.of("");
+    return List.of(encodedPaths.split("\\u0000", -1));
   }
 
   private static void validateMetadataKeys(
     Map<String, Metadata> metadata,
     List<Integer> indices,
     JsonArray elements,
-    Map<Integer, String> elementPaths,
+    Map<Integer, List<String>> elementPaths,
     String groupName,
     ResourceLocation modelLocation
   ) {
     Set<String> availableKeys = new HashSet<>();
     for (int index : indices) {
       JsonObject element = elements.get(index).getAsJsonObject();
-      String name = element.has("name") ? element.get("name").getAsString() : "<unnamed:" + index + ">";
-      availableKeys.add(name);
-      availableKeys.add(elementPaths.getOrDefault(index, name));
+      List<String> names = readAliases(element.has("name") ? element.get("name").getAsString() : "<unnamed:" + index + ">", modelLocation, "cube " + index);
+      availableKeys.addAll(names);
+      availableKeys.addAll(elementPaths.getOrDefault(index, names));
     }
 
     for (String key : metadata.keySet()) {
@@ -251,15 +291,15 @@ public final class Blockbench_GroupModel {
 
   private static Metadata resolveMetadata(
     Map<String, Metadata> metadataByName,
-    String metadataPath,
-    String name
+    List<String> metadataPaths,
+    List<String> names
   ) {
     List<Map.Entry<String, Metadata>> matchingEntries = new ArrayList<>();
     for (Map.Entry<String, Metadata> entry : metadataByName.entrySet()) {
       String pattern = entry.getKey();
       boolean matches = pattern.indexOf('/') >= 0
-        ? matchesRegex(pattern, metadataPath)
-        : matchesRegex(pattern, name);
+        ? metadataPaths.stream().anyMatch(path -> matchesRegex(pattern, path))
+        : names.stream().anyMatch(name -> matchesRegex(pattern, name));
 
       if (matches)
         matchingEntries.add(entry);
@@ -327,14 +367,16 @@ public final class Blockbench_GroupModel {
     ResourceLocation modelLocation,
     Function<Material, TextureAtlasSprite> textureGetter,
     Map<String, Metadata> metadataByName,
-    Map<Integer, String> metadataPathByIndex
+    Map<Integer, List<String>> metadataPathByIndex
   ) {
     List<Piece> result = new ArrayList<>(indices.size());
     for (int index : indices) {
       JsonObject element = elements.get(index).getAsJsonObject();
-      String name = element.has("name") ? element.get("name").getAsString() : "<unnamed:" + index + ">";
-      String metadataPath = metadataPathByIndex.getOrDefault(index, name);
-      Metadata metadata = resolveMetadata(metadataByName, metadataPath, name);
+      String rawName = element.has("name") ? element.get("name").getAsString() : "<unnamed:" + index + ">";
+      List<String> names = readAliases(rawName, modelLocation, "cube " + index);
+      List<String> metadataPaths = metadataPathByIndex.getOrDefault(index, names);
+      Metadata metadata = resolveMetadata(metadataByName, metadataPaths, names);
+      String name = names.get(0);
       JsonObject faces = element.getAsJsonObject("faces");
       int cullMask = MutableCullFace.DOWN | MutableCullFace.UP | MutableCullFace.NORTH
         | MutableCullFace.SOUTH | MutableCullFace.WEST | MutableCullFace.EAST;
