@@ -905,65 +905,48 @@ public final class Blockbench_GroupModel {
     }
 
 
-    public QuadTransform uvScaleTransform() {
-      QuadTransform northTransform = uvScaleForFace(
-        Direction.NORTH,
-        faceUVs.get(Direction.NORTH)
-      );
-      QuadTransform southTransform = uvScaleForFace(
-        Direction.SOUTH,
-        faceUVs.get(Direction.SOUTH)
-      );
-
-      return (quad, sprite) -> {
-        Direction face = quad.computeLightFace();
-        if (face == Direction.NORTH)
-          return northTransform.transformQuad(quad, sprite);
-        if (face == Direction.SOUTH)
-          return southTransform.transformQuad(quad, sprite);
-        return true;
-      };
-    }
-
-    private QuadTransform uvScaleForFace(
-      Direction face,
-      FaceUV faceUV
-    ) {
+    public void applyNorthUVTransform(int[] vertices, TextureAtlasSprite sprite) {
+      FaceUV faceUV = faceUVs.get(Direction.NORTH);
       if (faceUV == null)
-        return (quad, sprite) -> true;
+        return;
 
       float minU = Float.POSITIVE_INFINITY;
       float maxU = Float.NEGATIVE_INFINITY;
       float minV = Float.POSITIVE_INFINITY;
       float maxV = Float.NEGATIVE_INFINITY;
-      for (int i = 0; i < 4; i++) {
-        float u = faceUV.uv()[i * 2];
-        float v = faceUV.uv()[i * 2 + 1];
+
+      for (int vertex = 0; vertex < 4; vertex++) {
+        float u = faceUV.uv()[vertex * 2];
+        float v = faceUV.uv()[vertex * 2 + 1];
+
         minU = Math.min(minU, u);
         maxU = Math.max(maxU, u);
         minV = Math.min(minV, v);
         maxV = Math.max(maxV, v);
       }
 
-      float uvWidth = maxU - minU;
-      float uvHeight = maxV - minV;
-      if (uvWidth <= 0 || uvHeight <= 0)
-        return (quad, sprite) -> true;
+      float coeffU = (maxU - minU) / 16.0f;
+      float coeffV = (maxV - minV) / 16.0f;
+      if (coeffU == 0 || coeffV == 0)
+        return;
 
-      float scaleU = Math.min(1.0f, uvWidth / (float) Math.min(size_x, 16.0));
-      float scaleV = Math.min(1.0f, uvHeight / (float) Math.min(size_y, 16.0));
+      float shiftU = 0.0f;
+      float shiftV = 0.0f;
+      float uRange = sprite.getU1() - sprite.getU0();
+      float vRange = sprite.getV1() - sprite.getV0();
+      if (uRange == 0 || vRange == 0)
+        return;
 
-      // QuadUVScale and QuadUVTranslate operate on un-interpolated sprite
-      // coordinates (0..1 here), while Blockbench UV values are 0..16.
-      // Convert the anchor compensation to the same 0..1 coordinate space.
-      float offsetU = (minU / 8.0f) * (1.0f - scaleU);
-      float offsetV = (minV / 8.0f) * (1.0f - scaleV);
+      for (int vertex = 0; vertex < 4; vertex++) {
+        float u = (BakedQuadHelper.getU(vertices, vertex) - sprite.getU0()) / uRange * 16.0f;
+        float v = (BakedQuadHelper.getV(vertices, vertex) - sprite.getV0()) / vRange * 16.0f;
 
-      return (quad, sprite) -> {
-        uvScale(face, 0.0f, 0.0f, scaleU, scaleV).transformQuad(quad, sprite);
-        uvTranslate(face, offsetU, offsetV).transformQuad(quad, sprite);
-        return true;
-      };
+        u = u * coeffU + shiftU;
+        v = v * coeffV + shiftV;
+
+        BakedQuadHelper.setU(vertices, vertex, sprite.getU(u));
+        BakedQuadHelper.setV(vertices, vertex, sprite.getV(v));
+      }
     }
   }
 
