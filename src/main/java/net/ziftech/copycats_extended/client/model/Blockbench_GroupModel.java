@@ -44,6 +44,8 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
+import java.util.regex.Pattern;
+import java.util.regex.PatternSyntaxException;
 
 import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.*;
 
@@ -238,12 +240,10 @@ public final class Blockbench_GroupModel {
     }
 
     for (String key : metadata.keySet()) {
-      boolean matches = isWildcardPattern(key)
-        ? availableKeys.stream().anyMatch(availableKey -> matchesWildcard(key, availableKey))
-        : availableKeys.contains(key);
+      boolean matches = availableKeys.stream().anyMatch(availableKey -> matchesRegex(key, availableKey));
       if (!matches)
         throw new IllegalStateException(
-          "Metadata target '" + key + "' does not match any element path in Blockbench group '"
+          "Metadata regex '" + key + "' does not match any element path or name in Blockbench group '"
             + groupName + "' of " + modelLocation
         );
     }
@@ -258,37 +258,18 @@ public final class Blockbench_GroupModel {
     for (Map.Entry<String, Metadata> entry : metadataByName.entrySet()) {
       String pattern = entry.getKey();
       boolean matches = pattern.indexOf('/') >= 0
-        ? (isWildcardPattern(pattern)
-          ? matchesWildcard(pattern, metadataPath)
-          : pattern.equals(metadataPath))
-        : (isWildcardPattern(pattern)
-          ? matchesWildcard(pattern, name)
-          : pattern.equals(name));
+        ? matchesRegex(pattern, metadataPath)
+        : matchesRegex(pattern, name);
 
       if (matches)
         matchingEntries.add(entry);
     }
 
-    // Apply broader wildcard rules first and exact rules last.
+    // Apply broader expressions first and more literal/specific expressions last.
     // List.sort is stable, preserving metadata file order for equal specificity.
-    matchingEntries.sort((first, second) -> {
-      String firstPattern = first.getKey();
-      String secondPattern = second.getKey();
-      boolean firstWildcard = isWildcardPattern(firstPattern);
-      boolean secondWildcard = isWildcardPattern(secondPattern);
-
-      if (firstWildcard != secondWildcard)
-        return firstWildcard ? -1 : 1;
-      if (!firstWildcard)
-        return 0;
-
-      int firstSpecificity = firstPattern.length() - firstPattern.replace("*", "").length();
-      int secondSpecificity = secondPattern.length() - secondPattern.replace("*", "").length();
-      return Integer.compare(
-        firstPattern.length() - firstSpecificity,
-        secondPattern.length() - secondSpecificity
-      );
-    });
+    matchingEntries.sort((first, second) ->
+      Integer.compare(regexSpecificity(first.getKey()), regexSpecificity(second.getKey()))
+    );
 
     if (matchingEntries.isEmpty())
       return Metadata.EMPTY;
@@ -300,22 +281,42 @@ public final class Blockbench_GroupModel {
     return new Metadata(List.copyOf(operations));
   }
 
-  private static boolean isWildcardPattern(String pattern) {
-    return pattern.indexOf('*') >= 0;
+  private static boolean matchesRegex(String expression, String value) {
+    return Pattern.matches(expression, value);
   }
 
-  private static boolean matchesWildcard(String pattern, String value) {
-    int firstWildcard = pattern.indexOf('*');
-    int lastWildcard = pattern.lastIndexOf('*');
-    if (firstWildcard == 0 && lastWildcard == pattern.length() - 1) {
-      String middle = pattern.substring(1, pattern.length() - 1);
-      return value.contains(middle);
+  private static int regexSpecificity(String expression) {
+    int literalCharacters = 0;
+    boolean escaped = false;
+    boolean inCharacterClass = false;
+
+    for (int i = 0; i < expression.length(); i++) {
+      char character = expression.charAt(i);
+      if (escaped) {
+        literalCharacters++;
+        escaped = false;
+        continue;
+      }
+      if (character == '\\') {
+        escaped = true;
+        continue;
+      }
+      if (character == '[') {
+        inCharacterClass = true;
+        continue;
+      }
+      if (character == ']') {
+        inCharacterClass = false;
+        literalCharacters++;
+        continue;
+      }
+      if (inCharacterClass)
+        continue;
+      if ("().^$*+?{}|".indexOf(character) < 0)
+        literalCharacters++;
     }
-    if (firstWildcard == 0)
-      return value.endsWith(pattern.substring(1));
-    if (lastWildcard == pattern.length() - 1)
-      return value.startsWith(pattern.substring(0, pattern.length() - 1));
-    return false;
+
+    return literalCharacters;
   }
 
   private static List<Piece> createPieces(
@@ -391,6 +392,17 @@ public final class Blockbench_GroupModel {
         return Map.of();
       Map<String, Metadata> result = new java.util.LinkedHashMap<>();
       for (Map.Entry<String, JsonElement> entry : group.entrySet()) {
+        try {
+          Pattern.compile(entry.getKey());
+        } catch (PatternSyntaxException exception) {
+          System.err.println(
+            "[CreateCopycatsExtended] Invalid metadata RegEx in model '" + modelLocation
+              + "', cube filter '" + entry.getKey() + "': " + exception.getDescription()
+              + " (index " + exception.getIndex() + "). Rule skipped."
+          );
+          continue;
+        }
+
         JsonArray operationsJson = entry.getValue().getAsJsonArray();
         List<MetadataOperation> operations = new ArrayList<>();
 
