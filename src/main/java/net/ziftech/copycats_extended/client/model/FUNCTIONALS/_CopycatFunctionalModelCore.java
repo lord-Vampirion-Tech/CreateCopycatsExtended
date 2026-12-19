@@ -71,15 +71,43 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
       var selection = aabb(piece.size_x(), piece.size_y(), piece.size_z())
         .move(piece.textureMoveX(), piece.textureMoveY(), piece.textureMoveZ());
 
+      QuadTransform northUvScale = northUvScaleTransform(piece);
       QuadTransform elementRotation = piece.rotationTransform();
       assemblePieceWithTextureSides(context, piece, () -> context.assemblePiece(
         transform,
         offset,
         selection,
         cull(piece.cullMask()),
+        northUvScale,
         elementRotation
       ));
     }
+  }
+
+  private static QuadTransform northUvScaleTransform(Piece piece) {
+    var faceUV = piece.faceUVs().get(Direction.NORTH);
+    if (faceUV == null)
+      return (quad, sprite) -> true;
+
+    float minU = Float.POSITIVE_INFINITY;
+    float maxU = Float.NEGATIVE_INFINITY;
+    float minV = Float.POSITIVE_INFINITY;
+    float maxV = Float.NEGATIVE_INFINITY;
+    for (int vertex = 0; vertex < 4; vertex++) {
+      float u = faceUV.uv()[vertex * 2];
+      float v = faceUV.uv()[vertex * 2 + 1];
+      minU = Math.min(minU, u);
+      maxU = Math.max(maxU, u);
+      minV = Math.min(minV, v);
+      maxV = Math.max(maxV, v);
+    }
+
+    float coeffU = (maxU - minU) / 16.0f;
+    float coeffV = (maxV - minV) / 16.0f;
+    if (coeffU == 0 || coeffV == 0)
+      return (quad, sprite) -> true;
+
+    return uvScale(Direction.NORTH, 0, 0, 1.0f / coeffU, 1.0f / coeffV);
   }
 
   private static void assemblePieceWithTextureSides(
