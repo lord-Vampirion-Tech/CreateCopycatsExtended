@@ -93,15 +93,12 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
     Runnable assembly
   ) {
     Map<Direction, Direction> textureSides = new EnumMap<>(Direction.class);
-    Map<Direction, Integer> textureRotations = new EnumMap<>(Direction.class);
     for (var operation : piece.metadata().operations()) {
       if (operation instanceof Blockbench_GroupModel.TextureSideOperation(Direction currentDir, Direction secondDir))
         textureSides.put(currentDir, secondDir);
-      else if (operation instanceof Blockbench_GroupModel.TextureRotateOperation(Direction direction, int angle))
-        textureRotations.merge(direction, angle, (current, next) -> (current + next) % 360);
     }
 
-    if (textureSides.isEmpty() && textureRotations.isEmpty()) {
+    if (textureSides.isEmpty() && piece.faceUVs().values().stream().allMatch(faceUV -> faceUV.rotation() == 0)) {
       assembly.run();
       return;
     }
@@ -127,7 +124,7 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
 
       var oldSprite = quad.getSprite();
       var newSprite = sourceQuad == null ? oldSprite : sourceQuad.getSprite();
-      int rotation = textureRotations.getOrDefault(quad.getDirection(), 0);
+      int rotation = piece.textureRotation(quad.getDirection());
       if (oldSprite == newSprite && rotation == 0) {
         remapped.add(quad);
         continue;
