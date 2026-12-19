@@ -73,7 +73,6 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
 
       QuadTransform geometryScale = piece.geometryScaleTransform();
       QuadTransform elementRotation = piece.rotationTransform();
-      QuadTransform uvScale = piece.uvScaleTransform();
       assemblePieceWithTextureSides(context, piece, () -> context.assemblePiece(
         transform,
         offset,
@@ -82,7 +81,6 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
         (quad, sprite) ->
 //          geometryScale.transformQuad(quad, sprite)
           elementRotation.transformQuad(quad, sprite)
-            && uvScale.transformQuad(quad, sprite)
       ));
     }
   }
@@ -125,7 +123,9 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
       var oldSprite = quad.getSprite();
       var newSprite = sourceQuad == null ? oldSprite : sourceQuad.getSprite();
       int rotation = piece.textureRotation(quad.getDirection());
-      if (oldSprite == newSprite && rotation == 0) {
+      boolean applyNorthUV = quad.getDirection() == Direction.NORTH
+        && piece.faceUVs().containsKey(Direction.NORTH);
+      if (oldSprite == newSprite && rotation == 0 && !applyNorthUV) {
         remapped.add(quad);
         continue;
       }
@@ -158,6 +158,9 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
           BakedQuadHelper.setV(vertices, vertex, v[sourceVertex]);
         }
       }
+
+      if (applyNorthUV)
+        piece.applyNorthUVTransform(vertices, newSprite);
 
       remapped.add(new CopycatRenderContextNeoForge.CopycatBakedQuad(
         vertices,
