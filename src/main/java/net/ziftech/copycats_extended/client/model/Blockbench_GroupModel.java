@@ -125,7 +125,7 @@ public final class Blockbench_GroupModel {
     JsonObject selectedGroup = null;
     for (JsonElement element : groups) {
       JsonObject group = element.getAsJsonObject();
-      if (hasAlias(group.get("name").getAsString(), groupName)) {
+      if (hasAlias(group.get("name").getAsString(), groupName, modelLocation)) {
         selectedGroup = group;
         break;
       }
@@ -176,7 +176,7 @@ public final class Blockbench_GroupModel {
     JsonObject selectedGroup = null;
     for (JsonElement element : groups) {
       JsonObject group = element.getAsJsonObject();
-      if (hasAlias(group.get("name").getAsString(), groupName)) {
+      if (hasAlias(group.get("name").getAsString(), groupName, modelLocation)) {
         selectedGroup = group;
         break;
       }
@@ -233,8 +233,8 @@ public final class Blockbench_GroupModel {
     }
   }
 
-  private static boolean hasAlias(String declaration, String expected) {
-    return readAliases(declaration, null, "group lookup").contains(expected);
+  private static boolean hasAlias(String declaration, String expected, ResourceLocation modelLocation) {
+    return readAliases(declaration, modelLocation, "group '" + declaration + "'").contains(expected);
   }
 
   private static List<String> readAliases(String declaration, ResourceLocation modelLocation, String context) {
