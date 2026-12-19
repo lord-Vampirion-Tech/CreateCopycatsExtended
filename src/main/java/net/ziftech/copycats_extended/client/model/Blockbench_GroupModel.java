@@ -408,10 +408,7 @@ public final class Blockbench_GroupModel {
               readDirection(operation, "second_dir")
             ));
             case "texture_rotate" -> {
-              int rotation = operation.get("rot").getAsInt();
-              if (rotation != 0 && rotation != 90 && rotation != 180 && rotation != 270)
-                throw new IllegalStateException("Invalid texture rotation angle " + rotation + " in " + metadataLocation);
-              operations.add(new TextureRotateOperation(readDirection(operation, "dir"), rotation));
+              // Texture rotation is now read from the model JSON face's "rotation" property.
             }
             default -> throw new IllegalStateException(
               "Unknown metadata operation '" + type + "' in " + metadataLocation + " for " + entry.getKey()
@@ -498,7 +495,7 @@ public final class Blockbench_GroupModel {
           (BakedQuadHelper.getV(vertices, vertex) - sprite.getV0()) / vRange * 16;
       }
 
-      result.put(direction, new FaceUV(positions, normalizedUV));
+      result.put(direction, new FaceUV(positions, normalizedUV, uvRotation));
     }
 
     return Map.copyOf(result);
@@ -719,16 +716,13 @@ public final class Blockbench_GroupModel {
     private static final Metadata EMPTY = new Metadata(List.of());
   }
 
-  public sealed interface MetadataOperation permits TextureMoveOperation, TextureSideOperation, TextureRotateOperation {
+  public sealed interface MetadataOperation permits TextureMoveOperation, TextureSideOperation {
   }
 
   public record TextureMoveOperation(float x, float y, float z) implements MetadataOperation {
   }
 
   public record TextureSideOperation(Direction currentDir, Direction secondDir) implements MetadataOperation {
-  }
-
-  public record TextureRotateOperation(Direction direction, int angle) implements MetadataOperation {
   }
 
   public record Piece(
@@ -771,6 +765,11 @@ public final class Blockbench_GroupModel {
         .map(TextureMoveOperation.class::cast)
         .mapToDouble(TextureMoveOperation::z)
         .sum();
+    }
+
+    public int textureRotation(Direction direction) {
+      FaceUV faceUV = faceUVs.get(direction);
+      return faceUV == null ? 0 : faceUV.rotation();
     }
 
     private double[] rotatePoint(double x, double y, double z) {
@@ -968,7 +967,7 @@ public final class Blockbench_GroupModel {
     }
   }
 
-  public record FaceUV(float[] positions, float[] uv) {
+  public record FaceUV(float[] positions, float[] uv, int rotation) {
     public void apply(MutableQuad quad, TextureAtlasSprite sprite) {
       double x0 = positions[0];
       double y0 = positions[1];
