@@ -1,127 +1,43 @@
 {
   "copycats_extended:model_metadata": {
-    "top/cube_1": [
-      {
-        "type": "texture_rotate",
-        "dir": "up",
-        "rot": 90
-      },
+    "top/.*": [
       {
         "type": "texture_move",
-        "x": 6,
+        "x": 0,
         "y": 10,
-        "z": 1
-      },
+        "z": 0
+      }
+    ],
+    "(top|bottom)/cube_01": [
       {
-        "type": "texture_side",
-        "current_dir": "east",
-        "second_dir": "north"
+        "type": "texture_move",
+        "x": 1,
+        "y": 0,
+        "z": 0
+      }
+    ],
+    "(top|bottom)/cube_02": [
+      {
+        "type": "texture_move",
+        "x": 0,
+        "y": 0,
+        "z": 1
       }
     ],
     "top/cube_2": [
       {
-        "type": "texture_rotate",
-        "dir": "up",
-        "rot": 180
-      },
-      {
         "type": "texture_move",
-        "x": 1,
-        "y": 10,
-        "z": 6
-      },
-      {
-        "type": "texture_side",
-        "current_dir": "south",
-        "second_dir": "north"
+        "x": 6,
+        "y": 0,
+        "z": 0
       }
     ],
     "top/cube_3": [
       {
-        "type": "texture_rotate",
-        "dir": "up",
-        "rot": 270
-      },
-      {
         "type": "texture_move",
         "x": 0,
-        "y": 10,
-        "z": 1
-      },
-      {
-        "type": "texture_side",
-        "current_dir": "west",
-        "second_dir": "north"
-      }
-    ],
-    "top/cube_4": [
-      {
-        "type": "texture_move",
-        "x": 1,
-        "y": 10,
-        "z": 0
-      }
-    ],
-    "bottom/cube_1": [
-      {
-        "type": "texture_rotate",
-        "dir": "down",
-        "rot": 270
-      },
-      {
-        "type": "texture_move",
-        "x": 6,
-        "y": 0,
-        "z": 1
-      },
-      {
-        "type": "texture_side",
-        "current_dir": "east",
-        "second_dir": "north"
-      }
-    ],
-    "bottom/cube_2": [
-      {
-        "type": "texture_rotate",
-        "dir": "down",
-        "rot": 180
-      },
-      {
-        "type": "texture_move",
-        "x": 1,
         "y": 0,
         "z": 6
-      },
-      {
-        "type": "texture_side",
-        "current_dir": "south",
-        "second_dir": "north"
-      }
-    ],
-    "bottom/cube_3": [
-      {
-        "type": "texture_rotate",
-        "dir": "down",
-        "rot": 90
-      },
-      {
-        "type": "texture_move",
-        "x": 0,
-        "y": 0,
-        "z": 1
-      },
-      {
-        "type": "texture_side",
-        "current_dir": "west",
-        "second_dir": "north"
-      }
-    ],
-    "bottom/cube_4": [
-      {
-        "type": "texture_move",
-        "x": 1,
-        "y": 0,
-        "z": 0
       }
     ]
   }

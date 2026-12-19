@@ -71,16 +71,13 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
       var selection = aabb(piece.size_x(), piece.size_y(), piece.size_z())
         .move(piece.textureMoveX(), piece.textureMoveY(), piece.textureMoveZ());
 
-      QuadTransform geometryScale = piece.geometryScaleTransform();
       QuadTransform elementRotation = piece.rotationTransform();
       assemblePieceWithTextureSides(context, piece, () -> context.assemblePiece(
         transform,
         offset,
         selection,
         cull(piece.cullMask()),
-        (quad, sprite) ->
-//          geometryScale.transformQuad(quad, sprite)
-          elementRotation.transformQuad(quad, sprite)
+        elementRotation
       ));
     }
   }
@@ -159,8 +156,8 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
         }
       }
 
-      if (applyNorthUV)
-        piece.applyNorthUVTransform(vertices, newSprite);
+//      if (applyNorthUV)
+//        piece.applyNorthUVTransform(vertices, newSprite);
 
       remapped.add(new CopycatRenderContextNeoForge.CopycatBakedQuad(
         vertices,
