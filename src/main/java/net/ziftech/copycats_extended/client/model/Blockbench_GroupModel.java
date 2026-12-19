@@ -176,7 +176,7 @@ public final class Blockbench_GroupModel {
     JsonObject selectedGroup = null;
     for (JsonElement element : groups) {
       JsonObject group = element.getAsJsonObject();
-      if (groupName.equals(group.get("name").getAsString())) {
+      if (hasAlias(group.get("name").getAsString(), groupName)) {
         selectedGroup = group;
         break;
       }
@@ -186,13 +186,13 @@ public final class Blockbench_GroupModel {
       return Map.of();
 
     Map<Integer, List<String>> paths = new java.util.HashMap<>();
-    collectElementPaths(selectedGroup.getAsJsonArray("children"), "", elements, elementCount, paths, modelLocation);
+    collectElementPaths(selectedGroup.getAsJsonArray("children"), List.of(""), elements, elementCount, paths, modelLocation);
     return Map.copyOf(paths);
   }
 
   private static void collectElementPaths(
     JsonArray children,
-    String parentPath,
+    List<String> parentPaths,
     JsonArray elements,
     int elementCount,
     Map<Integer, List<String>> paths,
@@ -207,7 +207,7 @@ public final class Blockbench_GroupModel {
         JsonObject element = elements.get(index).getAsJsonObject();
         List<String> names = readAliases(element.has("name") ? element.get("name").getAsString() : "<unnamed:" + index + ">", modelLocation, "cube " + index);
         List<String> elementPaths = new ArrayList<>();
-        for (String parent : splitPathAliases(parentPath, modelLocation, "cube " + index)) {
+        for (String parent : parentPaths) {
           for (String name : names)
             elementPaths.add(parent.isEmpty() ? name : parent + "/" + name);
         }
@@ -222,13 +222,13 @@ public final class Blockbench_GroupModel {
         String nestedName = nestedGroup.has("name") ? nestedGroup.get("name").getAsString() : "";
         List<String> groupAliases = nestedName.isEmpty() ? List.of("")
           : readAliases(nestedName, modelLocation, "group '" + nestedName + "'");
-        List<String> parentAliases = splitPathAliases(parentPath, modelLocation, "nested group");
+        List<String> parentAliases = parentPaths;
         List<String> nestedPaths = new ArrayList<>();
         for (String parent : parentAliases) {
           for (String alias : groupAliases)
             nestedPaths.add(parent.isEmpty() ? alias : alias.isEmpty() ? parent : parent + "/" + alias);
         }
-        collectElementPaths(nestedChildren, String.join("\u0000", nestedPaths), elements, elementCount, paths, modelLocation);
+        collectElementPaths(nestedChildren, nestedPaths, elements, elementCount, paths, modelLocation);
       }
     }
   }
@@ -255,12 +255,6 @@ public final class Blockbench_GroupModel {
         + modelLocation + "'. Empty alternatives are ignored.");
     }
     return aliases.isEmpty() ? List.of(declaration.trim()) : List.copyOf(aliases);
-  }
-
-  private static List<String> splitPathAliases(String encodedPaths, ResourceLocation modelLocation, String context) {
-    if (encodedPaths.isEmpty())
-      return List.of("");
-    return List.of(encodedPaths.split("\\u0000", -1));
   }
 
   private static void validateMetadataKeys(
