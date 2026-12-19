@@ -108,7 +108,7 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
       if (coeffU == 0 || coeffV == 0)
         continue;
 
-      transforms.add(uvScale(direction, 0, 0, 1.0f / coeffU, 1.0f / coeffV));
+      transforms.add(uvScale(direction, 0, 0, coeffU, coeffV));
     }
     return transforms;
   }
