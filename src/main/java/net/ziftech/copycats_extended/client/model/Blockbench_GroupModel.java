@@ -87,10 +87,10 @@ public final class Blockbench_GroupModel {
 
       List<Integer> originalIndices = readGroupIndices(groups, "original", elements.size(), modelLocation, false);
       List<Integer> copycatIndices = readGroupIndices(groups, "copycat", elements.size(), modelLocation, true);
-      Map<Integer, String> originalElementPaths = readGroupElementPaths(
+      Map<Integer, List<String>> originalElementPaths = readGroupElementPaths(
         groups, "original", elements, elements.size(), modelLocation
       );
-      Map<Integer, String> copycatElementPaths = readGroupElementPaths(
+      Map<Integer, List<String>> copycatElementPaths = readGroupElementPaths(
         groups, "copycat", elements, elements.size(), modelLocation
       );
 
