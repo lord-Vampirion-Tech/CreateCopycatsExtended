@@ -107,23 +107,25 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
       float faceHeight;
       switch (direction.getAxis()) {
         case X -> {
-          faceWidth = (float) piece.size_y();
-          faceHeight = (float) piece.size_z();
+          faceWidth = (float) piece.size_z();
+          faceHeight = (float) piece.size_y();
         }
         case Y -> {
-          faceWidth = (float) piece.size_z();
-          faceHeight = (float) piece.size_x();
+          faceWidth = (float) piece.size_x();
+          faceHeight = (float) piece.size_z();
         }
         case Z -> {
-          faceWidth = (float) piece.size_y();
-          faceHeight = (float) piece.size_x();
+          faceWidth = (float) piece.size_x();
+          faceHeight = (float) piece.size_y();
         }
         default -> throw new IllegalStateException("Unsupported direction: " + direction);
       }
 
-      float coeffU = (maxU - minU) / faceWidth;
-      float coeffV = (maxV - minV) / faceHeight;
-      transforms.add(uvScale(direction, 0, 0, 1.0f / coeffU, 1.0f / coeffV));
+      float uvWidth = maxU - minU;
+      float uvHeight = maxV - minV;
+      float scaleU = faceWidth / uvWidth;
+      float scaleV = faceHeight / uvHeight;
+      transforms.add(uvScale(direction, 0, 0, scaleU, scaleV));
     }
     return transforms;
   }
