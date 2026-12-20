@@ -121,10 +121,18 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
         default -> throw new IllegalStateException("Unsupported direction: " + direction);
       }
 
+      // A 90°/270° face UV rotation swaps the geometry axes represented by U and V.
+      if (faceUV.rotation() == 90 || faceUV.rotation() == 270) {
+        float temp = faceWidth;
+        faceWidth = faceHeight;
+        faceHeight = temp;
+      }
+
       float uvWidth = maxU - minU;
       float uvHeight = maxV - minV;
-      float scaleU = faceWidth / uvWidth;
-      float scaleV = faceHeight / uvHeight;
+      // uvScale scales UV coordinates: a smaller UV multiplier stretches the texture.
+      float scaleU = uvWidth / faceWidth;
+      float scaleV = uvHeight / faceHeight;
       transforms.add(uvScale(direction, 0, 0, scaleU, scaleV));
     }
     return transforms;
