@@ -107,16 +107,16 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
       float faceHeight;
       switch (direction.getAxis()) {
         case X -> {
-          faceWidth = (float) piece.size_z();
-          faceHeight = (float) piece.size_y();
-        }
-        case Y -> {
-          faceWidth = (float) piece.size_x();
+          faceWidth = (float) piece.size_y();
           faceHeight = (float) piece.size_z();
         }
+        case Y -> {
+          faceWidth = (float) piece.size_z();
+          faceHeight = (float) piece.size_x();
+        }
         case Z -> {
-          faceWidth = (float) piece.size_x();
-          faceHeight = (float) piece.size_y();
+          faceWidth = (float) piece.size_y();
+          faceHeight = (float) piece.size_x();
         }
         default -> throw new IllegalStateException("Unsupported direction: " + direction);
       }
@@ -201,9 +201,6 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
           BakedQuadHelper.setV(vertices, vertex, v[sourceVertex]);
         }
       }
-
-//      if (applyNorthUV)
-//        piece.applyNorthUVTransform(vertices, newSprite);
 
       remapped.add(new CopycatRenderContextNeoForge.CopycatBakedQuad(
         vertices,
