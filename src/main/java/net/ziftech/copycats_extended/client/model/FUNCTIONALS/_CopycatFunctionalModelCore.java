@@ -133,7 +133,9 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
       // uvScale scales UV coordinates: a smaller UV multiplier stretches the texture.
       float scaleU = uvWidth / faceWidth;
       float scaleV = uvHeight / faceHeight;
-      transforms.add(uvScale(direction, 0, 0, scaleU, scaleV));
+      float pivotU = (minU + maxU) / 2f;
+      float pivotV = (minV + maxV) / 2f;
+      transforms.add(uvScale(direction, pivotU, pivotV, scaleU, scaleV));
     }
     return transforms;
   }
