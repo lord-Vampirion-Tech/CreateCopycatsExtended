@@ -29,6 +29,7 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
   protected final GroupModel groups;
   private final Function<BlockState, QuadTransform> originalRotation;
   private final Function<BlockState, AssemblyTransform> copycatRotation;
+
   protected _CopycatFunctionalModelCore(
     GroupModel groups,
     Function<BlockState, QuadTransform> originalRotation,
@@ -128,14 +129,23 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
         faceHeight = temp;
       }
 
+
       float uvWidth = maxU - minU;
       float uvHeight = maxV - minV;
       // uvScale scales UV coordinates: a smaller UV multiplier stretches the texture.
-      float scaleU = uvWidth / faceWidth;
-      float scaleV = uvHeight / faceHeight;
-      float pivotU = (minU + maxU) / 2f;
-      float pivotV = (minV + maxV) / 2f;
-      transforms.add(uvScale(direction, pivotU, pivotV, scaleU, scaleV));
+      float scaleU = (uvWidth / faceWidth);
+      float scaleV = (uvHeight / 16);
+
+      float pivotU = 0;
+      float pivotV = 0;
+
+
+      if (direction == Direction.NORTH) {
+      } else if (direction == Direction.WEST) {
+      }else if (direction == Direction.UP) {
+      }
+
+      transforms.add(uvScale(direction, pivotU, pivotV, scaleU, 1));
     }
     return transforms;
   }
