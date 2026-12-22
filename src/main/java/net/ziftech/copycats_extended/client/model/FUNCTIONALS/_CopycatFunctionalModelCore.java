@@ -123,8 +123,8 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
 
       float uvWidth = maxU - minU;
       float uvHeight = maxV - minV;
-      float scaleU = faceWidth / uvWidth;
-      float scaleV = faceHeight / uvHeight;
+      float scaleU = uvWidth / faceWidth;
+      float scaleV = uvHeight / faceHeight;
       transforms.add(uvScale(direction, 0, 0, scaleU, scaleV));
     }
     return transforms;

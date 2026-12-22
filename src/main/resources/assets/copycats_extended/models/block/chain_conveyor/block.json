@@ -85,8 +85,8 @@
 		},
 		{
 			"from": [2, 0, 4],
-			"to": [4, 3, 12],
-			"rotation": {"angle": 0, "axis": "y", "origin": [8, 1.5, 10]},
+			"to": [4, 6, 12],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, -8.5, 10]},
 			"faces": {
 				"east": {"uv": [14.5, 11, 16, 15], "rotation": 90, "texture": "#0"},
 				"west": {"uv": [15.5, 11, 14, 15], "rotation": 90, "texture": "#0"},
