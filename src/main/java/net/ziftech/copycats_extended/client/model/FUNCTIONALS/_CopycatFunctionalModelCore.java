@@ -129,9 +129,7 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
       }
 
       double[] rotatedAnchor = piece.rotatePoint(anchorX, anchorY, anchorZ);
-      float[] pivot = mapPositionToUv(
-        positions, uv, rotatedAnchor[0] / 16.0, rotatedAnchor[1] / 16.0, rotatedAnchor[2] / 16.0
-      );
+      float[] pivot = mapPositionToUv(positions, uv, rotatedAnchor[0], rotatedAnchor[1], rotatedAnchor[2]);
       transforms.add(uvScale(direction, pivot[0], pivot[1], scaleU, scaleV));
     }
     return transforms;
@@ -143,7 +141,7 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
     float dx = positions[b] - positions[a];
     float dy = positions[b + 1] - positions[a + 1];
     float dz = positions[b + 2] - positions[a + 2];
-    return (float) Math.sqrt(dx * dx + dy * dy + dz * dz) * 16;
+    return (float) Math.sqrt(dx * dx + dy * dy + dz * dz);
   }
 
   private static float[] mapPositionToUv(
