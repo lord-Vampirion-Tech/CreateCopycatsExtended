@@ -91,63 +91,94 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
       if (faceUV == null)
         continue;
 
-      float minU = Float.POSITIVE_INFINITY;
-      float maxU = Float.NEGATIVE_INFINITY;
-      float minV = Float.POSITIVE_INFINITY;
-      float maxV = Float.NEGATIVE_INFINITY;
-      for (int vertex = 0; vertex < 4; vertex++) {
-        float u = faceUV.uv()[vertex * 2];
-        float v = faceUV.uv()[vertex * 2 + 1];
-        minU = Math.min(minU, u);
-        maxU = Math.max(maxU, u);
-        minV = Math.min(minV, v);
-        maxV = Math.max(maxV, v);
+      float[] positions = faceUV.positions();
+      float[] uv = faceUV.uv();
+
+      float edgeALength = edgeLength(positions, 0, 1);
+      float edgeBLength = edgeLength(positions, 0, 3);
+      if (edgeALength < 1.0e-6f || edgeBLength < 1.0e-6f)
+        continue;
+
+      float duA = uv[2] - uv[0];
+      float dvA = uv[3] - uv[1];
+      float duB = uv[6] - uv[0];
+      float dvB = uv[7] - uv[1];
+
+      float scaleU = 1;
+      float scaleV = 1;
+      if (Math.abs(duA) >= Math.abs(dvA)) {
+        scaleU = Math.abs(duA) / edgeALength;
+      } else {
+        scaleV = Math.abs(dvA) / edgeALength;
+      }
+      if (Math.abs(duB) >= Math.abs(dvB)) {
+        scaleU = Math.abs(duB) / edgeBLength;
+      } else {
+        scaleV = Math.abs(dvB) / edgeBLength;
       }
 
-      float faceWidth;
-      float faceHeight;
-      switch (direction.getAxis()) {
-        case X -> {
-          faceWidth = (float) piece.size_z();
-          faceHeight = (float) piece.size_y();
+      double anchorX = piece.pos_x();
+      double anchorY = piece.pos_y();
+      double anchorZ = piece.pos_z();
+      switch (direction) {
+        case EAST -> anchorX += piece.size_x();
+        case UP -> anchorY += piece.size_y();
+        case SOUTH -> anchorZ += piece.size_z();
+        default -> {
         }
-        case Y -> {
-          faceWidth = (float) piece.size_x();
-          faceHeight = (float) piece.size_z();
-        }
-        case Z -> {
-          faceWidth = (float) piece.size_x();
-          faceHeight = (float) piece.size_y();
-        }
-        default -> throw new IllegalStateException("Unsupported direction: " + direction);
       }
 
-      // A 90°/270° face UV rotation swaps the geometry axes represented by U and V.
-      if (faceUV.rotation() == 90 || faceUV.rotation() == 270) {
-        float temp = faceWidth;
-        faceWidth = faceHeight;
-        faceHeight = temp;
-      }
-
-
-      float uvWidth = maxU - minU;
-      float uvHeight = maxV - minV;
-      // uvScale scales UV coordinates: a smaller UV multiplier stretches the texture.
-      float scaleU = (uvWidth / faceWidth);
-      float scaleV = (uvHeight / 16);
-
-      float pivotU = 0;
-      float pivotV = 0;
-
-
-      if (direction == Direction.NORTH) {
-      } else if (direction == Direction.WEST) {
-      }else if (direction == Direction.UP) {
-      }
-
-      transforms.add(uvScale(direction, pivotU, pivotV, scaleU, 1));
+      double[] rotatedAnchor = piece.rotatePoint(anchorX, anchorY, anchorZ);
+      float[] pivot = mapPositionToUv(positions, uv, rotatedAnchor[0], rotatedAnchor[1], rotatedAnchor[2]);
+      transforms.add(uvScale(direction, pivot[0], pivot[1], scaleU, scaleV));
     }
     return transforms;
+  }
+
+  private static float edgeLength(float[] positions, int firstVertex, int secondVertex) {
+    int a = firstVertex * 3;
+    int b = secondVertex * 3;
+    float dx = positions[b] - positions[a];
+    float dy = positions[b + 1] - positions[a + 1];
+    float dz = positions[b + 2] - positions[a + 2];
+    return (float) Math.sqrt(dx * dx + dy * dy + dz * dz);
+  }
+
+  private static float[] mapPositionToUv(
+    float[] positions,
+    float[] uv,
+    double x,
+    double y,
+    double z
+  ) {
+    double x0 = positions[0];
+    double y0 = positions[1];
+    double z0 = positions[2];
+    double ax = positions[3] - x0;
+    double ay = positions[4] - y0;
+    double az = positions[5] - z0;
+    double bx = positions[9] - x0;
+    double by = positions[10] - y0;
+    double bz = positions[11] - z0;
+    double aa = ax * ax + ay * ay + az * az;
+    double ab = ax * bx + ay * by + az * bz;
+    double bb = bx * bx + by * by + bz * bz;
+    double determinant = aa * bb - ab * ab;
+    if (Math.abs(determinant) < 1.0e-8)
+      return new float[]{uv[0], uv[1]};
+
+    double dx = x - x0;
+    double dy = y - y0;
+    double dz = z - z0;
+    double da = dx * ax + dy * ay + dz * az;
+    double db = dx * bx + dy * by + dz * bz;
+    double a = (da * bb - db * ab) / determinant;
+    double b = (db * aa - da * ab) / determinant;
+
+    return new float[]{
+      uv[0] + (float) a * (uv[2] - uv[0]) + (float) b * (uv[6] - uv[0]),
+      uv[1] + (float) a * (uv[3] - uv[1]) + (float) b * (uv[7] - uv[1])
+    };
   }
 
   private static void assemblePieceWithTextureSides(
