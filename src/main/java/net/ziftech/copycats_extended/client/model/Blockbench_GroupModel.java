@@ -820,7 +820,7 @@ public final class Blockbench_GroupModel {
       return faceUV == null ? 0 : faceUV.rotation();
     }
 
-    private double[] rotatePoint(double x, double y, double z) {
+    public double[] rotatePoint(double x, double y, double z) {
       if (rotationAxis == null || rotationAngle == 0)
         return new double[]{x, y, z};
 
