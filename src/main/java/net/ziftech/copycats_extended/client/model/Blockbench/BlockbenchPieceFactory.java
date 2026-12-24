@@ -60,26 +60,15 @@ final class BlockbenchPieceFactory {
       double sizeY = to.get(1).getAsDouble() - posY;
       double sizeZ = to.get(2).getAsDouble() - posZ;
 
-      JsonObject rotation = element.getAsJsonObject("rotation");
-      JsonArray rotationOrigin = rotation == null ? null : rotation.getAsJsonArray("origin");
-      double originX = rotationOrigin == null ? 0 : rotationOrigin.get(0).getAsDouble();
-      double originY = rotationOrigin == null ? 0 : rotationOrigin.get(1).getAsDouble();
-      double originZ = rotationOrigin == null ? 0 : rotationOrigin.get(2).getAsDouble();
       Map<Direction, FaceUV> faceUVs = copycatGroup
         ? readCopycatFaceUVs(element, textures)
         : Map.of();
 
-      Direction.Axis rotationAxis = rotation != null
-        ? Direction.Axis.valueOf(rotation.get("axis").getAsString().toUpperCase(Locale.ROOT))
-        : null;
-      float rotationAngle = rotation != null ? rotation.get("angle").getAsFloat() : 0;
-      boolean rotationRescale = rotation != null && rotation.has("rescale") && rotation.get("rescale").getAsBoolean();
-
       result.add(new Piece(
         name, metadata,
-        posX, posY, posZ, originX, originY, originZ,
+        posX, posY, posZ,
         sizeX, sizeY, sizeZ,
-        rotationAxis, rotationAngle, rotationRescale, cullMask, faceUVs
+        cullMask, faceUVs
       ));
     }
     return List.copyOf(result);
