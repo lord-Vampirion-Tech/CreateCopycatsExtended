@@ -1,0 +1,32 @@
+{
+  "format_version": "1.9.0",
+  "credit": "Copycat Encasing Shaft - placeholder model",
+  "textures": {
+    "particle": "minecraft:block/stone",
+    "CopycatShell": "copycats_extended:block/copycat"
+  },
+  "elements": [
+    {
+      "name": "stone_template",
+      "from": [0, 0, 0],
+      "to": [16, 16, 16],
+      "faces": {
+        "north": { "uv": [0, 0, 16, 16], "texture": "#CopycatShell" },
+        "east":  { "uv": [0, 0, 16, 16], "texture": "#CopycatShell" },
+        "south": { "uv": [0, 0, 16, 16], "texture": "#CopycatShell" },
+        "west":  { "uv": [0, 0, 16, 16], "texture": "#CopycatShell" },
+        "up":    { "uv": [0, 0, 16, 16], "texture": "#CopycatShell" },
+        "down":  { "uv": [0, 0, 16, 16], "texture": "#CopycatShell" }
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "copycat",
+      "origin": [8, 8, 8],
+      "scope": 0,
+      "color": 0,
+      "children": [0]
+    }
+  ]
+}
