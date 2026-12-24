@@ -38,7 +38,7 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.ponder.CopycatsExtendedPonderPlugin;
-import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel;
+import net.ziftech.copycats_extended.client.model.Blockbench.Blockbench_GroupModel;
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.*;
 import net.ziftech.copycats_extended.registry.ModBlocks;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.CHAIN_DRIVE.CopycatChainDriveBlock;
