@@ -8,6 +8,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Explosion;
@@ -15,6 +17,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.phys.HitResult;
+
+import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -80,6 +86,23 @@ public final class FunctionalCopycatBlock {
 
   public static boolean canEntityDestroy(BlockState state, BlockGetter level, BlockPos pos, Entity entity) {
     return ICopycatBlock.getMaterial(level, pos).canEntityDestroy(level, pos, entity);
+  }
+
+  public static List<ItemStack> getDrops(Item item) {
+    return List.of(new ItemStack(item));
+  }
+
+  public static ItemStack getCloneItemStack(
+    Item selfItem,
+    HitResult target,
+    LevelReader level,
+    BlockPos pos,
+    @Nullable Player player
+  ) {
+    BlockState material = ICopycatBlock.getMaterial(level, pos);
+    if (com.simibubi.create.AllBlocks.COPYCAT_BASE.has(material) || player != null && player.isShiftKeyDown())
+      return new ItemStack(selfItem);
+    return material.getCloneItemStack(target, level, pos, player);
   }
 
   public static void fallOn(Level level, BlockState state, BlockPos pos, Entity entity, float fallDistance) {
