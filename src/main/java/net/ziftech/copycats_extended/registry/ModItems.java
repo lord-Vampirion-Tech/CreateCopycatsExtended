@@ -91,14 +91,9 @@ public final class ModItems {
       return item;
     }
   );
-  public static final DeferredItem<BlockItem> COPYCAT_CHAIN_CONVEYOR = newItem(
-    "copycat_chain_conveyor", ModBlocks.COPYCAT_CHAIN_CONVEYOR,
-    CopycatCharacteristics.COPYCAT, CopycatCharacteristics.FUNCTIONAL
-  );
-
   public static List<Item> getCreativeTabItems() {
     return List.of(BASE_BLOCK.get(), COPYCAT_BASE.get(), COPYCAT_DRILL.get(), COPYCAT_SAW.get(), COPYCAT_GEARBOX.get(),
       VERTICAL_COPYCAT_GEARBOX.get(), COPYCAT_CLUTCH.get(), COPYCAT_CHAIN_DRIVE.get(), COPYCAT_ADJUSTABLE_CHAIN_GEARSHIFT.get(), COPYCAT_GEARSHIFT.get(), COPYCAT_MECHANICAL_PRESS.get(), COPYCAT_MECHANICAL_MIXER.get(),
-      COPYCAT_CHAIN_CONVEYOR.get());
+      COPYCAT_MECHANICAL_MIXER.get());
   }
 }
