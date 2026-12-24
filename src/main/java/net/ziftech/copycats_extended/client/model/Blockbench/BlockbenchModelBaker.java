@@ -45,85 +45,100 @@ final class BlockbenchModelBaker {
     Function<Material, TextureAtlasSprite> textureGetter
   ) {
     JsonObject textures = root.getAsJsonObject("textures");
-    FaceBakery bakery = new FaceBakery();
-
     SimpleBakedModel.Builder builder = new SimpleBakedModel.Builder(
-      true,
-      true,
-      true,
-      ItemTransforms.NO_TRANSFORMS,
-      ItemOverrides.EMPTY
+      true, true, true, ItemTransforms.NO_TRANSFORMS, ItemOverrides.EMPTY
     );
 
-    TextureAtlasSprite particle = null;
-    if (textures != null && textures.has("particle"))
-      particle = textureGetter.apply(new Material(InventoryMenu.BLOCK_ATLAS, BlockbenchPieceFactory.resolveTexture(textures, "particle")));
+    TextureAtlasSprite particle = textures != null && textures.has("particle")
+      ? textureGetter.apply(new Material(
+          InventoryMenu.BLOCK_ATLAS,
+          BlockbenchPieceFactory.resolveTexture(textures, "particle")
+        ))
+      : null;
 
-    for (int index : indices) {
-      JsonObject element = elements.get(index).getAsJsonObject();
-      JsonArray fromJson = element.getAsJsonArray("from");
-      JsonArray toJson = element.getAsJsonArray("to");
-      Vector3f from = BlockbenchPieceFactory.vector(fromJson);
-      Vector3f to = BlockbenchPieceFactory.vector(toJson);
-      BlockElementRotation rotation = BlockbenchPieceFactory.readRotation(element.getAsJsonObject("rotation"));
-      boolean shade = !element.has("shade") || element.get("shade").getAsBoolean();
-      JsonObject faces = element.getAsJsonObject("faces");
-
-      for (Map.Entry<String, JsonElement> entry : faces.entrySet()) {
-        Direction direction = Direction.byName(entry.getKey());
-        if (direction == null)
-          throw new IllegalStateException("Unknown face '" + entry.getKey() + "' in " + modelLocation);
-
-        JsonObject faceJson = entry.getValue().getAsJsonObject();
-        String texture = faceJson.get("texture").getAsString();
-        ResourceLocation textureLocation = BlockbenchPieceFactory.resolveTexture(textures, texture);
-        TextureAtlasSprite sprite = textureGetter.apply(new Material(InventoryMenu.BLOCK_ATLAS, textureLocation));
-        if (particle == null)
-          particle = sprite;
-
-        JsonArray uvJson = faceJson.getAsJsonArray("uv");
-        float[] uv = {
-          uvJson.get(0).getAsFloat(),
-          uvJson.get(1).getAsFloat(),
-          uvJson.get(2).getAsFloat(),
-          uvJson.get(3).getAsFloat()
-        };
-        int uvRotation = faceJson.has("rotation") ? faceJson.get("rotation").getAsInt() : 0;
-        Direction cullFace = faceJson.has("cullface")
-          ? Direction.byName(faceJson.get("cullface").getAsString())
-          : null;
-        int tintIndex = faceJson.has("tintindex")
-          ? faceJson.get("tintindex").getAsInt()
-          : BlockElementFace.NO_TINT;
-
-        BlockElementFace face = new BlockElementFace(
-          cullFace,
-          tintIndex,
-          texture,
-          new BlockFaceUV(uv, uvRotation)
-        );
-        var quad = bakery.bakeQuad(
-          from,
-          to,
-          face,
-          sprite,
-          direction,
-          BlockModelRotation.X0_Y0,
-          rotation,
-          shade
-        );
-
-        if (cullFace == null)
-          builder.addUnculledFace(quad);
-        else
-          builder.addCulledFace(cullFace, quad);
-      }
-    }
+    FaceBakery bakery = new FaceBakery();
+    for (int index : indices)
+      particle = bakeElement(elements.get(index).getAsJsonObject(), textures, modelLocation,
+        textureGetter, bakery, builder, particle);
 
     if (particle == null)
       throw new IllegalStateException("Blockbench group has no textured faces: " + modelLocation);
 
     return builder.particle(particle).build();
+  }
+
+  private static TextureAtlasSprite bakeElement(
+    JsonObject element,
+    JsonObject textures,
+    ResourceLocation modelLocation,
+    Function<Material, TextureAtlasSprite> textureGetter,
+    FaceBakery bakery,
+    SimpleBakedModel.Builder builder,
+    TextureAtlasSprite particle
+  ) {
+    Vector3f from = BlockbenchPieceFactory.vector(element.getAsJsonArray("from"));
+    Vector3f to = BlockbenchPieceFactory.vector(element.getAsJsonArray("to"));
+    BlockElementRotation rotation = BlockbenchPieceFactory.readRotation(element.getAsJsonObject("rotation"));
+    boolean shade = !element.has("shade") || element.get("shade").getAsBoolean();
+
+    for (Map.Entry<String, JsonElement> entry : element.getAsJsonObject("faces").entrySet()) {
+      Direction direction = Direction.byName(entry.getKey());
+      if (direction == null)
+        throw new IllegalStateException("Unknown face '" + entry.getKey() + "' in " + modelLocation);
+
+      particle = bakeFace(
+        entry.getValue().getAsJsonObject(), direction, from, to, textures, textureGetter,
+        bakery, rotation, shade, builder, particle
+      );
+    }
+    return particle;
+  }
+
+  private static TextureAtlasSprite bakeFace(
+    JsonObject faceJson,
+    Direction direction,
+    Vector3f from,
+    Vector3f to,
+    JsonObject textures,
+    Function<Material, TextureAtlasSprite> textureGetter,
+    FaceBakery bakery,
+    BlockElementRotation rotation,
+    boolean shade,
+    SimpleBakedModel.Builder builder,
+    TextureAtlasSprite particle
+  ) {
+    String texture = faceJson.get("texture").getAsString();
+    ResourceLocation textureLocation = BlockbenchPieceFactory.resolveTexture(textures, texture);
+    TextureAtlasSprite sprite = textureGetter.apply(new Material(InventoryMenu.BLOCK_ATLAS, textureLocation));
+    if (particle == null)
+      particle = sprite;
+
+    JsonArray uvJson = faceJson.getAsJsonArray("uv");
+    float[] uv = {
+      uvJson.get(0).getAsFloat(),
+      uvJson.get(1).getAsFloat(),
+      uvJson.get(2).getAsFloat(),
+      uvJson.get(3).getAsFloat()
+    };
+    int uvRotation = faceJson.has("rotation") ? faceJson.get("rotation").getAsInt() : 0;
+    Direction cullFace = faceJson.has("cullface")
+      ? Direction.byName(faceJson.get("cullface").getAsString())
+      : null;
+    int tintIndex = faceJson.has("tintindex")
+      ? faceJson.get("tintindex").getAsInt()
+      : BlockElementFace.NO_TINT;
+
+    BlockElementFace face = new BlockElementFace(cullFace, tintIndex, texture, new BlockFaceUV(uv, uvRotation));
+    var quad = bakery.bakeQuad(
+      from, to, face, sprite, direction, BlockModelRotation.X0_Y0, rotation, shade
+    );
+
+    if (cullFace == null)
+      builder.addUnculledFace(quad);
+    else
+      builder.addCulledFace(cullFace, quad);
+
+    return particle;
   }
 
 
