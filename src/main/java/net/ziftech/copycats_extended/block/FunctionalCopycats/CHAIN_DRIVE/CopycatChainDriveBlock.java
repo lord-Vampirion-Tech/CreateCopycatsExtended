@@ -95,38 +95,70 @@ public class CopycatChainDriveBlock extends ChainDriveBlock implements ICopycatB
   }
 
   @Override
-  public @NotNull BlockState updateShape(BlockState state, Direction face, BlockState neighbour,
-                                         LevelAccessor level, BlockPos currentPos, BlockPos facingPos) {
+  public @NotNull BlockState updateShape(
+      BlockState state,
+      Direction face,
+      BlockState neighbour,
+      LevelAccessor level,
+      BlockPos currentPos,
+      BlockPos facingPos
+  ) {
     ChainDriveBlock.Part part = state.getValue(PART);
     Axis axis = state.getValue(AXIS);
     boolean alongFirst = state.getValue(CONNECTED_ALONG_FIRST_COORDINATE);
-    Axis connectionAxis = alongFirst
-        ? (axis == Axis.X ? Axis.Y : Axis.X)
-        : (axis == Axis.Z ? Axis.Y : Axis.Z);
     Axis faceAxis = face.getAxis();
-    boolean facingAlongFirst = axis == Axis.X ? faceAxis.isVertical() : faceAxis == Axis.X;
-    boolean positive = face.getAxisDirection() == AxisDirection.POSITIVE;
 
     if (axis == faceAxis)
       return state;
 
-    if (!(neighbour.getBlock() instanceof CopycatChainDriveBlock)
-        && !(neighbour.getBlock() instanceof ChainDriveBlock)) {
-      if (facingAlongFirst != alongFirst || part == ChainDriveBlock.Part.NONE)
-        return state;
-      if (part == ChainDriveBlock.Part.MIDDLE)
-        return state.setValue(PART, positive ? ChainDriveBlock.Part.END : ChainDriveBlock.Part.START);
-      if ((part == ChainDriveBlock.Part.START) == positive)
-        return state.setValue(PART, ChainDriveBlock.Part.NONE);
-      return state;
-    }
+    boolean facingAlongFirst = axis == Axis.X ? faceAxis.isVertical() : faceAxis == Axis.X;
+    boolean positive = face.getAxisDirection() == AxisDirection.POSITIVE;
+    Axis connectionAxis = connectionAxis(axis, alongFirst);
 
+    if (!(neighbour.getBlock() instanceof ChainDriveBlock))
+      return updateDisconnectedShape(state, part, alongFirst, facingAlongFirst, positive);
+
+    return updateConnectedShape(
+      state, neighbour, part, connectionAxis, faceAxis, positive, axis, alongFirst
+    );
+  }
+
+  private static Axis connectionAxis(Axis axis, boolean alongFirst) {
+    return alongFirst
+      ? (axis == Axis.X ? Axis.Y : Axis.X)
+      : (axis == Axis.Z ? Axis.Y : Axis.Z);
+  }
+
+  private static BlockState updateDisconnectedShape(
+      BlockState state,
+      ChainDriveBlock.Part part,
+      boolean alongFirst,
+      boolean facingAlongFirst,
+      boolean positive
+  ) {
+    if (facingAlongFirst != alongFirst || part == ChainDriveBlock.Part.NONE)
+      return state;
+    if (part == ChainDriveBlock.Part.MIDDLE)
+      return state.setValue(PART, positive ? ChainDriveBlock.Part.END : ChainDriveBlock.Part.START);
+    if ((part == ChainDriveBlock.Part.START) == positive)
+      return state.setValue(PART, ChainDriveBlock.Part.NONE);
+    return state;
+  }
+
+  private static BlockState updateConnectedShape(
+      BlockState state,
+      BlockState neighbour,
+      ChainDriveBlock.Part part,
+      Axis connectionAxis,
+      Axis faceAxis,
+      boolean positive,
+      Axis axis,
+      boolean alongFirst
+  ) {
     ChainDriveBlock.Part otherPart = neighbour.getValue(PART);
     Axis otherAxis = neighbour.getValue(AXIS);
     boolean otherAlongFirst = neighbour.getValue(CONNECTED_ALONG_FIRST_COORDINATE);
-    Axis otherConnectionAxis = otherAlongFirst
-        ? (otherAxis == Axis.X ? Axis.Y : Axis.X)
-        : (otherAxis == Axis.Z ? Axis.Y : Axis.Z);
+    Axis otherConnectionAxis = connectionAxis(otherAxis, otherAlongFirst);
 
     if (otherAxis == faceAxis)
       return state;
