@@ -21,6 +21,7 @@ import net.ziftech.copycats_extended.block.FunctionalCopycats.MECHANICAL_MIXER.C
 import net.ziftech.copycats_extended.block.FunctionalCopycats.SAW.CopycatSawBlock;
 import net.ziftech.copycats_extended.block.CopycatBaseBlock;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.ENCASING_SHAFT.CopycatEncasingShaftBlock;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.ENCASING_COGWHEEL.CopycatEncasedCogwheelBlock;
 
 public class ModBlocks {
   public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(CopycatsExtended.MOD_ID);
@@ -39,6 +40,15 @@ public class ModBlocks {
   public static final DeferredBlock<CopycatEncasingShaftBlock> COPYCAT_ENCASING_SHAFT = BLOCKS.register(
     "copycat_encasing_shaft",
     () -> new CopycatEncasingShaftBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(1.5F, 6.0F).noOcclusion())
+  );
+
+  public static final DeferredBlock<CopycatEncasedCogwheelBlock> COPYCAT_ENCASED_COGWHEEL = BLOCKS.register(
+    "copycat_encased_cogwheel",
+    () -> new CopycatEncasedCogwheelBlock(false, BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(1.5F, 6.0F).noOcclusion())
+  );
+  public static final DeferredBlock<CopycatEncasedCogwheelBlock> COPYCAT_ENCASED_LARGE_COGWHEEL = BLOCKS.register(
+    "copycat_encased_large_cogwheel",
+    () -> new CopycatEncasedCogwheelBlock(true, BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(1.5F, 6.0F).noOcclusion())
   );
 
   public static final DeferredBlock<CopycatDrillBlock> COPYCAT_DRILL = BLOCKS.register(
