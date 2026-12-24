@@ -34,12 +34,13 @@ import net.minecraft.world.phys.HitResult;
 import net.neoforged.neoforge.common.world.AuxiliaryLightManager;
 
 import net.ziftech.copycats_extended.block.FunctionalCopycats.FunctionalCopycatProperties;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.FunctionalCopycatBlock;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
 import net.ziftech.copycats_extended.registry.ModItems;
 
 import org.jetbrains.annotations.Nullable;
 
-public class CopycatGearboxBlock extends GearboxBlock implements ICopycatBlock {
+public class CopycatGearboxBlock extends GearboxBlock implements ICopycatBlock, FunctionalCopycatBlock {
 
   public CopycatGearboxBlock(Properties properties) {
     super(properties);
@@ -61,11 +62,6 @@ public class CopycatGearboxBlock extends GearboxBlock implements ICopycatBlock {
     return ModBlockEntities.COPYCAT_GEARBOX.get();
   }
 
-  @Override
-  public BlockState getAppearance(BlockState state, BlockAndTintGetter level, BlockPos pos, Direction side,
-      @Nullable BlockState queryState, @Nullable BlockPos queryPos) {
-    return ICopycatBlock.getAppearance(this, state, level, pos, side, queryState, queryPos);
-  }
 
   @Override
   public InteractionResult onSneakWrenched(BlockState state, UseOnContext context) {
@@ -147,27 +143,9 @@ public class CopycatGearboxBlock extends GearboxBlock implements ICopycatBlock {
     return ICopycatBlock.super.mirror(state, mirror);
   }
 
-  @Override
-  public boolean canToggleCT(BlockState state, BlockAndTintGetter level, BlockPos pos) {
-    return false;
-  }
 
-  @Override
-  public boolean isIgnoredConnectivitySide(BlockAndTintGetter reader, BlockState state, Direction face,
-      BlockPos fromPos, @Nullable BlockPos toPos, @Nullable BlockState toState) {
-    return true;
-  }
 
-  @Override
-  public boolean canOcclude(BlockGetter level, BlockState state, BlockPos pos) {
-    return false;
-  }
 
-  @Override
-  public SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos,
-      @Nullable net.minecraft.world.entity.Entity entity) {
-    return ICopycatBlock.getMaterial(level, pos).getSoundType();
-  }
 
   @Override
   public int getLightEmission(BlockState state, BlockGetter level, BlockPos pos) {
@@ -177,51 +155,12 @@ public class CopycatGearboxBlock extends GearboxBlock implements ICopycatBlock {
     return super.getLightEmission(state, level, pos);
   }
 
-  @Override
-  public float getExplosionResistance(BlockState state, BlockGetter level, BlockPos pos, Explosion explosion) {
-    return ICopycatBlock.getMaterial(level, pos).getExplosionResistance(level, pos, explosion);
-  }
 
-  @Override
-  public float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
-    return ICopycatBlock.getMaterial(level, pos).getDestroyProgress(player, level, pos);
-  }
 
-  @Override
-  public boolean canHarvestBlock(BlockState state, BlockGetter level, BlockPos pos, Player player) {
-    return ICopycatBlock.getMaterial(level, pos).canHarvestBlock(level, pos, player);
-  }
 
-  @Override
-  public float getFriction(BlockState state, LevelReader level, BlockPos pos,
-      net.minecraft.world.entity.Entity entity) {
-    return ICopycatBlock.getMaterial(level, pos).getFriction(level, pos, entity);
-  }
 
-  @Override
-  public boolean addLandingEffects(BlockState state, ServerLevel level, BlockPos pos, BlockState state2,
-      LivingEntity entity, int numberOfParticles) {
-    return ICopycatBlock.getMaterial(level, pos).addLandingEffects(level, pos, state2, entity, numberOfParticles);
-  }
 
-  @Override
-  public boolean addRunningEffects(BlockState state, Level level, BlockPos pos, net.minecraft.world.entity.Entity entity) {
-    return ICopycatBlock.getMaterial(level, pos).addRunningEffects(level, pos, entity);
-  }
 
-  @Override
-  public float getEnchantPowerBonus(BlockState state, LevelReader level, BlockPos pos) {
-    return ICopycatBlock.getMaterial(level, pos).getEnchantPowerBonus(level, pos);
-  }
 
-  @Override
-  public boolean canEntityDestroy(BlockState state, BlockGetter level, BlockPos pos, net.minecraft.world.entity.Entity entity) {
-    return ICopycatBlock.getMaterial(level, pos).canEntityDestroy(level, pos, entity);
-  }
 
-  @Override
-  public void fallOn(Level level, BlockState state, BlockPos pos, net.minecraft.world.entity.Entity entity, float fallDistance) {
-    BlockState material = ICopycatBlock.getMaterial(level, pos);
-    material.getBlock().fallOn(level, material, pos, entity, fallDistance);
-  }
 }
