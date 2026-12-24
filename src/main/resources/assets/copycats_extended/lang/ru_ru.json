@@ -1,20 +1,17 @@
 {
   "block.copycats_extended.base_block": "Тестовый блок",
   "block.copycats_extended.copycat_base": "Заполняемая основа",
-  "block.copycats_extended.copycat_pyramid": "Заполняемая пирамида",
-  "block.copycats_extended.copycat_pyramid_layer": "Слой заполняемой пирамиды",
-  "block.copycats_extended.double_copycat": "Двойной заполняемый блок",
   "itemGroup.copycats_extended.mod_name": "Create: Copycats+ | Расширенный",
-  "block.copycats_extended.copycat_drill": "Заполняемый бур",
-  "block.copycats_extended.copycat_saw": "Заполняемая пила",
-  "block.copycats_extended.copycat_gearbox": "Заполняемый редуктор",
-  "item.copycats_extended.vertical_copycat_gearbox": "Вертикальный заполняемый редуктор",
+  "block.copycats_extended.copycat_drill": "Заполняемый механический бур",
+  "block.copycats_extended.copycat_saw": "Заполняемая механическая пила",
+  "block.copycats_extended.copycat_gearbox": "Заполняемая угловая передача",
+  "item.copycats_extended.vertical_copycat_gearbox": "Заполняемая вертикальная угловая передача",
   "block.copycats_extended.copycat_clutch": "Заполняемое сцепление",
   "block.copycats_extended.encased_chain_drive": "Заполняемый цепной привод в корпусе",
-  "block.copycats_extended.adjustable_chain_gearshift": "Заполняемый регулируемый цепной редуктор",
-  "block.copycats_extended.copycat_gearshift": "Заполняемый переключатель передач",
+  "block.copycats_extended.adjustable_chain_gearshift": "Заполняемая регулируемая цепная коробка передач",
+  "block.copycats_extended.copycat_gearshift": "Заполняемая реверсивная передача передач",
   "block.copycats_extended.copycat_mechanical_press": "Заполняемый механический пресс",
   "block.copycats_extended.copycat_mechanical_mixer": "Заполняемый механический миксер",
   "tooltip.copycats_extended.characteristics.test_info.title": "Тестовая информация",
-  "tooltip.copycats_extended.characteristics.test_info.description": "Этот блок существует исключительно ради науки. Что именно он тестирует — зависит от того, что сегодня сломал разработчик. Не задавайте лишних вопросов."
+  "tooltip.copycats_extended.characteristics.test_info.description": "Этот блок существует исключительно _ради науки_. Что именно он тестирует - зависит от того, что сегодня сломал разработчик. _Не задавайте лишних вопросов._"
 }

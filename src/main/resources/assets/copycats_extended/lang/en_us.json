@@ -1,14 +1,11 @@
 {
   "block.copycats_extended.base_block": "Test Block",
   "block.copycats_extended.copycat_base": "Copycat Base",
-  "block.copycats_extended.copycat_pyramid": "Pyramid",
-  "block.copycats_extended.copycat_pyramid_layer": "Layer's Pyramid",
-  "block.copycats_extended.double_copycat": "Double Block",
-  "itemGroup.copycats_extended.mod_name": "Copycats+ | Extended",
-  "block.copycats_extended.copycat_drill": "Copycat Drill",
-  "block.copycats_extended.copycat_saw": "Copycat Saw",
+  "itemGroup.copycats_extended.mod_name": "Create: Copycats+ | Extended",
+  "block.copycats_extended.copycat_drill": "Copycat Mechanical Drill",
+  "block.copycats_extended.copycat_saw": "Copycat Mechanical Saw",
   "block.copycats_extended.copycat_gearbox": "Copycat Gearbox",
-  "item.copycats_extended.vertical_copycat_gearbox": "Vertical Copycat Gearbox",
+  "item.copycats_extended.vertical_copycat_gearbox": "Copycat Vertical Gearbox",
   "block.copycats_extended.copycat_clutch": "Copycat Clutch",
   "block.copycats_extended.encased_chain_drive": "Copycat Encased Chain Drive",
   "block.copycats_extended.adjustable_chain_gearshift": "Copycat Adjustable Chain Gearshift",
@@ -16,5 +13,5 @@
   "block.copycats_extended.copycat_mechanical_press": "Copycat Mechanical Press",
   "block.copycats_extended.copycat_mechanical_mixer": "Copycat Mechanical Mixer",
   "tooltip.copycats_extended.characteristics.test_info.title": "Test Information",
-  "tooltip.copycats_extended.characteristics.test_info.description": "This block exists purely for science. What exactly it tests depends on what the developer broke today. Please, don't ask questions."
+  "tooltip.copycats_extended.characteristics.test_info.description": "This block exists purely _for science_. What exactly it tests depends on what the developer broke today. _Please, don't ask questions._"
 }
