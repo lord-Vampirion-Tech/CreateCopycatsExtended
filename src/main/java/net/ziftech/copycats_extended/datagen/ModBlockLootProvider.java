@@ -19,8 +19,12 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
 
   @Override
   protected void generate() {
-    for (Block block : getKnownBlocks())
-      dropSelf(block);
+    for (Block block : getKnownBlocks()) {
+      if (block == ModBlocks.COPYCAT_ENCASING_SHAFT.get())
+        dropOther(block, com.simibubi.create.AllBlocks.SHAFT.get());
+      else
+        dropSelf(block);
+    }
   }
 
   @Override
