@@ -52,15 +52,9 @@ public final class Blockbench_GroupModel {
     double pos_x,
     double pos_y,
     double pos_z,
-    double originX,
-    double originY,
-    double originZ,
     double size_x,
     double size_y,
     double size_z,
-    Direction.Axis rotationAxis,
-    float rotationAngle,
-    boolean rotationRescale,
     int cullMask,
     Map<Direction, FaceUV> faceUVs
   ) {
