@@ -73,14 +73,15 @@ final class BlockbenchGroupReader {
   }
 
   static Map<Integer, List<String>> readGroupElementPaths(
-    if (groups == null)
-      return Map.of();
     JsonArray groups,
     String groupName,
     JsonArray elements,
     int elementCount,
     ResourceLocation modelLocation
   ) {
+    if (groups == null)
+      return Map.of();
+
     JsonObject selectedGroup = null;
     for (JsonElement element : groups) {
       JsonObject group = element.getAsJsonObject();
