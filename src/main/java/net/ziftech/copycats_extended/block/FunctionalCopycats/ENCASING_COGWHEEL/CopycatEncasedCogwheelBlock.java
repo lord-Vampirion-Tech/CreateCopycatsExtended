@@ -191,8 +191,6 @@ public class CopycatEncasedCogwheelBlock extends CogWheelBlock
     return BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("copycats", "copycat_block")).getDefaultInstance();
   }
 
-  @Override public BlockState transform(BlockState state, StructureTransform transform) { return state; }
-
   @Override public BlockState getAppearance(BlockState state, BlockAndTintGetter level, BlockPos pos, Direction side,
       @Nullable BlockState queryState, @Nullable BlockPos queryPos) {
     return ICopycatBlock.getAppearance(this, state, level, pos, side, queryState, queryPos);
