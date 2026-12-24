@@ -71,132 +71,78 @@ public final class CopycatsExtendedClientEvents {
     registerMechanicalMixerModel(event);
   }
 
-  private static void registerCopycatBaseModel(ModelEvent.ModifyBakingResult event) {
-    var block = ModBlocks.COPYCAT_BASE.get();
-    ResourceLocation model = ResourceLocation.fromNamespaceAndPath(
-      CopycatsExtended.MOD_ID, "models/block/copycat_base.json"
+  private static Blockbench_GroupModel.GroupModel loadModel(
+    ModelEvent.ModifyBakingResult event,
+    String path
+  ) {
+    return Blockbench_GroupModel.loadModel(
+      ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "models/block/" + path + ".json"),
+      event.getTextureGetter()
     );
-    var groups = Blockbench_GroupModel.loadModel(model, event.getTextureGetter());
+  }
 
-    registerModel(event, block, new CopycatBaseModelCore(groups));
+  private static Blockbench_GroupModel.GroupModel loadTranslucentModel(
+    ModelEvent.ModifyBakingResult event,
+    String path
+  ) {
+    return Blockbench_GroupModel.loadModel(
+      ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "models/block/" + path + ".json"),
+      event.getTextureGetter(),
+      true
+    );
+  }
+
+  private static void registerCopycatBaseModel(ModelEvent.ModifyBakingResult event) {
+    registerModel(event, ModBlocks.COPYCAT_BASE.get(),
+      new CopycatBaseModelCore(loadModel(event, "copycat_base")));
   }
 
   private static void registerDrillModel(ModelEvent.ModifyBakingResult event) {
-    var block = ModBlocks.COPYCAT_DRILL.get();
-    ResourceLocation model = ResourceLocation.fromNamespaceAndPath(
-      CopycatsExtended.MOD_ID, "models/block/copycat_drill.json"
-    );
-    var groups = Blockbench_GroupModel.loadModel(model, event.getTextureGetter());
-
-    registerModel(event, block, new CopycatDrillModelCore(groups));
+    registerModel(event, ModBlocks.COPYCAT_DRILL.get(),
+      new CopycatDrillModelCore(loadModel(event, "copycat_drill")));
   }
 
   private static void registerSawModel(ModelEvent.ModifyBakingResult event) {
     var block = ModBlocks.COPYCAT_SAW.get();
-    ResourceLocation horizontalModel = ResourceLocation.fromNamespaceAndPath(
-      CopycatsExtended.MOD_ID, "models/block/saw/block.json"
+    var horizontal = loadModel(event, "saw/block");
+    var vertical = loadModel(event, "saw/block_vertical");
+    registerModel(event, block, state ->
+      new CopycatSawModelCore(SawBlock.isHorizontal(state) ? horizontal : vertical)
     );
-    ResourceLocation verticalModel = ResourceLocation.fromNamespaceAndPath(
-      CopycatsExtended.MOD_ID, "models/block/saw/block_vertical.json"
-    );
-
-    var horizontalGroups = Blockbench_GroupModel.loadModel(horizontalModel, event.getTextureGetter());
-    var verticalGroups = Blockbench_GroupModel.loadModel(verticalModel, event.getTextureGetter());
-
-    for (var state : block.getStateDefinition().getPossibleStates()) {
-      var groups = SawBlock.isHorizontal(state) ? horizontalGroups : verticalGroups;
-      var location = BlockModelShaper.stateToModelLocation(state);
-
-      event.getModels().computeIfPresent(location, (modelLocation, originalModel) ->
-        CopycatModelCore.createModel(
-          originalModel,
-          new CopycatSawModelCore(groups)
-        )
-      );
-    }
   }
 
   private static void registerGearboxModel(ModelEvent.ModifyBakingResult event) {
-    var block = ModBlocks.COPYCAT_GEARBOX.get();
-    ResourceLocation model = ResourceLocation.fromNamespaceAndPath(
-      CopycatsExtended.MOD_ID, "models/block/copycat_gearbox.json"
-    );
-    var groups = Blockbench_GroupModel.loadModel(model, event.getTextureGetter());
-
-    registerModel(event, block, new CopycatGearboxModelCore(groups));
+    registerModel(event, ModBlocks.COPYCAT_GEARBOX.get(),
+      new CopycatGearboxModelCore(loadModel(event, "copycat_gearbox")));
   }
 
   private static void registerClutchModel(ModelEvent.ModifyBakingResult event) {
     var block = ModBlocks.COPYCAT_CLUTCH.get();
-    ResourceLocation unpoweredModel = ResourceLocation.fromNamespaceAndPath(
-      CopycatsExtended.MOD_ID, "models/block/clutch/block.json"
+    var unpowered = loadTranslucentModel(event, "clutch/block");
+    var powered = loadTranslucentModel(event, "clutch/block_powered");
+    registerModel(event, block, state ->
+      new CopycatClutchModelCore(unpowered, powered.originalModel())
     );
-    ResourceLocation poweredModel = ResourceLocation.fromNamespaceAndPath(
-      CopycatsExtended.MOD_ID, "models/block/clutch/block_powered.json"
-    );
-
-    var unpoweredGroups = Blockbench_GroupModel.loadModel(unpoweredModel, event.getTextureGetter(), true);
-    var poweredGroups = Blockbench_GroupModel.loadModel(poweredModel, event.getTextureGetter(), true);
-
-    for (var state : block.getStateDefinition().getPossibleStates()) {
-      var location = BlockModelShaper.stateToModelLocation(state);
-      event.getModels().computeIfPresent(location, (modelLocation, originalModel) ->
-        CopycatModelCore.createModel(
-          originalModel,
-          new CopycatClutchModelCore(
-            unpoweredGroups,
-            poweredGroups.originalModel()
-          )
-        )
-      );
-    }
   }
 
   private static void registerGearshiftModel(ModelEvent.ModifyBakingResult event) {
     var block = ModBlocks.COPYCAT_GEARSHIFT.get();
-    ResourceLocation unpoweredModel = ResourceLocation.fromNamespaceAndPath(
-      CopycatsExtended.MOD_ID, "models/block/gearshift/block.json"
+    var unpowered = loadTranslucentModel(event, "gearshift/block");
+    var powered = loadTranslucentModel(event, "gearshift/block_powered");
+    registerModel(event, block, state ->
+      new CopycatGearshiftModelCore(unpowered, powered.originalModel())
     );
-    ResourceLocation poweredModel = ResourceLocation.fromNamespaceAndPath(
-      CopycatsExtended.MOD_ID, "models/block/gearshift/block_powered.json"
-    );
-
-    var unpoweredGroups = Blockbench_GroupModel.loadModel(unpoweredModel, event.getTextureGetter(), true);
-    var poweredGroups = Blockbench_GroupModel.loadModel(poweredModel, event.getTextureGetter(), true);
-
-    for (var state : block.getStateDefinition().getPossibleStates()) {
-      var location = BlockModelShaper.stateToModelLocation(state);
-      event.getModels().computeIfPresent(location, (modelLocation, originalModel) ->
-        CopycatModelCore.createModel(
-          originalModel,
-          new CopycatGearshiftModelCore(
-            unpoweredGroups,
-            poweredGroups.originalModel()
-          )
-        )
-      );
-    }
   }
 
   private static void registerChainDriveModel(ModelEvent.ModifyBakingResult event) {
     var block = ModBlocks.COPYCAT_CHAIN_DRIVE.get();
-    var single = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(
-      CopycatsExtended.MOD_ID, "models/block/encased_chain_drive/single.json"
-    ), event.getTextureGetter());
-    var endHorizontal = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(
-      CopycatsExtended.MOD_ID, "models/block/encased_chain_drive/end_horizontal.json"
-    ), event.getTextureGetter());
-    var endVertical = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(
-      CopycatsExtended.MOD_ID, "models/block/encased_chain_drive/end_vertical.json"
-    ), event.getTextureGetter());
-    var middleHorizontal = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(
-      CopycatsExtended.MOD_ID, "models/block/encased_chain_drive/middle_horizontal.json"
-    ), event.getTextureGetter());
-    var middleVertical = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(
-      CopycatsExtended.MOD_ID, "models/block/encased_chain_drive/middle_vertical.json"
-    ), event.getTextureGetter());
+    var single = loadModel(event, "encased_chain_drive/single");
+    var endHorizontal = loadModel(event, "encased_chain_drive/end_horizontal");
+    var endVertical = loadModel(event, "encased_chain_drive/end_vertical");
+    var middleHorizontal = loadModel(event, "encased_chain_drive/middle_horizontal");
+    var middleVertical = loadModel(event, "encased_chain_drive/middle_vertical");
 
-    for (var state : block.getStateDefinition().getPossibleStates()) {
+    registerModel(event, block, state -> {
       var part = state.getValue(CopycatChainDriveBlock.PART);
       var groups = switch (part) {
         case NONE -> single;
@@ -205,48 +151,24 @@ public final class CopycatsExtendedClientEvents {
         case MIDDLE -> state.getValue(CopycatChainDriveBlock.AXIS).isVertical()
           ? middleVertical : middleHorizontal;
       };
-      var location = BlockModelShaper.stateToModelLocation(state);
-      event.getModels().computeIfPresent(location, (modelLocation, originalModel) ->
-        CopycatModelCore.createModel(originalModel, new CopycatChainDriveModelCore(groups))
-      );
-    }
+      return new CopycatChainDriveModelCore(groups);
+    });
   }
-
 
   private static void registerAdjustableChainGearshiftModel(ModelEvent.ModifyBakingResult event) {
     var block = ModBlocks.COPYCAT_ADJUSTABLE_CHAIN_GEARSHIFT.get();
-    var single = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(
-      CopycatsExtended.MOD_ID, "models/block/adjustable_chain_gearshift/single.json"
-    ), event.getTextureGetter(), true);
-    var singlePowered = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(
-      CopycatsExtended.MOD_ID, "models/block/adjustable_chain_gearshift/single_powered.json"
-    ), event.getTextureGetter(), true);
-    var endHorizontal = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(
-      CopycatsExtended.MOD_ID, "models/block/adjustable_chain_gearshift/end_horizontal.json"
-    ), event.getTextureGetter(), true);
-    var endHorizontalPowered = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(
-      CopycatsExtended.MOD_ID, "models/block/adjustable_chain_gearshift/end_horizontal_powered.json"
-    ), event.getTextureGetter(), true);
-    var endVertical = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(
-      CopycatsExtended.MOD_ID, "models/block/adjustable_chain_gearshift/end_vertical.json"
-    ), event.getTextureGetter(), true);
-    var endVerticalPowered = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(
-      CopycatsExtended.MOD_ID, "models/block/adjustable_chain_gearshift/end_vertical_powered.json"
-    ), event.getTextureGetter(), true);
-    var middleHorizontal = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(
-      CopycatsExtended.MOD_ID, "models/block/adjustable_chain_gearshift/middle_horizontal.json"
-    ), event.getTextureGetter(), true);
-    var middleHorizontalPowered = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(
-      CopycatsExtended.MOD_ID, "models/block/adjustable_chain_gearshift/middle_horizontal_powered.json"
-    ), event.getTextureGetter(), true);
-    var middleVertical = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(
-      CopycatsExtended.MOD_ID, "models/block/adjustable_chain_gearshift/middle_vertical.json"
-    ), event.getTextureGetter(), true);
-    var middleVerticalPowered = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(
-      CopycatsExtended.MOD_ID, "models/block/adjustable_chain_gearshift/middle_vertical_powered.json"
-    ), event.getTextureGetter(), true);
+    var single = loadTranslucentModel(event, "adjustable_chain_gearshift/single");
+    var singlePowered = loadTranslucentModel(event, "adjustable_chain_gearshift/single_powered");
+    var endHorizontal = loadTranslucentModel(event, "adjustable_chain_gearshift/end_horizontal");
+    var endHorizontalPowered = loadTranslucentModel(event, "adjustable_chain_gearshift/end_horizontal_powered");
+    var endVertical = loadTranslucentModel(event, "adjustable_chain_gearshift/end_vertical");
+    var endVerticalPowered = loadTranslucentModel(event, "adjustable_chain_gearshift/end_vertical_powered");
+    var middleHorizontal = loadTranslucentModel(event, "adjustable_chain_gearshift/middle_horizontal");
+    var middleHorizontalPowered = loadTranslucentModel(event, "adjustable_chain_gearshift/middle_horizontal_powered");
+    var middleVertical = loadTranslucentModel(event, "adjustable_chain_gearshift/middle_vertical");
+    var middleVerticalPowered = loadTranslucentModel(event, "adjustable_chain_gearshift/middle_vertical_powered");
 
-    for (var state : block.getStateDefinition().getPossibleStates()) {
+    registerModel(event, block, state -> {
       var part = state.getValue(ChainDriveBlock.PART);
       boolean vertical = state.getValue(ChainDriveBlock.AXIS).isVertical();
       var groups = switch (part) {
@@ -254,47 +176,45 @@ public final class CopycatsExtendedClientEvents {
         case START, END -> vertical ? endVertical : endHorizontal;
         case MIDDLE -> vertical ? middleVertical : middleHorizontal;
       };
-      var poweredGroups = switch (part) {
+      var powered = switch (part) {
         case NONE -> singlePowered;
         case START, END -> vertical ? endVerticalPowered : endHorizontalPowered;
         case MIDDLE -> vertical ? middleVerticalPowered : middleHorizontalPowered;
       };
-      var location = BlockModelShaper.stateToModelLocation(state);
-      event.getModels().computeIfPresent(location, (modelLocation, originalModel) ->
-        CopycatModelCore.createModel(originalModel,
-          new CopycatAdjustableChainGearshiftModelCore(groups, poweredGroups.originalModel()))
-      );
-    }
+      return new CopycatAdjustableChainGearshiftModelCore(groups, powered.originalModel());
+    });
   }
 
   private static void registerMechanicalPressModel(ModelEvent.ModifyBakingResult event) {
-    var block = ModBlocks.COPYCAT_MECHANICAL_PRESS.get();
-    ResourceLocation model = ResourceLocation.fromNamespaceAndPath(
-      CopycatsExtended.MOD_ID, "models/block/mechanical_press/block.json"
-    );
-    var groups = Blockbench_GroupModel.loadModel(model, event.getTextureGetter());
-
-    registerModel(event, block, new CopycatMechanicalPressModelCore(groups));
+    registerModel(event, ModBlocks.COPYCAT_MECHANICAL_PRESS.get(),
+      new CopycatMechanicalPressModelCore(loadModel(event, "mechanical_press/block")));
   }
 
   private static void registerMechanicalMixerModel(ModelEvent.ModifyBakingResult event) {
-    var block = ModBlocks.COPYCAT_MECHANICAL_MIXER.get();
-    ResourceLocation model = ResourceLocation.fromNamespaceAndPath(
-      CopycatsExtended.MOD_ID, "models/block/mechanical_mixer/block.json"
-    );
-    var groups = Blockbench_GroupModel.loadModel(model, event.getTextureGetter());
-
-    registerModel(event, block, new CopycatMechanicalMixerModelCore(groups));
+    registerModel(event, ModBlocks.COPYCAT_MECHANICAL_MIXER.get(),
+      new CopycatMechanicalMixerModelCore(loadModel(event, "mechanical_mixer/block")));
   }
 
-  private static void registerModel(ModelEvent.ModifyBakingResult event, Block block, CopycatModelCore modelCore) {
+  private static void registerModel(
+    ModelEvent.ModifyBakingResult event,
+    Block block,
+    CopycatModelCore modelCore
+  ) {
+    registerModel(event, block, state -> modelCore);
+  }
+
+  private static void registerModel(
+    ModelEvent.ModifyBakingResult event,
+    Block block,
+    java.util.function.Function<net.minecraft.world.level.block.state.BlockState, CopycatModelCore> modelFactory
+  ) {
     for (var state : block.getStateDefinition().getPossibleStates()) {
       var location = BlockModelShaper.stateToModelLocation(state);
-      event.getModels().computeIfPresent(location,
-        (modelLocation, originalModel) -> CopycatModelCore.createModel(originalModel, modelCore));
+      event.getModels().computeIfPresent(location, (modelLocation, originalModel) ->
+        CopycatModelCore.createModel(originalModel, modelFactory.apply(state))
+      );
     }
   }
-
 
   public static void registerBlockEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_DRILL.get(), DrillRenderer::new);
