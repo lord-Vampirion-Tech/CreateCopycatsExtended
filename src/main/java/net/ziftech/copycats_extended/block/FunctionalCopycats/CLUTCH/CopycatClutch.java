@@ -29,7 +29,6 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
-import net.neoforged.neoforge.common.world.AuxiliaryLightManager;
 
 import net.ziftech.copycats_extended.block.FunctionalCopycats.FunctionalCopycatProperties;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.FunctionalCopycatBlock;
