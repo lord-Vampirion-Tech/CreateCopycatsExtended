@@ -1,6 +1,6 @@
 package net.ziftech.copycats_extended.block.FunctionalCopycats.ENCASING_COGWHEEL;
 
-import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+import com.simibubi.create.AllBlocks;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
