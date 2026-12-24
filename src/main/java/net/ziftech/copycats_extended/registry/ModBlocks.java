@@ -20,6 +20,7 @@ import net.ziftech.copycats_extended.block.FunctionalCopycats.MECHANICAL_PRESS.C
 import net.ziftech.copycats_extended.block.FunctionalCopycats.MECHANICAL_MIXER.CopycatMechanicalMixerBlock;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.SAW.CopycatSawBlock;
 import net.ziftech.copycats_extended.block.CopycatBaseBlock;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.ENCASING_SHAFT.CopycatEncasingShaftBlock;
 
 public class ModBlocks {
   public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(CopycatsExtended.MOD_ID);
@@ -35,6 +36,10 @@ public class ModBlocks {
   public static final DeferredBlock<Block> BASE_BLOCK = registerBlock("base_block", Block::new);
   public static final DeferredBlock<CopycatBaseBlock> COPYCAT_BASE =
     registerCopycatBlock("copycat_base", CopycatBaseBlock::new);
+  public static final DeferredBlock<CopycatEncasingShaftBlock> COPYCAT_ENCASING_SHAFT = BLOCKS.register(
+    "copycat_encasing_shaft",
+    () -> new CopycatEncasingShaftBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(1.5F, 6.0F).noOcclusion())
+  );
 
   public static final DeferredBlock<CopycatDrillBlock> COPYCAT_DRILL = BLOCKS.register(
     "copycat_drill",
