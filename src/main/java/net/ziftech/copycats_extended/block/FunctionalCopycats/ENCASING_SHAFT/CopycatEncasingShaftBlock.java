@@ -94,6 +94,12 @@ public class CopycatEncasingShaftBlock extends AbstractEncasedShaftBlock
   }
 
   @Override
+  public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
+      BlockHitResult hit) {
+    return ICopycatBlock.super.useWithoutItem(state, level, pos, player, hit);
+  }
+
+  @Override
   public BlockState transform(BlockState state, StructureTransform transform) {
     return state;
   }
@@ -131,7 +137,7 @@ public class CopycatEncasingShaftBlock extends AbstractEncasedShaftBlock
   @Override
   public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
     super.playerWillDestroy(level, pos, state, player);
-    ICopycatBlock.super.playerWillDestroy(state, level, pos, player);
+    ICopycatBlock.super.playerWillDestroy(level, pos, state, player);
     return state;
   }
 
