@@ -43,6 +43,7 @@ import net.minecraft.world.phys.HitResult;
 import net.neoforged.neoforge.common.world.AuxiliaryLightManager;
 
 import net.ziftech.copycats_extended.block.FunctionalCopycats.FunctionalCopycatProperties;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.FunctionalCopycatBlock;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
 import net.ziftech.copycats_extended.registry.ModItems;
 
@@ -343,8 +344,7 @@ public class CopycatChainDriveBlock extends ChainDriveBlock implements ICopycatB
     return ICopycatBlock.getMaterial(level, pos).getSoundType();
   }
   @Override public int getLightEmission(BlockState state, BlockGetter level, BlockPos pos) {
-    AuxiliaryLightManager manager = level.getAuxLightManager(pos);
-    return manager != null ? manager.getLightAt(pos) : super.getLightEmission(state, level, pos);
+    return FunctionalCopycatBlock.getLightEmission(level, pos, () -> super.getLightEmission(state, level, pos));
   }
   @Override public float getExplosionResistance(BlockState state, BlockGetter level, BlockPos pos, Explosion explosion) {
     return ICopycatBlock.getMaterial(level, pos).getExplosionResistance(level, pos, explosion);
