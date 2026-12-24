@@ -29,6 +29,8 @@ public final class CopycatsExtended {
     modEventBus.addListener(ModMovementBehaviours::register);
     NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, true, net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock.class,
       net.ziftech.copycats_extended.block.FunctionalCopycats.ENCASING_SHAFT.CopycatEncasingShaftInteraction::onRightClickBlock);
+    NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, true, net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock.class,
+      net.ziftech.copycats_extended.block.FunctionalCopycats.ENCASING_COGWHEEL.CopycatEncasedCogwheelInteraction::onRightClickBlock);
     modEventBus.addListener(this::registerCapabilities);
     modEventBus.addListener(ModDataGenerators::gatherData);
   }
