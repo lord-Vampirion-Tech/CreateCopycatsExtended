@@ -6,6 +6,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.common.NeoForge;
 
 import net.ziftech.copycats_extended.datagen.ModDataGenerators;
 import net.ziftech.copycats_extended.client.CopycatsExtendedClientEvents;
@@ -25,6 +26,7 @@ public final class CopycatsExtended {
     ModCreativeModeTabs.TABS.register(modEventBus);
     ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
     modEventBus.addListener(ModMovementBehaviours::register);
+    NeoForge.EVENT_BUS.addListener(net.ziftech.copycats_extended.block.FunctionalCopycats.ENCASING_SHAFT.CopycatEncasingShaftInteraction::onRightClickBlock);
     modEventBus.addListener(this::registerCapabilities);
     modEventBus.addListener(ModDataGenerators::gatherData);
   }
