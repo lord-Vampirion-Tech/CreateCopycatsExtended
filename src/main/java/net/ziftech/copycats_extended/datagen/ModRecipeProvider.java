@@ -16,6 +16,7 @@ import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.registries.DeferredItem;
 
 import net.ziftech.copycats_extended.registry.ModItems;
+import org.jetbrains.annotations.NotNull;
 
 public class ModRecipeProvider extends RecipeProvider {
   private static final Item COPYCAT_BLOCK = BuiltInRegistries.ITEM.get(
@@ -27,7 +28,7 @@ public class ModRecipeProvider extends RecipeProvider {
   }
 
   @Override
-  protected void buildRecipes(RecipeOutput output) {
+  protected void buildRecipes(@NotNull RecipeOutput output) {
     generateCopycatRecipes(List.of(
       Map.entry(ModItems.COPYCAT_DRILL, "create:mechanical_drill"),
       Map.entry(ModItems.COPYCAT_SAW, "create:mechanical_saw"),

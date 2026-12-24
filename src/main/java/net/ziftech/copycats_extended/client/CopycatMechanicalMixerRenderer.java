@@ -4,7 +4,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntityRenderer;
-import com.simibubi.create.content.kinetics.mixer.MechanicalMixerBlockEntity;
 
 import dev.engine_room.flywheel.api.visualization.VisualizationManager;
 import net.createmod.catnip.animation.AnimationTickHolder;
@@ -18,6 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import net.ziftech.copycats_extended.block.FunctionalCopycats.MECHANICAL_MIXER.CopycatMechanicalMixerBlockEntity;
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatMechanicalPartialModels;
+import org.jetbrains.annotations.NotNull;
 
 public class CopycatMechanicalMixerRenderer extends KineticBlockEntityRenderer<CopycatMechanicalMixerBlockEntity> {
   public CopycatMechanicalMixerRenderer(BlockEntityRendererProvider.Context context) {
@@ -25,7 +25,7 @@ public class CopycatMechanicalMixerRenderer extends KineticBlockEntityRenderer<C
   }
 
   @Override
-  public boolean shouldRenderOffScreen(CopycatMechanicalMixerBlockEntity be) {
+  public boolean shouldRenderOffScreen(@NotNull CopycatMechanicalMixerBlockEntity be) {
     return true;
   }
 

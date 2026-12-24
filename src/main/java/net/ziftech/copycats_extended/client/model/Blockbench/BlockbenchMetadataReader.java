@@ -2,20 +2,11 @@ package net.ziftech.copycats_extended.client.model.Blockbench;
 
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
 
-import com.google.gson.JsonArray;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
+import com.google.gson.*;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.Direction;
@@ -73,9 +64,7 @@ final class BlockbenchMetadataReader {
 
     // Apply broader expressions first and more literal/specific expressions last.
     // List.sort is stable, preserving metadata file order for equal specificity.
-    matchingEntries.sort((first, second) ->
-      Integer.compare(regexSpecificity(first.getKey()), regexSpecificity(second.getKey()))
-    );
+    matchingEntries.sort((first, second) -> Integer.compare(regexSpecificity(first.getKey()), regexSpecificity(second.getKey())));
 
     if (matchingEntries.isEmpty())
       return Metadata.EMPTY;

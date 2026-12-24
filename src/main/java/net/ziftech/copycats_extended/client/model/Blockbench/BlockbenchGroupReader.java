@@ -1,10 +1,6 @@
 package net.ziftech.copycats_extended.client.model.Blockbench;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -131,9 +127,8 @@ final class BlockbenchGroupReader {
         String nestedName = nestedGroup.has("name") ? nestedGroup.get("name").getAsString() : "";
         List<String> groupAliases = nestedName.isEmpty() ? List.of("")
           : readAliases(nestedName, modelLocation, "group '" + nestedName + "'");
-        List<String> parentAliases = parentPaths;
         List<String> nestedPaths = new ArrayList<>();
-        for (String parent : parentAliases) {
+        for (String parent : parentPaths) {
           for (String alias : groupAliases)
             nestedPaths.add(parent.isEmpty() ? alias : alias.isEmpty() ? parent : parent + "/" + alias);
         }

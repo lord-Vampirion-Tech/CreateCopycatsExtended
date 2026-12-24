@@ -63,10 +63,10 @@ public final class Blockbench_GroupModel {
       float y = 0;
       float z = 0;
       for (MetadataOperation operation : metadata.operations()) {
-        if (operation instanceof TextureMoveOperation move) {
-          x += move.x();
-          y += move.y();
-          z += move.z();
+        if (operation instanceof TextureMoveOperation(float x1, float y1, float z1)) {
+          x += x1;
+          y += y1;
+          z += z1;
         }
       }
       return new Vector3f(x, y, z);

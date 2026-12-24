@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.data.loot.BlockLootSubProvider;
 
 import net.ziftech.copycats_extended.registry.ModBlocks;
+import org.jetbrains.annotations.NotNull;
 
 public final class ModBlockLootProvider extends BlockLootSubProvider {
   public ModBlockLootProvider(HolderLookup.Provider registries) {
@@ -23,7 +24,7 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
   }
 
   @Override
-  protected Iterable<Block> getKnownBlocks() {
+  protected @NotNull Iterable<Block> getKnownBlocks() {
     return ModBlocks.BLOCKS.getEntries().stream()
       .map(entry -> (Block) entry.value())
       .toList();

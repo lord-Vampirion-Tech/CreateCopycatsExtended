@@ -45,7 +45,7 @@ final class BlockbenchPieceFactory {
       List<String> names = BlockbenchGroupReader.readAliases(rawName, modelLocation, "cube " + index);
       List<String> metadataPaths = metadataPathByIndex.getOrDefault(index, names);
       Metadata metadata = BlockbenchMetadataReader.resolveMetadata(metadataByName, metadataPaths, names);
-      String name = names.get(0);
+      String name = names.getFirst();
       JsonObject faces = element.getAsJsonObject("faces");
       int cullMask = MutableCullFace.DOWN | MutableCullFace.UP | MutableCullFace.NORTH
         | MutableCullFace.SOUTH | MutableCullFace.WEST | MutableCullFace.EAST;

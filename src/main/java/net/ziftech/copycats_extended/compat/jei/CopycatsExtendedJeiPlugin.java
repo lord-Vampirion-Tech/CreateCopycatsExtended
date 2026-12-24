@@ -12,6 +12,7 @@ import net.minecraft.world.item.ItemStack;
 
 import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.registry.ModItems;
+import org.jetbrains.annotations.NotNull;
 
 @JeiPlugin
 public class CopycatsExtendedJeiPlugin implements IModPlugin {
@@ -31,7 +32,7 @@ public class CopycatsExtendedJeiPlugin implements IModPlugin {
   }
 
   @Override
-  public ResourceLocation getPluginUid() {
+  public @NotNull ResourceLocation getPluginUid() {
     return ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "jei_plugin");
   }
 

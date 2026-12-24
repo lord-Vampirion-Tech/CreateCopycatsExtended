@@ -30,6 +30,7 @@ import net.minecraft.world.inventory.InventoryMenu;
 import net.neoforged.neoforge.client.ChunkRenderTypeSet;
 import net.neoforged.neoforge.client.model.data.ModelData;
 
+import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3f;
 
 
@@ -147,10 +148,10 @@ final class BlockbenchModelBaker {
     }
 
     @Override
-    public ChunkRenderTypeSet getRenderTypes(
-      net.minecraft.world.level.block.state.BlockState state,
-      RandomSource random,
-      ModelData data
+    public @NotNull ChunkRenderTypeSet getRenderTypes(
+      net.minecraft.world.level.block.state.@NotNull BlockState state,
+      @NotNull RandomSource random,
+      @NotNull ModelData data
     ) {
       return ChunkRenderTypeSet.of(RenderType.translucent());
     }

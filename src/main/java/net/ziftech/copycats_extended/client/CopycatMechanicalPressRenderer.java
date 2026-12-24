@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import net.ziftech.copycats_extended.block.FunctionalCopycats.MECHANICAL_PRESS.CopycatMechanicalPressBlockEntity;
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatMechanicalPartialModels;
+import org.jetbrains.annotations.NotNull;
 
 public class CopycatMechanicalPressRenderer extends KineticBlockEntityRenderer<CopycatMechanicalPressBlockEntity> {
   public CopycatMechanicalPressRenderer(BlockEntityRendererProvider.Context context) {
@@ -22,7 +23,7 @@ public class CopycatMechanicalPressRenderer extends KineticBlockEntityRenderer<C
   }
 
   @Override
-  public boolean shouldRenderOffScreen(CopycatMechanicalPressBlockEntity be) {
+  public boolean shouldRenderOffScreen(@NotNull CopycatMechanicalPressBlockEntity be) {
     return true;
   }
 

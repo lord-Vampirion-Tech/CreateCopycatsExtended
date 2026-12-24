@@ -283,7 +283,7 @@ public final class CopycatsExtendedClientEvents {
   private static boolean ponderTooltipEnabled;
 
   public static void deferPonderTooltip(ItemTooltipEvent event) {
-    if (!isCopycatsExtendedItem(event))
+    if (isCopycatsExtendedItem(event))
       return;
 
     ponderTooltipEnabled = PonderTooltipHandler.enable;
@@ -291,7 +291,7 @@ public final class CopycatsExtendedClientEvents {
   }
 
   public static void registerPonderTooltip(ItemTooltipEvent event) {
-    if (!isCopycatsExtendedItem(event))
+    if (isCopycatsExtendedItem(event))
       return;
 
     PonderTooltipHandler.enable = ponderTooltipEnabled;
@@ -300,7 +300,7 @@ public final class CopycatsExtendedClientEvents {
   }
 
   private static boolean isCopycatsExtendedItem(ItemTooltipEvent event) {
-    return CopycatsExtended.MOD_ID.equals(
+    return !CopycatsExtended.MOD_ID.equals(
       BuiltInRegistries.ITEM.getKey(event.getItemStack().getItem()).getNamespace()
     );
   }
