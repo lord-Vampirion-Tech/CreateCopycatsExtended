@@ -150,33 +150,41 @@ final class BlockbenchMetadataReader {
           continue;
         }
 
-        JsonArray operationsJson = entry.getValue().getAsJsonArray();
-        List<MetadataOperation> operations = new ArrayList<>();
-
-        for (JsonElement operationElement : operationsJson) {
-          JsonObject operation = operationElement.getAsJsonObject();
-          String type = operation.get("type").getAsString();
-          switch (type) {
-            case "texture_move" -> operations.add(new Blockbench_GroupModel.TextureMoveOperation(
-              operation.get("x").getAsFloat(),
-              operation.get("y").getAsFloat(),
-              operation.get("z").getAsFloat()
-            ));
-            case "texture_side" -> operations.add(new Blockbench_GroupModel.TextureSideOperation(
-              readDirection(operation, "current_dir"),
-              readDirection(operation, "second_dir")
-            ));
-            default -> throw new IllegalStateException(
-              "Unknown metadata operation '" + type + "' in " + metadataLocation + " for " + entry.getKey()
-            );
-          }
-        }
-        result.put(entry.getKey(), new Metadata(List.copyOf(operations)));
+        result.put(entry.getKey(), readOperations(
+          entry.getValue().getAsJsonArray(), metadataLocation, entry.getKey()
+        ));
       }
       return java.util.Collections.unmodifiableMap(result);
     } catch (Exception exception) {
       throw new IllegalStateException("Failed to load model metadata " + metadataLocation, exception);
     }
+  }
+
+  private static Metadata readOperations(
+    JsonArray operationsJson,
+    ResourceLocation metadataLocation,
+    String rule
+  ) {
+    List<MetadataOperation> operations = new ArrayList<>();
+    for (JsonElement element : operationsJson) {
+      JsonObject operation = element.getAsJsonObject();
+      String type = operation.get("type").getAsString();
+      switch (type) {
+        case "texture_move" -> operations.add(new Blockbench_GroupModel.TextureMoveOperation(
+          operation.get("x").getAsFloat(),
+          operation.get("y").getAsFloat(),
+          operation.get("z").getAsFloat()
+        ));
+        case "texture_side" -> operations.add(new Blockbench_GroupModel.TextureSideOperation(
+          readDirection(operation, "current_dir"),
+          readDirection(operation, "second_dir")
+        ));
+        default -> throw new IllegalStateException(
+          "Unknown metadata operation '" + type + "' in " + metadataLocation + " for " + rule
+        );
+      }
+    }
+    return new Metadata(List.copyOf(operations));
   }
 
   static Direction readDirection(JsonObject object, String key) {
