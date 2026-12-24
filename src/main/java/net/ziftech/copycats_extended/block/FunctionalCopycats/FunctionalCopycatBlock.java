@@ -21,8 +21,11 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.HitResult;
 
 import java.util.List;
+import java.util.function.IntSupplier;
 
 import org.jetbrains.annotations.Nullable;
+
+import net.neoforged.neoforge.common.world.AuxiliaryLightManager;
 
 /** Shared material-dependent operations for functional copycat blocks. */
 public final class FunctionalCopycatBlock {
@@ -52,6 +55,11 @@ public final class FunctionalCopycatBlock {
 
   public static SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity) {
     return ICopycatBlock.getMaterial(level, pos).getSoundType();
+  }
+
+  public static int getLightEmission(BlockGetter level, BlockPos pos, IntSupplier fallback) {
+    AuxiliaryLightManager manager = level.getAuxLightManager(pos);
+    return manager != null ? manager.getLightAt(pos) : fallback.getAsInt();
   }
 
   public static float getExplosionResistance(BlockState state, BlockGetter level, BlockPos pos, Explosion explosion) {
