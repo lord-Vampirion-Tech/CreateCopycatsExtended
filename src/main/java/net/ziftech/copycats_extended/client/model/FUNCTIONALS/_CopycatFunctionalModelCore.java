@@ -71,71 +71,13 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
       var selection = aabb(piece.size_x(), piece.size_y(), piece.size_z())
         .move(piece.textureMoveX(), piece.textureMoveY(), piece.textureMoveZ());
 
-      List<QuadTransform> transforms = faceUvScaleTransforms(piece);
-      transforms.add(piece.rotationTransform());
       assemblePieceWithTextureSides(context, piece, () -> context.assemblePiece(
         transform,
         offset,
         selection,
-        cull(piece.cullMask()),
-        transforms.toArray(QuadTransform[]::new)
+        cull(piece.cullMask())
       ));
     }
-  }
-
-  private static List<QuadTransform> faceUvScaleTransforms(Piece piece) {
-    List<QuadTransform> transforms = new ArrayList<>();
-    for (Direction direction : Direction.values()) {
-      var faceUV = piece.faceUVs().get(direction);
-      if (faceUV == null)
-        continue;
-
-      float minU = Float.POSITIVE_INFINITY;
-      float maxU = Float.NEGATIVE_INFINITY;
-      float minV = Float.POSITIVE_INFINITY;
-      float maxV = Float.NEGATIVE_INFINITY;
-      for (int vertex = 0; vertex < 4; vertex++) {
-        float u = faceUV.uv()[vertex * 2];
-        float v = faceUV.uv()[vertex * 2 + 1];
-        minU = Math.min(minU, u);
-        maxU = Math.max(maxU, u);
-        minV = Math.min(minV, v);
-        maxV = Math.max(maxV, v);
-      }
-
-      float faceWidth;
-      float faceHeight;
-      switch (direction.getAxis()) {
-        case X -> {
-          faceWidth = (float) piece.size_z();
-          faceHeight = (float) piece.size_y();
-        }
-        case Y -> {
-          faceWidth = (float) piece.size_x();
-          faceHeight = (float) piece.size_z();
-        }
-        case Z -> {
-          faceWidth = (float) piece.size_x();
-          faceHeight = (float) piece.size_y();
-        }
-        default -> throw new IllegalStateException("Unsupported direction: " + direction);
-      }
-
-      // A 90°/270° face UV rotation swaps the geometry axes represented by U and V.
-      if (faceUV.rotation() == 90 || faceUV.rotation() == 270) {
-        float temp = faceWidth;
-        faceWidth = faceHeight;
-        faceHeight = temp;
-      }
-
-      float uvWidth = maxU - minU;
-      float uvHeight = maxV - minV;
-      // uvScale scales UV coordinates: a smaller UV multiplier stretches the texture.
-      float scaleU = uvWidth / faceWidth;
-      float scaleV = uvHeight / faceHeight;
-      transforms.add(uvScale(direction, 0, 0, scaleU, scaleV));
-    }
-    return transforms;
   }
 
   private static void assemblePieceWithTextureSides(

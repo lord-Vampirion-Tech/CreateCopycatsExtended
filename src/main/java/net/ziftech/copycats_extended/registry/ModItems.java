@@ -50,9 +50,10 @@ public final class ModItems {
     });
   }
 
-  public static final DeferredItem<BlockItem> BASE_BLOCK = newItem("base_block", ModBlocks.BASE_BLOCK);
+  public static final DeferredItem<BlockItem> BASE_BLOCK = newItem("base_block", ModBlocks.BASE_BLOCK,
+    ModCharacteristics.TEST_INFO);
   public static final DeferredItem<BlockItem> COPYCAT_BASE = newItem("copycat_base", ModBlocks.COPYCAT_BASE,
-    CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE);
+    CopycatCharacteristics.COPYCAT, CopycatCharacteristics.CT_TOGGLE, ModCharacteristics.TEST_INFO);
   public static final DeferredItem<BlockItem> COPYCAT_DRILL = newItem("copycat_drill", ModBlocks.COPYCAT_DRILL,
     CopycatCharacteristics.COPYCAT, CopycatCharacteristics.FUNCTIONAL);
   public static final DeferredItem<BlockItem> COPYCAT_SAW = newItem("copycat_saw", ModBlocks.COPYCAT_SAW,

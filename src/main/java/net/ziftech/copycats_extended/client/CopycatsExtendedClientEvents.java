@@ -396,7 +396,7 @@ public final class CopycatsExtendedClientEvents {
       ModBlocks.COPYCAT_CHAIN_DRIVE.get(),
       ModBlocks.COPYCAT_ADJUSTABLE_CHAIN_GEARSHIFT.get(),
       ModBlocks.COPYCAT_MECHANICAL_PRESS.get(),
-      ModBlocks.COPYCAT_MECHANICAL_MIXER.get(),
+      ModBlocks.COPYCAT_MECHANICAL_MIXER.get()
     );
   }
 }
