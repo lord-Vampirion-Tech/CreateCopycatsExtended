@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "axis=x": { "model": "copycats_extended:block/copycat_encasing_shaft" },
+    "axis=y": { "model": "copycats_extended:block/copycat_encasing_shaft" },
+    "axis=z": { "model": "copycats_extended:block/copycat_encasing_shaft" }
+  }
+}
