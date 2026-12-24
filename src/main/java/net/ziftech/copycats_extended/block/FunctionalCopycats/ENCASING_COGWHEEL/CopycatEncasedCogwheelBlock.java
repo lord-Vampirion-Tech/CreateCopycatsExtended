@@ -103,6 +103,23 @@ public class CopycatEncasedCogwheelBlock extends CogWheelBlock
   }
 
   @Override
+  public boolean skipRendering(BlockState state, BlockState adjacent, Direction direction) {
+    return state.getBlock() == adjacent.getBlock() && state.getValue(AXIS) == adjacent.getValue(AXIS);
+  }
+
+  @Override
+  protected boolean areStatesKineticallyEquivalent(BlockState oldState, BlockState newState) {
+    if (newState.getBlock() instanceof CopycatEncasedCogwheelBlock
+        && oldState.getBlock() instanceof CopycatEncasedCogwheelBlock) {
+      if (newState.getValue(TOP_SHAFT) != oldState.getValue(TOP_SHAFT))
+        return false;
+      if (newState.getValue(BOTTOM_SHAFT) != oldState.getValue(BOTTOM_SHAFT))
+        return false;
+    }
+    return super.areStatesKineticallyEquivalent(oldState, newState);
+  }
+
+  @Override
   public boolean hasShaftTowards(LevelReader level, BlockPos pos, BlockState state, Direction face) {
     return face.getAxis() == state.getValue(AXIS)
       && state.getValue(face.getAxisDirection() == AxisDirection.POSITIVE ? TOP_SHAFT : BOTTOM_SHAFT);
