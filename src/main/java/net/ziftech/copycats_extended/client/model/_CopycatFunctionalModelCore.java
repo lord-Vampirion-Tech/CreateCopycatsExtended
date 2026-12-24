@@ -43,14 +43,15 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
   }
 
   private void emitOriginal(CopycatRenderContext context, BlockState state) {
+    QuadTransform rotation = originalRotation == null
+      ? (quad, sprite) -> true
+      : originalRotation.apply(state);
+
     for (Piece piece : groups.originalPieces()) {
       var offset = vec3(piece.pos_x(), piece.pos_y(), piece.pos_z());
       var selection = aabb(piece.size_x(), piece.size_y(), piece.size_z())
         .move(piece.pos_x(), piece.pos_y(), piece.pos_z());
 
-      QuadTransform rotation = originalRotation == null
-        ? (quad, sprite) -> true
-        : originalRotation.apply(state);
       context.assemblePiece(
         AssemblyTransform.IDENTITY,
         offset,
@@ -67,8 +68,9 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
       : copycatRotation.apply(state);
     for (Piece piece : groups.copycatPieces()) {
       var offset = vec3(piece.pos_x(), piece.pos_y(), piece.pos_z());
+      var move = piece.textureMove();
       var selection = aabb(piece.size_x(), piece.size_y(), piece.size_z())
-        .move(piece.textureMoveX(), piece.textureMoveY(), piece.textureMoveZ());
+        .move(move.x, move.y, move.z);
 
       assemblePieceWithTextureSides(context, piece, () -> context.assemblePiece(
         transform,
@@ -86,11 +88,13 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
   ) {
     Map<Direction, Direction> textureSides = new EnumMap<>(Direction.class);
     for (var operation : piece.metadata().operations()) {
-      if (operation instanceof Blockbench_GroupModel.TextureSideOperation(Direction currentDir, Direction secondDir))
-        textureSides.put(currentDir, secondDir);
+      if (operation instanceof Blockbench_GroupModel.TextureSideOperation side)
+        textureSides.put(side.currentDir(), side.secondDir());
     }
 
-    if (textureSides.isEmpty() && piece.faceUVs().values().stream().allMatch(faceUV -> faceUV.rotation() == 0)) {
+    boolean hasTextureRotation = piece.faceUVs().values().stream()
+      .anyMatch(faceUV -> Math.floorMod(faceUV.rotation(), 360) != 0);
+    if (textureSides.isEmpty() && !hasTextureRotation) {
       assembly.run();
       return;
     }
@@ -103,9 +107,11 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
     Map<Direction, CopycatRenderContextNeoForge.CopycatBakedQuad> sourceQuadBySide =
       new EnumMap<>(Direction.class);
 
-    for (var quad : original) {
-      Direction side = quad.cullFace != null ? quad.cullFace : quad.getDirection();
-      sourceQuadBySide.putIfAbsent(side, quad);
+    if (!textureSides.isEmpty()) {
+      for (var quad : original) {
+        Direction side = quad.cullFace != null ? quad.cullFace : quad.getDirection();
+        sourceQuadBySide.putIfAbsent(side, quad);
+      }
     }
 
     List<CopycatRenderContextNeoForge.CopycatBakedQuad> remapped = new ArrayList<>(original.size());
@@ -113,13 +119,11 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
       Direction currentSide = quad.cullFace != null ? quad.cullFace : quad.getDirection();
       Direction sourceSide = textureSides.get(currentSide);
       var sourceQuad = sourceSide == null ? null : sourceQuadBySide.get(sourceSide);
-
       var oldSprite = quad.getSprite();
       var newSprite = sourceQuad == null ? oldSprite : sourceQuad.getSprite();
-      int rotation = piece.textureRotation(quad.getDirection());
-      boolean applyNorthUV = quad.getDirection() == Direction.NORTH
-        && piece.faceUVs().containsKey(Direction.NORTH);
-      if (oldSprite == newSprite && rotation == 0 && !applyNorthUV) {
+      int rotation = Math.floorMod(piece.textureRotation(quad.getDirection()), 360);
+
+      if (oldSprite == newSprite && rotation == 0) {
         remapped.add(quad);
         continue;
       }
