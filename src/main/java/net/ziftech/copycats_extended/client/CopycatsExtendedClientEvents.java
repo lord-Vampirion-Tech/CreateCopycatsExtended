@@ -61,7 +61,8 @@ public final class CopycatsExtendedClientEvents {
 
   public static void modifyBakingResult(ModelEvent.ModifyBakingResult event) {
     registerCopycatBaseModel(event);
-    registerCopycatEncasingShaftModel(event);\n    registerCopycatEncasedCogwheelModels(event);
+    registerCopycatEncasingShaftModel(event);
+    registerCopycatEncasedCogwheelModels(event);
     registerDrillModel(event);
     registerSawModel(event);
     registerGearboxModel(event);
@@ -342,7 +343,9 @@ public final class CopycatsExtendedClientEvents {
   public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
     event.register(ICopycatBlock.wrappedColor(),
       ModBlocks.COPYCAT_BASE.get(),
-      ModBlocks.COPYCAT_ENCASING_SHAFT.get(),\n      ModBlocks.COPYCAT_ENCASED_COGWHEEL.get(),\n      ModBlocks.COPYCAT_ENCASED_LARGE_COGWHEEL.get(),
+      ModBlocks.COPYCAT_ENCASING_SHAFT.get(),
+      ModBlocks.COPYCAT_ENCASED_COGWHEEL.get(),
+      ModBlocks.COPYCAT_ENCASED_LARGE_COGWHEEL.get(),
       ModBlocks.COPYCAT_DRILL.get(),
       ModBlocks.COPYCAT_SAW.get(),
       ModBlocks.COPYCAT_GEARBOX.get(),
