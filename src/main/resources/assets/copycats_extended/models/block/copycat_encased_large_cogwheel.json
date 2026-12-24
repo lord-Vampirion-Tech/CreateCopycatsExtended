@@ -1,25 +1,46 @@
 {
-  "textures": {
-    "shell": "copycats_extended:block/copycat",
-    "core": "create:block/large_cogwheel"
-  },
-  "elements": [
-    {
-      "name": "CopycatShell",
-      "from": [0, 0, 0],
-      "to": [16, 2, 16],
-      "faces": {
-        "north": {"uv": [0, 14, 16, 16], "texture": "#shell"},
-        "east": {"uv": [0, 14, 16, 16], "texture": "#shell"},
-        "south": {"uv": [0, 14, 16, 16], "texture": "#shell"},
-        "west": {"uv": [0, 14, 16, 16], "texture": "#shell"},
-        "up": {"uv": [0, 0, 16, 16], "texture": "#shell"},
-        "down": {"uv": [0, 0, 16, 16], "texture": "#shell"}
-      }
-    }
-  ],
-  "groups": [
-    {"name": "original", "origin": [0, 0, 0], "scope": 0, "color": 0, "children": []},
-    {"name": "copycat", "origin": [0, 0, 0], "scope": 0, "color": 0, "children": [0]}
-  ]
+	"format_version": "26.3",
+	"credit": "Made Zif_Tech",
+	"textures": {
+		"particle": "copycats_extended:block/copycat",
+		"shell": "copycats_extended:block/copycat"
+	},
+	"elements": [
+		{
+			"name": "cube_top",
+			"from": [0, 14, 0],
+			"to": [16, 16, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 14, 0]},
+			"faces": {
+				"north": {"uv": [0, 0, 16, 2], "texture": "#shell"},
+				"east": {"uv": [0, 0, 16, 2], "texture": "#shell"},
+				"south": {"uv": [0, 0, 16, 2], "texture": "#shell"},
+				"west": {"uv": [0, 0, 16, 2], "texture": "#shell"},
+				"up": {"uv": [0, 0, 16, 16], "texture": "#shell"},
+				"down": {"uv": [0, 0, 16, 16], "texture": "#shell"}
+			}
+		},
+		{
+			"name": "cube_bottom",
+			"from": [0, 0, 0],
+			"to": [16, 2, 16],
+			"faces": {
+				"north": {"uv": [0, 14, 16, 16], "texture": "#shell"},
+				"east": {"uv": [0, 14, 16, 16], "texture": "#shell"},
+				"south": {"uv": [0, 14, 16, 16], "texture": "#shell"},
+				"west": {"uv": [0, 14, 16, 16], "texture": "#shell"},
+				"up": {"uv": [0, 0, 16, 16], "texture": "#shell"},
+				"down": {"uv": [0, 0, 16, 16], "texture": "#shell"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "copycat",
+			"origin": [0, 0, 0],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1]
+		}
+	]
 }
