@@ -106,10 +106,36 @@ public final class CopycatsExtendedClientEvents {
   }
 
   private static void registerCopycatEncasedCogwheelModels(ModelEvent.ModifyBakingResult event) {
-    registerModel(event, ModBlocks.COPYCAT_ENCASED_COGWHEEL.get(),
-      new CopycatEncasedCogwheelModelCore(loadModel(event, "copycat_encased_cogwheel")));
-    registerModel(event, ModBlocks.COPYCAT_ENCASED_LARGE_COGWHEEL.get(),
-      new CopycatEncasedCogwheelModelCore(loadModel(event, "copycat_encased_large_cogwheel")));
+    registerEncasedCogwheelModel(event, ModBlocks.COPYCAT_ENCASED_COGWHEEL.get(),
+      "copycat_encased_cogwheel");
+    registerEncasedCogwheelModel(event, ModBlocks.COPYCAT_ENCASED_LARGE_COGWHEEL.get(),
+      "copycat_encased_large_cogwheel");
+  }
+
+  private static void registerEncasedCogwheelModel(
+    ModelEvent.ModifyBakingResult event,
+    Block block,
+    String modelFolder
+  ) {
+    var noShaft = loadModel(event, modelFolder + "/no_shaft");
+    var shaft = loadModel(event, modelFolder + "/shaft");
+    var shaftMirrored = loadModel(event, modelFolder + "/shaft_mirrored");
+    var doubleShaft = loadModel(event, modelFolder + "/double_shaft");
+
+    registerModel(event, block, state -> {
+      boolean top = state.getValue(
+        com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedCogwheelBlock.TOP_SHAFT
+      );
+      boolean bottom = state.getValue(
+        com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedCogwheelBlock.BOTTOM_SHAFT
+      );
+
+      var groups = top
+        ? (bottom ? doubleShaft : shaft)
+        : (bottom ? shaftMirrored : noShaft);
+
+      return new CopycatEncasedCogwheelModelCore(groups);
+    });
   }
 
   private static void registerDrillModel(ModelEvent.ModifyBakingResult event) {
