@@ -91,7 +91,7 @@ public class CopycatEncasingShaftBlock extends AbstractEncasedShaftBlock
 
   @Override
   public InteractionResult onWrenched(BlockState state, UseOnContext context) {
-    return InteractionResult.PASS;
+    return super.onWrenched(state, context);
   }
 
   @Override
