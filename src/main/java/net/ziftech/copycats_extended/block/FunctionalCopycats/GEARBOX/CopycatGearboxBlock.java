@@ -25,8 +25,6 @@ import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -46,10 +44,7 @@ public class CopycatGearboxBlock extends GearboxBlock implements ICopycatBlock {
     super(properties);
   }
 
-  @Override
-  protected void createBlockStateDefinition(StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
-    super.createBlockStateDefinition(builder);
-  }
+
 
   @SuppressWarnings("unchecked")
   @Override
