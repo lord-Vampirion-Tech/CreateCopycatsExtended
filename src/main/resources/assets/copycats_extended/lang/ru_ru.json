@@ -1,6 +1,7 @@
 {
   "block.copycats_extended.base_block": "Тестовый блок",
   "block.copycats_extended.copycat_base": "Заполняемая основа",
+  "block.copycats_extended.copycat_encasing_shaft": "Заполняемый вал в каркасном корпусе",
   "itemGroup.copycats_extended.mod_name": "Create: Copycats+ | Расширенный",
   "block.copycats_extended.copycat_drill": "Заполняемый механический бур",
   "block.copycats_extended.copycat_saw": "Заполняемая механическая пила",
