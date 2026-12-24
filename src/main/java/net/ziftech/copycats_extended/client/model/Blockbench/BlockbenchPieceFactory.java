@@ -4,14 +4,18 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.function.Function;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
 import net.minecraft.client.renderer.block.model.BlockElementRotation;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.Material;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.inventory.InventoryMenu;
 
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableCullFace;
 
@@ -30,6 +34,7 @@ final class BlockbenchPieceFactory {
     boolean copycatGroup,
     JsonObject textures,
     ResourceLocation modelLocation,
+    Function<Material, TextureAtlasSprite> textureGetter,
     Map<String, Metadata> metadataByName,
     Map<Integer, List<String>> metadataPathByIndex
   ) {
@@ -61,7 +66,7 @@ final class BlockbenchPieceFactory {
       double sizeZ = to.get(2).getAsDouble() - posZ;
 
       Map<Direction, FaceUV> faceUVs = copycatGroup
-        ? readCopycatFaceUVs(element, textures)
+        ? readCopycatFaceUVs(element, textures, textureGetter)
         : Map.of();
 
       result.add(new Piece(
@@ -75,7 +80,11 @@ final class BlockbenchPieceFactory {
   }
 
 
-  static Map<Direction, FaceUV> readCopycatFaceUVs(JsonObject element, JsonObject textures) {
+  static Map<Direction, FaceUV> readCopycatFaceUVs(
+    JsonObject element,
+    JsonObject textures,
+    Function<Material, TextureAtlasSprite> textureGetter
+  ) {
     JsonObject faces = element.getAsJsonObject("faces");
     Map<Direction, FaceUV> result = new java.util.EnumMap<>(Direction.class);
     ResourceLocation copycatTexture = ResourceLocation.parse("copycats_extended:block/copycat");
@@ -88,6 +97,7 @@ final class BlockbenchPieceFactory {
       JsonObject face = entry.getValue().getAsJsonObject();
       ResourceLocation texture = resolveTexture(textures, face.get("texture").getAsString());
       if (copycatTexture.equals(texture)) {
+        textureGetter.apply(new Material(InventoryMenu.BLOCK_ATLAS, texture));
         int rotation = face.has("rotation") ? face.get("rotation").getAsInt() : 0;
         result.put(direction, new FaceUV(rotation));
       }
