@@ -58,10 +58,10 @@ final class BlockbenchModelLoader {
 
       JsonObject textures = root.getAsJsonObject("textures");
       List<Piece> originalPieces = BlockbenchPieceFactory.createPieces(
-        originalIndices, elements, false, textures, modelLocation, Map.of(), originalPaths
+        originalIndices, elements, false, textures, modelLocation, textureGetter, Map.of(), originalPaths
       );
       List<Piece> copycatPieces = BlockbenchPieceFactory.createPieces(
-        copycatIndices, elements, true, textures, modelLocation, metadata, copycatPaths
+        copycatIndices, elements, true, textures, modelLocation, textureGetter, metadata, copycatPaths
       );
 
       BakedModel originalModel = BlockbenchModelBaker.bakeGroup(
