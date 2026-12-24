@@ -86,78 +86,86 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
     Piece piece,
     Runnable assembly
   ) {
-    Map<Direction, Direction> textureSides = new EnumMap<>(Direction.class);
-    for (var operation : piece.metadata().operations()) {
-      if (operation instanceof Blockbench_GroupModel.TextureSideOperation side)
-        textureSides.put(side.currentDir(), side.secondDir());
-    }
-
+    Map<Direction, Direction> textureSides = collectTextureSides(piece);
     boolean hasTextureRotation = piece.faceUVs().values().stream()
       .anyMatch(faceUV -> Math.floorMod(faceUV.rotation(), 360) != 0);
+
     if (textureSides.isEmpty() && !hasTextureRotation) {
       assembly.run();
       return;
     }
-
     if (!(context instanceof CopycatRenderContextNeoForge neoForgeContext))
       throw new IllegalStateException("Unsupported Copycat render context: " + context.getClass().getName());
 
     var source = neoForgeContext.source();
     List<CopycatRenderContextNeoForge.CopycatBakedQuad> original = new ArrayList<>(source);
     Map<Direction, CopycatRenderContextNeoForge.CopycatBakedQuad> sourceQuadBySide =
-      new EnumMap<>(Direction.class);
+      collectSourceQuads(original, textureSides);
+    List<CopycatRenderContextNeoForge.CopycatBakedQuad> remapped =
+      remapQuads(original, textureSides, sourceQuadBySide, piece);
 
-    if (!textureSides.isEmpty()) {
-      for (var quad : original) {
-        Direction side = quad.cullFace != null ? quad.cullFace : quad.getDirection();
-        sourceQuadBySide.putIfAbsent(side, quad);
-      }
+    try {
+      source.clear();
+      source.addAll(remapped);
+      assembly.run();
+    } finally {
+      source.clear();
+      source.addAll(original);
     }
+  }
 
-    List<CopycatRenderContextNeoForge.CopycatBakedQuad> remapped = new ArrayList<>(original.size());
-    for (var quad : original) {
+  private static Map<Direction, Direction> collectTextureSides(Piece piece) {
+    Map<Direction, Direction> textureSides = new EnumMap<>(Direction.class);
+    for (var operation : piece.metadata().operations()) {
+      if (operation instanceof Blockbench_GroupModel.TextureSideOperation side)
+        textureSides.put(side.currentDir(), side.secondDir());
+    }
+    return textureSides;
+  }
+
+  private static Map<Direction, CopycatRenderContextNeoForge.CopycatBakedQuad> collectSourceQuads(
+    List<CopycatRenderContextNeoForge.CopycatBakedQuad> quads,
+    Map<Direction, Direction> textureSides
+  ) {
+    Map<Direction, CopycatRenderContextNeoForge.CopycatBakedQuad> sourceBySide =
+      new EnumMap<>(Direction.class);
+    if (textureSides.isEmpty())
+      return sourceBySide;
+
+    for (var quad : quads) {
+      Direction side = quad.cullFace != null ? quad.cullFace : quad.getDirection();
+      sourceBySide.putIfAbsent(side, quad);
+    }
+    return sourceBySide;
+  }
+
+  private static List<CopycatRenderContextNeoForge.CopycatBakedQuad> remapQuads(
+    List<CopycatRenderContextNeoForge.CopycatBakedQuad> quads,
+    Map<Direction, Direction> textureSides,
+    Map<Direction, CopycatRenderContextNeoForge.CopycatBakedQuad> sourceBySide,
+    Piece piece
+  ) {
+    List<CopycatRenderContextNeoForge.CopycatBakedQuad> result = new ArrayList<>(quads.size());
+    for (var quad : quads) {
       Direction currentSide = quad.cullFace != null ? quad.cullFace : quad.getDirection();
       Direction sourceSide = textureSides.get(currentSide);
-      var sourceQuad = sourceSide == null ? null : sourceQuadBySide.get(sourceSide);
+      var sourceQuad = sourceSide == null ? null : sourceBySide.get(sourceSide);
       var oldSprite = quad.getSprite();
       var newSprite = sourceQuad == null ? oldSprite : sourceQuad.getSprite();
       int rotation = Math.floorMod(piece.textureRotation(quad.getDirection()), 360);
 
       if (oldSprite == newSprite && rotation == 0) {
-        remapped.add(quad);
+        result.add(quad);
         continue;
       }
 
       int[] vertices = quad.getVertices().clone();
-      if (oldSprite != newSprite) {
-        float oldURange = oldSprite.getU1() - oldSprite.getU0();
-        float oldVRange = oldSprite.getV1() - oldSprite.getV0();
-        if (oldURange != 0 && oldVRange != 0) {
-          for (int vertex = 0; vertex < 4; vertex++) {
-            float normalizedU = (BakedQuadHelper.getU(vertices, vertex) - oldSprite.getU0()) / oldURange;
-            float normalizedV = (BakedQuadHelper.getV(vertices, vertex) - oldSprite.getV0()) / oldVRange;
-            BakedQuadHelper.setU(vertices, vertex, newSprite.getU(normalizedU));
-            BakedQuadHelper.setV(vertices, vertex, newSprite.getV(normalizedV));
-          }
-        }
-      }
+      if (oldSprite != newSprite)
+        replaceSprite(vertices, oldSprite, newSprite);
+      if (rotation != 0)
+        rotateUV(vertices, rotation);
 
-      if (rotation != 0) {
-        int turns = rotation / 90;
-        float[] u = new float[4];
-        float[] v = new float[4];
-        for (int vertex = 0; vertex < 4; vertex++) {
-          u[vertex] = BakedQuadHelper.getU(vertices, vertex);
-          v[vertex] = BakedQuadHelper.getV(vertices, vertex);
-        }
-        for (int vertex = 0; vertex < 4; vertex++) {
-          int sourceVertex = (vertex + turns) % 4;
-          BakedQuadHelper.setU(vertices, vertex, u[sourceVertex]);
-          BakedQuadHelper.setV(vertices, vertex, v[sourceVertex]);
-        }
-      }
-
-      remapped.add(new CopycatRenderContextNeoForge.CopycatBakedQuad(
+      result.add(new CopycatRenderContextNeoForge.CopycatBakedQuad(
         vertices,
         quad.getTintIndex(),
         quad.getDirection(),
@@ -167,14 +175,39 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
         quad.property
       ));
     }
+    return result;
+  }
 
-    try {
-      source.clear();
-      source.addAll(remapped);
-      assembly.run();
-    } finally {
-      source.clear();
-      source.addAll(original);
+  private static void replaceSprite(
+    int[] vertices,
+    net.minecraft.client.renderer.texture.TextureAtlasSprite oldSprite,
+    net.minecraft.client.renderer.texture.TextureAtlasSprite newSprite
+  ) {
+    float oldURange = oldSprite.getU1() - oldSprite.getU0();
+    float oldVRange = oldSprite.getV1() - oldSprite.getV0();
+    if (oldURange == 0 || oldVRange == 0)
+      return;
+
+    for (int vertex = 0; vertex < 4; vertex++) {
+      float normalizedU = (BakedQuadHelper.getU(vertices, vertex) - oldSprite.getU0()) / oldURange;
+      float normalizedV = (BakedQuadHelper.getV(vertices, vertex) - oldSprite.getV0()) / oldVRange;
+      BakedQuadHelper.setU(vertices, vertex, newSprite.getU(normalizedU));
+      BakedQuadHelper.setV(vertices, vertex, newSprite.getV(normalizedV));
+    }
+  }
+
+  private static void rotateUV(int[] vertices, int rotation) {
+    int turns = rotation / 90;
+    float[] u = new float[4];
+    float[] v = new float[4];
+    for (int vertex = 0; vertex < 4; vertex++) {
+      u[vertex] = BakedQuadHelper.getU(vertices, vertex);
+      v[vertex] = BakedQuadHelper.getV(vertices, vertex);
+    }
+    for (int vertex = 0; vertex < 4; vertex++) {
+      int sourceVertex = (vertex + turns) % 4;
+      BakedQuadHelper.setU(vertices, vertex, u[sourceVertex]);
+      BakedQuadHelper.setV(vertices, vertex, v[sourceVertex]);
     }
   }
 
