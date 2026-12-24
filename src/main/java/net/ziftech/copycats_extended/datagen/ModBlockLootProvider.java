@@ -22,6 +22,10 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
     for (Block block : getKnownBlocks()) {
       if (block == ModBlocks.COPYCAT_ENCASING_SHAFT.get())
         dropOther(block, com.simibubi.create.AllBlocks.SHAFT.get());
+      else if (block == ModBlocks.COPYCAT_ENCASED_COGWHEEL.get())
+        dropOther(block, com.simibubi.create.AllBlocks.COGWHEEL.get());
+      else if (block == ModBlocks.COPYCAT_ENCASED_LARGE_COGWHEEL.get())
+        dropOther(block, com.simibubi.create.AllBlocks.LARGE_COGWHEEL.get());
       else
         dropSelf(block);
     }
