@@ -14,6 +14,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.block.CopycatBaseBlockEntity;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.ENCASING_SHAFT.CopycatEncasingShaftBlockEntity;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.ENCASING_COGWHEEL.CopycatEncasedCogwheelBlockEntity;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.ADJUSTABLE_CHAIN_GEARSHIFT.CopycatAdjustableChainGearshiftBlockEntity;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.CLUTCH.CopycatClutchEntity;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.GEARSHIFT.CopycatGearshiftEntity;
@@ -43,6 +44,10 @@ public final class ModBlockEntities {
     registerBlockEntity("copycat_base", CopycatBaseBlockEntity::new, ModBlocks.COPYCAT_BASE);
   public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatEncasingShaftBlockEntity>> COPYCAT_ENCASING_SHAFT =
     registerBlockEntity("copycat_encasing_shaft", CopycatEncasingShaftBlockEntity::new, ModBlocks.COPYCAT_ENCASING_SHAFT);
+  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatEncasedCogwheelBlockEntity>> COPYCAT_ENCASED_COGWHEEL =
+    registerBlockEntity("copycat_encased_cogwheel", CopycatEncasedCogwheelBlockEntity::new, ModBlocks.COPYCAT_ENCASED_COGWHEEL);
+  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatEncasedCogwheelBlockEntity>> COPYCAT_ENCASED_LARGE_COGWHEEL =
+    registerBlockEntity("copycat_encased_large_cogwheel", CopycatEncasedCogwheelBlockEntity::new, ModBlocks.COPYCAT_ENCASED_LARGE_COGWHEEL);
   public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatDrillBlockEntity>> COPYCAT_DRILL =
     registerBlockEntity("copycat_drill", CopycatDrillBlockEntity::new, ModBlocks.COPYCAT_DRILL);
   public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatSawBlockEntity>> COPYCAT_SAW =
