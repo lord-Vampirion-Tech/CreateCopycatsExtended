@@ -46,6 +46,7 @@ import net.ziftech.copycats_extended.block.FunctionalCopycats.FunctionalCopycatP
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
 import net.ziftech.copycats_extended.registry.ModItems;
 
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class CopycatChainDriveBlock extends ChainDriveBlock implements ICopycatBlock {
@@ -94,8 +95,8 @@ public class CopycatChainDriveBlock extends ChainDriveBlock implements ICopycatB
   }
 
   @Override
-  public BlockState updateShape(BlockState state, Direction face, BlockState neighbour,
-      LevelAccessor level, BlockPos currentPos, BlockPos facingPos) {
+  public @NotNull BlockState updateShape(BlockState state, Direction face, BlockState neighbour,
+                                         LevelAccessor level, BlockPos currentPos, BlockPos facingPos) {
     ChainDriveBlock.Part part = state.getValue(PART);
     Axis axis = state.getValue(AXIS);
     boolean alongFirst = state.getValue(CONNECTED_ALONG_FIRST_COORDINATE);

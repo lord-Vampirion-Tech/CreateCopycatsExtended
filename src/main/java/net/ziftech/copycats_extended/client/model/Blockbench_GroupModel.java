@@ -103,7 +103,7 @@ public final class Blockbench_GroupModel {
       if (translucentOriginal)
         originalModel = new TranslucentBakedModel(originalModel);
 
-      return new GroupModel(originalModel, originalPieces, copycatPieces, Bounds.from(originalPieces, copycatPieces));
+      return new GroupModel(originalModel, originalPieces, copycatPieces);
     } catch (Exception exception) {
       throw new IllegalStateException("Failed to load Blockbench model " + modelLocation, exception);
     }
@@ -405,7 +405,7 @@ public final class Blockbench_GroupModel {
       float rotationAngle = rotation != null ? rotation.get("angle").getAsFloat() : 0;
       boolean rotationRescale = rotation != null && rotation.has("rescale") && rotation.get("rescale").getAsBoolean();
 
-        result.add(new Piece(
+      result.add(new Piece(
         name, metadata,
         posX, posY, posZ, originX, originY, originZ,
         sizeX, sizeY, sizeZ,
@@ -455,9 +455,6 @@ public final class Blockbench_GroupModel {
               readDirection(operation, "current_dir"),
               readDirection(operation, "second_dir")
             ));
-            case "texture_rotate" -> {
-              // Texture rotation is now read from the model JSON face's "rotation" property.
-            }
             default -> throw new IllegalStateException(
               "Unknown metadata operation '" + type + "' in " + metadataLocation + " for " + entry.getKey()
             );
@@ -712,8 +709,7 @@ public final class Blockbench_GroupModel {
   public record GroupModel(
     BakedModel originalModel,
     List<Piece> originalPieces,
-    List<Piece> copycatPieces,
-    Bounds bounds
+    List<Piece> copycatPieces
   ) {
   }
 
@@ -869,133 +865,19 @@ public final class Blockbench_GroupModel {
       return new double[]{px + originX, py + originY, pz + originZ};
     }
 
-    public QuadTransform transform(boolean useJsonUV) {
-      return (quad, sprite) -> {
-        Direction originalFace = quad.computeLightFace();
-        if (useJsonUV) {
-          FaceUV faceUV = faceUVs.get(originalFace);
-          if (faceUV != null)
-            faceUV.apply(quad, sprite);
-        }
+//    public QuadTransform transform(boolean useJsonUV) {
+//      return (quad, sprite) -> {
+//        Direction originalFace = quad.computeLightFace();
+//        if (useJsonUV) {
+//          FaceUV faceUV = faceUVs.get(originalFace);
+//          if (faceUV != null)
+//            faceUV.apply(quad, sprite);
+//        }
+//
+//        return true;
+//      };
+//    }
 
-        return true;
-      };
-    }
-
-    public QuadTransform rotationTransform() {
-      return (quad, sprite) -> {
-        applyElementRotation(quad);
-        return true;
-      };
-    }
-
-    private void applyElementRotation(MutableQuad quad) {
-      if (rotationAxis == null || rotationAngle == 0)
-        return;
-
-      if (rotationRescale) {
-        float factor = (float) (1.0 / Math.cos(Math.toRadians(rotationAngle)));
-        float pivotX = (float) (originX / 16.0);
-        float pivotY = (float) (originY / 16.0);
-        float pivotZ = (float) (originZ / 16.0);
-        for (var vertex : quad.vertices) {
-          switch (rotationAxis) {
-            case X -> {
-              vertex.xyz.y = pivotY + (vertex.xyz.y - pivotY) * factor;
-              vertex.xyz.z = pivotZ + (vertex.xyz.z - pivotZ) * factor;
-            }
-            case Y -> {
-              vertex.xyz.x = pivotX + (vertex.xyz.x - pivotX) * factor;
-              vertex.xyz.z = pivotZ + (vertex.xyz.z - pivotZ) * factor;
-            }
-            case Z -> {
-              vertex.xyz.x = pivotX + (vertex.xyz.x - pivotX) * factor;
-              vertex.xyz.y = pivotY + (vertex.xyz.y - pivotY) * factor;
-            }
-          }
-        }
-      }
-
-      float x = rotationAxis == Direction.Axis.X ? rotationAngle : 0;
-      float y = rotationAxis == Direction.Axis.Y ? rotationAngle : 0;
-      float z = rotationAxis == Direction.Axis.Z ? rotationAngle : 0;
-      rotate(pivot(originX, originY, originZ), angle(x, y, z)).transformQuad(quad, null);
-    }
-
-    public QuadTransform uvTransform() {
-      return (quad, sprite) -> {
-        FaceUV faceUV = faceUVs.get(quad.computeLightFace());
-        if (faceUV != null)
-          faceUV.apply(quad, sprite);
-        return true;
-      };
-    }
-
-    public QuadTransform geometryScaleTransform() {
-      float scaleX = (float) Math.max(1.0, size_x / 16.0);
-      float scaleY = (float) Math.max(1.0, size_y / 16.0);
-      float scaleZ = (float) Math.max(1.0, size_z / 16.0);
-      float pivotX = (float) (pos_x / 16.0);
-      float pivotY = (float) (pos_y / 16.0);
-      float pivotZ = (float) (pos_z / 16.0);
-
-      return (quad, sprite) -> {
-        if (scaleX == 1 && scaleY == 1 && scaleZ == 1)
-          return true;
-
-        for (var vertex : quad.vertices) {
-          vertex.xyz.x = pivotX + (vertex.xyz.x - pivotX) * scaleX;
-          vertex.xyz.y = pivotY + (vertex.xyz.y - pivotY) * scaleY;
-          vertex.xyz.z = pivotZ + (vertex.xyz.z - pivotZ) * scaleZ;
-        }
-        return true;
-      };
-    }
-
-
-    public void applyNorthUVTransform(int[] vertices, TextureAtlasSprite sprite) {
-      FaceUV faceUV = faceUVs.get(Direction.NORTH);
-      if (faceUV == null)
-        return;
-
-      float minU = Float.POSITIVE_INFINITY;
-      float maxU = Float.NEGATIVE_INFINITY;
-      float minV = Float.POSITIVE_INFINITY;
-      float maxV = Float.NEGATIVE_INFINITY;
-
-      for (int vertex = 0; vertex < 4; vertex++) {
-        float u = faceUV.uv()[vertex * 2];
-        float v = faceUV.uv()[vertex * 2 + 1];
-
-        minU = Math.min(minU, u);
-        maxU = Math.max(maxU, u);
-        minV = Math.min(minV, v);
-        maxV = Math.max(maxV, v);
-      }
-
-      float coeffU = (maxU - minU) / 16.0f;
-      float coeffV = (maxV - minV) / 16.0f;
-      if (coeffU == 0 || coeffV == 0)
-        return;
-
-      float shiftU = 0.0f;
-      float shiftV = 0.0f;
-      float uRange = sprite.getU1() - sprite.getU0();
-      float vRange = sprite.getV1() - sprite.getV0();
-      if (uRange == 0 || vRange == 0)
-        return;
-
-      for (int vertex = 0; vertex < 4; vertex++) {
-        float u = (BakedQuadHelper.getU(vertices, vertex) - sprite.getU0()) / uRange * 16.0f;
-        float v = (BakedQuadHelper.getV(vertices, vertex) - sprite.getV0()) / vRange * 16.0f;
-
-        u = u * coeffU + shiftU;
-        v = v * coeffV + shiftV;
-
-        BakedQuadHelper.setU(vertices, vertex, sprite.getU(u));
-        BakedQuadHelper.setV(vertices, vertex, sprite.getV(v));
-      }
-    }
   }
 
   public record FaceUV(float[] positions, float[] uv, int rotation) {

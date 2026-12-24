@@ -1,4 +1,4 @@
-package net.ziftech.copycats_extended.client.model.FUNCTIONALS;
+package net.ziftech.copycats_extended.client.model;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -17,7 +17,6 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 
-import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel;
 import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel.GroupModel;
 import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel.Piece;
 

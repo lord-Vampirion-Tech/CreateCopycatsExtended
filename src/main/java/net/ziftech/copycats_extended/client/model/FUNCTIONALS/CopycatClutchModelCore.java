@@ -9,6 +9,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 
 import net.ziftech.copycats_extended.client.model.Blockbench_GroupModel.GroupModel;
+import net.ziftech.copycats_extended.client.model._CopycatFunctionalModelCore;
 
 import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.*;
 
