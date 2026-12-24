@@ -1,6 +1,7 @@
 {
   "block.copycats_extended.base_block": "Test Block",
   "block.copycats_extended.copycat_base": "Copycat Base",
+  "block.copycats_extended.copycat_encasing_shaft": "Copycat Encasing Shaft",
   "itemGroup.copycats_extended.mod_name": "Create: Copycats+ | Extended",
   "block.copycats_extended.copycat_drill": "Copycat Mechanical Drill",
   "block.copycats_extended.copycat_saw": "Copycat Mechanical Saw",
