@@ -1,12 +1,3 @@
 {
-  "copycats_extended:model_metadata": {
-    "cube_top": [
-      {
-        "type": "texture_move",
-        "x": 0,
-        "y": 14,
-        "z": 0
-      }
-    ]
-  }
+  "copycats_extended:model_metadata": {}
 }
