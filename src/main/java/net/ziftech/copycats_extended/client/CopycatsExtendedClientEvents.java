@@ -42,6 +42,7 @@ import net.ziftech.copycats_extended.client.model.Blockbench.Blockbench_GroupMod
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.*;
 import net.ziftech.copycats_extended.registry.ModBlocks;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.CHAIN_DRIVE.CopycatChainDriveBlock;
+import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatEncasingShaftModelCore;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
 
 public final class CopycatsExtendedClientEvents {
@@ -60,6 +61,7 @@ public final class CopycatsExtendedClientEvents {
 
   public static void modifyBakingResult(ModelEvent.ModifyBakingResult event) {
     registerCopycatBaseModel(event);
+    registerCopycatEncasingShaftModel(event);
     registerDrillModel(event);
     registerSawModel(event);
     registerGearboxModel(event);
@@ -95,6 +97,11 @@ public final class CopycatsExtendedClientEvents {
   private static void registerCopycatBaseModel(ModelEvent.ModifyBakingResult event) {
     registerModel(event, ModBlocks.COPYCAT_BASE.get(),
       new CopycatBaseModelCore(loadModel(event, "copycat_base")));
+  }
+
+  private static void registerCopycatEncasingShaftModel(ModelEvent.ModifyBakingResult event) {
+    registerModel(event, ModBlocks.COPYCAT_ENCASING_SHAFT.get(),
+      new CopycatEncasingShaftModelCore(loadModel(event, "copycat_encasing_shaft")));
   }
 
   private static void registerDrillModel(ModelEvent.ModifyBakingResult event) {
@@ -217,6 +224,7 @@ public final class CopycatsExtendedClientEvents {
   }
 
   public static void registerBlockEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
+    event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_ENCASING_SHAFT.get(), ShaftRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_DRILL.get(), DrillRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_SAW.get(), CopycatSawRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_GEARBOX.get(), GearboxRenderer::new);
@@ -232,6 +240,11 @@ public final class CopycatsExtendedClientEvents {
     PonderIndex.addPlugin(new CopycatsExtendedPonderPlugin());
 
     event.enqueueWork(() -> {
+      SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_ENCASING_SHAFT.get())
+        .factory(SingleAxisRotatingVisual::shaft)
+        .skipVanillaRender(be -> false)
+        .apply();
+
       SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_SAW.get())
         .factory(SawVisual::new)
         .skipVanillaRender(be -> false)
@@ -308,6 +321,7 @@ public final class CopycatsExtendedClientEvents {
   public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
     event.register(ICopycatBlock.wrappedColor(),
       ModBlocks.COPYCAT_BASE.get(),
+      ModBlocks.COPYCAT_ENCASING_SHAFT.get(),
       ModBlocks.COPYCAT_DRILL.get(),
       ModBlocks.COPYCAT_SAW.get(),
       ModBlocks.COPYCAT_GEARBOX.get(),
