@@ -5,6 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.regex.Pattern;
@@ -20,6 +21,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 
 import net.ziftech.copycats_extended.client.model.Blockbench.Blockbench_GroupModel.Metadata;
+import net.ziftech.copycats_extended.client.model.Blockbench.Blockbench_GroupModel.MetadataOperation;
 
 final class BlockbenchMetadataReader {
   private static final String METADATA_SECTION = "copycats_extended:model_metadata";
