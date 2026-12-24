@@ -72,7 +72,7 @@ public class CopycatEncasingShaftBlock extends AbstractEncasedShaftBlock
   }
 
   public ItemRequirement getRequiredItems(BlockState state, net.minecraft.world.level.block.entity.BlockEntity be) {
-    return ItemRequirement.of(AllBlocks.SHAFT.getDefaultState(), be);
+    return ItemRequirement.of(AllBlocks.SHAFT.get().defaultBlockState(), be);
   }
 
   @Override
