@@ -4,13 +4,11 @@ import java.util.List;
 
 import com.copycatsplus.copycats.foundation.copycat.ICopycatBlock;
 import com.copycatsplus.copycats.foundation.copycat.ICopycatBlockEntity;
-import com.copycatsplus.copycats.utility.InteractionUtils;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.contraptions.StructureTransform;
 import com.simibubi.create.content.decoration.encasing.EncasedBlock;
 import com.simibubi.create.content.kinetics.base.AbstractEncasedShaftBlock;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
-import com.simibubi.create.content.kinetics.base.RotatedPillarKineticBlock;
 import com.simibubi.create.content.schematics.requirement.ItemRequirement;
 import com.simibubi.create.foundation.block.IBE;
 
@@ -71,8 +69,7 @@ public class CopycatEncasingShaftBlock extends AbstractEncasedShaftBlock
 
   @Override
   public ItemRequirement getRequiredItems(BlockState state, net.minecraft.world.level.block.entity.BlockEntity be) {
-    return ItemRequirement.of(AllBlocks.SHAFT.getDefaultState(), be)
-        .union(ICopycatBlock.super.getRequiredItems(state, be));
+    return ItemRequirement.of(AllBlocks.SHAFT.getDefaultState(), be);
   }
 
   @Override
