@@ -6,6 +6,7 @@ import com.copycatsplus.copycats.foundation.copycat.ICopycatBlock;
 import com.copycatsplus.copycats.foundation.copycat.ICopycatBlockEntity;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.contraptions.StructureTransform;
+import com.simibubi.create.api.contraption.transformable.TransformableBlock;
 import com.simibubi.create.content.decoration.encasing.EncasedBlock;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
@@ -53,7 +54,7 @@ import net.ziftech.copycats_extended.registry.ModBlockEntities;
 import org.jetbrains.annotations.Nullable;
 
 public class CopycatEncasedCogwheelBlock extends CogWheelBlock
-    implements IBE<SimpleKineticBlockEntity>, ICopycatBlock, EncasedBlock {
+    implements IBE<SimpleKineticBlockEntity>, ICopycatBlock, EncasedBlock, TransformableBlock {
 
   public static final BooleanProperty TOP_SHAFT = BooleanProperty.create("top_shaft");
   public static final BooleanProperty BOTTOM_SHAFT = BooleanProperty.create("bottom_shaft");
@@ -189,6 +190,15 @@ public class CopycatEncasedCogwheelBlock extends CogWheelBlock
     if (target instanceof BlockHitResult hit && hit.getDirection().getAxis() != getRotationAxis(state))
       return (large ? AllBlocks.LARGE_COGWHEEL : AllBlocks.COGWHEEL).asStack();
     return BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("copycats", "copycat_block")).getDefaultInstance();
+  }
+
+  @Override public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+    return ICopycatBlock.super.useWithoutItem(state, level, pos, player, hit);
+  }
+
+  @Override public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+      Player player, InteractionHand hand, BlockHitResult hit) {
+    return ICopycatBlock.super.useItemOn(stack, state, level, pos, player, hand, hit);
   }
 
   @Override public BlockState getAppearance(BlockState state, BlockAndTintGetter level, BlockPos pos, Direction side,
