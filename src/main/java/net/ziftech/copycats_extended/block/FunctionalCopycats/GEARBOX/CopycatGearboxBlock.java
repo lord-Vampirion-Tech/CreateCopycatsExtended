@@ -103,22 +103,13 @@ public class CopycatGearboxBlock extends GearboxBlock implements ICopycatBlock {
 
   @Override
   public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
-    ItemStack item = state.getValue(AXIS).isVertical()
-      ? new ItemStack(ModItems.COPYCAT_GEARBOX.get())
-      : new ItemStack(ModItems.VERTICAL_COPYCAT_GEARBOX.get());
-    return List.of(item);
+    return FunctionalCopycatBlock.getDrops(ModItems.COPYCAT_GEARBOX.get());
   }
 
   @Override
   public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos,
       @Nullable Player player) {
-    BlockState material = ICopycatBlock.getMaterial(level, pos);
-    if (com.simibubi.create.AllBlocks.COPYCAT_BASE.has(material) || player != null && player.isShiftKeyDown()) {
-      return state.getValue(AXIS).isVertical()
-        ? new ItemStack(ModItems.COPYCAT_GEARBOX.get())
-        : new ItemStack(ModItems.VERTICAL_COPYCAT_GEARBOX.get());
-    }
-    return material.getCloneItemStack(target, level, pos, player);
+    return FunctionalCopycatBlock.getCloneItemStack(ModItems.COPYCAT_GEARBOX.get(), target, level, pos, player);
   }
 
   @Override
