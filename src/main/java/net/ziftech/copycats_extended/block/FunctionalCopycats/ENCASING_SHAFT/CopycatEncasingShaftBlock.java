@@ -1,6 +1,7 @@
 package net.ziftech.copycats_extended.block.FunctionalCopycats.ENCASING_SHAFT;
 
 import java.util.List;
+import java.util.Optional;
 
 import com.copycatsplus.copycats.foundation.copycat.ICopycatBlock;
 import com.copycatsplus.copycats.foundation.copycat.ICopycatBlockEntity;
@@ -19,6 +20,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -29,6 +31,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootParams;
@@ -69,9 +72,28 @@ public class CopycatEncasingShaftBlock extends AbstractEncasedShaftBlock
     // The block is created by the Copycat Block item interaction event.
   }
 
-  @Override
   public ItemRequirement getRequiredItems(BlockState state, net.minecraft.world.level.block.entity.BlockEntity be) {
     return ItemRequirement.of(AllBlocks.SHAFT.getDefaultState(), be);
+  }
+
+  @Override
+  public @Nullable ICopycatBlockEntity getCopycatBlockEntity(BlockGetter worldIn, BlockPos pos) {
+    return ICopycatBlock.super.getCopycatBlockEntity(worldIn, pos);
+  }
+
+  @Override
+  public boolean canToggleCT(BlockState state, BlockAndTintGetter level, BlockPos pos) {
+    return ICopycatBlock.super.canToggleCT(state, level, pos);
+  }
+
+  @Override
+  public boolean isCTEnabled(BlockState state, BlockAndTintGetter level, @Nullable BlockPos pos) {
+    return ICopycatBlock.super.isCTEnabled(state, level, pos);
+  }
+
+  @Override
+  public InteractionResult toggleCT(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+    return ICopycatBlock.super.toggleCT(state, level, pos, player, hitResult);
   }
 
   @Override
@@ -94,14 +116,49 @@ public class CopycatEncasingShaftBlock extends AbstractEncasedShaftBlock
   }
 
   @Override
+  public @Nullable BlockState getAcceptedBlockState(Level pLevel, BlockPos pPos, ItemStack item, Direction face) {
+    return ICopycatBlock.super.getAcceptedBlockState(pLevel, pPos, item, face);
+  }
+
+  @Override
+  public boolean isAcceptedRegardless(BlockState material) {
+    return ICopycatBlock.super.isAcceptedRegardless(material);
+  }
+
+  @Override
+  public BlockState prepareMaterial(Level pLevel, BlockPos pPos, BlockState pState, Player pPlayer, InteractionHand pHand, BlockHitResult pHit, BlockState material) {
+    return ICopycatBlock.super.prepareMaterial(pLevel, pPos, pState, pPlayer, pHand, pHit, material);
+  }
+
+  @Override
   public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
       BlockHitResult hit) {
     return ICopycatBlock.super.useWithoutItem(state, level, pos, player, hit);
   }
 
   @Override
+  public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+    return ICopycatBlock.super.useItemOn(stack, state, level, pos, player, hand, hitResult);
+  }
+
+  @Override
   public BlockState transform(BlockState state, StructureTransform transform) {
     return state;
+  }
+
+  @Override
+  public boolean isIgnoredConnectivitySide(BlockAndTintGetter reader, BlockState fromState, Direction face, BlockPos fromPos, @Nullable BlockPos toPos, @Nullable BlockState toState) {
+    return ICopycatBlock.super.isIgnoredConnectivitySide(reader, fromState, face, fromPos, toPos, toState);
+  }
+
+  @Override
+  public boolean canConnectTexturesToward(BlockAndTintGetter reader, BlockPos fromPos, BlockPos toPos, BlockState fromState) {
+    return ICopycatBlock.super.canConnectTexturesToward(reader, fromPos, toPos, fromState);
+  }
+
+  @Override
+  public boolean checkConnection(BlockAndTintGetter reader, BlockPos fromPos, BlockPos toPos, BlockState fromState) {
+    return ICopycatBlock.super.checkConnection(reader, fromPos, toPos, fromState);
   }
 
   @Override
@@ -130,6 +187,11 @@ public class CopycatEncasingShaftBlock extends AbstractEncasedShaftBlock
   }
 
   @Override
+  public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean isMoving, OnRemoveHandler handler) {
+    ICopycatBlock.super.onRemove(state, world, pos, newState, isMoving, handler);
+  }
+
+  @Override
   public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
     ICopycatBlock.super.onRemove(state, level, pos, newState, moving, super::onRemove);
   }
@@ -142,8 +204,18 @@ public class CopycatEncasingShaftBlock extends AbstractEncasedShaftBlock
   }
 
   @Override
+  public BlockState mirror(BlockState pState, Mirror pMirror) {
+    return ICopycatBlock.super.mirror(pState, pMirror);
+  }
+
+  @Override
   public boolean canOcclude(BlockGetter level, BlockState state, BlockPos pos) {
     return FunctionalCopycatBlock.canOcclude(level, state, pos);
+  }
+
+  @Override
+  public Optional<Boolean> shapeCanOccludeNeighbor(BlockGetter level, BlockPos pos, BlockState state, BlockPos neighborPos, Direction dir) {
+    return ICopycatBlock.super.shapeCanOccludeNeighbor(level, pos, state, neighborPos, dir);
   }
 
   @Override

@@ -1,32 +1,124 @@
 {
-  "format_version": "1.9.0",
-  "credit": "Copycat Encasing Shaft - placeholder model",
-  "textures": {
-    "particle": "minecraft:block/stone",
-    "CopycatShell": "copycats_extended:block/copycat"
-  },
-  "elements": [
-    {
-      "name": "stone_template",
-      "from": [0, 0, 0],
-      "to": [16, 16, 16],
-      "faces": {
-        "north": { "uv": [0, 0, 16, 16], "texture": "#CopycatShell" },
-        "east":  { "uv": [0, 0, 16, 16], "texture": "#CopycatShell" },
-        "south": { "uv": [0, 0, 16, 16], "texture": "#CopycatShell" },
-        "west":  { "uv": [0, 0, 16, 16], "texture": "#CopycatShell" },
-        "up":    { "uv": [0, 0, 16, 16], "texture": "#CopycatShell" },
-        "down":  { "uv": [0, 0, 16, 16], "texture": "#CopycatShell" }
-      }
-    }
-  ],
-  "groups": [
-    {
-      "name": "copycat",
-      "origin": [8, 8, 8],
-      "scope": 0,
-      "color": 0,
-      "children": [0]
-    }
-  ]
+	"format_version": "1.9.0",
+	"credit": "Copycat Encasing Shaft - placeholder model",
+	"textures": {
+		"1": "create:block/gearbox",
+		"5": "create:block/mechanical_press_side",
+		"CopycatShell": "copycats_extended:block/copycat"
+	},
+	"elements": [
+		{
+			"name": "Core",
+			"from": [2, 2, 0.95],
+			"to": [14, 14, 15.05],
+			"faces": {
+				"north": {"uv": [2, 2, 14, 14], "texture": "#1"},
+				"east": {"uv": [1, 1, 15, 13], "texture": "#5"},
+				"south": {"uv": [2, 2, 14, 14], "texture": "#1"},
+				"west": {"uv": [1, 1, 15, 13], "texture": "#5"},
+				"up": {"uv": [1, 1, 15, 13], "rotation": 90, "texture": "#5"},
+				"down": {"uv": [1, 1, 15, 13], "rotation": 90, "texture": "#5"}
+			}
+		},
+		{
+			"name": "Side_1",
+			"from": [0, 2, 0],
+			"to": [2, 14, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 2, 0]},
+			"faces": {
+				"north": {"uv": [14, 2, 16, 14], "texture": "#CopycatShell"},
+				"east": {"uv": [0, 2, 16, 14], "texture": "#CopycatShell"},
+				"south": {"uv": [0, 2, 2, 14], "texture": "#CopycatShell"},
+				"west": {"uv": [0, 2, 16, 14], "texture": "#CopycatShell"}
+			}
+		},
+		{
+			"name": "Side_2",
+			"from": [14, 2, 0],
+			"to": [16, 14, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [14, 2, 0]},
+			"faces": {
+				"north": {"uv": [0, 2, 2, 14], "texture": "#CopycatShell"},
+				"east": {"uv": [0, 2, 16, 14], "texture": "#CopycatShell"},
+				"south": {"uv": [14, 2, 16, 14], "texture": "#CopycatShell"},
+				"west": {"uv": [0, 2, 16, 14], "texture": "#CopycatShell"}
+			}
+		},
+		{
+			"name": "Base",
+			"from": [0, 0, 0],
+			"to": [16, 2, 16],
+			"faces": {
+				"north": {"uv": [0, 14, 16, 16], "texture": "#CopycatShell"},
+				"east": {"uv": [0, 14, 16, 16], "texture": "#CopycatShell"},
+				"south": {"uv": [0, 14, 16, 16], "texture": "#CopycatShell"},
+				"west": {"uv": [0, 14, 16, 16], "texture": "#CopycatShell"},
+				"up": {"uv": [0, 0, 16, 16], "texture": "#CopycatShell"},
+				"down": {"uv": [0, 0, 16, 16], "rotation": 180, "texture": "#CopycatShell"}
+			}
+		},
+		{
+			"name": "Top",
+			"from": [0, 14, 0],
+			"to": [16, 16, 16],
+			"faces": {
+				"north": {"uv": [0, 0, 16, 2], "texture": "#CopycatShell"},
+				"east": {"uv": [0, 0, 16, 2], "texture": "#CopycatShell"},
+				"south": {"uv": [0, 0, 16, 2], "texture": "#CopycatShell"},
+				"west": {"uv": [0, 0, 16, 2], "texture": "#CopycatShell"},
+				"up": {"uv": [0, 0, 16, 16], "texture": "#CopycatShell"},
+				"down": {"uv": [0, 0, 16, 16], "texture": "#CopycatShell"}
+			}
+		}
+	],
+	"display": {
+		"thirdperson_righthand": {
+			"rotation": [75, 45, 0],
+			"translation": [0, 2.5, 0],
+			"scale": [0.375, 0.375, 0.375]
+		},
+		"thirdperson_lefthand": {
+			"rotation": [75, 45, 0],
+			"translation": [0, 2.5, 0],
+			"scale": [0.375, 0.375, 0.375]
+		},
+		"firstperson_righthand": {
+			"rotation": [0, 45, 0],
+			"scale": [0.4, 0.4, 0.4]
+		},
+		"firstperson_lefthand": {
+			"rotation": [0, -135, 0],
+			"scale": [0.4, 0.4, 0.4]
+		},
+		"ground": {
+			"translation": [0, 3, 0],
+			"scale": [0.25, 0.25, 0.25]
+		},
+		"gui": {
+			"rotation": [30, -135, 0],
+			"scale": [0.625, 0.625, 0.625]
+		},
+		"fixed": {
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"on_shelf": {
+			"rotation": [0, -180, 0]
+		}
+	},
+	"groups": [
+		{
+			"name": "original",
+			"origin": [0, 0, 0],
+			"scope": 0,
+			"color": 0,
+			"children": [0]
+		},
+		{
+			"name": "copycat",
+			"origin": [0, 0, 0],
+			"scope": 0,
+			"color": 0,
+			"children": [1, 2, 3, 4]
+		}
+	]
 }
