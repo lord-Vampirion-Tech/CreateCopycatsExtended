@@ -16,7 +16,7 @@ public final class CopycatEncasingShaftInteraction {
   private CopycatEncasingShaftInteraction() {}
 
   public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
-    if (event.getEntity().isShiftKeyDown() || event.getHand() != event.getEntity().getUsedItemHand())
+    if (event.getEntity().isShiftKeyDown())
       return;
 
     var level = event.getLevel();
