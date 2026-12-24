@@ -64,7 +64,7 @@ final class BlockbenchModelBaker {
       JsonArray fromJson = element.getAsJsonArray("from");
       JsonArray toJson = element.getAsJsonArray("to");
       Vector3f from = BlockbenchPieceFactory.vector(fromJson);
-      Vector3f to = vector(toJson);
+      Vector3f to = BlockbenchPieceFactory.vector(toJson);
       BlockElementRotation rotation = BlockbenchPieceFactory.readRotation(element.getAsJsonObject("rotation"));
       boolean shade = !element.has("shade") || element.get("shade").getAsBoolean();
       JsonObject faces = element.getAsJsonObject("faces");
@@ -76,7 +76,7 @@ final class BlockbenchModelBaker {
 
         JsonObject faceJson = entry.getValue().getAsJsonObject();
         String texture = faceJson.get("texture").getAsString();
-        ResourceLocation textureLocation = resolveTexture(textures, texture);
+        ResourceLocation textureLocation = BlockbenchPieceFactory.resolveTexture(textures, texture);
         TextureAtlasSprite sprite = textureGetter.apply(new Material(InventoryMenu.BLOCK_ATLAS, textureLocation));
         if (particle == null)
           particle = sprite;
