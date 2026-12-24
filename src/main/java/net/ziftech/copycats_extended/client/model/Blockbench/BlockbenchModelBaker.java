@@ -32,7 +32,6 @@ import net.neoforged.neoforge.client.model.data.ModelData;
 
 import org.joml.Vector3f;
 
-import net.ziftech.copycats_extended.client.model.Blockbench.Blockbench_GroupModel;
 
 final class BlockbenchModelBaker {
   private BlockbenchModelBaker() {}
