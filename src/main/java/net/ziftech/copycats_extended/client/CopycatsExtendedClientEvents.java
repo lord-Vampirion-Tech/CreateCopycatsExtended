@@ -69,7 +69,6 @@ public final class CopycatsExtendedClientEvents {
     registerAdjustableChainGearshiftModel(event);
     registerMechanicalPressModel(event);
     registerMechanicalMixerModel(event);
-    registerChainConveyorModel(event);
   }
 
   private static void registerCopycatBaseModel(ModelEvent.ModifyBakingResult event) {
@@ -288,16 +287,6 @@ public final class CopycatsExtendedClientEvents {
     registerModel(event, block, new CopycatMechanicalMixerModelCore(groups));
   }
 
-  private static void registerChainConveyorModel(ModelEvent.ModifyBakingResult event) {
-    var block = ModBlocks.COPYCAT_CHAIN_CONVEYOR.get();
-    ResourceLocation model = ResourceLocation.fromNamespaceAndPath(
-      CopycatsExtended.MOD_ID, "models/block/chain_conveyor/block.json"
-    );
-    var groups = Blockbench_GroupModel.loadModel(model, event.getTextureGetter());
-
-    registerModel(event, block, new CopycatChainConveyorModelCore(groups));
-  }
-
   private static void registerModel(ModelEvent.ModifyBakingResult event, Block block, CopycatModelCore modelCore) {
     for (var state : block.getStateDefinition().getPossibleStates()) {
       var location = BlockModelShaper.stateToModelLocation(state);
@@ -408,7 +397,6 @@ public final class CopycatsExtendedClientEvents {
       ModBlocks.COPYCAT_ADJUSTABLE_CHAIN_GEARSHIFT.get(),
       ModBlocks.COPYCAT_MECHANICAL_PRESS.get(),
       ModBlocks.COPYCAT_MECHANICAL_MIXER.get(),
-      ModBlocks.COPYCAT_CHAIN_CONVEYOR.get()
     );
   }
 }
