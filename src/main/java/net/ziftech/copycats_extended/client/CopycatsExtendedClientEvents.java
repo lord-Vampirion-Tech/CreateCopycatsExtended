@@ -61,7 +61,7 @@ public final class CopycatsExtendedClientEvents {
 
   public static void modifyBakingResult(ModelEvent.ModifyBakingResult event) {
     registerCopycatBaseModel(event);
-    registerCopycatEncasingShaftModel(event);
+    registerCopycatEncasingShaftModel(event);\n    registerCopycatEncasedCogwheelModels(event);
     registerDrillModel(event);
     registerSawModel(event);
     registerGearboxModel(event);
@@ -102,6 +102,13 @@ public final class CopycatsExtendedClientEvents {
   private static void registerCopycatEncasingShaftModel(ModelEvent.ModifyBakingResult event) {
     registerModel(event, ModBlocks.COPYCAT_ENCASING_SHAFT.get(),
       new CopycatEncasingShaftModelCore(loadModel(event, "copycat_encasing_shaft")));
+  }
+
+  private static void registerCopycatEncasedCogwheelModels(ModelEvent.ModifyBakingResult event) {
+    registerModel(event, ModBlocks.COPYCAT_ENCASED_COGWHEEL.get(),
+      new CopycatEncasedCogwheelModelCore(loadModel(event, "copycat_encased_cogwheel")));
+    registerModel(event, ModBlocks.COPYCAT_ENCASED_LARGE_COGWHEEL.get(),
+      new CopycatEncasedCogwheelModelCore(loadModel(event, "copycat_encased_large_cogwheel")));
   }
 
   private static void registerDrillModel(ModelEvent.ModifyBakingResult event) {
@@ -225,6 +232,10 @@ public final class CopycatsExtendedClientEvents {
 
   public static void registerBlockEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_ENCASING_SHAFT.get(), ShaftRenderer::new);
+    event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_ENCASED_COGWHEEL.get(),
+      context -> com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedCogRenderer.small(context));
+    event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_ENCASED_LARGE_COGWHEEL.get(),
+      context -> com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedCogRenderer.large(context));
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_DRILL.get(), DrillRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_SAW.get(), CopycatSawRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_GEARBOX.get(), GearboxRenderer::new);
@@ -240,6 +251,16 @@ public final class CopycatsExtendedClientEvents {
     PonderIndex.addPlugin(new CopycatsExtendedPonderPlugin());
 
     event.enqueueWork(() -> {
+      SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_ENCASED_COGWHEEL.get())
+        .factory(com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedCogVisual::small)
+        .skipVanillaRender(be -> false)
+        .apply();
+
+      SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_ENCASED_LARGE_COGWHEEL.get())
+        .factory(com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedCogVisual::large)
+        .skipVanillaRender(be -> false)
+        .apply();
+
       SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_ENCASING_SHAFT.get())
         .factory(SingleAxisRotatingVisual::shaft)
         .skipVanillaRender(be -> false)
@@ -321,7 +342,7 @@ public final class CopycatsExtendedClientEvents {
   public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
     event.register(ICopycatBlock.wrappedColor(),
       ModBlocks.COPYCAT_BASE.get(),
-      ModBlocks.COPYCAT_ENCASING_SHAFT.get(),
+      ModBlocks.COPYCAT_ENCASING_SHAFT.get(),\n      ModBlocks.COPYCAT_ENCASED_COGWHEEL.get(),\n      ModBlocks.COPYCAT_ENCASED_LARGE_COGWHEEL.get(),
       ModBlocks.COPYCAT_DRILL.get(),
       ModBlocks.COPYCAT_SAW.get(),
       ModBlocks.COPYCAT_GEARBOX.get(),
