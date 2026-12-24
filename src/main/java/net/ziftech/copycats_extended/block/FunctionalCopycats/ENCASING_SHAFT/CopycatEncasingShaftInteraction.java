@@ -31,8 +31,8 @@ public final class CopycatEncasingShaftInteraction {
     event.setCancellationResult(InteractionResult.SUCCESS);
     if (!level.isClientSide)
       KineticBlockEntity.switchToBlockState(level, pos,
-          ModBlocks.COPYCAT_ENCASING_SHAFT.get().defaultBlockState()
-              .setValue(com.simibubi.create.content.kinetics.base.RotatedPillarKineticBlock.AXIS,
-                  level.getBlockState(pos).getValue(com.simibubi.create.content.kinetics.base.RotatedPillarKineticBlock.AXIS)));
+        ModBlocks.COPYCAT_ENCASING_SHAFT.get().defaultBlockState()
+          .setValue(com.simibubi.create.content.kinetics.base.RotatedPillarKineticBlock.AXIS,
+            level.getBlockState(pos).getValue(com.simibubi.create.content.kinetics.base.RotatedPillarKineticBlock.AXIS)));
   }
 }
