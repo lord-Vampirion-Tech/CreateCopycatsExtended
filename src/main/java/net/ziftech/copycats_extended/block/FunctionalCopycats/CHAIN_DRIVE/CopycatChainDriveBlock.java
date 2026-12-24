@@ -293,13 +293,10 @@ public class CopycatChainDriveBlock extends ChainDriveBlock implements ICopycatB
     ICopycatBlock.super.setPlacedBy(level, pos, state, placer, stack);
   }
   @Override public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
-    return List.of(new ItemStack(ModItems.COPYCAT_CHAIN_DRIVE.get()));
+    return FunctionalCopycatBlock.getDrops(ModItems.COPYCAT_CHAIN_DRIVE.get());
   }
   @Override public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, @Nullable Player player) {
-    BlockState material = ICopycatBlock.getMaterial(level, pos);
-    if (com.simibubi.create.AllBlocks.COPYCAT_BASE.has(material) || player != null && player.isShiftKeyDown())
-      return new ItemStack(ModItems.COPYCAT_CHAIN_DRIVE.get());
-    return material.getCloneItemStack(target, level, pos, player);
+    return FunctionalCopycatBlock.getCloneItemStack(ModItems.COPYCAT_CHAIN_DRIVE.get(), target, level, pos, player);
   }
   @Override public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
     ICopycatBlock.super.onRemove(state, level, pos, newState, moving, super::onRemove);
