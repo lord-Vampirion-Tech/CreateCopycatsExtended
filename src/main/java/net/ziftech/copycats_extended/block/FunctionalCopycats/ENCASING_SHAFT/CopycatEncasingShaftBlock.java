@@ -13,6 +13,8 @@ import com.simibubi.create.content.schematics.requirement.ItemRequirement;
 import com.simibubi.create.foundation.block.IBE;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
@@ -112,7 +114,7 @@ public class CopycatEncasingShaftBlock extends AbstractEncasedShaftBlock
       @Nullable Player player) {
     if (target instanceof BlockHitResult hit && hit.getDirection().getAxis() == getRotationAxis(state))
       return AllBlocks.SHAFT.asStack();
-    return ItemStack.EMPTY;
+    return BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("copycats", "copycat_block")).getDefaultInstance();
   }
 
   @Override
