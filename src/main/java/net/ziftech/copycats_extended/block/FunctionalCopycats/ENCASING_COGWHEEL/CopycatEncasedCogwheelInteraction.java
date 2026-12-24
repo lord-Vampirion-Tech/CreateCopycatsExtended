@@ -1,6 +1,5 @@
 package net.ziftech.copycats_extended.block.FunctionalCopycats.ENCASING_COGWHEEL;
 
-import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -39,11 +38,8 @@ public final class CopycatEncasedCogwheelInteraction {
     event.setCanceled(true);
     event.setCancellationResult(InteractionResult.SUCCESS);
     if (!level.isClientSide) {
-      var replacement = (large ? ModBlocks.COPYCAT_ENCASED_LARGE_COGWHEEL : ModBlocks.COPYCAT_ENCASED_COGWHEEL)
-        .get().defaultBlockState()
-        .setValue(com.simibubi.create.content.kinetics.base.RotatedPillarKineticBlock.AXIS, original.getValue(
-          com.simibubi.create.content.kinetics.base.RotatedPillarKineticBlock.AXIS));
-      KineticBlockEntity.switchToBlockState(level, pos, replacement);
+      var replacement = (large ? ModBlocks.COPYCAT_ENCASED_LARGE_COGWHEEL : ModBlocks.COPYCAT_ENCASED_COGWHEEL).get();
+      replacement.handleEncasing(original, level, pos, stack, event.getEntity(), event.getHand(), event.getHitVec());
     }
   }
 }
