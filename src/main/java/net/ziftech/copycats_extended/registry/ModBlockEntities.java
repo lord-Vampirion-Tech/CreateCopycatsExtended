@@ -22,7 +22,6 @@ import net.ziftech.copycats_extended.block.FunctionalCopycats.GEARBOX.CopycatGea
 import net.ziftech.copycats_extended.block.FunctionalCopycats.MECHANICAL_PRESS.CopycatMechanicalPressBlockEntity;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.MECHANICAL_MIXER.CopycatMechanicalMixerBlockEntity;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.SAW.CopycatSawBlockEntity;
-import net.ziftech.copycats_extended.block.FunctionalCopycats.CHAIN_CONVEYOR.CopycatChainConveyorBlockEntity;
 
 public final class ModBlockEntities {
   public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
@@ -38,9 +37,6 @@ public final class ModBlockEntities {
       return BlockEntityType.Builder.of(factory, blocks).build(null);
     });
   }
-
-  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatChainConveyorBlockEntity>> COPYCAT_CHAIN_CONVEYOR =
-    registerBlockEntity("copycat_chain_conveyor", CopycatChainConveyorBlockEntity::new, ModBlocks.COPYCAT_CHAIN_CONVEYOR);
 
   public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatBaseBlockEntity>> COPYCAT_BASE =
     registerBlockEntity("copycat_base", CopycatBaseBlockEntity::new, ModBlocks.COPYCAT_BASE);
