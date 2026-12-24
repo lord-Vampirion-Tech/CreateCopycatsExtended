@@ -103,16 +103,13 @@ public class CopycatGearshift extends GearshiftBlock implements ICopycatBlock {
 
   @Override
   public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
-    return List.of(new ItemStack(ModItems.COPYCAT_GEARSHIFT.get()));
+    return FunctionalCopycatBlock.getDrops(ModItems.COPYCAT_GEARSHIFT.get());
   }
 
   @Override
   public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos,
       @Nullable Player player) {
-    BlockState material = ICopycatBlock.getMaterial(level, pos);
-    if (com.simibubi.create.AllBlocks.COPYCAT_BASE.has(material) || player != null && player.isShiftKeyDown())
-      return new ItemStack(ModItems.COPYCAT_GEARSHIFT.get());
-    return material.getCloneItemStack(target, level, pos, player);
+    return FunctionalCopycatBlock.getCloneItemStack(ModItems.COPYCAT_GEARSHIFT.get(), target, level, pos, player);
   }
 
   @Override
