@@ -97,6 +97,7 @@ final class BlockbenchPieceFactory {
       JsonObject face = entry.getValue().getAsJsonObject();
       ResourceLocation texture = resolveTexture(textures, face.get("texture").getAsString());
       if (copycatTexture.equals(texture)) {
+        // Keep the copycat texture resolved in the atlas; the runtime remapper uses its sprite.
         textureGetter.apply(new Material(InventoryMenu.BLOCK_ATLAS, texture));
         int rotation = face.has("rotation") ? face.get("rotation").getAsInt() : 0;
         result.put(direction, new FaceUV(rotation));
