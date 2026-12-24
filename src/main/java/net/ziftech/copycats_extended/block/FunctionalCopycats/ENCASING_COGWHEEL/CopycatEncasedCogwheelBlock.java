@@ -15,6 +15,7 @@ import com.simibubi.create.content.kinetics.simpleRelays.CogWheelBlock;
 import com.simibubi.create.content.kinetics.simpleRelays.ICogWheel;
 import com.simibubi.create.content.kinetics.simpleRelays.SimpleKineticBlockEntity;
 import com.simibubi.create.content.schematics.requirement.ItemRequirement;
+import com.simibubi.create.api.schematic.requirement.SpecialBlockItemRequirement;
 import com.simibubi.create.foundation.block.IBE;
 
 import net.createmod.catnip.data.Iterate;
@@ -54,7 +55,7 @@ import net.ziftech.copycats_extended.registry.ModBlockEntities;
 import org.jetbrains.annotations.Nullable;
 
 public class CopycatEncasedCogwheelBlock extends CogWheelBlock
-    implements IBE<SimpleKineticBlockEntity>, ICopycatBlock, EncasedBlock, TransformableBlock {
+    implements IBE<SimpleKineticBlockEntity>, ICopycatBlock, EncasedBlock, TransformableBlock, SpecialBlockItemRequirement {
 
   public static final BooleanProperty TOP_SHAFT = BooleanProperty.create("top_shaft");
   public static final BooleanProperty BOTTOM_SHAFT = BooleanProperty.create("bottom_shaft");
@@ -193,10 +194,6 @@ public class CopycatEncasedCogwheelBlock extends CogWheelBlock
 
   @Override public ItemRequirement getRequiredItems(BlockState state, net.minecraft.world.level.block.entity.BlockEntity be) {
     return ItemRequirement.of(large ? AllBlocks.LARGE_COGWHEEL.getDefaultState() : AllBlocks.COGWHEEL.getDefaultState(), be);
-  }
-
-  @Override public ItemRequirement getRequiredItems(BlockState state) {
-    return ItemRequirement.of(large ? AllBlocks.LARGE_COGWHEEL.getDefaultState() : AllBlocks.COGWHEEL.getDefaultState());
   }
 
   @Override public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
