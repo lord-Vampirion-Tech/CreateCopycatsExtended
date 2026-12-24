@@ -14,5 +14,7 @@
   "block.copycats_extended.adjustable_chain_gearshift": "Copycat Adjustable Chain Gearshift",
   "block.copycats_extended.copycat_gearshift": "Copycat Gearshift",
   "block.copycats_extended.copycat_mechanical_press": "Copycat Mechanical Press",
-  "block.copycats_extended.copycat_mechanical_mixer": "Copycat Mechanical Mixer"
+  "block.copycats_extended.copycat_mechanical_mixer": "Copycat Mechanical Mixer",
+  "tooltip.copycats_extended.characteristics.test_info.title": "Test Information",
+  "tooltip.copycats_extended.characteristics.test_info.description": "This block exists purely for science. What exactly it tests depends on what the developer broke today. Please, don't ask questions."
 }
