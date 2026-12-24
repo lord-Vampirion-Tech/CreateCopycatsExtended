@@ -16,5 +16,5 @@
   "block.copycats_extended.copycat_mechanical_press": "Копикат-механический пресс",
   "block.copycats_extended.copycat_mechanical_mixer": "Копикат-механический миксер",
   "tooltip.copycats_extended.characteristics.test_info.title": "Тестовая информация",
-  "tooltip.copycats_extended.characteristics.test_info.description": "Этот блок предназначен для проверки функций разработчиком. Для обычных игроков он практически бесполезен."
+  "tooltip.copycats_extended.characteristics.test_info.description": "Этот блок существует исключительно ради науки. Что именно он тестирует — зависит от того, что сегодня сломал разработчик. Не задавайте лишних вопросов."
 }
