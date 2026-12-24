@@ -40,7 +40,7 @@ import net.ziftech.copycats_extended.registry.ModItems;
 
 import org.jetbrains.annotations.Nullable;
 
-public class CopycatGearshift extends GearshiftBlock implements ICopycatBlock, FunctionalCopycatBlock {
+public class CopycatGearshift extends GearshiftBlock implements ICopycatBlock {
 
   public CopycatGearshift(Properties properties) {
     super(properties);
@@ -156,5 +156,81 @@ public class CopycatGearshift extends GearshiftBlock implements ICopycatBlock, F
 
 
 
+
+
+  @Override
+  public BlockState getAppearance(BlockState state, BlockAndTintGetter level, BlockPos pos, Direction side,
+      @Nullable BlockState queryState, @Nullable BlockPos queryPos) {
+    return FunctionalCopycatBlock.getAppearance(this, state, level, pos, side, queryState, queryPos);
+  }
+
+  @Override
+  public boolean canToggleCT(BlockState state, BlockAndTintGetter level, BlockPos pos) {
+    return FunctionalCopycatBlock.canToggleCT(state, level, pos);
+  }
+
+  @Override
+  public boolean isIgnoredConnectivitySide(BlockAndTintGetter reader, BlockState state, Direction face,
+      BlockPos fromPos, @Nullable BlockPos toPos, @Nullable BlockState toState) {
+    return FunctionalCopycatBlock.isIgnoredConnectivitySide(reader, state, face, fromPos, toPos, toState);
+  }
+
+  @Override
+  public boolean canOcclude(BlockGetter level, BlockState state, BlockPos pos) {
+    return FunctionalCopycatBlock.canOcclude(level, state, pos);
+  }
+
+  @Override
+  public SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos,
+      @Nullable net.minecraft.world.entity.Entity entity) {
+    return FunctionalCopycatBlock.getSoundType(state, level, pos, entity);
+  }
+
+  @Override
+  public float getExplosionResistance(BlockState state, BlockGetter level, BlockPos pos, Explosion explosion) {
+    return FunctionalCopycatBlock.getExplosionResistance(state, level, pos, explosion);
+  }
+
+  @Override
+  public float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
+    return FunctionalCopycatBlock.getDestroyProgress(state, player, level, pos);
+  }
+
+  @Override
+  public boolean canHarvestBlock(BlockState state, BlockGetter level, BlockPos pos, Player player) {
+    return FunctionalCopycatBlock.canHarvestBlock(state, level, pos, player);
+  }
+
+  @Override
+  public float getFriction(BlockState state, LevelReader level, BlockPos pos,
+      net.minecraft.world.entity.Entity entity) {
+    return FunctionalCopycatBlock.getFriction(state, level, pos, entity);
+  }
+
+  @Override
+  public boolean addLandingEffects(BlockState state, ServerLevel level, BlockPos pos, BlockState state2,
+      LivingEntity entity, int numberOfParticles) {
+    return FunctionalCopycatBlock.addLandingEffects(state, level, pos, state2, entity, numberOfParticles);
+  }
+
+  @Override
+  public boolean addRunningEffects(BlockState state, Level level, BlockPos pos, net.minecraft.world.entity.Entity entity) {
+    return FunctionalCopycatBlock.addRunningEffects(state, level, pos, entity);
+  }
+
+  @Override
+  public float getEnchantPowerBonus(BlockState state, LevelReader level, BlockPos pos) {
+    return FunctionalCopycatBlock.getEnchantPowerBonus(state, level, pos);
+  }
+
+  @Override
+  public boolean canEntityDestroy(BlockState state, BlockGetter level, BlockPos pos, net.minecraft.world.entity.Entity entity) {
+    return FunctionalCopycatBlock.canEntityDestroy(state, level, pos, entity);
+  }
+
+  @Override
+  public void fallOn(Level level, BlockState state, BlockPos pos, net.minecraft.world.entity.Entity entity, float fallDistance) {
+    FunctionalCopycatBlock.fallOn(level, state, pos, entity, fallDistance);
+  }
 
 }
