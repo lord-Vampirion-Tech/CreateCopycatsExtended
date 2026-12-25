@@ -7,24 +7,10 @@
 	},
 	"elements": [
 		{
-			"name": "cube_top",
+			"name": "cube_bottom",
 			"from": [0, 0, 0],
 			"to": [16, 16, 2],
-			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
-			"faces": {
-				"north": {"uv": [0, 0, 16, 16], "texture": "#shell"},
-				"east": {"uv": [0, 0, 16, 16], "texture": "#shell"},
-				"south": {"uv": [0, 0, 16, 16], "texture": "#shell"},
-				"west": {"uv": [0, 0, 16, 16], "texture": "#shell"},
-				"up": {"uv": [0, 0, 16, 16], "rotation": 90, "texture": "#shell"},
-				"down": {"uv": [0, 0, 16, 16], "rotation": 270, "texture": "#shell"}
-			}
-		},
-		{
-			"name": "cube_bottom",
-			"from": [0, 0, 14],
-			"to": [16, 16, 16],
-			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, -6]},
 			"faces": {
 				"north": {"uv": [0, 0, 16, 16], "texture": "#shell"},
 				"east": {"uv": [0, 0, 16, 16], "texture": "#shell"},
@@ -41,7 +27,7 @@
 			"origin": [0, 0, 0],
 			"scope": 0,
 			"color": 0,
-			"children": [0, 1]
+			"children": [0]
 		}
 	]
 }

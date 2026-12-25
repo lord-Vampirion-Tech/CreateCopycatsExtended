@@ -1,7 +1,9 @@
 {
   "block.copycats_extended.base_block": "Test Block",
   "block.copycats_extended.copycat_base": "Copycat Base",
-  "block.copycats_extended.copycat_encasing_shaft": "Copycat Encasing Shaft",\n  "block.copycats_extended.copycat_encased_cogwheel": "Copycat Encased Cogwheel",\n  "block.copycats_extended.copycat_encased_large_cogwheel": "Copycat Encased Large Cogwheel",
+  "block.copycats_extended.copycat_encasing_shaft": "Copycat Encasing Shaft",
+  "block.copycats_extended.copycat_encased_cogwheel": "Copycat Encased Cogwheel",
+  "block.copycats_extended.copycat_encased_large_cogwheel": "Copycat Encased Large Cogwheel",
   "itemGroup.copycats_extended.mod_name": "Create: Copycats+ | Extended",
   "block.copycats_extended.copycat_drill": "Copycat Mechanical Drill",
   "block.copycats_extended.copycat_saw": "Copycat Mechanical Saw",
