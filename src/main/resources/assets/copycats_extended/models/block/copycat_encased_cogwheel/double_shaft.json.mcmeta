@@ -59,7 +59,7 @@
     "bottom/cube_5": [
       {
         "type": "texture_move",
-        "x": 0,
+        "x": 14,
         "y": 0,
         "z": 0
       }
