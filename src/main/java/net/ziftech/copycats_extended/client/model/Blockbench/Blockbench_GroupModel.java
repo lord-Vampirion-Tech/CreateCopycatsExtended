@@ -40,11 +40,9 @@ public final class Blockbench_GroupModel {
     static final Metadata EMPTY = new Metadata(List.of());
   }
 
-  public sealed interface MetadataOperation permits TextureMoveOperation, TextureSideOperation {}
+  public sealed interface MetadataOperation permits TextureMoveOperation {}
 
   public record TextureMoveOperation(float x, float y, float z) implements MetadataOperation {}
-
-  public record TextureSideOperation(Direction currentDir, Direction secondDir) implements MetadataOperation {}
 
   public record Piece(
     String name,
