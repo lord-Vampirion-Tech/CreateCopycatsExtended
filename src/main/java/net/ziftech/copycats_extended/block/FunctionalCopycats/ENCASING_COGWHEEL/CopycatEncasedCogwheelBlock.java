@@ -87,7 +87,11 @@ public class CopycatEncasedCogwheelBlock extends EncasedCogwheelBlock
       @Nullable Player player) {
     if (target instanceof BlockHitResult hit && hit.getDirection().getAxis() != getRotationAxis(state))
       return (isLargeCog() ? AllBlocks.LARGE_COGWHEEL : AllBlocks.COGWHEEL).asStack();
-    return BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("copycats", "copycat_block")).getDefaultInstance();
+
+    BlockState material = ICopycatBlock.getMaterial(level, pos);
+    if (com.simibubi.create.AllBlocks.COPYCAT_BASE.has(material) || player != null && player.isShiftKeyDown())
+      return BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("copycats", "copycat_block")).getDefaultInstance();
+    return material.getCloneItemStack(target, level, pos, player);
   }
 
   @Override
