@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:large_cogwheel"
+    },
+    {
+      "item": "copycats:copycat_block"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "copycats_extended:copycat_encased_large_cogwheel"
+  }
+}
