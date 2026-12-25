@@ -29,6 +29,7 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
   protected final GroupModel groups;
   private final Function<BlockState, QuadTransform> originalRotation;
   private final Function<BlockState, AssemblyTransform> copycatRotation;
+
   protected _CopycatFunctionalModelCore(
     GroupModel groups,
     Function<BlockState, QuadTransform> originalRotation,
@@ -43,10 +44,6 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
     return groups.originalModel();
   }
 
-  protected boolean useFullOriginalSelection() {
-    return false;
-  }
-
   private void emitOriginal(CopycatRenderContext context, BlockState state) {
     QuadTransform rotation = originalRotation == null
       ? (quad, sprite) -> true
@@ -54,10 +51,8 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
 
     for (Piece piece : groups.originalPieces()) {
       var offset = vec3(piece.pos_x(), piece.pos_y(), piece.pos_z());
-      var selection = useFullOriginalSelection()
-        ? aabb(16, 16, 16)
-        : aabb(piece.size_x(), piece.size_y(), piece.size_z())
-          .move(piece.pos_x(), piece.pos_y(), piece.pos_z());
+      var selection = aabb(piece.size_x(), piece.size_y(), piece.size_z())
+        .move(piece.pos_x(), piece.pos_y(), piece.pos_z());
 
       context.assemblePiece(
         AssemblyTransform.IDENTITY,

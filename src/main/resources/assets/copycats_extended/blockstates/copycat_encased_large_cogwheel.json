@@ -1,5 +1,0 @@
-{
-  "multipart": [
-    { "apply": { "model": "copycats_extended:block/copycat_encased_large_cogwheel" } }
-  ]
-}

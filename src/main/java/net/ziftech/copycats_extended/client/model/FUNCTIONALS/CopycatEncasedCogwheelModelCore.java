@@ -7,9 +7,4 @@ public class CopycatEncasedCogwheelModelCore extends _CopycatFunctionalModelCore
   public CopycatEncasedCogwheelModelCore(GroupModel groups) {
     super(groups, ShaftModelRotation::getOriginalRotation, ShaftModelRotation::getCopycatRotation);
   }
-
-  @Override
-  protected boolean useFullOriginalSelection() {
-    return true;
-  }
 }

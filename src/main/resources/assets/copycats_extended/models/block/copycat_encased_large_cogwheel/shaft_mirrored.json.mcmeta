@@ -1,3 +1,36 @@
 {
-  "copycats_extended:model_metadata": {}
+  "copycats_extended:model_metadata": {
+    "cube_top": [
+      {
+        "type": "texture_move",
+        "x": 0,
+        "y": 0,
+        "z": 10
+      }
+    ],
+    "bottom/cube_(4|5)": [
+      {
+        "type": "texture_move",
+        "x": 0,
+        "y": 2,
+        "z": 0
+      }
+    ],
+    "bottom/cube_3": [
+      {
+        "type": "texture_move",
+        "x": 0,
+        "y": 14,
+        "z": 0
+      }
+    ],
+    "bottom/cube_5": [
+      {
+        "type": "texture_move",
+        "x": 14,
+        "y": 0,
+        "z": 0
+      }
+    ]
+  }
 }
