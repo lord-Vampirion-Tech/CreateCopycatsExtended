@@ -6,6 +6,9 @@
     "copycats_extended:copycat_clutch",
     "copycats_extended:copycat_mechanical_press",
     "copycats_extended:copycat_mechanical_mixer",
-    "copycats_extended:copycat_gearshift"
+    "copycats_extended:copycat_gearshift",
+    "copycats_extended:copycat_encasing_shaft",
+    "copycats_extended:copycat_encased_cogwheel",
+    "copycats_extended:copycat_encased_large_cogwheel"
   ]
 }
