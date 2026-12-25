@@ -3,15 +3,15 @@
 	"credit": "Made Zif_Tech",
 	"parent": "create:block/mechanical_drill/item",
 	"textures": {
-		"0": "copycats_extended:block/create/andesite_casing_very_short",
+		"0": "create:block/andesite_casing_very_short",
 		"1": "copycats_extended:block/copycat",
-		"3": "copycats_extended:block/create/gearbox",
-		"5": "copycats_extended:block/create/mechanical_drill_top",
+		"3": "create:block/gearbox",
+		"5": "create:block/mechanical_drill_top",
 		"particle": "copycats_extended:block/copycat",
-		"head_axis_top": "copycats_extended:block/create/axis_top",
-		"head_axis": "copycats_extended:block/create/axis",
-		"head_anvil": "copycats_extended:block/minecraft/anvil",
-		"head_polished_andesite": "copycats_extended:block/minecraft/polished_andesite"
+		"head_axis_top": "create:block/axis_top",
+		"head_axis": "create:block/axis",
+		"head_anvil": "block/anvil",
+		"head_polished_andesite": "block/polished_andesite"
 	},
 	"elements": [
 		{
