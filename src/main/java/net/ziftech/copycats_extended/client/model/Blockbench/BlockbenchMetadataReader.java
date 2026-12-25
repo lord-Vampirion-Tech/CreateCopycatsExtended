@@ -9,7 +9,6 @@ import java.util.regex.PatternSyntaxException;
 import com.google.gson.*;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 
 import net.ziftech.copycats_extended.client.model.Blockbench.Blockbench_GroupModel.Metadata;
@@ -114,7 +113,6 @@ final class BlockbenchMetadataReader {
     return literalCharacters;
   }
 
-
   static Map<String, Metadata> readMetadata(ResourceLocation modelLocation) {
     ResourceLocation metadataLocation = modelLocation.withSuffix(".mcmeta");
     var resource = Minecraft.getInstance().getResourceManager().getResource(metadataLocation).orElse(null);
@@ -164,10 +162,6 @@ final class BlockbenchMetadataReader {
           operation.get("y").getAsFloat(),
           operation.get("z").getAsFloat()
         ));
-        case "texture_side" -> operations.add(new Blockbench_GroupModel.TextureSideOperation(
-          readDirection(operation, "current_dir"),
-          readDirection(operation, "second_dir")
-        ));
         default -> throw new IllegalStateException(
           "Unknown metadata operation '" + type + "' in " + metadataLocation + " for " + rule
         );
@@ -175,13 +169,4 @@ final class BlockbenchMetadataReader {
     }
     return new Metadata(List.copyOf(operations));
   }
-
-  static Direction readDirection(JsonObject object, String key) {
-    Direction direction = Direction.byName(object.get(key).getAsString().toLowerCase(Locale.ROOT));
-    if (direction == null)
-      throw new IllegalStateException("Invalid direction '" + object.get(key).getAsString() + "' for " + key);
-    return direction;
-  }
-
-
 }
