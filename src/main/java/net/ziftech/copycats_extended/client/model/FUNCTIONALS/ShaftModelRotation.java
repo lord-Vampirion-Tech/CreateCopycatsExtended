@@ -14,14 +14,14 @@ final class ShaftModelRotation {
   static QuadTransform getOriginalRotation(BlockState state) {
     Direction.Axis axis = state.getValue(com.simibubi.create.content.kinetics.base.RotatedPillarKineticBlock.AXIS);
     return rotate(pivot(8, 8, 8),
-      angle(axis == Direction.Axis.Z ? 0 : 90, 0, axis == Direction.Axis.Y ? 0 : 90));
+      angle(0, axis == Direction.Axis.X ? 90 : 0, axis == Direction.Axis.Y ? 90 : 0));
   }
 
   static AssemblyTransform getCopycatRotation(BlockState state) {
     Direction.Axis axis = state.getValue(com.simibubi.create.content.kinetics.base.RotatedPillarKineticBlock.AXIS);
     return transform -> {
-      transform.rotateX(axis == Direction.Axis.Z ? 0 : 90);
-      transform.rotateZ(axis == Direction.Axis.Y ? 0 : 90);
+      transform.rotateY(axis == Direction.Axis.X ? 90 : 0);
+      transform.rotateZ(axis == Direction.Axis.Y ? 90 : 0);
     };
   }
 }
