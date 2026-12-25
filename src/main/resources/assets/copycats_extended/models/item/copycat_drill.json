@@ -10,8 +10,8 @@
 		"particle": "copycats_extended:block/copycat",
 		"head_axis_top": "copycats_extended:block/create/axis_top",
 		"head_axis": "copycats_extended:block/create/axis",
-		"head_anvil": "block/anvil",
-		"head_polished_andesite": "block/polished_andesite"
+		"head_anvil": "copycats_extended:block/minecraft/anvil",
+		"head_polished_andesite": "copycats_extended:block/minecraft/polished_andesite"
 	},
 	"elements": [
 		{
