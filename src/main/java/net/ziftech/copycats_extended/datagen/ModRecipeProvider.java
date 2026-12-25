@@ -30,9 +30,6 @@ public class ModRecipeProvider extends RecipeProvider {
   @Override
   protected void buildRecipes(@NotNull RecipeOutput output) {
     generateCopycatRecipes(List.of(
-      Map.entry(ModItems.COPYCAT_ENCASING_SHAFT, "create:shaft"),
-      Map.entry(ModItems.COPYCAT_ENCASED_COGWHEEL, "create:cogwheel"),
-      Map.entry(ModItems.COPYCAT_ENCASED_LARGE_COGWHEEL, "create:large_cogwheel"),
       Map.entry(ModItems.COPYCAT_DRILL, "create:mechanical_drill"),
       Map.entry(ModItems.COPYCAT_SAW, "create:mechanical_saw"),
       Map.entry(ModItems.COPYCAT_GEARBOX, "create:gearbox"),
