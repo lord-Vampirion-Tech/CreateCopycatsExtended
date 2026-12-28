@@ -27,7 +27,6 @@ import org.jetbrains.annotations.Nullable;
 
 import net.neoforged.neoforge.common.world.AuxiliaryLightManager;
 
-/** Shared material-dependent operations for functional copycat blocks. */
 public final class FunctionalCopycatBlock {
   private FunctionalCopycatBlock() {}
 

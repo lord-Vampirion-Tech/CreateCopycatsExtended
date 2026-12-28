@@ -42,12 +42,14 @@ public class CopycatAdjustableChainGearshiftBlock extends ChainGearshiftBlock im
 
   public CopycatAdjustableChainGearshiftBlock(Properties properties) {
     super(properties);
+    registerDefaultState(defaultBlockState().setValue(FunctionalCopycatProperties.SHOW_INDICATORS, true));
   }
 
   @Override
   protected void createBlockStateDefinition(
       net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
     super.createBlockStateDefinition(builder);
+    builder.add(FunctionalCopycatProperties.SHOW_INDICATORS);
   }
 
   @SuppressWarnings("unchecked")

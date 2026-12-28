@@ -41,9 +41,14 @@ public class CopycatGearshift extends GearshiftBlock implements ICopycatBlock {
 
   public CopycatGearshift(Properties properties) {
     super(properties);
+    registerDefaultState(defaultBlockState().setValue(FunctionalCopycatProperties.SHOW_INDICATORS, true));
   }
 
-
+  @Override
+  protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
+    super.createBlockStateDefinition(builder);
+    builder.add(FunctionalCopycatProperties.SHOW_INDICATORS);
+  }
 
   @SuppressWarnings("unchecked")
   @Override
@@ -128,23 +133,10 @@ public class CopycatGearshift extends GearshiftBlock implements ICopycatBlock {
     return ICopycatBlock.super.mirror(state, mirror);
   }
 
-
-
-
-
   @Override
   public int getLightEmission(BlockState state, BlockGetter level, BlockPos pos) {
     return FunctionalCopycatBlock.getLightEmission(level, pos, () -> super.getLightEmission(state, level, pos));
   }
-
-
-
-
-
-
-
-
-
 
   @Override
   public BlockState getAppearance(BlockState state, BlockAndTintGetter level, BlockPos pos, Direction side,

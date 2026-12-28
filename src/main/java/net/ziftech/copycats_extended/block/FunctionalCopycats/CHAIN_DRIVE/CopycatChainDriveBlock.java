@@ -52,11 +52,13 @@ import org.jetbrains.annotations.Nullable;
 public class CopycatChainDriveBlock extends ChainDriveBlock implements ICopycatBlock {
   public CopycatChainDriveBlock(Properties properties) {
     super(properties);
+    registerDefaultState(defaultBlockState().setValue(FunctionalCopycatProperties.SHOW_INDICATORS, true));
   }
 
   @Override
   protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
     super.createBlockStateDefinition(builder);
+    builder.add(FunctionalCopycatProperties.SHOW_INDICATORS);
   }
 
   @SuppressWarnings("unchecked")

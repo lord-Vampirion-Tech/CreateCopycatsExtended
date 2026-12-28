@@ -51,8 +51,6 @@ public class CopycatClutch extends ClutchBlock implements ICopycatBlock {
     builder.add(FunctionalCopycatProperties.SHOW_INDICATORS);
   }
 
-
-
   @SuppressWarnings("unchecked")
   @Override
   public Class<SplitShaftBlockEntity> getBlockEntityClass() {
@@ -136,23 +134,10 @@ public class CopycatClutch extends ClutchBlock implements ICopycatBlock {
     return ICopycatBlock.super.mirror(state, mirror);
   }
 
-
-
-
-
   @Override
   public int getLightEmission(BlockState state, BlockGetter level, BlockPos pos) {
     return FunctionalCopycatBlock.getLightEmission(level, pos, () -> super.getLightEmission(state, level, pos));
   }
-
-
-
-
-
-
-
-
-
 
   @Override
   public BlockState getAppearance(BlockState state, BlockAndTintGetter level, BlockPos pos, Direction side,
