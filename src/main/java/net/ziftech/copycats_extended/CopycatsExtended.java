@@ -7,6 +7,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import com.simibubi.create.content.logistics.depot.DepotBehaviour;
 import net.neoforged.neoforge.common.NeoForge;
 
 import net.ziftech.copycats_extended.datagen.ModDataGenerators;
@@ -40,6 +41,11 @@ public final class CopycatsExtended {
       Capabilities.ItemHandler.BLOCK,
       ModBlockEntities.COPYCAT_SAW.get(),
       (be, context) -> context != net.minecraft.core.Direction.DOWN ? be.inventory : null
+    );
+    event.registerBlockEntity(
+      Capabilities.ItemHandler.BLOCK,
+      ModBlockEntities.COPYCAT_DEPOT.get(),
+      (be, context) -> be.getBehaviour(DepotBehaviour.TYPE).itemHandler
     );
   }
 }
