@@ -13,6 +13,7 @@ import com.simibubi.create.content.kinetics.gearbox.GearboxRenderer;
 import com.simibubi.create.content.kinetics.gearbox.GearboxVisual;
 import com.simibubi.create.content.kinetics.saw.SawBlock;
 import com.simibubi.create.content.kinetics.saw.SawVisual;
+import com.simibubi.create.content.logistics.depot.DepotRenderer;
 import com.simibubi.create.content.kinetics.transmission.SplitShaftRenderer;
 import com.simibubi.create.content.kinetics.transmission.SplitShaftVisual;
 import com.simibubi.create.content.contraptions.wrench.RadialWrenchMenu;
@@ -67,6 +68,7 @@ public final class CopycatsExtendedClientEvents {
     registerCopycatEncasedCogwheelModels(event);
     registerDrillModel(event);
     registerSawModel(event);
+    registerDepotModel(event);
     registerGearboxModel(event);
     registerClutchModel(event);
     registerGearshiftModel(event);
@@ -152,6 +154,11 @@ public final class CopycatsExtendedClientEvents {
     registerModel(event, block, state ->
       new CopycatSawModelCore(SawBlock.isHorizontal(state) ? horizontal : vertical)
     );
+  }
+
+  private static void registerDepotModel(ModelEvent.ModifyBakingResult event) {
+    registerModel(event, ModBlocks.COPYCAT_DEPOT.get(),
+      new CopycatDepotModelCore(loadModel(event, "depot/block")));
   }
 
   private static void registerGearboxModel(ModelEvent.ModifyBakingResult event) {
@@ -267,6 +274,7 @@ public final class CopycatsExtendedClientEvents {
       context -> com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedCogRenderer.large(context));
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_DRILL.get(), DrillRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_SAW.get(), CopycatSawRenderer::new);
+    event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_DEPOT.get(), DepotRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_GEARBOX.get(), GearboxRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_CHAIN_DRIVE.get(), ShaftRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_ADJUSTABLE_CHAIN_GEARSHIFT.get(), ShaftRenderer::new);
@@ -377,6 +385,7 @@ public final class CopycatsExtendedClientEvents {
       ModBlocks.COPYCAT_ENCASED_LARGE_COGWHEEL.get(),
       ModBlocks.COPYCAT_DRILL.get(),
       ModBlocks.COPYCAT_SAW.get(),
+      ModBlocks.COPYCAT_DEPOT.get(),
       ModBlocks.COPYCAT_GEARBOX.get(),
       ModBlocks.COPYCAT_CLUTCH.get(),
       ModBlocks.COPYCAT_GEARSHIFT.get(),
