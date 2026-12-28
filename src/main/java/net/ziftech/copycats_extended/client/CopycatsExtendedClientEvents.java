@@ -15,6 +15,7 @@ import com.simibubi.create.content.kinetics.saw.SawBlock;
 import com.simibubi.create.content.kinetics.saw.SawVisual;
 import com.simibubi.create.content.kinetics.transmission.SplitShaftRenderer;
 import com.simibubi.create.content.kinetics.transmission.SplitShaftVisual;
+import com.simibubi.create.content.contraptions.wrench.RadialWrenchMenu;
 
 import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
 
@@ -41,6 +42,7 @@ import net.ziftech.copycats_extended.ponder.CopycatsExtendedPonderPlugin;
 import net.ziftech.copycats_extended.client.model.Blockbench.Blockbench_GroupModel;
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.*;
 import net.ziftech.copycats_extended.registry.ModBlocks;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.CLUTCH.CopycatClutch;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.CHAIN_DRIVE.CopycatChainDriveBlock;
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatEncasingShaftModelCore;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
@@ -276,6 +278,7 @@ public final class CopycatsExtendedClientEvents {
 
   public static void registerClientSetup(FMLClientSetupEvent event) {
     PonderIndex.addPlugin(new CopycatsExtendedPonderPlugin());
+    RadialWrenchMenu.registerRotationProperty(CopycatClutch.SHOW_INDICATORS, "Indicators");
 
     event.enqueueWork(() -> {
       SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_ENCASED_COGWHEEL.get())
