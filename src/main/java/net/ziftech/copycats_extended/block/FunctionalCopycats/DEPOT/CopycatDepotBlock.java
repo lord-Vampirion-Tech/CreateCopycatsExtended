@@ -15,6 +15,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -22,6 +24,7 @@ import net.minecraft.world.phys.HitResult;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.FunctionalCopycatBlock;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
 
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class CopycatDepotBlock extends DepotBlock implements ICopycatBlock {
@@ -79,6 +82,16 @@ public class CopycatDepotBlock extends DepotBlock implements ICopycatBlock {
     super.playerWillDestroy(level, pos, state, player);
     ICopycatBlock.super.playerWillDestroy(level, pos, state, player);
     return state;
+  }
+
+  @Override
+  public @NotNull BlockState rotate(@NotNull BlockState pState, Rotation pRot) {
+    return ICopycatBlock.super.rotate(pState, pRot);
+  }
+
+  @Override
+  public BlockState mirror(BlockState pState, Mirror pMirror) {
+    return ICopycatBlock.super.mirror(pState, pMirror);
   }
 
   @Override
