@@ -33,7 +33,6 @@ import net.minecraft.world.phys.HitResult;
 
 
 import net.ziftech.copycats_extended.block.FunctionalCopycats.FunctionalCopycatProperties;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.FunctionalCopycatBlock;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
 import net.ziftech.copycats_extended.registry.ModItems;
@@ -41,17 +40,15 @@ import net.ziftech.copycats_extended.registry.ModItems;
 import org.jetbrains.annotations.Nullable;
 
 public class CopycatClutch extends ClutchBlock implements ICopycatBlock {
-  public static final BooleanProperty SHOW_INDICATORS = FunctionalCopycatProperties.SHOW_INDICATORS;
-
   public CopycatClutch(Properties properties) {
     super(properties);
-    registerDefaultState(defaultBlockState().setValue(SHOW_INDICATORS, true));
+    registerDefaultState(defaultBlockState().setValue(FunctionalCopycatProperties.SHOW_INDICATORS, true));
   }
 
   @Override
   protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
     super.createBlockStateDefinition(builder);
-    builder.add(SHOW_INDICATORS);
+    builder.add(FunctionalCopycatProperties.SHOW_INDICATORS);
   }
 
 
