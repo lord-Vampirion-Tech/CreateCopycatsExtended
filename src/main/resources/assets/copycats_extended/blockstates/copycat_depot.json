@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "copycats_extended:block/depot/block"
+    },
+    "waterlogged=true": {
+      "model": "copycats_extended:block/depot/block"
+    }
+  }
+}
