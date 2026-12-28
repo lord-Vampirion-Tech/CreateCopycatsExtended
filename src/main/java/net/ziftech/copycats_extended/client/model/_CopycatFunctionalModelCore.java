@@ -76,6 +76,9 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
   }
 
   protected void emitCopycat(CopycatRenderContext context, BlockState state) {
+    if (groups.copycatPieces().isEmpty())
+      return;
+
     AssemblyTransform transform = copycatRotation == null
       ? AssemblyTransform.IDENTITY
       : copycatRotation.apply(state);
