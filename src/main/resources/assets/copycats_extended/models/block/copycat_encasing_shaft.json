@@ -3,28 +3,50 @@
 	"credit": "Copycat Encasing Shaft - placeholder model",
 	"textures": {
 		"1": "create:block/gearbox",
-		"5": "create:block/mechanical_press_side",
 		"CopycatShell": "copycats_extended:block/copycat"
 	},
 	"elements": [
 		{
+			"from": [5, 11, 0.9],
+			"to": [11, 12, 15.1],
+			"rotation": {"angle": 0, "axis": "y", "origin": [2, 7, 0.9]},
+			"faces": {
+				"north": {"uv": [5, 4, 11, 5], "texture": "#1"},
+				"south": {"uv": [5, 4, 11, 5], "texture": "#1"}
+			}
+		},
+		{
+			"from": [4, 5, 0.9],
+			"to": [12, 11, 15.1],
+			"rotation": {"angle": 0, "axis": "y", "origin": [2, 2, 0.9]},
+			"faces": {
+				"north": {"uv": [4, 5, 12, 11], "texture": "#1"},
+				"south": {"uv": [4, 5, 12, 11], "texture": "#1"}
+			}
+		},
+		{
+			"from": [5, 4, 0.9],
+			"to": [11, 5, 15.1],
+			"rotation": {"angle": 0, "axis": "y", "origin": [2, 0, 0.9]},
+			"faces": {
+				"north": {"uv": [5, 11, 11, 12], "texture": "#1"},
+				"south": {"uv": [5, 11, 11, 12], "texture": "#1"}
+			}
+		},
+		{
 			"name": "Core",
 			"from": [2, 2, 0.95],
 			"to": [14, 14, 15.05],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 0, -0.05]},
 			"faces": {
-				"north": {"uv": [2, 2, 14, 14], "texture": "#1"},
-				"east": {"uv": [1, 1, 15, 13], "texture": "#5"},
-				"south": {"uv": [2, 2, 14, 14], "texture": "#1"},
-				"west": {"uv": [1, 1, 15, 13], "texture": "#5"},
-				"up": {"uv": [1, 1, 15, 13], "rotation": 90, "texture": "#5"},
-				"down": {"uv": [1, 1, 15, 13], "rotation": 90, "texture": "#5"}
+				"north": {"uv": [2, 2, 14, 14], "texture": "#CopycatShell"},
+				"south": {"uv": [2, 2, 14, 14], "texture": "#CopycatShell"}
 			}
 		},
 		{
 			"name": "Side_1",
 			"from": [0, 2, 0],
 			"to": [2, 14, 16],
-			"rotation": {"angle": 0, "axis": "y", "origin": [0, 2, 0]},
 			"faces": {
 				"north": {"uv": [14, 2, 16, 14], "texture": "#CopycatShell"},
 				"east": {"uv": [0, 2, 16, 14], "texture": "#CopycatShell"},
@@ -36,7 +58,6 @@
 			"name": "Side_2",
 			"from": [14, 2, 0],
 			"to": [16, 14, 16],
-			"rotation": {"angle": 0, "axis": "y", "origin": [14, 2, 0]},
 			"faces": {
 				"north": {"uv": [0, 2, 2, 14], "texture": "#CopycatShell"},
 				"east": {"uv": [0, 2, 16, 14], "texture": "#CopycatShell"},
@@ -55,6 +76,16 @@
 				"west": {"uv": [0, 14, 16, 16], "texture": "#CopycatShell"},
 				"up": {"uv": [0, 0, 16, 16], "texture": "#CopycatShell"},
 				"down": {"uv": [0, 0, 16, 16], "rotation": 180, "texture": "#CopycatShell"}
+			}
+		},
+		{
+			"name": "Core",
+			"from": [2, 2, 0.95],
+			"to": [14, 14, 15.05],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 0, -0.05]},
+			"faces": {
+				"north": {"uv": [2, 2, 14, 14], "texture": "#CopycatShell"},
+				"south": {"uv": [2, 2, 14, 14], "texture": "#CopycatShell"}
 			}
 		},
 		{
@@ -108,17 +139,17 @@
 	"groups": [
 		{
 			"name": "original",
-			"origin": [0, 0, 0],
+			"origin": [0, 0, 2],
 			"scope": 0,
 			"color": 0,
-			"children": [0]
+			"children": [0, 1, 2, 3]
 		},
 		{
 			"name": "copycat",
 			"origin": [0, 0, 0],
 			"scope": 0,
 			"color": 0,
-			"children": [1, 2, 3, 4]
+			"children": [4, 5, 6, 7, 8]
 		}
 	]
 }
