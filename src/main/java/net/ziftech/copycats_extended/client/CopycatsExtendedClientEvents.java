@@ -13,7 +13,6 @@ import com.simibubi.create.content.kinetics.gearbox.GearboxRenderer;
 import com.simibubi.create.content.kinetics.gearbox.GearboxVisual;
 import com.simibubi.create.content.kinetics.saw.SawBlock;
 import com.simibubi.create.content.kinetics.saw.SawVisual;
-import com.simibubi.create.content.logistics.depot.DepotRenderer;
 import com.simibubi.create.content.kinetics.transmission.SplitShaftRenderer;
 import com.simibubi.create.content.kinetics.transmission.SplitShaftVisual;
 import com.simibubi.create.content.contraptions.wrench.RadialWrenchMenu;
@@ -39,6 +38,7 @@ import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 import net.ziftech.copycats_extended.CopycatsExtended;
+import net.ziftech.copycats_extended.client.CopycatDepotRenderer;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.CHAIN_DRIVE.CopycatChainDriveBlock;
 import net.ziftech.copycats_extended.ponder.CopycatsExtendedPonderPlugin;
 import net.ziftech.copycats_extended.client.model.Blockbench.Blockbench_GroupModel;
@@ -274,7 +274,7 @@ public final class CopycatsExtendedClientEvents {
       context -> com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedCogRenderer.large(context));
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_DRILL.get(), DrillRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_SAW.get(), CopycatSawRenderer::new);
-    event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_DEPOT.get(), DepotRenderer::new);
+    event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_DEPOT.get(), CopycatDepotRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_GEARBOX.get(), GearboxRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_CHAIN_DRIVE.get(), ShaftRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_ADJUSTABLE_CHAIN_GEARSHIFT.get(), ShaftRenderer::new);
