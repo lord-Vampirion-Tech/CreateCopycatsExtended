@@ -157,7 +157,7 @@ public final class CopycatsExtendedClientEvents {
 
   private static void registerDepotModel(ModelEvent.ModifyBakingResult event) {
     registerModel(event, ModBlocks.COPYCAT_DEPOT.get(),
-      new CopycatDepotModelCore(loadModel(event, "copycat_depot")));
+      new CopycatDepotModelCore(loadModel(event, "depot")));
   }
 
   private static void registerGearboxModel(ModelEvent.ModifyBakingResult event) {
