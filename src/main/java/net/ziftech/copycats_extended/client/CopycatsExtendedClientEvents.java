@@ -43,7 +43,6 @@ import net.ziftech.copycats_extended.client.model.Blockbench.Blockbench_GroupMod
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.*;
 import net.ziftech.copycats_extended.registry.ModBlocks;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.CLUTCH.CopycatClutch;
-import net.ziftech.copycats_extended.block.FunctionalCopycats.CHAIN_DRIVE.CopycatChainDriveBlock;
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatEncasingShaftModelCore;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
 
@@ -186,10 +185,10 @@ public final class CopycatsExtendedClientEvents {
     var middleVertical = loadTranslucentModel(event, "encased_chain_drive/middle_vertical");
 
     registerModel(event, block, state -> {
-      var part = state.getValue(CopycatChainDriveBlock.PART);
+      var part = state.getValue(ChainDriveBlock.PART);
       var groups = switch (part) {
         case NONE -> single;
-        case START, END -> state.getValue(CopycatChainDriveBlock.AXIS).isVertical()
+        case START, END -> state.getValue(ChainDriveBlock.AXIS).isVertical()
           ? endVertical : endHorizontal;
         case MIDDLE -> state.getValue(CopycatChainDriveBlock.AXIS).isVertical()
           ? middleVertical : middleHorizontal;
@@ -278,7 +277,7 @@ public final class CopycatsExtendedClientEvents {
 
   public static void registerClientSetup(FMLClientSetupEvent event) {
     PonderIndex.addPlugin(new CopycatsExtendedPonderPlugin());
-    RadialWrenchMenu.registerRotationProperty(CopycatClutch.SHOW_INDICATORS, "Indicators");
+    RadialWrenchMenu.registerRotationProperty(net.ziftech.copycats_extended.block.FunctionalCopycats.FunctionalCopycatProperties.SHOW_INDICATORS, "Indicators");
 
     event.enqueueWork(() -> {
       SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_ENCASED_COGWHEEL.get())
