@@ -60,7 +60,11 @@ public class ModBlocks {
     "copycat_saw",
     () -> new CopycatSawBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL).strength(1.5F, 6.0F).noOcclusion())
   );
-  public static final DeferredBlock<CopycatDepotBlock> COPYCAT_DEPOT = BLOCKS.register(\n    "copycat_depot",\n    () -> new CopycatDepotBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).noOcclusion())\n  );\n  public static final DeferredBlock<CopycatGearboxBlock> COPYCAT_GEARBOX = BLOCKS.register(
+  public static final DeferredBlock<CopycatDepotBlock> COPYCAT_DEPOT = BLOCKS.register(
+    "copycat_depot",
+    () -> new CopycatDepotBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).noOcclusion())
+  );
+  public static final DeferredBlock<CopycatGearboxBlock> COPYCAT_GEARBOX = BLOCKS.register(
     "copycat_gearbox",
     () -> new CopycatGearboxBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL).strength(1.5F, 6.0F).noOcclusion())
   );
