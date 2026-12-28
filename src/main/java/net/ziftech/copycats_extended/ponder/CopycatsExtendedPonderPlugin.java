@@ -42,6 +42,15 @@ public class CopycatsExtendedPonderPlugin implements PonderPlugin {
       .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_mechanical_press"))
       .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_mechanical_mixer"));
 
+    helper.addToTag(AllCreatePonderTags.LOGISTICS)
+      .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_depot"));
+
+    helper.addToTag(AllCreatePonderTags.ARM_TARGETS)
+      .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_depot"));
+
+    helper.addToTag(AllCreatePonderTags.DISPLAY_SOURCES)
+      .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_depot"));
+
     helper.addToTag(AllCreatePonderTags.CONTRAPTION_ACTOR)
       .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_drill"))
       .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_saw"));
@@ -49,6 +58,10 @@ public class CopycatsExtendedPonderPlugin implements PonderPlugin {
 
   @Override
   public void registerScenes(PonderSceneRegistrationHelper<ResourceLocation> helper) {
+    helper.forComponents(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_depot"))
+      .addStoryBoard(createScene("depot"), com.simibubi.create.infrastructure.ponder.scenes.BeltScenes::depot,
+        AllCreatePonderTags.LOGISTICS, AllCreatePonderTags.ARM_TARGETS, AllCreatePonderTags.DISPLAY_SOURCES);
+
     helper.forComponents(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "encased_chain_drive"))
       .addStoryBoard(createScene("chain_drive/relay"), ChainDriveScenes::chainDriveAsRelay, AllCreatePonderTags.KINETIC_RELAYS);
 
