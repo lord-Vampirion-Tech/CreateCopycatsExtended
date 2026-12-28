@@ -1,6 +1,11 @@
+import net.darkhax.curseforgegradle.TaskPublishCurseForge
+
 plugins {
     id 'java-library'
     id 'net.neoforged.moddev' version "${moddevgradle_version}"
+
+    id 'com.modrinth.minotaur' version '2.10.0'
+    id 'net.darkhax.curseforgegradle' version '1.1.27'
 }
 
 version = mod_version
@@ -82,14 +87,14 @@ dependencies {
 
 tasks.withType(ProcessResources).configureEach {
     def replaceProperties = [
-        minecraft_version: minecraft_version,
-        neoforge_version: neoforge_version,
-        mod_id: mod_id,
-        mod_name: mod_name,
-        mod_version: mod_version,
-        mod_authors: mod_authors,
-        mod_description: mod_description,
-        mod_license: mod_license
+            minecraft_version: minecraft_version,
+            neoforge_version : neoforge_version,
+            mod_id           : mod_id,
+            mod_name         : mod_name,
+            mod_version      : mod_version,
+            mod_authors      : mod_authors,
+            mod_description  : mod_description,
+            mod_license      : mod_license
     ]
     inputs.properties replaceProperties
     filesMatching(['META-INF/neoforge.mods.toml', 'pack.mcmeta']) {
@@ -111,4 +116,66 @@ tasks.register('printDependencyInfo') {
         println "Create: ${create_version}"
         println "Create: Copycats+: ${copycats_version}"
     }
+}
+
+
+// Publishing
+def releaseType = mod_version.toString().contains("-alpha") ? "alpha" :
+        mod_version.toString().contains("-beta") ? "beta" : "release"
+
+def releaseChangelog = file("CHANGELOG.md")
+
+if (!releaseChangelog.exists()) {
+    throw new GradleException("CHANGELOG.md is missing!")
+}
+
+// Modrinth
+modrinth {
+    token = findProperty("modrinth_token") ?: System.getenv("MODRINTH_TOKEN")
+
+    dependencies {
+        required.project("create")
+        required.project("copycats")
+    }
+
+    projectId = modrinth_project_id
+    versionNumber = mod_version
+    versionName = "${mod_name} ${mod_version}"
+    versionType = releaseType
+
+    uploadFile = tasks.jar
+
+    gameVersions = [minecraft_version]
+    loaders = ["neoforge"]
+
+    changelog = releaseChangelog.text
+}
+
+// CurseForge
+tasks.register("publishCurseForge",
+        TaskPublishCurseForge) {
+
+    apiToken = findProperty("curseforge_token") ?: System.getenv("CURSEFORGE_TOKEN")
+
+    def mainFile = upload(curseforge_project_id, tasks.jar)
+
+    mainFile.displayName = "${mod_name} ${mod_version}"
+    mainFile.releaseType = releaseType
+    mainFile.changelog = releaseChangelog
+    mainFile.changelogType = "markdown"
+
+    mainFile.addGameVersion(minecraft_version)
+    mainFile.addModLoader("NeoForge")
+    mainFile.addEnvironment("Client", "Server")
+    mainFile.addJavaVersion("Java 21")
+}
+
+// Publish to both platforms
+tasks.register("publishAll") {
+    group = "publishing"
+    description = "Build and publish to Modrinth and CurseForge"
+
+    dependsOn tasks.build
+    dependsOn tasks.modrinth
+    dependsOn tasks.publishCurseForge
 }
