@@ -20,6 +20,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.ziftech.copycats_extended.client.model.Blockbench.Blockbench_GroupModel;
 import net.ziftech.copycats_extended.client.model.Blockbench.Blockbench_GroupModel.GroupModel;
 import net.ziftech.copycats_extended.client.model.Blockbench.Blockbench_GroupModel.Piece;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.FunctionalCopycatProperties;
 
 import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.*;
 
@@ -49,19 +50,29 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
       ? (quad, sprite) -> true
       : originalRotation.apply(state);
 
-    for (Piece piece : groups.originalPieces()) {
-      var offset = vec3(piece.pos_x(), piece.pos_y(), piece.pos_z());
-      var selection = aabb(piece.size_x(), piece.size_y(), piece.size_z())
-        .move(piece.pos_x(), piece.pos_y(), piece.pos_z());
+    for (Piece piece : groups.originalPieces())
+      emitOriginalPiece(context, piece, rotation);
 
-      context.assemblePiece(
-        AssemblyTransform.IDENTITY,
-        offset,
-        selection,
-        cull(piece.cullMask()),
-        rotation
-      );
+    boolean showIndicators = !state.hasProperty(FunctionalCopycatProperties.SHOW_INDICATORS)
+      || state.getValue(FunctionalCopycatProperties.SHOW_INDICATORS);
+    if (showIndicators) {
+      for (Piece piece : groups.indicatorPieces())
+        emitOriginalPiece(context, piece, rotation);
     }
+  }
+
+  private static void emitOriginalPiece(CopycatRenderContext context, Piece piece, QuadTransform rotation) {
+    var offset = vec3(piece.pos_x(), piece.pos_y(), piece.pos_z());
+    var selection = aabb(piece.size_x(), piece.size_y(), piece.size_z())
+      .move(piece.pos_x(), piece.pos_y(), piece.pos_z());
+
+    context.assemblePiece(
+      AssemblyTransform.IDENTITY,
+      offset,
+      selection,
+      cull(piece.cullMask()),
+      rotation
+    );
   }
 
   protected void emitCopycat(CopycatRenderContext context, BlockState state) {
