@@ -42,8 +42,11 @@ final class BlockbenchGroupReader {
     List<Integer> indices = new ArrayList<>();
     collectIndices(selectedGroup.getAsJsonArray("children"), indices);
 
-    if (indices.isEmpty())
+    if (indices.isEmpty()) {
+      if (!required)
+        return List.of();
       throw new IllegalStateException("Blockbench group '" + groupName + "' has no elements");
+    }
 
     Set<Integer> unique = new HashSet<>();
     for (int index : indices) {
