@@ -38,7 +38,6 @@ import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 import net.ziftech.copycats_extended.CopycatsExtended;
-import net.ziftech.copycats_extended.client.CopycatDepotRenderer;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.CHAIN_DRIVE.CopycatChainDriveBlock;
 import net.ziftech.copycats_extended.ponder.CopycatsExtendedPonderPlugin;
 import net.ziftech.copycats_extended.client.model.Blockbench.Blockbench_GroupModel;
