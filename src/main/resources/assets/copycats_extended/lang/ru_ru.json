@@ -7,6 +7,7 @@
   "itemGroup.copycats_extended.mod_name": "Create: Copycats+ | Расширенный",
   "block.copycats_extended.copycat_drill": "Заполняемый механический бур",
   "block.copycats_extended.copycat_saw": "Заполняемая механическая пила",
+  "block.copycats_extended.copycat_depot": "Заполняемый поддон",
   "block.copycats_extended.copycat_gearbox": "Заполняемая угловая передача",
   "item.copycats_extended.vertical_copycat_gearbox": "Заполняемая вертикальная угловая передача",
   "block.copycats_extended.copycat_clutch": "Заполняемое сцепление",
