@@ -33,6 +33,7 @@ public final class Blockbench_GroupModel {
   public record GroupModel(
     BakedModel originalModel,
     List<Piece> originalPieces,
+    List<Piece> indicatorPieces,
     List<Piece> copycatPieces
   ) {}
 
