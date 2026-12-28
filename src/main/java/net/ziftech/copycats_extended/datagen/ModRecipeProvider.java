@@ -32,6 +32,7 @@ public class ModRecipeProvider extends RecipeProvider {
     generateCopycatRecipes(List.of(
       Map.entry(ModItems.COPYCAT_DRILL, "create:mechanical_drill"),
       Map.entry(ModItems.COPYCAT_SAW, "create:mechanical_saw"),
+      Map.entry(ModItems.COPYCAT_DEPOT, "create:depot"),
       Map.entry(ModItems.COPYCAT_GEARBOX, "create:gearbox"),
       Map.entry(ModItems.COPYCAT_CLUTCH, "create:clutch"),
       Map.entry(ModItems.COPYCAT_CHAIN_DRIVE, "create:encased_chain_drive"),
