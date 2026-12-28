@@ -50,10 +50,6 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class CopycatChainDriveBlock extends ChainDriveBlock implements ICopycatBlock {
-  public static final net.minecraft.world.level.block.state.properties.Property<ChainDriveBlock.Part> PART = ChainDriveBlock.PART;
-  public static final net.minecraft.world.level.block.state.properties.BooleanProperty CONNECTED_ALONG_FIRST_COORDINATE =
-      ChainDriveBlock.CONNECTED_ALONG_FIRST_COORDINATE;
-
   public CopycatChainDriveBlock(Properties properties) {
     super(properties);
   }
