@@ -1,7 +1,5 @@
 package net.ziftech.copycats_extended.block.FunctionalCopycats.DEPOT;
 
-import java.util.List;
-
 import com.copycatsplus.copycats.foundation.copycat.ICopycatBlock;
 import com.copycatsplus.copycats.utility.InteractionUtils;
 import com.simibubi.create.content.logistics.depot.DepotBlock;
@@ -14,9 +12,7 @@ import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.BlockAndTintGetter;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
@@ -25,7 +21,6 @@ import net.minecraft.world.phys.HitResult;
 
 import net.ziftech.copycats_extended.block.FunctionalCopycats.FunctionalCopycatBlock;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
-import net.ziftech.copycats_extended.registry.ModItems;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -35,8 +30,9 @@ public class CopycatDepotBlock extends DepotBlock implements ICopycatBlock {
   }
 
   @Override
+  @SuppressWarnings("unchecked")
   public Class<com.simibubi.create.content.logistics.depot.DepotBlockEntity> getBlockEntityClass() {
-    return com.simibubi.create.content.logistics.depot.DepotBlockEntity.class;
+    return (Class<com.simibubi.create.content.logistics.depot.DepotBlockEntity>) (Class<?>) CopycatDepotBlockEntity.class;
   }
 
   @Override
