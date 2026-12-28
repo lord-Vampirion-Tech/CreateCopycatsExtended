@@ -236,12 +236,14 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
       EntryType.STATIC
     ));
 
-    entries.add(new ModelEntry(
-      MATERIAL_KEY,
-      ModelGetter.MATERIAL,
-      this,
-      EntryType.COPYCAT
-    ));
+    if (!groups.copycatPieces().isEmpty()) {
+      entries.add(new ModelEntry(
+        MATERIAL_KEY,
+        ModelGetter.MATERIAL,
+        this,
+        EntryType.COPYCAT
+      ));
+    }
   }
 
   @Override
