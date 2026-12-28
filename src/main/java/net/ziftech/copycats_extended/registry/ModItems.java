@@ -58,7 +58,9 @@ public final class ModItems {
     CopycatCharacteristics.COPYCAT, CopycatCharacteristics.FUNCTIONAL);
   public static final DeferredItem<BlockItem> COPYCAT_SAW = newItem("copycat_saw", ModBlocks.COPYCAT_SAW,
     CopycatCharacteristics.COPYCAT, CopycatCharacteristics.FUNCTIONAL);
-  public static final DeferredItem<BlockItem> COPYCAT_DEPOT = newItem("copycat_depot", ModBlocks.COPYCAT_DEPOT,\n    CopycatCharacteristics.COPYCAT, CopycatCharacteristics.FUNCTIONAL);\n  public static final DeferredItem<BlockItem> COPYCAT_GEARBOX = newItem("copycat_gearbox", ModBlocks.COPYCAT_GEARBOX,
+  public static final DeferredItem<BlockItem> COPYCAT_DEPOT = newItem("copycat_depot", ModBlocks.COPYCAT_DEPOT,
+    CopycatCharacteristics.COPYCAT, CopycatCharacteristics.FUNCTIONAL);
+  public static final DeferredItem<BlockItem> COPYCAT_GEARBOX = newItem("copycat_gearbox", ModBlocks.COPYCAT_GEARBOX,
     CopycatCharacteristics.COPYCAT, CopycatCharacteristics.FUNCTIONAL);
   public static final DeferredItem<VerticalCopycatGearboxItem> VERTICAL_COPYCAT_GEARBOX = ITEMS.register(
     "vertical_copycat_gearbox",
