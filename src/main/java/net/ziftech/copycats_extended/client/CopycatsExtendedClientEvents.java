@@ -30,6 +30,7 @@ import net.createmod.ponder.foundation.PonderTooltipHandler;
 
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.fml.ModList;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
@@ -49,6 +50,9 @@ import net.ziftech.copycats_extended.registry.ModBlockEntities;
 
 public final class CopycatsExtendedClientEvents {
   public static void register(IEventBus modEventBus) {
+    if (ModList.get().isLoaded("create_connected"))
+      CreateConnectedClientEvents.register(modEventBus);
+
     modEventBus.addListener(CopycatsExtendedClientEvents::modifyBakingResult);
     modEventBus.addListener(CopycatsExtendedClientEvents::registerBlockEntityRenderers);
     modEventBus.addListener(CopycatsExtendedClientEvents::registerClientSetup);
