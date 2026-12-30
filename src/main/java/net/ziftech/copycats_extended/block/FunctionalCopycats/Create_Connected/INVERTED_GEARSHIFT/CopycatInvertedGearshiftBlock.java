@@ -110,7 +110,7 @@ public class CopycatInvertedGearshiftBlock extends GearshiftBlock implements ICo
       @Nullable Player player) {
     BlockState material = ICopycatBlock.getMaterial(level, pos);
     if (com.simibubi.create.AllBlocks.COPYCAT_BASE.has(material) || player != null && player.isShiftKeyDown())
-      return new ItemStack(ModItems.COPYCAT_INVERTED_GEARSHIFT.get());
+      return new ItemStack(net.ziftech.copycats_extended.registry.CreateConnectedRegistration.COPYCAT_INVERTED_GEARSHIFT_ITEM.get());
     return material.getCloneItemStack(target, level, pos, player);
   }
 
