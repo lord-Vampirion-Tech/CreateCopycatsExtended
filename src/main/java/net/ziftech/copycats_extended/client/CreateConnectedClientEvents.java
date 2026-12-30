@@ -4,8 +4,7 @@ import com.copycatsplus.copycats.foundation.copycat.ICopycatBlock;
 import com.copycatsplus.copycats.foundation.copycat.model.CopycatModelCore;
 import com.simibubi.create.content.kinetics.transmission.SplitShaftRenderer;
 import com.simibubi.create.content.kinetics.transmission.SplitShaftVisual;
-import com.simibubi.create.content.kinetics.gearbox.GearboxRenderer;
-import com.simibubi.create.content.kinetics.gearbox.GearboxVisual;
+
 import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
 
 import net.minecraft.client.renderer.block.BlockModelShaper;
@@ -115,7 +114,7 @@ public final class CreateConnectedClientEvents {
 
   private static void registerClientSetup(FMLClientSetupEvent event) {
     event.enqueueWork(() -> {
-      SimpleBlockEntityVisualizer.builder(CreateConnectedRegistration.COPYCAT_PARALLEL_GEARBOX_ENTITY.get())\n        .factory(GearboxVisual::new)\n        .skipVanillaRender(be -> false)\n        .apply();\n      SimpleBlockEntityVisualizer.builder(CreateConnectedRegistration.COPYCAT_SIX_WAY_GEARBOX_ENTITY.get())\n        .factory(GearboxVisual::new)\n        .skipVanillaRender(be -> false)\n        .apply();\n      SimpleBlockEntityVisualizer.builder(CreateConnectedRegistration.COPYCAT_INVERTED_GEARSHIFT_ENTITY.get())
+      SimpleBlockEntityVisualizer.builder(CreateConnectedRegistration.COPYCAT_PARALLEL_GEARBOX_ENTITY.get())\n        .factory(SplitShaftVisual::new)\n        .skipVanillaRender(be -> false)\n        .apply();\n      SimpleBlockEntityVisualizer.builder(CreateConnectedRegistration.COPYCAT_SIX_WAY_GEARBOX_ENTITY.get())\n        .factory(GearboxVisual::new)\n        .skipVanillaRender(be -> false)\n        .apply();\n      SimpleBlockEntityVisualizer.builder(CreateConnectedRegistration.COPYCAT_INVERTED_GEARSHIFT_ENTITY.get())
         .factory(SplitShaftVisual::new)
         .skipVanillaRender(be -> false)
         .apply();
