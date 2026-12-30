@@ -43,9 +43,9 @@ public class CopycatEncasedCogwheelBlock extends EncasedCogwheelBlock
     implements IBE<SimpleKineticBlockEntity>, ICopycatBlock {
 
   public CopycatEncasedCogwheelBlock(boolean large, Properties properties) {
-    super(properties, large, (large
+    super(properties, large, () -> (large
       ? ModBlocks.COPYCAT_ENCASED_LARGE_COGWHEEL
-      : ModBlocks.COPYCAT_ENCASED_COGWHEEL)::get);
+      : ModBlocks.COPYCAT_ENCASED_COGWHEEL).get());
   }
 
   @SuppressWarnings("unchecked")
@@ -72,10 +72,10 @@ public class CopycatEncasedCogwheelBlock extends EncasedCogwheelBlock
     return super.onSneakWrenched(state, context);
   }
 
-//  @Override
-//  public ItemRequirement getRequiredItems(BlockState state, net.minecraft.world.level.block.entity.BlockEntity be) {
-//    return super.getRequiredItems(state, be);
-//  }
+  @Override
+  public ItemRequirement getRequiredItems(BlockState state, net.minecraft.world.level.block.entity.BlockEntity be) {
+    return super.getRequiredItems(state, be);
+  }
 
   @Override
   public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
