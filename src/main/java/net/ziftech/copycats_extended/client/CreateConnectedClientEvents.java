@@ -2,6 +2,10 @@ package net.ziftech.copycats_extended.client;
 
 import com.copycatsplus.copycats.foundation.copycat.ICopycatBlock;
 import com.copycatsplus.copycats.foundation.copycat.model.CopycatModelCore;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.PARALLEL_GEARBOX.CopycatParallelGearboxRenderer;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.PARALLEL_GEARBOX.CopycatParallelGearboxVisual;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.SIX_WAY_GEARBOX.CopycatSixWayGearboxRenderer;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.SIX_WAY_GEARBOX.CopycatSixWayGearboxVisual;
 import com.simibubi.create.content.kinetics.transmission.SplitShaftRenderer;
 import com.simibubi.create.content.kinetics.transmission.SplitShaftVisual;
 
@@ -102,8 +106,8 @@ public final class CreateConnectedClientEvents {
   }
 
   private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-    event.registerBlockEntityRenderer(CreateConnectedRegistration.COPYCAT_PARALLEL_GEARBOX_ENTITY.get(), SplitShaftRenderer::new);
-    event.registerBlockEntityRenderer(CreateConnectedRegistration.COPYCAT_SIX_WAY_GEARBOX_ENTITY.get(), SplitShaftRenderer::new);
+    event.registerBlockEntityRenderer(CreateConnectedRegistration.COPYCAT_PARALLEL_GEARBOX_ENTITY.get(), CopycatParallelGearboxRenderer::new);
+    event.registerBlockEntityRenderer(CreateConnectedRegistration.COPYCAT_SIX_WAY_GEARBOX_ENTITY.get(), CopycatSixWayGearboxRenderer::new);
     event.registerBlockEntityRenderer(
       CreateConnectedRegistration.COPYCAT_INVERTED_GEARSHIFT_ENTITY.get(),
       SplitShaftRenderer::new
