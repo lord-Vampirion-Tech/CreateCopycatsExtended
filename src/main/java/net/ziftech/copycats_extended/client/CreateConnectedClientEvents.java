@@ -22,7 +22,7 @@ import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.client.model.Blockbench.Blockbench_GroupModel;
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.Create_Connected.INVERTED_CLUTCH.CopycatInvertedClutchModelCore;
 import net.ziftech.copycats_extended.registry.CreateConnectedRegistration;
-import net.ziftech.copycats_extended.client.model.FUNCTIONALS.Create_Connected.INVERTED_GEARSHIFT.CopycatInvertedGearshiftModelCore;
+import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatInvertedGearshiftModelCore;
 
 public final class CreateConnectedClientEvents {
   private CreateConnectedClientEvents() {}
@@ -83,18 +83,26 @@ public final class CreateConnectedClientEvents {
 
   private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
     event.registerBlockEntityRenderer(
+      CreateConnectedRegistration.COPYCAT_INVERTED_GEARSHIFT_ENTITY.get(),
+      SplitShaftRenderer::new
+    );
+    event.registerBlockEntityRenderer(
       CreateConnectedRegistration.COPYCAT_INVERTED_CLUTCH_ENTITY.get(),
       SplitShaftRenderer::new
     );
   }
 
   private static void registerClientSetup(FMLClientSetupEvent event) {
-    event.enqueueWork(() -> SimpleBlockEntityVisualizer
-      .builder(CreateConnectedRegistration.COPYCAT_INVERTED_CLUTCH_ENTITY.get())
-      .factory(SplitShaftVisual::new)
-      .skipVanillaRender(be -> false)
-      .apply()
-    );
+    event.enqueueWork(() -> {
+      SimpleBlockEntityVisualizer.builder(CreateConnectedRegistration.COPYCAT_INVERTED_GEARSHIFT_ENTITY.get())
+        .factory(SplitShaftVisual::new)
+        .skipVanillaRender(be -> false)
+        .apply();
+      SimpleBlockEntityVisualizer.builder(CreateConnectedRegistration.COPYCAT_INVERTED_CLUTCH_ENTITY.get())
+        .factory(SplitShaftVisual::new)
+        .skipVanillaRender(be -> false)
+        .apply();
+    });
   }
 
   private static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
