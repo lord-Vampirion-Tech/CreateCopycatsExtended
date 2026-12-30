@@ -31,6 +31,8 @@ public class ModCreativeModeTabs {
           output.accept(CreateConnectedRegistration.COPYCAT_INVERTED_GEARSHIFT_ITEM.get());
           output.accept(CreateConnectedRegistration.COPYCAT_PARALLEL_GEARBOX_ITEM.get());
           output.accept(CreateConnectedRegistration.COPYCAT_SIX_WAY_GEARBOX_ITEM.get());
+          output.accept(CreateConnectedRegistration.VERTICAL_COPYCAT_PARALLEL_GEARBOX_ITEM.get());
+          output.accept(CreateConnectedRegistration.VERTICAL_COPYCAT_SIX_WAY_GEARBOX_ITEM.get());
         }
       })
       .build()
