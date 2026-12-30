@@ -113,8 +113,36 @@ return InteractionUtils.sequentialItem(
   @Override
   public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos,
       @Nullable Player player) {
-BlockState material = ICopycatBlock.getMaterial(level, pos);
+    BlockState material = ICopycatBlock.getMaterial(level, pos);
     if (com.simibubi.create.AllBlocks.COPYCAT_BASE.has(material) || player != null && player.isShiftKeyDown())
-      return new ItemStack(ModItems.COPYCAT_MECHANICAL_PRESS.get());
+      return super.getCloneItemStack(level, pos, state);
     return material.getCloneItemStack(target, level, pos, player);
-  
+  }
+
+  @Override
+  public boolean canToggleCT(BlockState state, BlockAndTintGetter level, BlockPos pos) {
+    return false;
+  }
+
+  @Override
+  public boolean isIgnoredConnectivitySide(BlockAndTintGetter reader, BlockState state, Direction face,
+      BlockPos fromPos, BlockPos toPos, BlockState toState) {
+    return true;
+  }
+
+  @Override
+  public boolean canOcclude(BlockGetter level, BlockState state, BlockPos pos) {
+    return false;
+  }
+
+  @Override
+  public SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos,
+      @Nullable net.minecraft.world.entity.Entity entity) {
+    return ICopycatBlock.getMaterial(level, pos).getSoundType();
+  }
+
+  @Override
+  public float getExplosionResistance(BlockState state, BlockGetter level, BlockPos pos, Explosion explosion) {
+    return ICopycatBlock.getMaterial(level, pos).getExplosionResistance(level, pos, explosion);
+  }
+}
