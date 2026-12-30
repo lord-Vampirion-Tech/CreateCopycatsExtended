@@ -280,7 +280,6 @@ return InteractionUtils.sequential(
       () -> super.useWithoutItem(state, level, pos, player, hit)
     );
   }
-
   @Override public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
       Player player, InteractionHand hand, BlockHitResult hit) {
 return InteractionUtils.sequentialItem(
@@ -288,7 +287,6 @@ return InteractionUtils.sequentialItem(
       () -> super.useItemOn(stack, state, level, pos, player, hand, hit)
     );
   }
-
   @Override public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
     super.setPlacedBy(level, pos, state, placer, stack);
     ICopycatBlock.super.setPlacedBy(level, pos, state, placer, stack);
@@ -301,4 +299,77 @@ BlockState material = ICopycatBlock.getMaterial(level, pos);
     if (com.simibubi.create.AllBlocks.COPYCAT_BASE.has(material) || player != null && player.isShiftKeyDown())
       return new ItemStack(ModItems.COPYCAT_CHAIN_DRIVE.get());
     return material.getCloneItemStack(target, level, pos, player);
-  
+  }
+  @Override public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
+    ICopycatBlock.super.onRemove(state, level, pos, newState, moving, super::onRemove);
+  }
+  @Override public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+    super.playerWillDestroy(level, pos, state, player);
+    ICopycatBlock.super.playerWillDestroy(level, pos, state, player);
+    return state;
+  }
+  @Override public boolean canToggleCT(BlockState state, BlockAndTintGetter level, BlockPos pos) { return true; }
+
+  @Override
+  public boolean isIgnoredConnectivitySide(BlockAndTintGetter reader, BlockState state, Direction face,
+      BlockPos fromPos, @Nullable BlockPos toPos, @Nullable BlockState toState) {
+    if (CopycatExternalContext.isForBlockingLogic())
+      return false;
+    if (toPos == null || !hasMatchingChainDriveMaterial(reader, fromPos, toPos))
+      return true;
+    return ICopycatBlock.super.isIgnoredConnectivitySide(reader, state, face, fromPos, toPos, toState);
+  }
+
+  @Override
+  public boolean canConnectTexturesToward(BlockAndTintGetter reader, BlockPos fromPos, BlockPos toPos,
+      BlockState fromState) {
+    return hasMatchingChainDriveMaterial(reader, fromPos, toPos)
+        && ICopycatBlock.super.canConnectTexturesToward(reader, fromPos, toPos, fromState);
+  }
+
+  private static boolean hasMatchingChainDriveMaterial(BlockAndTintGetter reader, BlockPos fromPos, BlockPos toPos) {
+    BlockState targetState = reader.getBlockState(toPos);
+    if (targetState.getBlock() instanceof CopycatChainDriveBlock) {
+      if (!(reader.getBlockEntity(fromPos) instanceof ICopycatBlockEntity from)
+          || !(reader.getBlockEntity(toPos) instanceof ICopycatBlockEntity to))
+        return false;
+      return from.isCTEnabled() && to.isCTEnabled()
+          && from.getMaterial().equals(to.getMaterial());
+    }
+    return targetState.getBlock() instanceof ChainDriveBlock;
+  }
+  @Override public boolean canOcclude(BlockGetter level, BlockState state, BlockPos pos) { return false; }
+  @Override public SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos, @Nullable net.minecraft.world.entity.Entity entity) {
+    return ICopycatBlock.getMaterial(level, pos).getSoundType();
+  }
+  @Override public int getLightEmission(BlockState state, BlockGetter level, BlockPos pos) {
+    return level.getAuxLightManager(pos) != null ? level.getAuxLightManager(pos).getLightAt(pos) : super.getLightEmission(state, level, pos);
+  }
+  @Override public float getExplosionResistance(BlockState state, BlockGetter level, BlockPos pos, Explosion explosion) {
+    return ICopycatBlock.getMaterial(level, pos).getExplosionResistance(level, pos, explosion);
+  }
+  @Override public float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
+    return ICopycatBlock.getMaterial(level, pos).getDestroyProgress(player, level, pos);
+  }
+  @Override public boolean canHarvestBlock(BlockState state, BlockGetter level, BlockPos pos, Player player) {
+    return ICopycatBlock.getMaterial(level, pos).canHarvestBlock(level, pos, player);
+  }
+  @Override public float getFriction(BlockState state, LevelReader level, BlockPos pos, net.minecraft.world.entity.Entity entity) {
+    return ICopycatBlock.getMaterial(level, pos).getFriction(level, pos, entity);
+  }
+  @Override public boolean addLandingEffects(BlockState state, ServerLevel level, BlockPos pos, BlockState state2, LivingEntity entity, int particles) {
+    return ICopycatBlock.getMaterial(level, pos).addLandingEffects(level, pos, state2, entity, particles);
+  }
+  @Override public boolean addRunningEffects(BlockState state, Level level, BlockPos pos, net.minecraft.world.entity.Entity entity) {
+    return ICopycatBlock.getMaterial(level, pos).addRunningEffects(level, pos, entity);
+  }
+  @Override public float getEnchantPowerBonus(BlockState state, LevelReader level, BlockPos pos) {
+    return ICopycatBlock.getMaterial(level, pos).getEnchantPowerBonus(level, pos);
+  }
+  @Override public boolean canEntityDestroy(BlockState state, BlockGetter level, BlockPos pos, net.minecraft.world.entity.Entity entity) {
+    return ICopycatBlock.getMaterial(level, pos).canEntityDestroy(level, pos, entity);
+  }
+  @Override public void fallOn(Level level, BlockState state, BlockPos pos, net.minecraft.world.entity.Entity entity, float distance) {
+    ICopycatBlock.getMaterial(level, pos).getBlock().fallOn(level, ICopycatBlock.getMaterial(level, pos), pos, entity, distance);
+  }
+}
