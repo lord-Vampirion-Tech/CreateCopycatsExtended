@@ -1,8 +1,8 @@
-package net.ziftech.copycats_extended.block.FunctionalCopycats.COPYCATSIXWAYGEARBOX;
+package net.ziftech.copycats_extended.block.FunctionalCopycats.SIX_WAY_GEARBOX;
 
 import com.copycatsplus.copycats.foundation.copycat.ICopycatBlockEntity;
 import com.copycatsplus.copycats.foundation.copycat.model.neoforge.CopycatModelNeoForge;
-import com.simibubi.create.content.kinetics.gearbox.GearboxBlockEntity;
+import com.simibubi.create.content.kinetics.transmission.SplitShaftBlockEntity;
 import com.simibubi.create.content.schematics.requirement.ItemRequirement;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.data.ModelData;
 import net.ziftech.copycats_extended.registry.CreateConnectedRegistration;
 
-public class CopycatSixWayGearboxBlockEntity extends GearboxBlockEntity implements ICopycatBlockEntity {
+public class CopycatSixWayGearboxBlockEntity extends SplitShaftBlockEntity implements ICopycatBlockEntity {
   protected BlockState material;
   protected ItemStack consumedItem;
 
