@@ -11,6 +11,7 @@
   "block.copycats_extended.copycat_gearbox": "Заполняемая угловая передача",
   "item.copycats_extended.vertical_copycat_gearbox": "Заполняемая вертикальная угловая передача",
   "block.copycats_extended.copycat_clutch": "Заполняемое сцепление",
+  "block.copycats_extended.copycat_inverted_clutch": "Заполняемое инвертированное сцепление",
   "block.copycats_extended.encased_chain_drive": "Заполняемый цепной привод в корпусе",
   "block.copycats_extended.adjustable_chain_gearshift": "Заполняемая регулируемая цепная коробка передач",
   "block.copycats_extended.copycat_gearshift": "Заполняемая реверсивная передача передач",
