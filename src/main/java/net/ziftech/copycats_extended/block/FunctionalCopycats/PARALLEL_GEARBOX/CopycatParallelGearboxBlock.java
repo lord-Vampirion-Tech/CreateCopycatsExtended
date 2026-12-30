@@ -105,7 +105,7 @@ public class CopycatParallelGearboxBlock extends RotatedPillarKineticBlock imple
 
   @Override
   public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
-    return List.of(new ItemStack(ModItems.COPYCAT_PARALLEL_GEARBOX.get()));
+    return List.of(new ItemStack(CreateConnectedRegistration.COPYCAT_PARALLEL_GEARBOX_ITEM.get()));
   }
 
   @Override
@@ -113,7 +113,7 @@ public class CopycatParallelGearboxBlock extends RotatedPillarKineticBlock imple
       @Nullable Player player) {
     BlockState material = ICopycatBlock.getMaterial(level, pos);
     if (com.simibubi.create.AllBlocks.COPYCAT_BASE.has(material) || player != null && player.isShiftKeyDown())
-      return new ItemStack(ModItems.COPYCAT_PARALLEL_GEARBOX.get());
+      return new ItemStack(CreateConnectedRegistration.COPYCAT_PARALLEL_GEARBOX_ITEM.get());
     return material.getCloneItemStack(target, level, pos, player);
   }
 
