@@ -25,6 +25,7 @@ import net.minecraft.world.phys.HitResult;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.FunctionalCopycatProperties;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
 
+import net.ziftech.copycats_extended.registry.ModItems;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
