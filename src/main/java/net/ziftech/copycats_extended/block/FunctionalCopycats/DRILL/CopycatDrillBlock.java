@@ -69,6 +69,11 @@ public class CopycatDrillBlock extends DrillBlock implements ICopycatBlock {
     return ICopycatBlock.getAppearance(this, state, level, pos, side, queryState, queryPos);
   }
   @Override
+  public InteractionResult onWrenched(BlockState state, UseOnContext context) {
+    return super.onWrenched(state, context);
+  }
+
+  @Override
   public InteractionResult onSneakWrenched(BlockState state, UseOnContext context) {
     return FunctionalCopycatProperties.onSneakWrenched(
       state,
