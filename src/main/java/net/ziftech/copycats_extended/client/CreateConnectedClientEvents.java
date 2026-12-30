@@ -6,6 +6,10 @@ import net.ziftech.copycats_extended.block.FunctionalCopycats.PARALLEL_GEARBOX.C
 import net.ziftech.copycats_extended.block.FunctionalCopycats.PARALLEL_GEARBOX.CopycatParallelGearboxVisual;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.SIX_WAY_GEARBOX.CopycatSixWayGearboxRenderer;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.SIX_WAY_GEARBOX.CopycatSixWayGearboxVisual;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.PARALLEL_GEARBOX.CopycatParallelGearboxRenderer;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.PARALLEL_GEARBOX.CopycatParallelGearboxVisual;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.SIX_WAY_GEARBOX.CopycatSixWayGearboxRenderer;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.SIX_WAY_GEARBOX.CopycatSixWayGearboxVisual;
 import com.simibubi.create.content.kinetics.transmission.SplitShaftRenderer;
 import com.simibubi.create.content.kinetics.transmission.SplitShaftVisual;
 
@@ -120,7 +124,10 @@ public final class CreateConnectedClientEvents {
 
   private static void registerClientSetup(FMLClientSetupEvent event) {
     event.enqueueWork(() -> {
-      SimpleBlockEntityVisualizer.builder(CreateConnectedRegistration.COPYCAT_PARALLEL_GEARBOX_ENTITY.get())\n        .factory(SplitShaftVisual::new)\n        .skipVanillaRender(be -> false)\n        .apply();\n      SimpleBlockEntityVisualizer.builder(CreateConnectedRegistration.COPYCAT_SIX_WAY_GEARBOX_ENTITY.get())\n        .factory(SplitShaftVisual::new)\n        .skipVanillaRender(be -> false)\n        .apply();\n      SimpleBlockEntityVisualizer.builder(CreateConnectedRegistration.COPYCAT_INVERTED_GEARSHIFT_ENTITY.get())
+      SimpleBlockEntityVisualizer.builder(CreateConnectedRegistration.COPYCAT_PARALLEL_GEARBOX_ENTITY.get())
+        .factory(CopycatParallelGearboxVisual::new)
+        .skipVanillaRender(be -> false)
+        .apply();\n      SimpleBlockEntityVisualizer.builder(CreateConnectedRegistration.COPYCAT_SIX_WAY_GEARBOX_ENTITY.get())\n        .factory(SplitShaftVisual::new)\n        .skipVanillaRender(be -> false)\n        .apply();\n      SimpleBlockEntityVisualizer.builder(CreateConnectedRegistration.COPYCAT_INVERTED_GEARSHIFT_ENTITY.get())
         .factory(SplitShaftVisual::new)
         .skipVanillaRender(be -> false)
         .apply();
