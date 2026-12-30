@@ -19,7 +19,7 @@ public class CopycatInvertedGearshiftEntity extends GearshiftBlockEntity impleme
   protected ItemStack consumedItem;
 
   public CopycatInvertedGearshiftEntity(BlockPos pos, BlockState state) {
-    super(ModBlockEntities.COPYCAT_INVERTED_GEARSHIFT.get(), pos, state);
+    super(net.ziftech.copycats_extended.registry.CreateConnectedRegistration.COPYCAT_INVERTED_GEARSHIFT_ENTITY.get(), pos, state);
     ICopycatBlockEntity.super.init();
   }
 
