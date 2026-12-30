@@ -52,6 +52,11 @@ public class CopycatDepotBlock extends DepotBlock implements ICopycatBlock {
   }
 
 @Override
+  @Override
+  public InteractionResult onWrenched(BlockState state, UseOnContext context) {
+    return super.onWrenched(state, context);
+  }
+
   public InteractionResult onSneakWrenched(BlockState state, UseOnContext context) {
     return FunctionalCopycatProperties.onSneakWrenched(
       state,
