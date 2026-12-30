@@ -50,10 +50,10 @@ public class CopycatDrillBlock extends DrillBlock implements ICopycatBlock {
     super(properties);
   }
 
-//  @Override
-//  protected void createBlockStateDefinition(StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
-//    super.createBlockStateDefinition(builder);
-//  }
+  @Override
+  protected void createBlockStateDefinition(StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
+    super.createBlockStateDefinition(builder);
+  }
 
   @SuppressWarnings("unchecked")
   @Override
@@ -87,7 +87,6 @@ return InteractionUtils.sequential(
       () -> super.useWithoutItem(state, level, pos, player, hit)
     );
   }
-
   @Override public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
     return InteractionUtils.sequentialItem(() -> ICopycatBlock.super.useItemOn(stack, state, level, pos, player, hand, hit), () -> useDrillPlacement(stack, state, level, pos, player, hand, hit));
   }
