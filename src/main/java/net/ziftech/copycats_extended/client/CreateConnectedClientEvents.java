@@ -28,7 +28,8 @@ import net.ziftech.copycats_extended.client.model.Blockbench.Blockbench_GroupMod
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.Create_Connected.INVERTED_CLUTCH.CopycatInvertedClutchModelCore;
 import net.ziftech.copycats_extended.registry.CreateConnectedRegistration;
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatInvertedGearshiftModelCore;
-import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatGearboxModelCore;
+import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatParallelGearboxModelCore;
+import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatSixWayGearboxModelCore;
 
 public final class CreateConnectedClientEvents {
   private CreateConnectedClientEvents() {}
@@ -62,8 +63,10 @@ public final class CreateConnectedClientEvents {
         CopycatModelCore.createModel(originalModel, gearshiftCore)
       );
     }
-    registerGearboxModel(event, CreateConnectedRegistration.COPYCAT_PARALLEL_GEARBOX.get(), "parallel_gearbox");
-    registerGearboxModel(event, CreateConnectedRegistration.COPYCAT_SIX_WAY_GEARBOX.get(), "six_way_gearbox");
+    registerGearboxModel(event, CreateConnectedRegistration.COPYCAT_PARALLEL_GEARBOX.get(), "parallel_gearbox",
+      CopycatParallelGearboxModelCore::new);
+    registerGearboxModel(event, CreateConnectedRegistration.COPYCAT_SIX_WAY_GEARBOX.get(), "six_way_gearbox",
+      CopycatSixWayGearboxModelCore::new);
 
     var unpowered = Blockbench_GroupModel.loadModel(
       ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID,
@@ -90,13 +93,18 @@ public final class CreateConnectedClientEvents {
     }
   }
 
-  private static void registerGearboxModel(ModelEvent.ModifyBakingResult event, Block block, String name) {
+  private static void registerGearboxModel(
+    ModelEvent.ModifyBakingResult event,
+    Block block,
+    String name,
+    java.util.function.Function<Blockbench_GroupModel.GroupModel, com.copycatsplus.copycats.foundation.copycat.model.CopycatModelCore> coreFactory
+  ) {
     var groups = Blockbench_GroupModel.loadModel(
       ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID,
         "models/block/create_connected/" + name + "/block.json"),
       event.getTextureGetter()
     );
-    CopycatGearboxModelCore core = new CopycatGearboxModelCore(groups);
+    var core = coreFactory.apply(groups);
     for (BlockState state : block.getStateDefinition().getPossibleStates()) {
       var location = BlockModelShaper.stateToModelLocation(state);
       event.getModels().computeIfPresent(location, (modelLocation, originalModel) ->
