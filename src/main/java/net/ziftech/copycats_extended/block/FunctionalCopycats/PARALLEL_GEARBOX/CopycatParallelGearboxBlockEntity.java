@@ -22,10 +22,13 @@ public class CopycatParallelGearboxBlockEntity extends SplitShaftBlockEntity imp
     ICopycatBlockEntity.super.init();
   }
 
+  public static float getParallelModifier(Direction face, Direction source) {
+    return face.getAxisDirection() == source.getAxisDirection() ? 1 : -1;
+  }
+
   @Override
   public float getRotationSpeedModifier(Direction face) {
-    if (!hasSource()) return 1;
-    return (face.getAxisDirection() == getSourceFacing().getAxisDirection() ? 1 : -1);
+    return hasSource() ? getParallelModifier(face, getSourceFacing()) : 1;
   }
 
   @Override public BlockState getMaterial() { return material; }
