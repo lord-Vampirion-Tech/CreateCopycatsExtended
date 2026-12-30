@@ -82,24 +82,25 @@ public class CopycatAdjustableChainGearshiftBlock extends ChainGearshiftBlock im
 
   @Override
   public InteractionResult onWrenched(BlockState state, UseOnContext context) {
-    return FunctionalCopycatProperties.onWrenched(
-      () -> super.onWrenched(state, context)
-    );
+    return super.onWrenched(state, context);
   }
 
   @Override
   public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-    return InteractionUtils.sequential(
+return InteractionUtils.sequential(
       () -> ICopycatBlock.super.useWithoutItem(state, level, pos, player, hit),
       () -> super.useWithoutItem(state, level, pos, player, hit)
     );
-  }
+  
 
   @Override
   public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
       InteractionHand hand, BlockHitResult hit) {
-    return ICopycatBlock.super.useItemOn(stack, state, level, pos, player, hand, hit);
-  }
+return InteractionUtils.sequentialItem(
+      () -> ICopycatBlock.super.useItemOn(stack, state, level, pos, player, hand, hit),
+      () -> super.useItemOn(stack, state, level, pos, player, hand, hit)
+    );
+  
 
   @Override
   public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
