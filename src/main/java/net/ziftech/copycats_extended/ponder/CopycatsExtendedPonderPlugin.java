@@ -12,6 +12,7 @@ import net.createmod.ponder.api.registration.PonderPlugin;
 import net.createmod.ponder.api.registration.PonderTagRegistrationHelper;
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.neoforged.fml.ModList;
 
 import net.ziftech.copycats_extended.CopycatsExtended;
 import org.jetbrains.annotations.NotNull;
@@ -35,6 +36,10 @@ public class CopycatsExtendedPonderPlugin implements PonderPlugin {
       .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_clutch"))
       .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_gearshift"))
       .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "adjustable_chain_gearshift"));
+
+    if (ModList.get().isLoaded("create_connected"))
+      helper.addToTag(AllCreatePonderTags.KINETIC_RELAYS)
+        .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_inverted_clutch"));
 
     helper.addToTag(AllCreatePonderTags.KINETIC_APPLIANCES)
       .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_drill"))
@@ -86,6 +91,14 @@ public class CopycatsExtendedPonderPlugin implements PonderPlugin {
 
     helper.forComponents(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_clutch"))
       .addStoryBoard(createScene("clutch"), KineticsScenes::clutch, AllCreatePonderTags.KINETIC_RELAYS);
+
+    if (ModList.get().isLoaded("create_connected"))
+      helper.forComponents(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_inverted_clutch"))
+        .addStoryBoard(
+          ResourceLocation.fromNamespaceAndPath("create_connected", "inverted_clutch"),
+          com.hlysine.create_connected.ponder.InvertedClutchScenes::invertedClutch,
+          AllCreatePonderTags.KINETIC_RELAYS
+        );
 
     helper.forComponents(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_gearshift"))
       .addStoryBoard(createScene("gearshift"), KineticsScenes::gearshift, AllCreatePonderTags.KINETIC_RELAYS);
