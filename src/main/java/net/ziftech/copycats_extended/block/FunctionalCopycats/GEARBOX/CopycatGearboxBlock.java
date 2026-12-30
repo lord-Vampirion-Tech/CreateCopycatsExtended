@@ -66,12 +66,7 @@ public class CopycatGearboxBlock extends GearboxBlock implements ICopycatBlock {
     );
   }
 
-  @Override
-  public InteractionResult onWrenched(BlockState state, UseOnContext context) {
-    return super.onWrenched(state, context);
-  }
-
-  @Override
+@Override
   public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
 return InteractionUtils.sequential(
       () -> ICopycatBlock.super.useWithoutItem(state, level, pos, player, hit),
