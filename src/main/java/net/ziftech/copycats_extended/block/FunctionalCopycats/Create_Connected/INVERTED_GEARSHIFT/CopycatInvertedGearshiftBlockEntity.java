@@ -14,11 +14,11 @@ import net.neoforged.neoforge.client.model.data.ModelData;
 
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
 
-public class CopycatInvertedGearshiftEntity extends GearshiftBlockEntity implements ICopycatBlockEntity {
+public class CopycatInvertedGearshiftBlockEntity extends GearshiftBlockEntity implements ICopycatBlockEntity {
   protected BlockState material;
   protected ItemStack consumedItem;
 
-  public CopycatInvertedGearshiftEntity(BlockPos pos, BlockState state) {
+  public CopycatInvertedGearshiftBlockEntity(BlockPos pos, BlockState state) {
     super(net.ziftech.copycats_extended.registry.CreateConnectedRegistration.COPYCAT_INVERTED_GEARSHIFT_ENTITY.get(), pos, state);
     ICopycatBlockEntity.super.init();
   }
