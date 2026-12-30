@@ -1,10 +1,9 @@
-package net.ziftech.copycats_extended.block.FunctionalCopycats.GEARBOX;
+package net.ziftech.copycats_extended.block.FunctionalCopycats.PARALLEL_GEARBOX;
 
 import java.util.List;
 
 import com.copycatsplus.copycats.foundation.copycat.ICopycatBlock;
 import com.copycatsplus.copycats.utility.InteractionUtils;
-import com.simibubi.create.content.kinetics.gearbox.GearboxBlock;
 import com.simibubi.create.content.kinetics.base.RotatedPillarKineticBlock;
 import com.simibubi.create.content.kinetics.transmission.SplitShaftBlockEntity;
 import com.simibubi.create.foundation.block.IBE;
@@ -33,8 +32,7 @@ import net.minecraft.world.phys.HitResult;
 
 
 import net.ziftech.copycats_extended.block.FunctionalCopycats.FunctionalCopycatProperties;
-import net.ziftech.copycats_extended.registry.ModBlockEntities;
-import net.ziftech.copycats_extended.registry.ModItems;
+import net.ziftech.copycats_extended.registry.CreateConnectedRegistration;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -57,7 +55,7 @@ public class CopycatParallelGearboxBlock extends RotatedPillarKineticBlock imple
 
   @Override
   public net.minecraft.world.level.block.entity.BlockEntityType<? extends SplitShaftBlockEntity> getBlockEntityType() {
-    return ModBlockEntities.COPYCAT_PARALLEL_GEARBOX.get();
+    return CreateConnectedRegistration.COPYCAT_PARALLEL_GEARBOX_ENTITY.get();
   }
 
 
