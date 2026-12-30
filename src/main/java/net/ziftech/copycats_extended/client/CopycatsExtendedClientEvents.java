@@ -152,8 +152,8 @@ public final class CopycatsExtendedClientEvents {
 
   private static void registerSawModel(ModelEvent.ModifyBakingResult event) {
     var block = ModBlocks.COPYCAT_SAW.get();
-    var horizontal = loadModel(event, "saw/block");
-    var vertical = loadModel(event, "saw/block_vertical");
+    var horizontal = loadModel(event, "copycat_saw/block");
+    var vertical = loadModel(event, "copycat_saw/block_vertical");
     registerModel(event, block, state ->
       new CopycatSawModelCore(SawBlock.isHorizontal(state) ? horizontal : vertical)
     );
@@ -171,8 +171,8 @@ public final class CopycatsExtendedClientEvents {
 
   private static void registerClutchModel(ModelEvent.ModifyBakingResult event) {
     var block = ModBlocks.COPYCAT_CLUTCH.get();
-    var unpowered = loadTranslucentModel(event, "clutch/block");
-    var powered = loadTranslucentModel(event, "clutch/block_powered");
+    var unpowered = loadTranslucentModel(event, "copycat_clutch/block");
+    var powered = loadTranslucentModel(event, "copycat_clutch/block_powered");
     registerModel(event, block, state ->
       new CopycatClutchModelCore(unpowered, powered.originalModel())
     );
@@ -180,8 +180,8 @@ public final class CopycatsExtendedClientEvents {
 
   private static void registerGearshiftModel(ModelEvent.ModifyBakingResult event) {
     var block = ModBlocks.COPYCAT_GEARSHIFT.get();
-    var unpowered = loadTranslucentModel(event, "gearshift/block");
-    var powered = loadTranslucentModel(event, "gearshift/block_powered");
+    var unpowered = loadTranslucentModel(event, "copycat_gearshift/block");
+    var powered = loadTranslucentModel(event, "copycat_gearshift/block_powered");
     registerModel(event, block, state ->
       new CopycatGearshiftModelCore(unpowered, powered.originalModel())
     );
@@ -189,11 +189,11 @@ public final class CopycatsExtendedClientEvents {
 
   private static void registerChainDriveModel(ModelEvent.ModifyBakingResult event) {
     var block = ModBlocks.COPYCAT_CHAIN_DRIVE.get();
-    var single = loadTranslucentModel(event, "encased_chain_drive/single");
-    var endHorizontal = loadTranslucentModel(event, "encased_chain_drive/end_horizontal");
-    var endVertical = loadTranslucentModel(event, "encased_chain_drive/end_vertical");
-    var middleHorizontal = loadTranslucentModel(event, "encased_chain_drive/middle_horizontal");
-    var middleVertical = loadTranslucentModel(event, "encased_chain_drive/middle_vertical");
+    var single = loadTranslucentModel(event, "copycat_encased_chain_drive/single");
+    var endHorizontal = loadTranslucentModel(event, "copycat_encased_chain_drive/end_horizontal");
+    var endVertical = loadTranslucentModel(event, "copycat_encased_chain_drive/end_vertical");
+    var middleHorizontal = loadTranslucentModel(event, "copycat_encased_chain_drive/middle_horizontal");
+    var middleVertical = loadTranslucentModel(event, "copycat_encased_chain_drive/middle_vertical");
 
     registerModel(event, block, state -> {
       var part = state.getValue(ChainDriveBlock.PART);
@@ -210,16 +210,16 @@ public final class CopycatsExtendedClientEvents {
 
   private static void registerAdjustableChainGearshiftModel(ModelEvent.ModifyBakingResult event) {
     var block = ModBlocks.COPYCAT_ADJUSTABLE_CHAIN_GEARSHIFT.get();
-    var single = loadTranslucentModel(event, "adjustable_chain_gearshift/single");
-    var singlePowered = loadTranslucentModel(event, "adjustable_chain_gearshift/single_powered");
-    var endHorizontal = loadTranslucentModel(event, "adjustable_chain_gearshift/end_horizontal");
-    var endHorizontalPowered = loadTranslucentModel(event, "adjustable_chain_gearshift/end_horizontal_powered");
-    var endVertical = loadTranslucentModel(event, "adjustable_chain_gearshift/end_vertical");
-    var endVerticalPowered = loadTranslucentModel(event, "adjustable_chain_gearshift/end_vertical_powered");
-    var middleHorizontal = loadTranslucentModel(event, "adjustable_chain_gearshift/middle_horizontal");
-    var middleHorizontalPowered = loadTranslucentModel(event, "adjustable_chain_gearshift/middle_horizontal_powered");
-    var middleVertical = loadTranslucentModel(event, "adjustable_chain_gearshift/middle_vertical");
-    var middleVerticalPowered = loadTranslucentModel(event, "adjustable_chain_gearshift/middle_vertical_powered");
+    var single = loadTranslucentModel(event, "copycat_adjustable_chain_gearshift/single");
+    var singlePowered = loadTranslucentModel(event, "copycat_adjustable_chain_gearshift/single_powered");
+    var endHorizontal = loadTranslucentModel(event, "copycat_adjustable_chain_gearshift/end_horizontal");
+    var endHorizontalPowered = loadTranslucentModel(event, "copycat_adjustable_chain_gearshift/end_horizontal_powered");
+    var endVertical = loadTranslucentModel(event, "copycat_adjustable_chain_gearshift/end_vertical");
+    var endVerticalPowered = loadTranslucentModel(event, "copycat_adjustable_chain_gearshift/end_vertical_powered");
+    var middleHorizontal = loadTranslucentModel(event, "copycat_adjustable_chain_gearshift/middle_horizontal");
+    var middleHorizontalPowered = loadTranslucentModel(event, "copycat_adjustable_chain_gearshift/middle_horizontal_powered");
+    var middleVertical = loadTranslucentModel(event, "copycat_adjustable_chain_gearshift/middle_vertical");
+    var middleVerticalPowered = loadTranslucentModel(event, "copycat_adjustable_chain_gearshift/middle_vertical_powered");
 
     registerModel(event, block, state -> {
       var part = state.getValue(ChainDriveBlock.PART);
@@ -240,12 +240,12 @@ public final class CopycatsExtendedClientEvents {
 
   private static void registerMechanicalPressModel(ModelEvent.ModifyBakingResult event) {
     registerModel(event, ModBlocks.COPYCAT_MECHANICAL_PRESS.get(),
-      new CopycatMechanicalPressModelCore(loadModel(event, "mechanical_press/block")));
+      new CopycatMechanicalPressModelCore(loadModel(event, "copycat_mechanical_press/block")));
   }
 
   private static void registerMechanicalMixerModel(ModelEvent.ModifyBakingResult event) {
     registerModel(event, ModBlocks.COPYCAT_MECHANICAL_MIXER.get(),
-      new CopycatMechanicalMixerModelCore(loadModel(event, "mechanical_mixer/block")));
+      new CopycatMechanicalMixerModelCore(loadModel(event, "copycat_mechanical_mixer/block")));
   }
 
   private static void registerModel(
