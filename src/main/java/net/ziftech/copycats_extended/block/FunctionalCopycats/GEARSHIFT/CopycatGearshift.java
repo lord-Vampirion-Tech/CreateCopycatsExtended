@@ -88,8 +88,8 @@ return InteractionUtils.sequential(
   public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
       InteractionHand hand, BlockHitResult hitResult) {
 return InteractionUtils.sequentialItem(
-      () -> ICopycatBlock.super.useItemOn(stack, state, level, pos, player, hand, hit),
-      () -> super.useItemOn(stack, state, level, pos, player, hand, hit)
+      () -> ICopycatBlock.super.useItemOn(stack, state, level, pos, player, hand, hitResult),
+      () -> super.useItemOn(stack, state, level, pos, player, hand, hitResult)
     );
   }
 
