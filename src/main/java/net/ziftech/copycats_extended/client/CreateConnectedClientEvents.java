@@ -43,13 +43,13 @@ public final class CreateConnectedClientEvents {
   private static void modifyBakingResult(ModelEvent.ModifyBakingResult event) {
     var gearshiftUnpowered = Blockbench_GroupModel.loadModel(
       ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID,
-        "models/block/create_connected/inverted_gearshift/block.json"),
+        "models/block/create_connected/copycat_inverted_gearshift/block.json"),
       event.getTextureGetter(),
       true
     );
     var gearshiftPowered = Blockbench_GroupModel.loadModel(
       ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID,
-        "models/block/create_connected/inverted_gearshift/block_powered.json"),
+        "models/block/create_connected/copycat_inverted_gearshift/block_powered.json"),
       event.getTextureGetter(),
       true
     );
@@ -62,20 +62,20 @@ public final class CreateConnectedClientEvents {
         CopycatModelCore.createModel(originalModel, gearshiftCore)
       );
     }
-    registerGearboxModel(event, CreateConnectedRegistration.COPYCAT_PARALLEL_GEARBOX.get(), "parallel_gearbox",
+    registerGearboxModel(event, CreateConnectedRegistration.COPYCAT_PARALLEL_GEARBOX.get(), "copycat_parallel_gearbox.json",
       CopycatParallelGearboxModelCore::new);
-    registerGearboxModel(event, CreateConnectedRegistration.COPYCAT_SIX_WAY_GEARBOX.get(), "six_way_gearbox",
+    registerGearboxModel(event, CreateConnectedRegistration.COPYCAT_SIX_WAY_GEARBOX.get(), "copycat_six_way_gearbox.json",
       CopycatSixWayGearboxModelCore::new);
 
     var unpowered = Blockbench_GroupModel.loadModel(
       ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID,
-        "models/block/create_connected/inverted_clutch/block.json"),
+        "models/block/create_connected/copycat_inverted_clutch/block.json"),
       event.getTextureGetter(),
       true
     );
     var powered = Blockbench_GroupModel.loadModel(
       ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID,
-        "models/block/create_connected/inverted_clutch/block_powered.json"),
+        "models/block/create_connected/copycat_inverted_clutch/block_powered.json"),
       event.getTextureGetter(),
       true
     );
@@ -100,7 +100,7 @@ public final class CreateConnectedClientEvents {
   ) {
     var groups = Blockbench_GroupModel.loadModel(
       ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID,
-        "models/block/create_connected/" + name + "/block.json"),
+        "models/block/create_connected/" + name),
       event.getTextureGetter()
     );
     var core = coreFactory.apply(groups);
