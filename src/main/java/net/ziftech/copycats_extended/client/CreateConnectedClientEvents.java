@@ -107,6 +107,7 @@ public final class CreateConnectedClientEvents {
 
   private static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
     event.register(ICopycatBlock.wrappedColor(),
-      CreateConnectedRegistration.COPYCAT_INVERTED_CLUTCH.get(),\n      CreateConnectedRegistration.COPYCAT_INVERTED_GEARSHIFT.get());
+      CreateConnectedRegistration.COPYCAT_INVERTED_CLUTCH.get(),
+      CreateConnectedRegistration.COPYCAT_INVERTED_GEARSHIFT.get());
   }
 }
