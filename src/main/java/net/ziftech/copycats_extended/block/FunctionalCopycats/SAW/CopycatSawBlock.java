@@ -65,7 +65,6 @@ public class CopycatSawBlock extends SawBlock implements ICopycatBlock {
   }
 
   @Override
-  @Override
   public InteractionResult onWrenched(BlockState state, UseOnContext context) {
     return super.onWrenched(state, context);
   }

@@ -1,4 +1,4 @@
-package net.ziftech.copycats_extended.client.model.FUNCTIONALS;
+package net.ziftech.copycats_extended.client.model.FUNCTIONALS.Create_Connected;
 
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.AssemblyTransform;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadTransform;
@@ -10,9 +10,9 @@ import net.ziftech.copycats_extended.client.model._CopycatFunctionalModelCore;
 
 import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.*;
 
-public class CopycatParallelGearboxModelCore extends _CopycatFunctionalModelCore {
-  public CopycatParallelGearboxModelCore(GroupModel groups) {
-    super(groups, CopycatParallelGearboxModelCore::getOriginalRotation, CopycatParallelGearboxModelCore::getCopycatRotation);
+public class CopycatSixWayGearboxModelCore extends _CopycatFunctionalModelCore {
+  public CopycatSixWayGearboxModelCore(GroupModel groups) {
+    super(groups, CopycatSixWayGearboxModelCore::getOriginalRotation, CopycatSixWayGearboxModelCore::getCopycatRotation);
   }
 
   private static QuadTransform getOriginalRotation(BlockState state) {

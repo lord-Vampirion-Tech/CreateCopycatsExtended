@@ -12,7 +12,6 @@ import com.simibubi.create.content.kinetics.transmission.SplitShaftVisual;
 import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
 
 import net.minecraft.client.renderer.block.BlockModelShaper;
-import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -25,11 +24,11 @@ import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 
 import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.client.model.Blockbench.Blockbench_GroupModel;
-import net.ziftech.copycats_extended.client.model.FUNCTIONALS.Create_Connected.INVERTED_CLUTCH.CopycatInvertedClutchModelCore;
+import net.ziftech.copycats_extended.client.model.FUNCTIONALS.Create_Connected.CopycatInvertedClutchModelCore;
 import net.ziftech.copycats_extended.registry.CreateConnectedRegistration;
-import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatInvertedGearshiftModelCore;
-import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatParallelGearboxModelCore;
-import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatSixWayGearboxModelCore;
+import net.ziftech.copycats_extended.client.model.FUNCTIONALS.Create_Connected.CopycatInvertedGearshiftModelCore;
+import net.ziftech.copycats_extended.client.model.FUNCTIONALS.Create_Connected.CopycatParallelGearboxModelCore;
+import net.ziftech.copycats_extended.client.model.FUNCTIONALS.Create_Connected.CopycatSixWayGearboxModelCore;
 
 public final class CreateConnectedClientEvents {
   private CreateConnectedClientEvents() {}

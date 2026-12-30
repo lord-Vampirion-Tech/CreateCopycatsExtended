@@ -1,4 +1,4 @@
-package net.ziftech.copycats_extended.client.model.FUNCTIONALS;
+package net.ziftech.copycats_extended.client.model.FUNCTIONALS.Create_Connected;
 
 import com.simibubi.create.content.kinetics.transmission.GearshiftBlock;
 
@@ -6,6 +6,7 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.world.level.block.state.BlockState;
 
 import net.ziftech.copycats_extended.client.model.Blockbench.Blockbench_GroupModel.GroupModel;
+import net.ziftech.copycats_extended.client.model.FUNCTIONALS.ShaftModelRotation;
 import net.ziftech.copycats_extended.client.model._CopycatFunctionalModelCore;
 
 

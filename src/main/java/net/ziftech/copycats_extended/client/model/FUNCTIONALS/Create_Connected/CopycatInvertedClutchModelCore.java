@@ -1,4 +1,4 @@
-package net.ziftech.copycats_extended.client.model.FUNCTIONALS.Create_Connected.INVERTED_CLUTCH;
+package net.ziftech.copycats_extended.client.model.FUNCTIONALS.Create_Connected;
 
 import net.minecraft.client.resources.model.BakedModel;
 
