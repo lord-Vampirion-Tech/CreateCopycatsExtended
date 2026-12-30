@@ -77,7 +77,7 @@ return InteractionUtils.sequential(
       () -> ICopycatBlock.super.useWithoutItem(state, level, pos, player, hit),
       () -> super.useWithoutItem(state, level, pos, player, hit)
     );
-  
+  }
 
   @Override
   public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
@@ -86,7 +86,7 @@ return InteractionUtils.sequentialItem(
       () -> ICopycatBlock.super.useItemOn(stack, state, level, pos, player, hand, hit),
       () -> super.useItemOn(stack, state, level, pos, player, hand, hit)
     );
-  
+  }
 
   @Override
   public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
