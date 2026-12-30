@@ -7,6 +7,7 @@ import net.minecraft.world.item.ItemStack;
 
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.fml.ModList;
 
 import net.ziftech.copycats_extended.CopycatsExtended;
 
@@ -25,6 +26,8 @@ public class ModCreativeModeTabs {
       .icon(() -> new ItemStack(ModItems.COPYCAT_DRILL.get()))
       .displayItems((parameters, output) -> {
         ModItems.getCreativeTabItems().forEach(output::accept);
+        if (ModList.get().isLoaded("create_connected"))
+          output.accept(CreateConnectedRegistration.COPYCAT_INVERTED_CLUTCH_ITEM.get());
       })
       .build()
     );
