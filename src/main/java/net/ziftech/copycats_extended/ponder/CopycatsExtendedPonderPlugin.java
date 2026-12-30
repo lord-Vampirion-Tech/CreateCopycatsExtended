@@ -96,7 +96,17 @@ public class CopycatsExtendedPonderPlugin implements PonderPlugin {
       helper.forComponents(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_inverted_clutch"))
         .addStoryBoard(
           ResourceLocation.fromNamespaceAndPath("create_connected", "inverted_clutch"),
-          com.hlysine.create_connected.ponder.InvertedClutchScenes::invertedClutch,
+          (builder, util) -> {
+            try {
+              Class<?> scenes = Class.forName("com.hlysine.create_connected.ponder.InvertedClutchScenes");
+              scenes.getMethod("invertedClutch",
+                  net.createmod.ponder.api.scene.SceneBuilder.class,
+                  net.createmod.ponder.api.scene.SceneBuildingUtil.class)
+                .invoke(null, builder, util);
+            } catch (ReflectiveOperationException exception) {
+              throw new IllegalStateException("Could not load Create: Connected Inverted Clutch Ponder scene", exception);
+            }
+          },
           AllCreatePonderTags.KINETIC_RELAYS
         );
 
