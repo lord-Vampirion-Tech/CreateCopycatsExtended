@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "copycats_extended:block/copycat_six_way_gearbox"
+    },
+    "axis=y": {
+      "model": "copycats_extended:block/copycat_six_way_gearbox"
+    },
+    "axis=z": {
+      "model": "copycats_extended:block/copycat_six_way_gearbox"
+    }
+  }
+}
