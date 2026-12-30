@@ -6,10 +6,12 @@ import com.simibubi.create.content.kinetics.transmission.GearshiftBlockEntity;
 import com.simibubi.create.content.schematics.requirement.ItemRequirement;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.client.model.data.ModelData;
 
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
@@ -21,6 +23,14 @@ public class CopycatInvertedGearshiftBlockEntity extends GearshiftBlockEntity im
   public CopycatInvertedGearshiftBlockEntity(BlockPos pos, BlockState state) {
     super(net.ziftech.copycats_extended.registry.CreateConnectedRegistration.COPYCAT_INVERTED_GEARSHIFT_ENTITY.get(), pos, state);
     ICopycatBlockEntity.super.init();
+  }
+
+  @Override
+  public float getRotationSpeedModifier(Direction face) {
+    if (hasSource() && face != getSourceFacing()
+        && !getBlockState().getValue(BlockStateProperties.POWERED))
+      return -1;
+    return 1;
   }
 
   @Override public BlockState getMaterial() { return material; }
