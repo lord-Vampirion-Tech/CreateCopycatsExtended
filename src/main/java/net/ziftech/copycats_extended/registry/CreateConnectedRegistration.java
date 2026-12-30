@@ -24,6 +24,7 @@ import net.ziftech.copycats_extended.block.FunctionalCopycats.PARALLEL_GEARBOX.C
 import net.ziftech.copycats_extended.block.FunctionalCopycats.PARALLEL_GEARBOX.CopycatParallelGearboxBlockEntity;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.SIX_WAY_GEARBOX.CopycatSixWayGearboxBlock;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.SIX_WAY_GEARBOX.CopycatSixWayGearboxBlockEntity;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.PARALLEL_GEARBOX.VerticalCopycatGearboxItem;
 
 public final class CreateConnectedRegistration {
   public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(CopycatsExtended.MOD_ID);
@@ -101,6 +102,18 @@ public final class CreateConnectedRegistration {
           COPYCAT_PARALLEL_GEARBOX.get()).build(null)
       );
 
+  public static final DeferredItem<VerticalCopycatGearboxItem> VERTICAL_COPYCAT_PARALLEL_GEARBOX_ITEM = ITEMS.register(
+    "vertical_copycat_parallel_gearbox",
+    () -> {
+      VerticalCopycatGearboxItem item = new VerticalCopycatGearboxItem(
+        COPYCAT_PARALLEL_GEARBOX.get(), new Item.Properties(),
+        "item.copycats_extended.vertical_copycat_parallel_gearbox");
+      CopycatDescription.register(item, CopycatCharacteristics.COPYCAT, CopycatCharacteristics.FUNCTIONAL);
+      CopycatSlopeTooltip.register(item);
+      return item;
+    }
+  );
+
   public static final DeferredBlock<CopycatSixWayGearboxBlock> COPYCAT_SIX_WAY_GEARBOX = BLOCKS.register(
     "copycat_six_way_gearbox",
     () -> new CopycatSixWayGearboxBlock(BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.PODZOL)
@@ -121,6 +134,18 @@ public final class CreateConnectedRegistration {
         () -> BlockEntityType.Builder.of(CopycatSixWayGearboxBlockEntity::new,
           COPYCAT_SIX_WAY_GEARBOX.get()).build(null)
       );
+
+  public static final DeferredItem<VerticalCopycatGearboxItem> VERTICAL_COPYCAT_SIX_WAY_GEARBOX_ITEM = ITEMS.register(
+    "vertical_copycat_six_way_gearbox",
+    () -> {
+      VerticalCopycatGearboxItem item = new VerticalCopycatGearboxItem(
+        COPYCAT_SIX_WAY_GEARBOX.get(), new Item.Properties(),
+        "item.copycats_extended.vertical_copycat_six_way_gearbox");
+      CopycatDescription.register(item, CopycatCharacteristics.COPYCAT, CopycatCharacteristics.FUNCTIONAL);
+      CopycatSlopeTooltip.register(item);
+      return item;
+    }
+  );
 
   private CreateConnectedRegistration() {}
 
