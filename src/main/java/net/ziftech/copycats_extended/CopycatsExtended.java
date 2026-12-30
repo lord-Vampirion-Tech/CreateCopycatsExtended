@@ -5,6 +5,7 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import com.simibubi.create.content.logistics.depot.DepotBehaviour;
@@ -13,6 +14,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.ziftech.copycats_extended.datagen.ModDataGenerators;
 import net.ziftech.copycats_extended.client.CopycatsExtendedClientEvents;
 import net.ziftech.copycats_extended.registry.*;
+import net.ziftech.copycats_extended.registry.CreateConnectedRegistration;
 
 @Mod(CopycatsExtended.MOD_ID)
 public final class CopycatsExtended {
@@ -22,6 +24,9 @@ public final class CopycatsExtended {
     if (FMLEnvironment.dist == Dist.CLIENT) {
       CopycatsExtendedClientEvents.register(modEventBus);
     }
+
+    if (ModList.get().isLoaded("create_connected"))
+      CreateConnectedRegistration.register(modEventBus);
 
     ModBlocks.BLOCKS.register(modEventBus);
     ModItems.ITEMS.register(modEventBus);
