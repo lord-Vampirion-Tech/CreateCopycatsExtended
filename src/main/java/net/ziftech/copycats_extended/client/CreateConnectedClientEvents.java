@@ -22,6 +22,7 @@ import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.client.model.Blockbench.Blockbench_GroupModel;
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.Create_Connected.INVERTED_CLUTCH.CopycatInvertedClutchModelCore;
 import net.ziftech.copycats_extended.registry.CreateConnectedRegistration;
+import net.ziftech.copycats_extended.client.model.FUNCTIONALS.Create_Connected.INVERTED_GEARSHIFT.CopycatInvertedGearshiftModelCore;
 
 public final class CreateConnectedClientEvents {
   private CreateConnectedClientEvents() {}
@@ -34,6 +35,27 @@ public final class CreateConnectedClientEvents {
   }
 
   private static void modifyBakingResult(ModelEvent.ModifyBakingResult event) {
+    var gearshiftUnpowered = Blockbench_GroupModel.loadModel(
+      ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID,
+        "models/block/create_connected/inverted_gearshift/block.json"),
+      event.getTextureGetter(),
+      true
+    );
+    var gearshiftPowered = Blockbench_GroupModel.loadModel(
+      ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID,
+        "models/block/create_connected/inverted_gearshift/block_powered.json"),
+      event.getTextureGetter(),
+      true
+    );
+    Block gearshiftBlock = CreateConnectedRegistration.COPYCAT_INVERTED_GEARSHIFT.get();
+    CopycatInvertedGearshiftModelCore gearshiftCore =
+      new CopycatInvertedGearshiftModelCore(gearshiftUnpowered, gearshiftPowered.originalModel());
+    for (BlockState state : gearshiftBlock.getStateDefinition().getPossibleStates()) {
+      var location = BlockModelShaper.stateToModelLocation(state);
+      event.getModels().computeIfPresent(location, (modelLocation, originalModel) ->
+        CopycatModelCore.createModel(originalModel, gearshiftCore)
+      );
+    }
     var unpowered = Blockbench_GroupModel.loadModel(
       ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID,
         "models/block/create_connected/inverted_clutch/block.json"),
@@ -77,6 +99,6 @@ public final class CreateConnectedClientEvents {
 
   private static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
     event.register(ICopycatBlock.wrappedColor(),
-      CreateConnectedRegistration.COPYCAT_INVERTED_CLUTCH.get());
+      CreateConnectedRegistration.COPYCAT_INVERTED_CLUTCH.get(),\n      CreateConnectedRegistration.COPYCAT_INVERTED_GEARSHIFT.get());
   }
 }
