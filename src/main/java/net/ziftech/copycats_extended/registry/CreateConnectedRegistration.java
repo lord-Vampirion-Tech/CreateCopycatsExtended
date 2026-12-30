@@ -8,6 +8,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -26,11 +27,8 @@ public final class CreateConnectedRegistration {
 
   public static final DeferredBlock<CopycatInvertedClutchBlock> COPYCAT_INVERTED_CLUTCH = BLOCKS.register(
     "copycat_inverted_clutch",
-    () -> new CopycatInvertedClutchBlock(
-      net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
-        .mapColor(net.minecraft.world.level.material.MapColor.PODZOL)
-        .strength(1.5F, 6.0F)
-        .noOcclusion()
+    () -> new CopycatInvertedClutchBlock(BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.PODZOL)
+        .strength(1.5F, 6.0F).noOcclusion()
     )
   );
 
