@@ -50,10 +50,10 @@ public class CopycatDrillBlock extends DrillBlock implements ICopycatBlock {
     super(properties);
   }
 
-  @Override
-  protected void createBlockStateDefinition(StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
-    super.createBlockStateDefinition(builder);
-  }
+//  @Override
+//  protected void createBlockStateDefinition(StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
+//    super.createBlockStateDefinition(builder);
+//  }
 
   @SuppressWarnings("unchecked")
   @Override
