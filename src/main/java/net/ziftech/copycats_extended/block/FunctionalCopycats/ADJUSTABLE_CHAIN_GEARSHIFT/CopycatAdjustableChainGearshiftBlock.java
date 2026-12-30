@@ -11,7 +11,9 @@ import com.simibubi.create.content.kinetics.chainDrive.ChainDriveBlock;
 import com.simibubi.create.content.kinetics.chainDrive.ChainGearshiftBlock;
 
 import net.minecraft.core.BlockPos;
+import net.createmod.catnip.data.Iterate;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Direction.Axis;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -68,6 +70,26 @@ public class CopycatAdjustableChainGearshiftBlock extends ChainGearshiftBlock im
   public BlockState getAppearance(BlockState state, BlockAndTintGetter level, BlockPos pos, Direction side,
       @Nullable BlockState queryState, @Nullable BlockPos queryPos) {
     return ICopycatBlock.getAppearance(this, state, level, pos, side, queryState, queryPos);
+  }
+
+  @Override
+  public BlockState updateAfterWrenched(BlockState newState, UseOnContext context) {
+    Axis axis = newState.getValue(AXIS);
+    boolean showIndicators = newState.getValue(FunctionalCopycatProperties.SHOW_INDICATORS);
+    newState = defaultBlockState()
+        .setValue(AXIS, axis)
+        .setValue(POWERED, context.getLevel().hasNeighborSignal(context.getClickedPos()))
+        .setValue(FunctionalCopycatProperties.SHOW_INDICATORS, showIndicators);
+
+    for (Direction facing : Iterate.directions) {
+      if (facing.getAxis() == axis)
+        continue;
+      BlockPos pos = context.getClickedPos();
+      BlockPos offset = pos.relative(facing);
+      newState = updateShape(newState, facing, context.getLevel().getBlockState(offset),
+          context.getLevel(), pos, offset);
+    }
+    return newState;
   }
 
   @Override
