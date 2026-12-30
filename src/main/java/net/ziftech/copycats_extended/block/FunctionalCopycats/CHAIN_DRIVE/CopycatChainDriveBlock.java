@@ -271,14 +271,14 @@ public class CopycatChainDriveBlock extends ChainDriveBlock implements ICopycatB
     );
   }
 @Override public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-return InteractionUtils.sequential(
+    return InteractionUtils.sequential(
       () -> ICopycatBlock.super.useWithoutItem(state, level, pos, player, hit),
       () -> super.useWithoutItem(state, level, pos, player, hit)
     );
   }
   @Override public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
       Player player, InteractionHand hand, BlockHitResult hit) {
-return InteractionUtils.sequentialItem(
+    return InteractionUtils.sequentialItem(
       () -> ICopycatBlock.super.useItemOn(stack, state, level, pos, player, hand, hit),
       () -> super.useItemOn(stack, state, level, pos, player, hand, hit)
     );
@@ -291,7 +291,7 @@ return InteractionUtils.sequentialItem(
     return List.of(new ItemStack(ModItems.COPYCAT_CHAIN_DRIVE.get()));
   }
   @Override public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, @Nullable Player player) {
-BlockState material = ICopycatBlock.getMaterial(level, pos);
+    BlockState material = ICopycatBlock.getMaterial(level, pos);
     if (com.simibubi.create.AllBlocks.COPYCAT_BASE.has(material) || player != null && player.isShiftKeyDown())
       return new ItemStack(ModItems.COPYCAT_CHAIN_DRIVE.get());
     return material.getCloneItemStack(target, level, pos, player);
