@@ -1,0 +1,52 @@
+package net.ziftech.copycats_extended.registry;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+import net.ziftech.copycats_extended.CopycatsExtended;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.Create_Connected.INVERTED_CLUTCH.CopycatInvertedClutchBlock;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.Create_Connected.INVERTED_CLUTCH.CopycatInvertedClutchBlockEntity;
+
+public final class CreateConnectedRegistration {
+  public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(CopycatsExtended.MOD_ID);
+  public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(CopycatsExtended.MOD_ID);
+  public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
+    DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, CopycatsExtended.MOD_ID);
+
+  public static final DeferredBlock<CopycatInvertedClutchBlock> COPYCAT_INVERTED_CLUTCH = BLOCKS.register(
+    "copycat_inverted_clutch",
+    () -> new CopycatInvertedClutchBlock(
+      net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+        .mapColor(net.minecraft.world.level.material.MapColor.PODZOL)
+        .strength(1.5F, 6.0F)
+        .noOcclusion()
+    )
+  );
+
+  public static final DeferredItem<BlockItem> COPYCAT_INVERTED_CLUTCH_ITEM = ITEMS.register(
+    "copycat_inverted_clutch",
+    () -> new BlockItem(COPYCAT_INVERTED_CLUTCH.get(), new Item.Properties())
+  );
+
+  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatInvertedClutchBlockEntity>>
+      COPYCAT_INVERTED_CLUTCH_ENTITY = BLOCK_ENTITIES.register(
+        "copycat_inverted_clutch",
+        () -> BlockEntityType.Builder.of(CopycatInvertedClutchBlockEntity::new,
+          COPYCAT_INVERTED_CLUTCH.get()).build(null)
+      );
+
+  private CreateConnectedRegistration() {}
+
+  public static void register(net.neoforged.bus.api.IEventBus modEventBus) {
+    BLOCKS.register(modEventBus);
+    ITEMS.register(modEventBus);
+    BLOCK_ENTITIES.register(modEventBus);
+  }
+}
