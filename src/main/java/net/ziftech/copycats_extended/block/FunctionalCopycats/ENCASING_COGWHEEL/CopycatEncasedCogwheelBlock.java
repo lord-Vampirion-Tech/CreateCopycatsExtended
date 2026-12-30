@@ -100,7 +100,7 @@ return InteractionUtils.sequential(
       () -> ICopycatBlock.super.useWithoutItem(state, level, pos, player, hit),
       () -> super.useWithoutItem(state, level, pos, player, hit)
     );
-  
+  }
 
   @Override
   public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
@@ -109,7 +109,7 @@ return InteractionUtils.sequentialItem(
       () -> ICopycatBlock.super.useItemOn(stack, state, level, pos, player, hand, hit),
       () -> super.useItemOn(stack, state, level, pos, player, hand, hit)
     );
-  
+  }
 
   @Override
   public BlockState getAppearance(BlockState state, BlockAndTintGetter level, BlockPos pos, net.minecraft.core.Direction side,
