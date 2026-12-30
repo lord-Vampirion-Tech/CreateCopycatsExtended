@@ -1,5 +1,7 @@
 package net.ziftech.copycats_extended.block.FunctionalCopycats;
 
+import java.util.function.Supplier;
+
 import com.copycatsplus.copycats.foundation.copycat.ICopycatBlockEntity;
 
 import net.minecraft.world.InteractionResult;
