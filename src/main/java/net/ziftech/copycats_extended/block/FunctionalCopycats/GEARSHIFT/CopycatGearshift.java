@@ -117,4 +117,103 @@ BlockState material = ICopycatBlock.getMaterial(level, pos);
     if (com.simibubi.create.AllBlocks.COPYCAT_BASE.has(material) || player != null && player.isShiftKeyDown())
       return new ItemStack(ModItems.COPYCAT_GEARSHIFT.get());
     return material.getCloneItemStack(target, level, pos, player);
-  
+  }
+
+  @Override
+  public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
+    ICopycatBlock.super.onRemove(state, level, pos, newState, moving, super::onRemove);
+  }
+
+  @Override
+  public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+    super.playerWillDestroy(level, pos, state, player);
+    ICopycatBlock.super.playerWillDestroy(level, pos, state, player);
+    return state;
+  }
+
+  @Override
+  public BlockState mirror(BlockState state, Mirror mirror) {
+    return ICopycatBlock.super.mirror(state, mirror);
+  }
+
+  @Override
+  public int getLightEmission(BlockState state, BlockGetter level, BlockPos pos) {
+    return level.getAuxLightManager(pos) != null ? level.getAuxLightManager(pos).getLightAt(pos) : super.getLightEmission(state, level, pos);
+  }
+
+  @Override
+  public BlockState getAppearance(BlockState state, BlockAndTintGetter level, BlockPos pos, Direction side,
+      @Nullable BlockState queryState, @Nullable BlockPos queryPos) {
+    return ICopycatBlock.getAppearance(this, state, level, pos, side, queryState, queryPos);
+  }
+
+  @Override
+  public boolean canToggleCT(BlockState state, BlockAndTintGetter level, BlockPos pos) {
+    return false;
+  }
+
+  @Override
+  public boolean isIgnoredConnectivitySide(BlockAndTintGetter reader, BlockState state, Direction face,
+      BlockPos fromPos, @Nullable BlockPos toPos, @Nullable BlockState toState) {
+    return true;
+  }
+
+  @Override
+  public boolean canOcclude(BlockGetter level, BlockState state, BlockPos pos) {
+    return false;
+  }
+
+  @Override
+  public SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos,
+      @Nullable net.minecraft.world.entity.Entity entity) {
+    return ICopycatBlock.getMaterial(level, pos).getSoundType();
+  }
+
+  @Override
+  public float getExplosionResistance(BlockState state, BlockGetter level, BlockPos pos, Explosion explosion) {
+    return ICopycatBlock.getMaterial(level, pos).getExplosionResistance(level, pos, explosion);
+  }
+
+  @Override
+  public float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
+    return ICopycatBlock.getMaterial(level, pos).getDestroyProgress(player, level, pos);
+  }
+
+  @Override
+  public boolean canHarvestBlock(BlockState state, BlockGetter level, BlockPos pos, Player player) {
+    return ICopycatBlock.getMaterial(level, pos).canHarvestBlock(level, pos, player);
+  }
+
+  @Override
+  public float getFriction(BlockState state, LevelReader level, BlockPos pos,
+      net.minecraft.world.entity.Entity entity) {
+    return ICopycatBlock.getMaterial(level, pos).getFriction(level, pos, entity);
+  }
+
+  @Override
+  public boolean addLandingEffects(BlockState state, ServerLevel level, BlockPos pos, BlockState state2,
+      LivingEntity entity, int numberOfParticles) {
+    return ICopycatBlock.getMaterial(level, pos).addLandingEffects(level, pos, state2, entity, numberOfParticles);
+  }
+
+  @Override
+  public boolean addRunningEffects(BlockState state, Level level, BlockPos pos, net.minecraft.world.entity.Entity entity) {
+    return ICopycatBlock.getMaterial(level, pos).addRunningEffects(level, pos, entity);
+  }
+
+  @Override
+  public float getEnchantPowerBonus(BlockState state, LevelReader level, BlockPos pos) {
+    return ICopycatBlock.getMaterial(level, pos).getEnchantPowerBonus(level, pos);
+  }
+
+  @Override
+  public boolean canEntityDestroy(BlockState state, BlockGetter level, BlockPos pos, net.minecraft.world.entity.Entity entity) {
+    return ICopycatBlock.getMaterial(level, pos).canEntityDestroy(level, pos, entity);
+  }
+
+  @Override
+  public void fallOn(Level level, BlockState state, BlockPos pos, net.minecraft.world.entity.Entity entity, float fallDistance) {
+    ICopycatBlock.getMaterial(level, pos).getBlock().fallOn(level, ICopycatBlock.getMaterial(level, pos), pos, entity, fallDistance);
+  }
+
+}
