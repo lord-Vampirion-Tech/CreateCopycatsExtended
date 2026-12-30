@@ -22,7 +22,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
-import net.ziftech.copycats_extended.block.FunctionalCopycats.FunctionalCopycatBlock;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.FunctionalCopycatProperties;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
 
@@ -53,9 +52,7 @@ public class CopycatDepotBlock extends DepotBlock implements ICopycatBlock {
 
   @Override
   public InteractionResult onWrenched(BlockState state, UseOnContext context) {
-    return FunctionalCopycatProperties.onWrenched(
-      () -> super.onWrenched(state, context)
-    );
+    return super.onWrenched(state, context);
   }
 
   @Override
@@ -128,20 +125,20 @@ public class CopycatDepotBlock extends DepotBlock implements ICopycatBlock {
   @Override
   public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos,
       @Nullable Player player) {
-    BlockState material = ICopycatBlock.getMaterial(level, pos);
+BlockState material = ICopycatBlock.getMaterial(level, pos);
     if (com.simibubi.create.AllBlocks.COPYCAT_BASE.has(material) || player != null && player.isShiftKeyDown())
-      return super.getCloneItemStack(level, pos, state);
+      return super.getCloneItemStack(state, target, level, pos, player);
     return material.getCloneItemStack(target, level, pos, player);
-  }
+  
 
   @Override
   public boolean canToggleCT(BlockState state, BlockAndTintGetter level, BlockPos pos) {
-    return FunctionalCopycatBlock.canToggleCT(state, level, pos);
+    return false;
   }
 
   @Override
   public boolean isIgnoredConnectivitySide(BlockAndTintGetter reader, BlockState state, Direction face,
       BlockPos fromPos, @Nullable BlockPos toPos, @Nullable BlockState toState) {
-    return FunctionalCopycatBlock.isIgnoredConnectivitySide(reader, state, face, fromPos, toPos, toState);
+    return true;
   }
 }
