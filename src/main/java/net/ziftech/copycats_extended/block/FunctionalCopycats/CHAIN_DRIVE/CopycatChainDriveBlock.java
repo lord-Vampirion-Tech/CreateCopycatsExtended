@@ -270,11 +270,7 @@ public class CopycatChainDriveBlock extends ChainDriveBlock implements ICopycatB
       () -> super.onSneakWrenched(state, context)
     );
   }
-  @Override
-  public InteractionResult onWrenched(BlockState state, UseOnContext context) {
-    return super.onWrenched(state, context);
-  }
-  @Override public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+@Override public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
 return InteractionUtils.sequential(
       () -> ICopycatBlock.super.useWithoutItem(state, level, pos, player, hit),
       () -> super.useWithoutItem(state, level, pos, player, hit)
