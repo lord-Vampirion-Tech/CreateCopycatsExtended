@@ -20,6 +20,10 @@ import net.ziftech.copycats_extended.block.FunctionalCopycats.Create_Connected.I
 import net.ziftech.copycats_extended.registry.tooltip.CopycatSlopeTooltip;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.Create_Connected.INVERTED_GEARSHIFT.CopycatInvertedGearshiftBlock;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.Create_Connected.INVERTED_GEARSHIFT.CopycatInvertedGearshiftBlockEntity;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.PARALLEL_GEARBOX.CopycatParallelGearboxBlock;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.PARALLEL_GEARBOX.CopycatParallelGearboxBlockEntity;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.SIX_WAY_GEARBOX.CopycatSixWayGearboxBlock;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.SIX_WAY_GEARBOX.CopycatSixWayGearboxBlockEntity;
 
 public final class CreateConnectedRegistration {
   public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(CopycatsExtended.MOD_ID);
@@ -73,6 +77,49 @@ public final class CreateConnectedRegistration {
         "copycat_inverted_gearshift",
         () -> BlockEntityType.Builder.of(CopycatInvertedGearshiftBlockEntity::new,
           COPYCAT_INVERTED_GEARSHIFT.get()).build(null)
+      );
+
+
+  public static final DeferredBlock<CopycatParallelGearboxBlock> COPYCAT_PARALLEL_GEARBOX = BLOCKS.register(
+    "copycat_parallel_gearbox",
+    () -> new CopycatParallelGearboxBlock(BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.PODZOL)
+        .strength(1.5F, 6.0F).noOcclusion())
+  );
+  public static final DeferredItem<BlockItem> COPYCAT_PARALLEL_GEARBOX_ITEM = ITEMS.register(
+    "copycat_parallel_gearbox",
+    () -> {
+      BlockItem item = new BlockItem(COPYCAT_PARALLEL_GEARBOX.get(), new Item.Properties());
+      CopycatDescription.register(item, CopycatCharacteristics.COPYCAT, CopycatCharacteristics.FUNCTIONAL);
+      CopycatSlopeTooltip.register(item);
+      return item;
+    }
+  );
+  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatParallelGearboxBlockEntity>>
+      COPYCAT_PARALLEL_GEARBOX_ENTITY = BLOCK_ENTITIES.register(
+        "copycat_parallel_gearbox",
+        () -> BlockEntityType.Builder.of(CopycatParallelGearboxBlockEntity::new,
+          COPYCAT_PARALLEL_GEARBOX.get()).build(null)
+      );
+
+  public static final DeferredBlock<CopycatSixWayGearboxBlock> COPYCAT_SIX_WAY_GEARBOX = BLOCKS.register(
+    "copycat_six_way_gearbox",
+    () -> new CopycatSixWayGearboxBlock(BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.PODZOL)
+        .strength(1.5F, 6.0F).noOcclusion())
+  );
+  public static final DeferredItem<BlockItem> COPYCAT_SIX_WAY_GEARBOX_ITEM = ITEMS.register(
+    "copycat_six_way_gearbox",
+    () -> {
+      BlockItem item = new BlockItem(COPYCAT_SIX_WAY_GEARBOX.get(), new Item.Properties());
+      CopycatDescription.register(item, CopycatCharacteristics.COPYCAT, CopycatCharacteristics.FUNCTIONAL);
+      CopycatSlopeTooltip.register(item);
+      return item;
+    }
+  );
+  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatSixWayGearboxBlockEntity>>
+      COPYCAT_SIX_WAY_GEARBOX_ENTITY = BLOCK_ENTITIES.register(
+        "copycat_six_way_gearbox",
+        () -> BlockEntityType.Builder.of(CopycatSixWayGearboxBlockEntity::new,
+          COPYCAT_SIX_WAY_GEARBOX.get()).build(null)
       );
 
   private CreateConnectedRegistration() {}
