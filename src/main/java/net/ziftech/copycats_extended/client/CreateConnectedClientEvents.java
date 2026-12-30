@@ -102,6 +102,8 @@ public final class CreateConnectedClientEvents {
   }
 
   private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+    event.registerBlockEntityRenderer(CreateConnectedRegistration.COPYCAT_PARALLEL_GEARBOX_ENTITY.get(), SplitShaftRenderer::new);
+    event.registerBlockEntityRenderer(CreateConnectedRegistration.COPYCAT_SIX_WAY_GEARBOX_ENTITY.get(), SplitShaftRenderer::new);
     event.registerBlockEntityRenderer(
       CreateConnectedRegistration.COPYCAT_INVERTED_GEARSHIFT_ENTITY.get(),
       SplitShaftRenderer::new
@@ -114,7 +116,7 @@ public final class CreateConnectedClientEvents {
 
   private static void registerClientSetup(FMLClientSetupEvent event) {
     event.enqueueWork(() -> {
-      SimpleBlockEntityVisualizer.builder(CreateConnectedRegistration.COPYCAT_PARALLEL_GEARBOX_ENTITY.get())\n        .factory(SplitShaftVisual::new)\n        .skipVanillaRender(be -> false)\n        .apply();\n      SimpleBlockEntityVisualizer.builder(CreateConnectedRegistration.COPYCAT_SIX_WAY_GEARBOX_ENTITY.get())\n        .factory(GearboxVisual::new)\n        .skipVanillaRender(be -> false)\n        .apply();\n      SimpleBlockEntityVisualizer.builder(CreateConnectedRegistration.COPYCAT_INVERTED_GEARSHIFT_ENTITY.get())
+      SimpleBlockEntityVisualizer.builder(CreateConnectedRegistration.COPYCAT_PARALLEL_GEARBOX_ENTITY.get())\n        .factory(SplitShaftVisual::new)\n        .skipVanillaRender(be -> false)\n        .apply();\n      SimpleBlockEntityVisualizer.builder(CreateConnectedRegistration.COPYCAT_SIX_WAY_GEARBOX_ENTITY.get())\n        .factory(SplitShaftVisual::new)\n        .skipVanillaRender(be -> false)\n        .apply();\n      SimpleBlockEntityVisualizer.builder(CreateConnectedRegistration.COPYCAT_INVERTED_GEARSHIFT_ENTITY.get())
         .factory(SplitShaftVisual::new)
         .skipVanillaRender(be -> false)
         .apply();
@@ -128,6 +130,8 @@ public final class CreateConnectedClientEvents {
   private static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
     event.register(ICopycatBlock.wrappedColor(),
       CreateConnectedRegistration.COPYCAT_INVERTED_CLUTCH.get(),
-      CreateConnectedRegistration.COPYCAT_INVERTED_GEARSHIFT.get());
+      CreateConnectedRegistration.COPYCAT_INVERTED_GEARSHIFT.get(),
+      CreateConnectedRegistration.COPYCAT_PARALLEL_GEARBOX.get(),
+      CreateConnectedRegistration.COPYCAT_SIX_WAY_GEARBOX.get());
   }
 }
