@@ -1,6 +1,9 @@
 package net.ziftech.copycats_extended.registry;
 
 import net.minecraft.core.registries.Registries;
+import com.copycatsplus.copycats.foundation.tooltip.CopycatCharacteristics;
+import com.copycatsplus.copycats.foundation.tooltip.CopycatDescription;
+
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -13,6 +16,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.Create_Connected.INVERTED_CLUTCH.CopycatInvertedClutchBlock;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.Create_Connected.INVERTED_CLUTCH.CopycatInvertedClutchBlockEntity;
+import net.ziftech.copycats_extended.registry.tooltip.CopycatSlopeTooltip;
 
 public final class CreateConnectedRegistration {
   public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(CopycatsExtended.MOD_ID);
@@ -32,7 +36,12 @@ public final class CreateConnectedRegistration {
 
   public static final DeferredItem<BlockItem> COPYCAT_INVERTED_CLUTCH_ITEM = ITEMS.register(
     "copycat_inverted_clutch",
-    () -> new BlockItem(COPYCAT_INVERTED_CLUTCH.get(), new Item.Properties())
+    () -> {
+      BlockItem item = new BlockItem(COPYCAT_INVERTED_CLUTCH.get(), new Item.Properties());
+      CopycatDescription.register(item, CopycatCharacteristics.COPYCAT, CopycatCharacteristics.FUNCTIONAL);
+      CopycatSlopeTooltip.register(item);
+      return item;
+    }
   );
 
   public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatInvertedClutchBlockEntity>>
