@@ -26,9 +26,10 @@ public class ModCreativeModeTabs {
       .icon(() -> new ItemStack(ModItems.COPYCAT_DRILL.get()))
       .displayItems((parameters, output) -> {
         ModItems.getCreativeTabItems().forEach(output::accept);
-        if (ModList.get().isLoaded("create_connected"))
+        if (ModList.get().isLoaded("create_connected")) {
           output.accept(CreateConnectedRegistration.COPYCAT_INVERTED_CLUTCH_ITEM.get());
           output.accept(CreateConnectedRegistration.COPYCAT_INVERTED_GEARSHIFT_ITEM.get());
+        }
       })
       .build()
     );
