@@ -22,10 +22,11 @@ public class CopycatSixWayGearboxBlockEntity extends GearboxBlockEntity implemen
     ICopycatBlockEntity.super.init();
   }
 
-  public static float getSixWayModifier(Direction face, Direction source) {
+  public static float getSixWayModifier(BlockState state, Direction face, Direction source) {
     float modifier = face.getAxisDirection() == source.getAxisDirection() ? 1 : -1;
-    boolean outputAlongAxis = face.getAxis() == Direction.Axis.Y;
-    boolean inputAlongAxis = source.getAxis() == Direction.Axis.Y;
+    Direction.Axis gearboxAxis = state.getValue(com.simibubi.create.content.kinetics.base.RotatedPillarKineticBlock.AXIS);
+    boolean outputAlongAxis = face.getAxis() == gearboxAxis;
+    boolean inputAlongAxis = source.getAxis() == gearboxAxis;
     if (outputAlongAxis != inputAlongAxis)
       modifier *= outputAlongAxis ? -0.5f : -2f;
     return modifier;
@@ -34,7 +35,7 @@ public class CopycatSixWayGearboxBlockEntity extends GearboxBlockEntity implemen
   @Override
   public float getRotationSpeedModifier(Direction face) {
     if (!hasSource()) return 1;
-    return getSixWayModifier(face, getSourceFacing());
+    return getSixWayModifier(getBlockState(), face, getSourceFacing());
   }
 
   @Override public BlockState getMaterial() { return material; }
