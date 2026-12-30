@@ -4,6 +4,8 @@ import com.copycatsplus.copycats.foundation.copycat.ICopycatBlock;
 import com.copycatsplus.copycats.foundation.copycat.model.CopycatModelCore;
 import com.simibubi.create.content.kinetics.transmission.SplitShaftRenderer;
 import com.simibubi.create.content.kinetics.transmission.SplitShaftVisual;
+import com.simibubi.create.content.kinetics.gearbox.GearboxRenderer;
+import com.simibubi.create.content.kinetics.gearbox.GearboxVisual;
 import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
 
 import net.minecraft.client.renderer.block.BlockModelShaper;
@@ -23,6 +25,7 @@ import net.ziftech.copycats_extended.client.model.Blockbench.Blockbench_GroupMod
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.Create_Connected.INVERTED_CLUTCH.CopycatInvertedClutchModelCore;
 import net.ziftech.copycats_extended.registry.CreateConnectedRegistration;
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatInvertedGearshiftModelCore;
+import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatGearboxModelCore;
 
 public final class CreateConnectedClientEvents {
   private CreateConnectedClientEvents() {}
@@ -56,6 +59,9 @@ public final class CreateConnectedClientEvents {
         CopycatModelCore.createModel(originalModel, gearshiftCore)
       );
     }
+    registerGearboxModel(event, CreateConnectedRegistration.COPYCAT_PARALLEL_GEARBOX.get(), "parallel_gearbox");
+    registerGearboxModel(event, CreateConnectedRegistration.COPYCAT_SIX_WAY_GEARBOX.get(), "six_way_gearbox");
+
     var unpowered = Blockbench_GroupModel.loadModel(
       ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID,
         "models/block/create_connected/inverted_clutch/block.json"),
@@ -81,6 +87,21 @@ public final class CreateConnectedClientEvents {
     }
   }
 
+  private static void registerGearboxModel(ModelEvent.ModifyBakingResult event, Block block, String name) {
+    var groups = Blockbench_GroupModel.loadModel(
+      ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID,
+        "models/block/create_connected/" + name + "/block.json"),
+      event.getTextureGetter()
+    );
+    CopycatGearboxModelCore core = new CopycatGearboxModelCore(groups);
+    for (BlockState state : block.getStateDefinition().getPossibleStates()) {
+      var location = BlockModelShaper.stateToModelLocation(state);
+      event.getModels().computeIfPresent(location, (modelLocation, originalModel) ->
+        CopycatModelCore.createModel(originalModel, core)
+      );
+    }
+  }
+
   private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
     event.registerBlockEntityRenderer(
       CreateConnectedRegistration.COPYCAT_INVERTED_GEARSHIFT_ENTITY.get(),
@@ -94,7 +115,7 @@ public final class CreateConnectedClientEvents {
 
   private static void registerClientSetup(FMLClientSetupEvent event) {
     event.enqueueWork(() -> {
-      SimpleBlockEntityVisualizer.builder(CreateConnectedRegistration.COPYCAT_INVERTED_GEARSHIFT_ENTITY.get())
+      SimpleBlockEntityVisualizer.builder(CreateConnectedRegistration.COPYCAT_PARALLEL_GEARBOX_ENTITY.get())\n        .factory(GearboxVisual::new)\n        .skipVanillaRender(be -> false)\n        .apply();\n      SimpleBlockEntityVisualizer.builder(CreateConnectedRegistration.COPYCAT_SIX_WAY_GEARBOX_ENTITY.get())\n        .factory(GearboxVisual::new)\n        .skipVanillaRender(be -> false)\n        .apply();\n      SimpleBlockEntityVisualizer.builder(CreateConnectedRegistration.COPYCAT_INVERTED_GEARSHIFT_ENTITY.get())
         .factory(SplitShaftVisual::new)
         .skipVanillaRender(be -> false)
         .apply();
