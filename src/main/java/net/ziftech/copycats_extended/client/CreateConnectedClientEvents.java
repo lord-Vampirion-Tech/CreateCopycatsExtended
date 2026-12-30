@@ -34,16 +34,22 @@ public final class CreateConnectedClientEvents {
   }
 
   private static void modifyBakingResult(ModelEvent.ModifyBakingResult event) {
-    var groups = Blockbench_GroupModel.loadModel(
+    var unpowered = Blockbench_GroupModel.loadModel(
       ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID,
-        "models/block/create_connected/inverted_clutch.json"),
+        "models/block/create_connected/inverted_clutch/block.json"),
+      event.getTextureGetter(),
+      true
+    );
+    var powered = Blockbench_GroupModel.loadModel(
+      ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID,
+        "models/block/create_connected/inverted_clutch/block_powered.json"),
       event.getTextureGetter(),
       true
     );
 
     Block block = CreateConnectedRegistration.COPYCAT_INVERTED_CLUTCH.get();
     CopycatInvertedClutchModelCore modelCore =
-      new CopycatInvertedClutchModelCore(groups, groups.originalModel());
+      new CopycatInvertedClutchModelCore(unpowered, powered.originalModel());
 
     for (BlockState state : block.getStateDefinition().getPossibleStates()) {
       var location = BlockModelShaper.stateToModelLocation(state);
