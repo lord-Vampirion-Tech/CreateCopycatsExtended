@@ -79,13 +79,14 @@ public class CopycatDrillBlock extends DrillBlock implements ICopycatBlock {
   }
   @Override
   public InteractionResult onWrenched(BlockState state, UseOnContext context) {
-    return FunctionalCopycatProperties.onWrenched(
-      () -> super.onWrenched(state, context)
-    );
+    return super.onWrenched(state, context);
   }
   @Override public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-    return InteractionUtils.sequential(() -> ICopycatBlock.super.useWithoutItem(state, level, pos, player, hit), () -> super.useWithoutItem(state, level, pos, player, hit));
-  }
+return InteractionUtils.sequential(
+      () -> ICopycatBlock.super.useWithoutItem(state, level, pos, player, hit),
+      () -> super.useWithoutItem(state, level, pos, player, hit)
+    );
+  
   @Override public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
     return InteractionUtils.sequentialItem(() -> ICopycatBlock.super.useItemOn(stack, state, level, pos, player, hand, hit), () -> useDrillPlacement(stack, state, level, pos, player, hand, hit));
   }
