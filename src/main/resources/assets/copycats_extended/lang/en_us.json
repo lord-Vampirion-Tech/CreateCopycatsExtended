@@ -8,6 +8,8 @@
   "block.copycats_extended.copycat_drill": "Copycat Mechanical Drill",
   "block.copycats_extended.copycat_saw": "Copycat Mechanical Saw",
   "block.copycats_extended.copycat_depot": "Copycat Depot",
+  "block.copycats_extended.copycat_parallel_gearbox": "Copycat Parallel Gearbox",
+  "block.copycats_extended.copycat_six_way_gearbox": "Copycat 6-Way Gearbox",
   "block.copycats_extended.copycat_gearbox": "Copycat Gearbox",
   "item.copycats_extended.vertical_copycat_gearbox": "Copycat Vertical Gearbox",
   "block.copycats_extended.copycat_clutch": "Copycat Clutch",
