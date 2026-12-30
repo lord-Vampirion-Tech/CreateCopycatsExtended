@@ -18,6 +18,8 @@ import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.Create_Connected.INVERTED_CLUTCH.CopycatInvertedClutchBlock;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.Create_Connected.INVERTED_CLUTCH.CopycatInvertedClutchBlockEntity;
 import net.ziftech.copycats_extended.registry.tooltip.CopycatSlopeTooltip;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.Create_Connected.INVERTED_GEARSHIFT.CopycatInvertedGearshiftBlock;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.Create_Connected.INVERTED_GEARSHIFT.CopycatInvertedGearshiftBlockEntity;
 
 public final class CreateConnectedRegistration {
   public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(CopycatsExtended.MOD_ID);
@@ -47,6 +49,30 @@ public final class CreateConnectedRegistration {
         "copycat_inverted_clutch",
         () -> BlockEntityType.Builder.of(CopycatInvertedClutchBlockEntity::new,
           COPYCAT_INVERTED_CLUTCH.get()).build(null)
+      );
+
+  public static final DeferredBlock<CopycatInvertedGearshiftBlock> COPYCAT_INVERTED_GEARSHIFT = BLOCKS.register(
+    "copycat_inverted_gearshift",
+    () -> new CopycatInvertedGearshiftBlock(BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.PODZOL)
+        .strength(1.5F, 6.0F).noOcclusion()
+    )
+  );
+
+  public static final DeferredItem<BlockItem> COPYCAT_INVERTED_GEARSHIFT_ITEM = ITEMS.register(
+    "copycat_inverted_gearshift",
+    () -> {
+      BlockItem item = new BlockItem(COPYCAT_INVERTED_GEARSHIFT.get(), new Item.Properties());
+      CopycatDescription.register(item, CopycatCharacteristics.COPYCAT, CopycatCharacteristics.FUNCTIONAL);
+      CopycatSlopeTooltip.register(item);
+      return item;
+    }
+  );
+
+  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatInvertedGearshiftBlockEntity>>
+      COPYCAT_INVERTED_GEARSHIFT_ENTITY = BLOCK_ENTITIES.register(
+        "copycat_inverted_gearshift",
+        () -> BlockEntityType.Builder.of(CopycatInvertedGearshiftBlockEntity::new,
+          COPYCAT_INVERTED_GEARSHIFT.get()).build(null)
       );
 
   private CreateConnectedRegistration() {}
