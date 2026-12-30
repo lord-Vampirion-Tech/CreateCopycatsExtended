@@ -206,7 +206,10 @@ public class CopycatChainDriveBlock extends ChainDriveBlock implements ICopycatB
   @Override
   public BlockState updateAfterWrenched(BlockState newState, UseOnContext context) {
     Axis axis = newState.getValue(AXIS);
-    newState = defaultBlockState().setValue(AXIS, axis);
+    boolean showIndicators = newState.getValue(FunctionalCopycatProperties.SHOW_INDICATORS);
+    newState = defaultBlockState()
+        .setValue(AXIS, axis)
+        .setValue(FunctionalCopycatProperties.SHOW_INDICATORS, showIndicators);
     if (newState.hasProperty(BlockStateProperties.POWERED))
       newState = newState.setValue(BlockStateProperties.POWERED, context.getLevel().hasNeighborSignal(context.getClickedPos()));
     for (Direction facing : Iterate.directions) {
