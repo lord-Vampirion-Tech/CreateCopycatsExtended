@@ -127,18 +127,6 @@ public class CopycatDepotBlock extends DepotBlock implements ICopycatBlock {
       @Nullable Player player) {
 BlockState material = ICopycatBlock.getMaterial(level, pos);
     if (com.simibubi.create.AllBlocks.COPYCAT_BASE.has(material) || player != null && player.isShiftKeyDown())
-      return super.getCloneItemStack(state, target, level, pos, player);
+      return new ItemStack(ModItems.COPYCAT_DEPOT.get());
     return material.getCloneItemStack(target, level, pos, player);
   
-
-  @Override
-  public boolean canToggleCT(BlockState state, BlockAndTintGetter level, BlockPos pos) {
-    return false;
-  }
-
-  @Override
-  public boolean isIgnoredConnectivitySide(BlockAndTintGetter reader, BlockState state, Direction face,
-      BlockPos fromPos, @Nullable BlockPos toPos, @Nullable BlockState toState) {
-    return true;
-  }
-}
