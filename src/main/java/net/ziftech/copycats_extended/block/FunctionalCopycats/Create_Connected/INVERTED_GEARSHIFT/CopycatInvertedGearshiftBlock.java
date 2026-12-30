@@ -36,9 +36,9 @@ import net.ziftech.copycats_extended.registry.ModItems;
 
 import org.jetbrains.annotations.Nullable;
 
-public class CopycatInvertedGearshift extends GearshiftBlock implements ICopycatBlock {
+public class CopycatInvertedGearshiftBlock extends GearshiftBlock implements ICopycatBlock {
 
-  public CopycatInvertedGearshift(Properties properties) {
+  public CopycatInvertedGearshiftBlock(Properties properties) {
     super(properties);
     registerDefaultState(defaultBlockState().setValue(FunctionalCopycatProperties.SHOW_INDICATORS, true));
   }
@@ -52,12 +52,12 @@ public class CopycatInvertedGearshift extends GearshiftBlock implements ICopycat
   @SuppressWarnings("unchecked")
   @Override
   public Class<SplitShaftBlockEntity> getBlockEntityClass() {
-    return (Class<SplitShaftBlockEntity>) (Class<?>) CopycatInvertedGearshiftEntity.class;
+    return (Class<SplitShaftBlockEntity>) (Class<?>) CopycatInvertedGearshiftBlockEntity.class;
   }
 
   @Override
   public net.minecraft.world.level.block.entity.BlockEntityType<? extends SplitShaftBlockEntity> getBlockEntityType() {
-    return ModBlockEntities.COPYCAT_INVERTED_GEARSHIFT.get();
+    return net.ziftech.copycats_extended.registry.CreateConnectedRegistration.COPYCAT_INVERTED_GEARSHIFT_ENTITY.get();
   }
 
 
@@ -102,7 +102,7 @@ public class CopycatInvertedGearshift extends GearshiftBlock implements ICopycat
 
   @Override
   public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
-    return List.of(new ItemStack(ModItems.COPYCAT_INVERTED_GEARSHIFT.get()));
+    return List.of(new ItemStack(net.ziftech.copycats_extended.registry.CreateConnectedRegistration.COPYCAT_INVERTED_GEARSHIFT_ITEM.get()));
   }
 
   @Override
