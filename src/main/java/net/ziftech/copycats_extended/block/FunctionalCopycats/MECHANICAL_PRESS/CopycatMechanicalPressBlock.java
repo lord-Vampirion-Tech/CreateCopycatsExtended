@@ -71,7 +71,7 @@ public class CopycatMechanicalPressBlock extends MechanicalPressBlock implements
 
 @Override
   public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-return InteractionUtils.sequential(
+    return InteractionUtils.sequential(
       () -> ICopycatBlock.super.useWithoutItem(state, level, pos, player, hit),
       () -> super.useWithoutItem(state, level, pos, player, hit)
     );
@@ -80,7 +80,7 @@ return InteractionUtils.sequential(
   @Override
   public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
       Player player, InteractionHand hand, BlockHitResult hit) {
-return InteractionUtils.sequentialItem(
+    return InteractionUtils.sequentialItem(
       () -> ICopycatBlock.super.useItemOn(stack, state, level, pos, player, hand, hit),
       () -> super.useItemOn(stack, state, level, pos, player, hand, hit)
     );
