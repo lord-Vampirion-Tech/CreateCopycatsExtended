@@ -21,5 +21,7 @@
   "block.copycats_extended.copycat_mechanical_press": "Заполняемый механический пресс",
   "block.copycats_extended.copycat_mechanical_mixer": "Заполняемый механический миксер",
   "tooltip.copycats_extended.characteristics.test_info.title": "Тестовая информация",
-  "tooltip.copycats_extended.characteristics.test_info.description": "Этот блок существует исключительно _ради науки_. Что именно он тестирует - зависит от того, что сегодня сломал разработчик. _Не задавайте лишних вопросов._"
+  "tooltip.copycats_extended.characteristics.test_info.description": "Этот блок существует исключительно _ради науки_. Что именно он тестирует - зависит от того, что сегодня сломал разработчик. _Не задавайте лишних вопросов._",
+  "item.copycats_extended.vertical_copycat_parallel_gearbox": "Заполняемая вертикальная параллельная угловая передача",
+  "item.copycats_extended.vertical_copycat_six_way_gearbox": "Заполняемая вертикальная шестисторонняя угловая передача"
 }
