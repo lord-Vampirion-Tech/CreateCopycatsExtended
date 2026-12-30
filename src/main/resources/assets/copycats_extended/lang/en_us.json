@@ -21,5 +21,7 @@
   "block.copycats_extended.copycat_mechanical_press": "Copycat Mechanical Press",
   "block.copycats_extended.copycat_mechanical_mixer": "Copycat Mechanical Mixer",
   "tooltip.copycats_extended.characteristics.test_info.title": "Test Information",
-  "tooltip.copycats_extended.characteristics.test_info.description": "This block exists purely _for science_. What exactly it tests depends on what the developer broke today. _Please, don't ask questions._"
+  "tooltip.copycats_extended.characteristics.test_info.description": "This block exists purely _for science_. What exactly it tests depends on what the developer broke today. _Please, don't ask questions._",
+  "item.copycats_extended.vertical_copycat_parallel_gearbox": "Copycat Vertical Parallel Gearbox",
+  "item.copycats_extended.vertical_copycat_six_way_gearbox": "Copycat Vertical 6-Way Gearbox"
 }
