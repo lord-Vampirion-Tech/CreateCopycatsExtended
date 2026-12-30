@@ -8,6 +8,8 @@
   "block.copycats_extended.copycat_drill": "Заполняемый механический бур",
   "block.copycats_extended.copycat_saw": "Заполняемая механическая пила",
   "block.copycats_extended.copycat_depot": "Заполняемое депо",
+  "block.copycats_extended.copycat_parallel_gearbox": "Заполняемая параллельная угловая передача",
+  "block.copycats_extended.copycat_six_way_gearbox": "Заполняемая шестисторонняя угловая передача",
   "block.copycats_extended.copycat_gearbox": "Заполняемая угловая передача",
   "item.copycats_extended.vertical_copycat_gearbox": "Заполняемая вертикальная угловая передача",
   "block.copycats_extended.copycat_clutch": "Заполняемое сцепление",
