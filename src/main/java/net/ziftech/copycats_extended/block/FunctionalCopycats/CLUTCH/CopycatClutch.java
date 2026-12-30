@@ -63,6 +63,11 @@ public class CopycatClutch extends ClutchBlock implements ICopycatBlock {
 
 
   @Override
+  public InteractionResult onWrenched(BlockState state, UseOnContext context) {
+    return super.onWrenched(state, context);
+  }
+
+  @Override
   public InteractionResult onSneakWrenched(BlockState state, UseOnContext context) {
     return FunctionalCopycatProperties.onSneakWrenched(
       state,
