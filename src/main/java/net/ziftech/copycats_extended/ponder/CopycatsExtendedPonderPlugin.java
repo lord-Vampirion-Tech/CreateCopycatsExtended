@@ -12,7 +12,6 @@ import net.createmod.ponder.api.registration.PonderPlugin;
 import net.createmod.ponder.api.registration.PonderTagRegistrationHelper;
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.fml.ModList;
 
 import net.ziftech.copycats_extended.CopycatsExtended;
 import org.jetbrains.annotations.NotNull;
@@ -37,12 +36,6 @@ public class CopycatsExtendedPonderPlugin implements PonderPlugin {
       .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_gearshift"))
       .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_adjustable_chain_gearshift"));
 
-    if (ModList.get().isLoaded("create_connected"))
-      helper.addToTag(AllCreatePonderTags.KINETIC_RELAYS)
-        .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_inverted_clutch"))
-        .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_inverted_gearshift"))
-        .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_parallel_gearbox"))
-        .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_six_way_gearbox"));
 
     helper.addToTag(AllCreatePonderTags.KINETIC_APPLIANCES)
       .add(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_drill"))
@@ -95,16 +88,6 @@ public class CopycatsExtendedPonderPlugin implements PonderPlugin {
     helper.forComponents(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_clutch"))
       .addStoryBoard(createScene("clutch"), KineticsScenes::clutch, AllCreatePonderTags.KINETIC_RELAYS);
 
-    if (ModList.get().isLoaded("create_connected")) {
-      addCreateConnectedScene(helper, "copycat_inverted_clutch", "inverted_clutch",
-        "InvertedClutchScenes", "invertedClutch");
-      addCreateConnectedScene(helper, "copycat_inverted_gearshift", "inverted_gearshift",
-        "InvertedGearshiftScenes", "invertedGearshift");
-      addCreateConnectedScene(helper, "copycat_parallel_gearbox", "parallel_gearbox",
-        "ParallelGearboxScenes", "parallelGearbox");
-      addCreateConnectedScene(helper, "copycat_six_way_gearbox", "six_way_gearbox",
-        "SixWayGearboxScenes", "sixWayGearbox");
-    }
 
     helper.forComponents(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_gearshift"))
       .addStoryBoard(createScene("gearshift"), KineticsScenes::gearshift, AllCreatePonderTags.KINETIC_RELAYS);
@@ -116,29 +99,4 @@ public class CopycatsExtendedPonderPlugin implements PonderPlugin {
     helper.forComponents(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, "copycat_mechanical_mixer"))
       .addStoryBoard(createScene("mechanical_mixer/mixing"), ProcessingScenes::mixing);
   }
-  private static void addCreateConnectedScene(
-    PonderSceneRegistrationHelper<ResourceLocation> helper,
-    String blockId,
-    String sceneId,
-    String sceneClass,
-    String methodName
-  ) {
-    helper.forComponents(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID, blockId))
-      .addStoryBoard(
-        ResourceLocation.fromNamespaceAndPath("create_connected", sceneId),
-        (builder, util) -> {
-          try {
-            Class<?> scenes = Class.forName("com.hlysine.create_connected.ponder." + sceneClass);
-            scenes.getMethod(methodName,
-                net.createmod.ponder.api.scene.SceneBuilder.class,
-                net.createmod.ponder.api.scene.SceneBuildingUtil.class)
-              .invoke(null, builder, util);
-          } catch (ReflectiveOperationException exception) {
-            throw new IllegalStateException("Could not load Create: Connected Ponder scene " + sceneId, exception);
-          }
-        },
-        AllCreatePonderTags.KINETIC_RELAYS
-      );
-  }
-
 }
