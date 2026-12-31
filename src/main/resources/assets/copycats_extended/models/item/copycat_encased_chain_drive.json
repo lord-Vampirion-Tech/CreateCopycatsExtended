@@ -2,10 +2,9 @@
 	"format_version": "1.9.0",
 	"credit": "Made Zif_Tech",
 	"textures": {
-		"1": "create:block/gearbox",
+		"1": "copycats_extended:block/copycat_shaft",
 		"3": "create:block/axis",
 		"4": "create:block/axis_top",
-		"5": "create:block/mechanical_press_side",
 		"6": "copycats_extended:block/copycat",
 		"particle": "copycats_extended:block/copycat"
 	},
@@ -17,11 +16,7 @@
 			"rotation": {"angle": 0, "axis": "y", "origin": [0, 0, 0.05]},
 			"faces": {
 				"north": {"uv": [2, 2, 14, 14], "texture": "#1"},
-				"east": {"uv": [1, 1, 15, 13], "texture": "#5"},
-				"south": {"uv": [2, 2, 14, 14], "texture": "#1"},
-				"west": {"uv": [1, 1, 15, 13], "texture": "#5"},
-				"up": {"uv": [1, 1, 15, 13], "rotation": 90, "texture": "#5"},
-				"down": {"uv": [1, 1, 15, 13], "rotation": 90, "texture": "#5"}
+				"south": {"uv": [2, 2, 14, 14], "texture": "#1"}
 			}
 		},
 		{

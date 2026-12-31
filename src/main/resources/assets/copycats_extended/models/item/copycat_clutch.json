@@ -3,9 +3,8 @@
 	"credit": "Made Zif_Tech",
 	"render_type": "minecraft:translucent",
 	"textures": {
-		"1": "create:block/gearbox",
+		"1": "copycats_extended:block/copycat_shaft",
 		"2": "copycats_extended:block/clutch_off",
-		"3": "create:block/andesite_casing_short",
 		"5": "copycats_extended:block/copycat",
 		"particle": "copycats_extended:block/copycat",
 		"1_0": "create:block/axis",
@@ -50,11 +49,7 @@
 			"rotation": {"angle": 0, "axis": "y", "origin": [2, 2, 1]},
 			"faces": {
 				"north": {"uv": [2, 2, 14, 14], "texture": "#1"},
-				"east": {"uv": [1, 4, 15, 16], "texture": "#3"},
-				"south": {"uv": [2, 2, 14, 14], "texture": "#1"},
-				"west": {"uv": [1, 4, 15, 16], "texture": "#3"},
-				"up": {"uv": [1, 4, 15, 16], "rotation": 90, "texture": "#3"},
-				"down": {"uv": [1, 4, 15, 16], "rotation": 90, "texture": "#3"}
+				"south": {"uv": [2, 2, 14, 14], "texture": "#1"}
 			}
 		},
 		{

@@ -1,3 +1,6 @@
 {
-  "parent": "copycats_extended:item/copycat_clutch"
+	"format_version": "1.9.0",
+	"credit": "Made Zif_Tech",
+	"render_type": "minecraft:translucent",
+	"parent": "copycats_extended:item/copycat_clutch"
 }

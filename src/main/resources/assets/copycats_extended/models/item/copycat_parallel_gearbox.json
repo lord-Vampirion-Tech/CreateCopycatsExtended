@@ -1,3 +1,5 @@
 {
-  "parent": "copycats_extended:block/copycat_parallel_gearbox"
+  "format_version": "1.9.0",
+  "credit": "Made Zif_Tech",
+  "parent": "copycats_extended:item/copycat_gearbox"
 }

@@ -1,6 +1,14 @@
 {
   "copycats_extended:model_metadata": {
-    "Top": [
+    "Core": [
+      {
+        "type": "texture_move",
+        "x": 0.95,
+        "y": 0.95,
+        "z": 0.95
+      }
+    ],
+    "Top/.*": [
       {
         "type": "texture_move",
         "x": 0,
@@ -8,12 +16,28 @@
         "z": 0
       }
     ],
-    "Core": [
+    "(T|B)1": [
       {
         "type": "texture_move",
-        "x": 1,
-        "y": 2,
-        "z": 1
+        "x": 0,
+        "y": 0,
+        "z": 2
+      }
+    ],
+    "(T|B)3": [
+      {
+        "type": "texture_move",
+        "x": 14,
+        "y": 0,
+        "z": 2
+      }
+    ],
+    "(T|B)4": [
+      {
+        "type": "texture_move",
+        "x": 0,
+        "y": 0,
+        "z": 14
       }
     ]
   }

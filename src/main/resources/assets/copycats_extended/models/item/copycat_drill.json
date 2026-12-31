@@ -1,7 +1,6 @@
 {
 	"format_version": "1.9.0",
 	"credit": "Made Zif_Tech",
-	"parent": "create:block/mechanical_drill/item",
 	"textures": {
 		"0": "create:block/andesite_casing_very_short",
 		"1": "copycats_extended:block/copycat",

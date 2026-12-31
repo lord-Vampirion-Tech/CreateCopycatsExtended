@@ -3,13 +3,12 @@
 	"credit": "Made Zif_Tech",
 	"render_type": "minecraft:translucent",
 	"textures": {
-		"1": "create:block/gearbox",
-		"3": "create:block/andesite_casing_short",
+		"1": "copycats_extended:block/copycat_shaft",
 		"4": "copycats_extended:block/copycat",
 		"5": "copycats_extended:block/gearshift_off",
+		"particle": "copycats_extended:block/copycat",
 		"1_0": "create:block/axis",
-		"1_1": "create:block/axis_top",
-		"particle": "copycats_extended:block/copycat"
+		"1_1": "create:block/axis_top"
 	},
 	"elements": [
 		{
@@ -31,11 +30,7 @@
 			"rotation": {"angle": 0, "axis": "y", "origin": [8, 8, 8]},
 			"faces": {
 				"north": {"uv": [2, 2, 14, 14], "texture": "#1"},
-				"east": {"uv": [1, 4, 15, 16], "texture": "#3"},
-				"south": {"uv": [2, 2, 14, 14], "texture": "#1"},
-				"west": {"uv": [1, 4, 15, 16], "texture": "#3"},
-				"up": {"uv": [1, 4, 15, 16], "rotation": 90, "texture": "#3"},
-				"down": {"uv": [1, 4, 15, 16], "rotation": 90, "texture": "#3"}
+				"south": {"uv": [2, 2, 14, 14], "texture": "#1"}
 			}
 		},
 		{
