@@ -11,7 +11,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "copycats_extended:adjustable_chain_gearshift"
+          "name": "copycats_extended:copycat_adjustable_chain_gearshift"
         }
       ],
       "rolls": 1.0
