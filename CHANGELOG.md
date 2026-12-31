@@ -3,6 +3,7 @@
 ## [0.2.3-beta]
 
 ### Added
+- Added shapeless crafting recipes for all Copycat blocks, including the vertical gearbox variants. Create: Connected recipes are generated only when that mod is installed.
 - Added the Copycat Depot block.
 - Added optional compatibility with Create: Connected.
   - Added four Create: Connected blocks, available when Create: Connected is installed:
