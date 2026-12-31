@@ -1,5 +1,6 @@
 package net.ziftech.copycats_extended.datagen;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
@@ -14,8 +15,10 @@ import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.fml.ModList;
 
 import net.ziftech.copycats_extended.registry.ModItems;
+import net.ziftech.copycats_extended.registry.CreateConnectedRegistration;
 import org.jetbrains.annotations.NotNull;
 
 public class ModRecipeProvider extends RecipeProvider {
@@ -29,18 +32,32 @@ public class ModRecipeProvider extends RecipeProvider {
 
   @Override
   protected void buildRecipes(@NotNull RecipeOutput output) {
-    generateCopycatRecipes(List.of(
+    List<Map.Entry<? extends DeferredItem<?>, String>> recipes = new ArrayList<>(List.of(
       Map.entry(ModItems.COPYCAT_DRILL, "create:mechanical_drill"),
       Map.entry(ModItems.COPYCAT_SAW, "create:mechanical_saw"),
       Map.entry(ModItems.COPYCAT_DEPOT, "create:depot"),
       Map.entry(ModItems.COPYCAT_GEARBOX, "create:gearbox"),
+      Map.entry(ModItems.VERTICAL_COPYCAT_GEARBOX, "create:vertical_gearbox"),
       Map.entry(ModItems.COPYCAT_CLUTCH, "create:clutch"),
       Map.entry(ModItems.COPYCAT_CHAIN_DRIVE, "create:encased_chain_drive"),
       Map.entry(ModItems.COPYCAT_GEARSHIFT, "create:gearshift"),
       Map.entry(ModItems.COPYCAT_ADJUSTABLE_CHAIN_GEARSHIFT, "create:adjustable_chain_gearshift"),
       Map.entry(ModItems.COPYCAT_MECHANICAL_PRESS, "create:mechanical_press"),
       Map.entry(ModItems.COPYCAT_MECHANICAL_MIXER, "create:mechanical_mixer")
-    ), output);
+    ));
+
+    if (ModList.get().isLoaded("create_connected")) {
+      recipes.addAll(List.of(
+        Map.entry(CreateConnectedRegistration.COPYCAT_INVERTED_CLUTCH_ITEM, "create_connected:inverted_clutch"),
+        Map.entry(CreateConnectedRegistration.COPYCAT_INVERTED_GEARSHIFT_ITEM, "create_connected:inverted_gearshift"),
+        Map.entry(CreateConnectedRegistration.COPYCAT_PARALLEL_GEARBOX_ITEM, "create_connected:parallel_gearbox"),
+        Map.entry(CreateConnectedRegistration.VERTICAL_COPYCAT_PARALLEL_GEARBOX_ITEM, "create_connected:vertical_parallel_gearbox"),
+        Map.entry(CreateConnectedRegistration.COPYCAT_SIX_WAY_GEARBOX_ITEM, "create_connected:six_way_gearbox"),
+        Map.entry(CreateConnectedRegistration.VERTICAL_COPYCAT_SIX_WAY_GEARBOX_ITEM, "create_connected:vertical_six_way_gearbox")
+      ));
+    }
+
+    generateCopycatRecipes(recipes, output);
   }
 
   private void generateCopycatRecipes(
