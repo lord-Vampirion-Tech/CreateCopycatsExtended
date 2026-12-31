@@ -41,6 +41,7 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.CHAIN_DRIVE.CopycatChainDriveBlock;
 import net.ziftech.copycats_extended.ponder.CopycatsExtendedPonderPlugin;
+import net.ziftech.copycats_extended.ponder.CreateConnectedPonderPlugin;
 import net.ziftech.copycats_extended.client.model.Blockbench.Blockbench_GroupModel;
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.*;
 import net.ziftech.copycats_extended.registry.ModBlocks;
@@ -289,6 +290,8 @@ public final class CopycatsExtendedClientEvents {
 
   public static void registerClientSetup(FMLClientSetupEvent event) {
     PonderIndex.addPlugin(new CopycatsExtendedPonderPlugin());
+    if (ModList.get().isLoaded("create_connected"))
+      PonderIndex.addPlugin(new CreateConnectedPonderPlugin());
     RadialWrenchMenu.registerRotationProperty(FunctionalCopycatProperties.SHOW_INDICATORS, "Indicators");
 
     event.enqueueWork(() -> {
