@@ -4,11 +4,10 @@ import net.createmod.ponder.api.registration.PonderPlugin;
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.createmod.ponder.api.registration.PonderTagRegistrationHelper;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.fml.ModList;
 import net.ziftech.copycats_extended.CopycatsExtended;
 import net.createmod.ponder.api.scene.SceneBuilder;
 import net.createmod.ponder.api.scene.SceneBuildingUtil;
-import net.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.NotNull;
 
 public class CreateConnectedPonderPlugin implements PonderPlugin {
   private static ResourceLocation component(String path) {
