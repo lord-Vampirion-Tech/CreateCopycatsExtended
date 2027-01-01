@@ -24,13 +24,41 @@ public class CopycatChainDriveEntity extends KineticBlockEntity implements ICopy
     ICopycatBlockEntity.super.init();
   }
 
-  @Override public BlockState getMaterial() { return material; }
-  @Override public ItemStack getConsumedItem() { return consumedItem; }
-  @Override public boolean isCTEnabled() { return enableCT; }
-  @Override public void setMaterialInternal(BlockState value) { material = value; }
-  @Override public void setConsumedItemInternal(ItemStack value) { consumedItem = value; }
-  @Override public void setCTEnabledInternal(boolean value) { enableCT = value; }
-  @Override public void onLoad() { super.onLoad(); ICopycatBlockEntity.super.onLoad(); }
+  @Override
+  public BlockState getMaterial() {
+    return material;
+  }
+
+  @Override
+  public ItemStack getConsumedItem() {
+    return consumedItem;
+  }
+
+  @Override
+  public boolean isCTEnabled() {
+    return enableCT;
+  }
+
+  @Override
+  public void setMaterialInternal(BlockState value) {
+    material = value;
+  }
+
+  @Override
+  public void setConsumedItemInternal(ItemStack value) {
+    consumedItem = value;
+  }
+
+  @Override
+  public void setCTEnabledInternal(boolean value) {
+    enableCT = value;
+  }
+
+  @Override
+  public void onLoad() {
+    super.onLoad();
+    ICopycatBlockEntity.super.onLoad();
+  }
 
   @Override
   public ItemRequirement getRequiredItems(BlockState state) {
@@ -42,15 +70,20 @@ public class CopycatChainDriveEntity extends KineticBlockEntity implements ICopy
     return ModelData.builder().with(CopycatModelNeoForge.MATERIAL_PROPERTY, getMaterial()).build();
   }
 
-  @Override public void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+  @Override
+  public void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
     super.read(tag, registries, clientPacket);
     ICopycatBlockEntity.read(this, tag, registries, clientPacket);
   }
-  @Override public void writeSafe(CompoundTag tag, HolderLookup.Provider registries) {
+
+  @Override
+  public void writeSafe(CompoundTag tag, HolderLookup.Provider registries) {
     super.writeSafe(tag, registries);
     ICopycatBlockEntity.writeSafe(this, tag, registries);
   }
-  @Override public void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+
+  @Override
+  public void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
     super.write(tag, registries, clientPacket);
     ICopycatBlockEntity.write(this, tag, registries, clientPacket);
   }

@@ -24,13 +24,41 @@ public class CopycatAdjustableChainGearshiftBlockEntity extends ChainGearshiftBl
     ICopycatBlockEntity.super.init();
   }
 
-  @Override public BlockState getMaterial() { return material; }
-  @Override public ItemStack getConsumedItem() { return consumedItem; }
-  @Override public boolean isCTEnabled() { return enableCT; }
-  @Override public void setMaterialInternal(BlockState value) { material = value; }
-  @Override public void setConsumedItemInternal(ItemStack value) { consumedItem = value; }
-  @Override public void setCTEnabledInternal(boolean value) { enableCT = value; }
-  @Override public void onLoad() { super.onLoad(); ICopycatBlockEntity.super.onLoad(); }
+  @Override
+  public BlockState getMaterial() {
+    return material;
+  }
+
+  @Override
+  public ItemStack getConsumedItem() {
+    return consumedItem;
+  }
+
+  @Override
+  public boolean isCTEnabled() {
+    return enableCT;
+  }
+
+  @Override
+  public void setMaterialInternal(BlockState value) {
+    material = value;
+  }
+
+  @Override
+  public void setConsumedItemInternal(ItemStack value) {
+    consumedItem = value;
+  }
+
+  @Override
+  public void setCTEnabledInternal(boolean value) {
+    enableCT = value;
+  }
+
+  @Override
+  public void onLoad() {
+    super.onLoad();
+    ICopycatBlockEntity.super.onLoad();
+  }
 
   @Override
   public ItemRequirement getRequiredItems(BlockState state) {
