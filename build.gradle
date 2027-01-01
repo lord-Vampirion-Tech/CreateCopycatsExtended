@@ -85,6 +85,12 @@ dependencies {
     implementation("maven.modrinth:UT2M39wf:${copycats_modrinth_version_id}")
 }
 
+jar {
+    manifest {
+        attributes(["MixinConfigs": "copycats_extended.mixins.json"])
+    }
+}
+
 tasks.withType(ProcessResources).configureEach {
     def replaceProperties = [
             minecraft_version: minecraft_version,

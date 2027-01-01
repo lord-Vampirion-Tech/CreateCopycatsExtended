@@ -15,6 +15,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import net.ziftech.copycats_extended.CopycatsExtended;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.Create_Connected.CHAIN_COGWHEEL.CopycatChainCogwheelBlock;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.Create_Connected.CHAIN_COGWHEEL.CopycatChainCogwheelEntity;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.Create_Connected.INVERTED_CLUTCH.CopycatInvertedClutchBlock;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.Create_Connected.INVERTED_CLUTCH.CopycatInvertedClutchBlockEntity;
 import net.ziftech.copycats_extended.registry.tooltip.CopycatSlopeTooltip;
@@ -146,6 +148,27 @@ public final class CreateConnectedRegistration {
       return item;
     }
   );
+
+  public static final DeferredBlock<CopycatChainCogwheelBlock> COPYCAT_CHAIN_COGWHEEL = BLOCKS.register(
+    "copycat_encased_chain_cogwheel",
+    () -> new CopycatChainCogwheelBlock(BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.PODZOL)
+        .strength(1.5F, 6.0F).noOcclusion())
+  );
+  public static final DeferredItem<BlockItem> COPYCAT_CHAIN_COGWHEEL_ITEM = ITEMS.register(
+    "copycat_encased_chain_cogwheel",
+    () -> {
+      BlockItem item = new BlockItem(COPYCAT_CHAIN_COGWHEEL.get(), new Item.Properties());
+      CopycatDescription.register(item, CopycatCharacteristics.COPYCAT, CopycatCharacteristics.FUNCTIONAL);
+      CopycatSlopeTooltip.register(item);
+      return item;
+    }
+  );
+  public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CopycatChainCogwheelEntity>>
+      COPYCAT_CHAIN_COGWHEEL_ENTITY = BLOCK_ENTITIES.register(
+        "copycat_encased_chain_cogwheel",
+        () -> BlockEntityType.Builder.of(CopycatChainCogwheelEntity::new,
+          COPYCAT_CHAIN_COGWHEEL.get()).build(null)
+      );
 
   private CreateConnectedRegistration() {}
 

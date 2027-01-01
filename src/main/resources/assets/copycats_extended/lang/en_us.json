@@ -23,5 +23,6 @@
   "tooltip.copycats_extended.characteristics.test_info.title": "Test Information",
   "tooltip.copycats_extended.characteristics.test_info.description": "This block exists purely _for science_. What exactly it tests depends on what the developer broke today. _Please, don't ask questions._",
   "item.copycats_extended.vertical_copycat_parallel_gearbox": "Copycat Vertical Parallel Gearbox",
-  "item.copycats_extended.vertical_copycat_six_way_gearbox": "Copycat Vertical 6-Way Gearbox"
+  "item.copycats_extended.vertical_copycat_six_way_gearbox": "Copycat Vertical 6-Way Gearbox",
+  "block.copycats_extended.copycat_encased_chain_cogwheel": "Copycat Encased Chain Cogwheel"
 }

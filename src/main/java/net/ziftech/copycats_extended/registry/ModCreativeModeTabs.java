@@ -27,6 +27,7 @@ public class ModCreativeModeTabs {
       .displayItems((parameters, output) -> {
         ModItems.getCreativeTabItems().forEach(output::accept);
         if (ModList.get().isLoaded("create_connected")) {
+          output.accept(CreateConnectedRegistration.COPYCAT_CHAIN_COGWHEEL_ITEM.get());
           output.accept(CreateConnectedRegistration.COPYCAT_INVERTED_CLUTCH_ITEM.get());
           output.accept(CreateConnectedRegistration.COPYCAT_INVERTED_GEARSHIFT_ITEM.get());
           output.accept(CreateConnectedRegistration.COPYCAT_PARALLEL_GEARBOX_ITEM.get());
