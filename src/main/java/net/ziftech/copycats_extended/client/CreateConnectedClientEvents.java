@@ -28,7 +28,7 @@ import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 
 import net.ziftech.copycats_extended.CopycatsExtended;
 import net.ziftech.copycats_extended.client.model.Blockbench.Blockbench_GroupModel;
-import net.ziftech.copycats_extended.client.model.FUNCTIONALS.CopycatChainCogwheelModelCore;
+import net.ziftech.copycats_extended.client.model.FUNCTIONALS.Create_Connected.CopycatChainCogwheelModelCore;
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.Create_Connected.CopycatInvertedClutchModelCore;
 import net.ziftech.copycats_extended.registry.CreateConnectedRegistration;
 import net.ziftech.copycats_extended.client.model.FUNCTIONALS.Create_Connected.CopycatInvertedGearshiftModelCore;
