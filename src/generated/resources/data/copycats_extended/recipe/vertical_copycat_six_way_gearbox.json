@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create_connected:vertical_six_way_gearbox"
+    },
+    {
+      "item": "copycats:copycat_block"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "copycats_extended:vertical_copycat_six_way_gearbox"
+  }
+}
