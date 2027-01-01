@@ -11,17 +11,17 @@ import static com.copycatsplus.copycats.foundation.copycat.model.assembly.Copyca
 import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.pivot;
 import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.rotate;
 
-final class ChainDriveModelRotation {
+public final class ChainDriveModelRotation {
   private ChainDriveModelRotation() {}
 
   private record Rotation(int x, int y) {}
 
-  static QuadTransform getOriginalRotation(BlockState state) {
+  public static QuadTransform getOriginalRotation(BlockState state) {
     Rotation rotation = getRotation(state, true);
     return rotate(pivot(8, 8, 8), angle(rotation.x(), rotation.y(), 0));
   }
 
-  static AssemblyTransform getCopycatRotation(BlockState state) {
+  public static AssemblyTransform getCopycatRotation(BlockState state) {
     Rotation rotation = getRotation(state, false);
     return transform -> {
       transform.rotateX(rotation.x());
