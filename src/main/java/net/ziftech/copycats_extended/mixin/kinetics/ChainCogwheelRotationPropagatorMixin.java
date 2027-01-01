@@ -33,13 +33,11 @@ public abstract class ChainCogwheelRotationPropagatorMixin {
     BlockPos diff = to.getBlockPos().subtract(from.getBlockPos());
     Direction direction = Direction.fromDelta(diff.getX(), diff.getY(), diff.getZ());
 
-    if (fromBlock instanceof CopycatChainCogwheelBlock && toBlock instanceof CopycatChainCogwheelBlock) {
+    if (fromBlock instanceof CopycatChainCogwheelBlock definitionFrom && toBlock instanceof CopycatChainCogwheelBlock definitionTo) {
       if (direction == null) {
         cir.setReturnValue(0f);
         return;
       }
-      IRotate definitionFrom = (IRotate) fromBlock;
-      IRotate definitionTo = (IRotate) toBlock;
       boolean connected = ChainDriveBlock.areBlocksConnected(stateFrom, stateTo, direction);
       if (!connected) {
         if (direction.getAxis() == definitionFrom.getRotationAxis(stateFrom)) {
