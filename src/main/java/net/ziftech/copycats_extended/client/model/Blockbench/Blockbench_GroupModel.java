@@ -66,33 +66,34 @@ public final class Blockbench_GroupModel {
       float Y = 0;
       float Z = 0;
 
-      FaceUV face;
-
-      face = faceUVs.get(Direction.NORTH);
-      if (face != null) {
-        X = 16 - face.u2();
-      } else {
-        face = faceUVs.get(Direction.NORTH);
-        if (face != null) {
-          X = 16 - face.u2();
-        }else }
-
-      face = faceUVs.get(Direction.EAST);
-      if (face != null) {
-        Y = face.u1();
-      } else {
-        face = faceUVs.get(Direction.WEST);
-        if (face != null)
-          Y = 16 - face.u2();
+      if (faceUVs.containsKey(Direction.NORTH)) {
+        X = 0;
+      } else if (faceUVs.containsKey(Direction.SOUTH)) {
+        X = 0;
+      } else if (faceUVs.containsKey(Direction.UP)) {
+        X = 0;
+      } else if (faceUVs.containsKey(Direction.DOWN)) {
+        X = 0;
       }
 
-      face = faceUVs.get(Direction.UP);
-      if (face != null) {
+      if (faceUVs.containsKey(Direction.WEST)) {
         Z = 0;
-      } else {
-        face = faceUVs.get(Direction.DOWN);
-        if (face != null)
-          Z = 0;
+      } else if (faceUVs.containsKey(Direction.EAST)) {
+        Z = 0;
+      } else if (faceUVs.containsKey(Direction.UP)) {
+        Z = 0;
+      } else if (faceUVs.containsKey(Direction.DOWN)) {
+        Z = 0;
+      }
+
+      if (faceUVs.containsKey(Direction.NORTH)) {
+        Y = 0;
+      } else if (faceUVs.containsKey(Direction.SOUTH)) {
+        Y = 0;
+      } else if (faceUVs.containsKey(Direction.WEST)) {
+        Y = 0;
+      } else if (faceUVs.containsKey(Direction.EAST)) {
+        Y = 0;
       }
 
       return new Vector3f(X, Y, Z);
