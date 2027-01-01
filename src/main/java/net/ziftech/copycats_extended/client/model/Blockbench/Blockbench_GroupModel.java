@@ -60,11 +60,11 @@ public final class Blockbench_GroupModel {
     public Vector3f textureMove() {
       FaceUV face = faceUVs.get(Direction.NORTH);
       if (face != null)
-        return new Vector3f(face.u1(), face.v1(), 0);
+        return new Vector3f(16 - face.u2(), 16 - face.v2(), 0);
 
       face = faceUVs.get(Direction.SOUTH);
       if (face != null)
-        return new Vector3f(16 - face.u2(), face.v1(), 0);
+        return new Vector3f(face.u1(), 16 - face.v2(), 0);
 
       return new Vector3f();
     }
