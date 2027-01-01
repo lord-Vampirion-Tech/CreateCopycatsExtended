@@ -66,13 +66,13 @@ public abstract class _CopycatFunctionalModelCore extends CopycatModelCore {
     var selection = aabb(piece.size_x(), piece.size_y(), piece.size_z())
       .move(piece.pos_x(), piece.pos_y(), piece.pos_z());
 
-    context.assemblePiece(
+    assemblePieceWithTextureSides(context, piece, () -> context.assemblePiece(
       AssemblyTransform.IDENTITY,
       offset,
       selection,
       cull(piece.cullMask()),
       rotation
-    );
+    ));
   }
 
   protected void emitCopycat(CopycatRenderContext context, BlockState state) {
