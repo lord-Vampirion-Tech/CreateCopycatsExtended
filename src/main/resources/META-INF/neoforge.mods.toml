@@ -50,3 +50,6 @@ type="optional"
 versionRange="[19.0,)"
 ordering="AFTER"
 side="CLIENT"
+
+[[mixins]]
+config="copycats_extended.mixins.json"
