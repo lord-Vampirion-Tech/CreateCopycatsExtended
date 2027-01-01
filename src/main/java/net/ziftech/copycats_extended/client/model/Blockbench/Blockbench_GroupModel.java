@@ -41,9 +41,7 @@ public final class Blockbench_GroupModel {
     static final Metadata EMPTY = new Metadata(List.of());
   }
 
-  public sealed interface MetadataOperation permits TextureMoveOperation, TextureSideOperation {}
-
-  public record TextureMoveOperation(float x, float y, float z) implements MetadataOperation {}
+  public sealed interface MetadataOperation permits TextureSideOperation {}
 
   public record TextureSideOperation(Direction currentDir, Direction secondDir) implements MetadataOperation {}
 
@@ -60,17 +58,15 @@ public final class Blockbench_GroupModel {
     Map<Direction, FaceUV> faceUVs
   ) {
     public Vector3f textureMove() {
-      float x = 0;
-      float y = 0;
-      float z = 0;
-      for (MetadataOperation operation : metadata.operations()) {
-        if (operation instanceof TextureMoveOperation(float x1, float y1, float z1)) {
-          x += x1;
-          y += y1;
-          z += z1;
-        }
-      }
-      return new Vector3f(x, y, z);
+      FaceUV face = faceUVs.get(Direction.NORTH);
+      if (face != null)
+        return new Vector3f(face.u1(), face.v1(), 0);
+
+      face = faceUVs.get(Direction.SOUTH);
+      if (face != null)
+        return new Vector3f(16 - face.u2(), face.v1(), 0);
+
+      return new Vector3f();
     }
 
     public int textureRotation(Direction direction) {
@@ -79,5 +75,5 @@ public final class Blockbench_GroupModel {
     }
   }
 
-  public record FaceUV(int rotation) {}
+  public record FaceUV(int rotation, float u1, float v1, float u2, float v2) {}
 }

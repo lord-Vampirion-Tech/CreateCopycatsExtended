@@ -156,11 +156,7 @@ final class BlockbenchMetadataReader {
       JsonObject operation = element.getAsJsonObject();
       String type = operation.get("type").getAsString();
       switch (type) {
-        case "texture_move" -> operations.add(new Blockbench_GroupModel.TextureMoveOperation(
-          operation.get("x").getAsFloat(),
-          operation.get("y").getAsFloat(),
-          operation.get("z").getAsFloat()
-        ));
+        case "texture_move" -> {}
         case "texture_side" -> operations.add(new Blockbench_GroupModel.TextureSideOperation(
           readDirection(operation, "current_dir"),
           readDirection(operation, "second_dir")
