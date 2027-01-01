@@ -67,33 +67,33 @@ public final class Blockbench_GroupModel {
       float Z = 0;
 
       if (faceUVs.containsKey(Direction.NORTH)) {
-        X = 0;
+        X = 16 - faceUVs.get(Direction.NORTH).u2();
       } else if (faceUVs.containsKey(Direction.SOUTH)) {
-        X = 0;
+        X = faceUVs.get(Direction.SOUTH).u1();
       } else if (faceUVs.containsKey(Direction.UP)) {
-        X = 0;
+        X = faceUVs.get(Direction.UP).u1();
       } else if (faceUVs.containsKey(Direction.DOWN)) {
-        X = 0;
+        X = faceUVs.get(Direction.DOWN).u1();
       }
 
       if (faceUVs.containsKey(Direction.WEST)) {
-        Z = 0;
+        Z = faceUVs.get(Direction.WEST).u1();
       } else if (faceUVs.containsKey(Direction.EAST)) {
-        Z = 0;
+        Z = 16 - faceUVs.get(Direction.EAST).u2();
       } else if (faceUVs.containsKey(Direction.UP)) {
-        Z = 0;
+        Z = faceUVs.get(Direction.UP).v1();
       } else if (faceUVs.containsKey(Direction.DOWN)) {
-        Z = 0;
+        Z = 16 - faceUVs.get(Direction.DOWN).v2();
       }
 
       if (faceUVs.containsKey(Direction.NORTH)) {
-        Y = 0;
+        Y = 16 - faceUVs.get(Direction.NORTH).v2();
       } else if (faceUVs.containsKey(Direction.SOUTH)) {
-        Y = 0;
+        Y = 16 - faceUVs.get(Direction.SOUTH).v2();
       } else if (faceUVs.containsKey(Direction.WEST)) {
-        Y = 0;
+        Y = 16 - faceUVs.get(Direction.WEST).v2();
       } else if (faceUVs.containsKey(Direction.EAST)) {
-        Y = 0;
+        Y = 16 - faceUVs.get(Direction.EAST).v2();
       }
 
       return new Vector3f(X, Y, Z);
