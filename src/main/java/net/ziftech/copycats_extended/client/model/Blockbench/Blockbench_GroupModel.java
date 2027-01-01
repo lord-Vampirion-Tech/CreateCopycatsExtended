@@ -13,7 +13,8 @@ import net.minecraft.resources.ResourceLocation;
 import org.joml.Vector3f;
 
 public final class Blockbench_GroupModel {
-  private Blockbench_GroupModel() {}
+  private Blockbench_GroupModel() {
+  }
 
   public static GroupModel loadModel(
     ResourceLocation modelLocation,
@@ -35,15 +36,18 @@ public final class Blockbench_GroupModel {
     List<Piece> originalPieces,
     List<Piece> indicatorPieces,
     List<Piece> copycatPieces
-  ) {}
+  ) {
+  }
 
   public record Metadata(List<MetadataOperation> operations) {
     static final Metadata EMPTY = new Metadata(List.of());
   }
 
-  public sealed interface MetadataOperation permits TextureSideOperation {}
+  public sealed interface MetadataOperation permits TextureSideOperation {
+  }
 
-  public record TextureSideOperation(Direction currentDir, Direction secondDir) implements MetadataOperation {}
+  public record TextureSideOperation(Direction currentDir, Direction secondDir) implements MetadataOperation {
+  }
 
   public record Piece(
     String name,
@@ -58,15 +62,40 @@ public final class Blockbench_GroupModel {
     Map<Direction, FaceUV> faceUVs
   ) {
     public Vector3f textureMove() {
-      FaceUV face = faceUVs.get(Direction.NORTH);
-      if (face != null)
-        return new Vector3f(16 - face.u2(), 16 - face.v2(), 0);
+      float X = 0;
+      float Y = 0;
+      float Z = 0;
 
-      face = faceUVs.get(Direction.SOUTH);
-      if (face != null)
-        return new Vector3f(face.u1(), 16 - face.v2(), 0);
+      FaceUV face;
 
-      return new Vector3f();
+      face = faceUVs.get(Direction.NORTH);
+      if (face != null) {
+        X = 16 - face.u2();
+      } else {
+        face = faceUVs.get(Direction.NORTH);
+        if (face != null) {
+          X = 16 - face.u2();
+        }else }
+
+      face = faceUVs.get(Direction.EAST);
+      if (face != null) {
+        Y = face.u1();
+      } else {
+        face = faceUVs.get(Direction.WEST);
+        if (face != null)
+          Y = 16 - face.u2();
+      }
+
+      face = faceUVs.get(Direction.UP);
+      if (face != null) {
+        Z = 0;
+      } else {
+        face = faceUVs.get(Direction.DOWN);
+        if (face != null)
+          Z = 0;
+      }
+
+      return new Vector3f(X, Y, Z);
     }
 
     public int textureRotation(Direction direction) {
@@ -75,5 +104,6 @@ public final class Blockbench_GroupModel {
     }
   }
 
-  public record FaceUV(int rotation, float u1, float v1, float u2, float v2) {}
+  public record FaceUV(int rotation, float u1, float v1, float u2, float v2) {
+  }
 }
