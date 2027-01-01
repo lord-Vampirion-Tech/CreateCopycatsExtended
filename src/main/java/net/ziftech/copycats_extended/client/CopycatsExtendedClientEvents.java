@@ -191,19 +191,15 @@ public final class CopycatsExtendedClientEvents {
   private static void registerChainDriveModel(ModelEvent.ModifyBakingResult event) {
     var block = ModBlocks.COPYCAT_CHAIN_DRIVE.get();
     var single = loadTranslucentModel(event, "copycat_encased_chain_drive/single");
-    var endHorizontal = loadTranslucentModel(event, "copycat_encased_chain_drive/end_horizontal");
-    var endVertical = loadTranslucentModel(event, "copycat_encased_chain_drive/end_vertical");
-    var middleHorizontal = loadTranslucentModel(event, "copycat_encased_chain_drive/middle_horizontal");
-    var middleVertical = loadTranslucentModel(event, "copycat_encased_chain_drive/middle_vertical");
+    var end = loadTranslucentModel(event, "copycat_encased_chain_drive/end");
+    var middle = loadTranslucentModel(event, "copycat_encased_chain_drive/middle");
 
     registerModel(event, block, state -> {
       var part = state.getValue(ChainDriveBlock.PART);
       var groups = switch (part) {
         case NONE -> single;
-        case START, END -> state.getValue(ChainDriveBlock.AXIS).isVertical()
-          ? endVertical : endHorizontal;
-        case MIDDLE -> state.getValue(CopycatChainDriveBlock.AXIS).isVertical()
-          ? middleVertical : middleHorizontal;
+        case START, END -> end;
+        case MIDDLE -> middle;
       };
       return new CopycatChainDriveModelCore(groups);
     });
