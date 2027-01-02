@@ -1,0 +1,36 @@
+{
+  "parent": "block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "create:block/conveyor_port",
+    "guard": "create:block/conveyor_port"
+  },
+  "elements": [
+    {
+      "name": "left_guard",
+      "from": [0, 2, 15],
+      "to": [7, 12, 26],
+      "faces": {
+        "north": {"texture": "#guard"},
+        "east": {"texture": "#guard"},
+        "south": {"texture": "#guard"},
+        "west": {"texture": "#guard"},
+        "up": {"texture": "#guard"},
+        "down": {"texture": "#guard"}
+      }
+    },
+    {
+      "name": "right_guard",
+      "from": [16, 2, 15],
+      "to": [23, 12, 26],
+      "faces": {
+        "north": {"texture": "#guard"},
+        "east": {"texture": "#guard"},
+        "south": {"texture": "#guard"},
+        "west": {"texture": "#guard"},
+        "up": {"texture": "#guard"},
+        "down": {"texture": "#guard"}
+      }
+    }
+  ]
+}
