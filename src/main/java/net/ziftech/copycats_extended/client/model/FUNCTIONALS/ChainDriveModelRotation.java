@@ -51,24 +51,29 @@ public final class ChainDriveModelRotation {
 
     switch (axis) {
       case X -> {
-        //TODO: сделать поворот моделй нужным образом. у меня не вышло :(
+        x = 90;
+        z = 90;
+        if (alongFirst) {
+          y = part == ChainDriveBlock.Part.END ? 0 : 180;
+        }else {
+          y = part == ChainDriveBlock.Part.END ? -90 : 90;
+        }
       }
       case Y -> {
+        x = 90;
         if (alongFirst) {
           if (part == ChainDriveBlock.Part.END)
             z = 180;
         } else {
           y = part == ChainDriveBlock.Part.END ? 270 : 90;
         }
-        x += 90;
       }
       case Z -> {
         if (alongFirst) {
           if (part == ChainDriveBlock.Part.END)
             y = 180;
-        } else {
+        } else
           z = part == ChainDriveBlock.Part.END ? 90 : -90;
-        }
       }
     }
 
