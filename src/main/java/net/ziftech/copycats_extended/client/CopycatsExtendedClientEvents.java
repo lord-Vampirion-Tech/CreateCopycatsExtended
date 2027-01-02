@@ -106,6 +106,11 @@ public final class CopycatsExtendedClientEvents {
     );
   }
 
+  private static void registerCopycatChainConveyorModel(ModelEvent.ModifyBakingResult event) {
+    registerModel(event, ModBlocks.COPYCAT_CHAIN_CONVEYOR.get(),
+      new CopycatBaseModelCore(loadModel(event, "copycat_chain_conveyor")));
+  }
+
   private static void registerCopycatBaseModel(ModelEvent.ModifyBakingResult event) {
     registerModel(event, ModBlocks.COPYCAT_BASE.get(),
       new CopycatBaseModelCore(loadModel(event, "copycat_base")));
