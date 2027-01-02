@@ -270,6 +270,7 @@ public final class CopycatsExtendedClientEvents {
   }
 
   public static void registerBlockEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
+    event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_CHAIN_CONVEYOR.get(), ChainConveyorRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_ENCASING_SHAFT.get(), ShaftRenderer::new);
     event.registerBlockEntityRenderer(ModBlockEntities.COPYCAT_ENCASED_COGWHEEL.get(),
       context -> com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedCogRenderer.small(context));
