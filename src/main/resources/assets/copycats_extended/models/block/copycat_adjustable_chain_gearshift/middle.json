@@ -2,7 +2,7 @@
 	"format_version": "1.9.0",
 	"credit": "Made Zif_Tech",
 	"textures": {
-		"1": "copycats_extended:block/encased_chain_drive",
+		"1": "copycats_extended:block/adjustable_chain_gearshift",
 		"2": "create:block/encased_chain_drive_middle",
 		"3": "copycats_extended:block/copycat",
 		"particle": "copycats_extended:block/copycat"
