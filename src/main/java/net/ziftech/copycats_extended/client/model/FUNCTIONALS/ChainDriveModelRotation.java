@@ -26,9 +26,13 @@ public final class ChainDriveModelRotation {
     return (quad, sprite) -> {
       for (var vertex : quad.vertices) {
         MutableVec3 point = vertex.xyz;
-        point.subtract(8, 8, 8);
+        point.x -= 8;
+        point.y -= 8;
+        point.z -= 8;
         rotate(point, rotation);
-        point.add(8, 8, 8);
+        point.x += 8;
+        point.y += 8;
+        point.z += 8;
       }
       return true;
     };
