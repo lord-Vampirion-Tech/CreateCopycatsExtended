@@ -139,6 +139,7 @@ modrinth {
     dependencies {
         required.project("create")
         required.project("copycats")
+        optional.project("create-connected")
     }
 
     projectId = modrinth_project_id
@@ -171,6 +172,7 @@ tasks.register("publishCurseForge",
     mainFile.addModLoader("NeoForge")
     mainFile.addEnvironment("Client", "Server")
     mainFile.addJavaVersion("Java 21")
+    mainFile.addOptional("create-connected")
 }
 
 // Publish to both platforms
