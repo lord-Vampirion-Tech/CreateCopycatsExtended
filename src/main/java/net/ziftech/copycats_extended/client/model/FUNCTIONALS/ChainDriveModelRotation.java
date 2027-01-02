@@ -25,7 +25,10 @@ public final class ChainDriveModelRotation {
 
   public static QuadTransform getOriginalRotation(BlockState state) {
     Rotation rotation = getRotation(state, true);
-    return rotate(pivot(8, 8, 8), angle(rotation.x(), rotation.y(), rotation.z()));
+    return rotate(
+      pivot(8, 8, 8),
+      angle(-rotation.x(), -rotation.y(), -rotation.z())
+    );
   }
 
   public static AssemblyTransform getCopycatRotation(BlockState state) {
