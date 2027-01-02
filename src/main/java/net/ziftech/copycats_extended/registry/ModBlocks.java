@@ -23,6 +23,7 @@ import net.ziftech.copycats_extended.block.FunctionalCopycats.DEPOT.CopycatDepot
 import net.ziftech.copycats_extended.block.CopycatBaseBlock;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.ENCASING_SHAFT.CopycatEncasingShaftBlock;
 import net.ziftech.copycats_extended.block.FunctionalCopycats.ENCASING_COGWHEEL.CopycatEncasedCogwheelBlock;
+import net.ziftech.copycats_extended.block.FunctionalCopycats.CHAIN_CONVEYOR.CopycatChainConveyorBlock;
 
 public class ModBlocks {
   public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(CopycatsExtended.MOD_ID);
