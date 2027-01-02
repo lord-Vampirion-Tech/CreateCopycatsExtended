@@ -1,12 +1,15 @@
 package net.ziftech.copycats_extended.client.model.FUNCTIONALS;
 
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.AssemblyTransform;
-import com.copycatsplus.copycats.foundation.copycat.model.assembly.MutableVec3;
 import com.copycatsplus.copycats.foundation.copycat.model.assembly.quad.QuadTransform;
 import com.simibubi.create.content.kinetics.chainDrive.ChainDriveBlock;
 
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.world.level.block.state.BlockState;
+
+import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.angle;
+import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.pivot;
+import static com.copycatsplus.copycats.foundation.copycat.model.assembly.CopycatRenderContext.rotate;
 
 public final class ChainDriveModelRotation {
   private ChainDriveModelRotation() {
@@ -22,20 +25,10 @@ public final class ChainDriveModelRotation {
 
   public static QuadTransform getOriginalRotation(BlockState state) {
     Rotation rotation = getRotation(state, true);
-
-    return (quad, sprite) -> {
-      for (var vertex : quad.vertices) {
-        MutableVec3 point = vertex.xyz;
-        point.x -= 8;
-        point.y -= 8;
-        point.z -= 8;
-        rotate(point, rotation);
-        point.x += 8;
-        point.y += 8;
-        point.z += 8;
-      }
-      return true;
-    };
+    return rotate(
+      pivot(8, 8, 8),
+      angle(-rotation.x(), -rotation.y(), -rotation.z())
+    );
   }
 
   public static AssemblyTransform getCopycatRotation(BlockState state) {
@@ -45,40 +38,6 @@ public final class ChainDriveModelRotation {
       transform.rotateY(rotation.y());
       transform.rotateZ(rotation.z());
     };
-  }
-
-  private static void rotate(MutableVec3 point, Rotation rotation) {
-    double x = point.x;
-    double y = point.y;
-    double z = point.z;
-
-    if (rotation.x() != 0) {
-      double angle = Math.toRadians(rotation.x());
-      double sin = Math.sin(angle);
-      double cos = Math.cos(angle);
-      point.y = y * cos + z * sin;
-      point.z = z * cos - y * sin;
-      y = point.y;
-      z = point.z;
-    }
-
-    if (rotation.y() != 0) {
-      double angle = Math.toRadians(rotation.y());
-      double sin = Math.sin(angle);
-      double cos = Math.cos(angle);
-      point.x = x * cos - z * sin;
-      point.z = z * cos + x * sin;
-      x = point.x;
-      z = point.z;
-    }
-
-    if (rotation.z() != 0) {
-      double angle = Math.toRadians(rotation.z());
-      double sin = Math.sin(angle);
-      double cos = Math.cos(angle);
-      point.x = x * cos + y * sin;
-      point.y = y * cos - x * sin;
-    }
   }
 
   private static Rotation getRotation(BlockState state, boolean original) {
