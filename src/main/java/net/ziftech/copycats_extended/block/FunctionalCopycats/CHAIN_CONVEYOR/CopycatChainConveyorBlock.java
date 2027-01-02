@@ -3,7 +3,7 @@ package net.ziftech.copycats_extended.block.FunctionalCopycats.CHAIN_CONVEYOR;
 import com.copycatsplus.copycats.foundation.copycat.ICopycatBlock;
 import com.copycatsplus.copycats.utility.InteractionUtils;
 import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorBlock;
-import com.simibubi.create.content.logistics.packagePort.frogport.FrogportBlock;
+import com.simibubi.create.AllBlocks;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -59,7 +59,7 @@ public class CopycatChainConveyorBlock extends ChainConveyorBlock implements ICo
   @Override
   public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
       Player player, InteractionHand hand, BlockHitResult hit) {
-    if (stack.is(Items.CHAIN) || FrogportBlock.class.isInstance(level.getBlockState(pos).getBlock()))
+    if (stack.is(Items.CHAIN) || AllBlocks.PACKAGE_FROGPORT.isIn(stack))
       return super.useItemOn(stack, state, level, pos, player, hand, hit);
     return ICopycatBlock.super.useItemOn(stack, state, level, pos, player, hand, hit);
   }
