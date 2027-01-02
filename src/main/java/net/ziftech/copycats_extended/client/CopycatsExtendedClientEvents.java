@@ -295,6 +295,11 @@ public final class CopycatsExtendedClientEvents {
     RadialWrenchMenu.registerRotationProperty(FunctionalCopycatProperties.SHOW_INDICATORS, "Indicators");
 
     event.enqueueWork(() -> {
+      SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_CHAIN_CONVEYOR.get())
+        .factory(ChainConveyorVisual::new)
+        .skipVanillaRender(be -> false)
+        .apply();
+
       SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_ENCASED_COGWHEEL.get())
         .factory(com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedCogVisual::small)
         .skipVanillaRender(be -> false)
