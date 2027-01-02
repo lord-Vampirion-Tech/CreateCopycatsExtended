@@ -22,6 +22,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
+import net.ziftech.copycats_extended.block.FunctionalCopycats.FunctionalCopycatProperties;
 import net.ziftech.copycats_extended.registry.ModBlockEntities;
 import net.ziftech.copycats_extended.registry.ModItems;
 
@@ -53,7 +54,12 @@ public class CopycatChainConveyorBlock extends ChainConveyorBlock implements ICo
 
   @Override
   public InteractionResult onSneakWrenched(BlockState state, UseOnContext context) {
-    return super.onSneakWrenched(state, context);
+    return FunctionalCopycatProperties.onSneakWrenched(
+      state,
+      context,
+      () -> ICopycatBlock.super.onWrenched(state, context),
+      () -> super.onSneakWrenched(state, context)
+    );
   }
 
   @Override
