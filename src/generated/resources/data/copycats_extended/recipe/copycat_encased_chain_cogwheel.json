@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create_connected:encased_chain_cogwheel"
+    },
+    {
+      "item": "copycats:copycat_block"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "copycats_extended:copycat_encased_chain_cogwheel"
+  }
+}
