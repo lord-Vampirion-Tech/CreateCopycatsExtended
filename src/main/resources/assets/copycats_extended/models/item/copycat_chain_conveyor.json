@@ -1,3 +1,6 @@
 {
-  "parent": "copycats_extended:block/copycat_chain_conveyor"
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "copycats_extended:block/copycat"
+  }
 }
