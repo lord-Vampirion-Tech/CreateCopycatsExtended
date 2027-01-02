@@ -70,6 +70,7 @@ public final class CopycatsExtendedClientEvents {
 
   public static void modifyBakingResult(ModelEvent.ModifyBakingResult event) {
     registerCopycatBaseModel(event);
+    registerCopycatChainConveyorModel(event);
     registerCopycatEncasingShaftModel(event);
     registerCopycatEncasedCogwheelModels(event);
     registerDrillModel(event);
