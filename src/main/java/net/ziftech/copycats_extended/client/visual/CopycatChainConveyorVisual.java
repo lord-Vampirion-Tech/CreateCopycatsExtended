@@ -31,13 +31,57 @@ import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.phys.Vec3;
 
 public class CopycatChainConveyorVisual extends SingleAxisRotatingVisual<ChainConveyorBlockEntity> implements SimpleDynamicVisual, SimpleTickableVisual {
+    private final java.util.List<TransformedInstance> guards = new java.util.ArrayList<>();
     private final SmartRecycler<ResourceLocation, TransformedInstance> boxes;
     private final SmartRecycler<ResourceLocation, TransformedInstance> rigging;
 
     public CopycatChainConveyorVisual(VisualizationContext context, ChainConveyorBlockEntity blockEntity, float partialTick) {
         super(context, blockEntity, partialTick, Models.partial(AllPartialModels.CHAIN_CONVEYOR_SHAFT));
+        setupGuards();
         boxes = new SmartRecycler<>(key -> instancerProvider().instancer(InstanceTypes.TRANSFORMED, Models.partial(AllPartialModels.PACKAGES.get(key))).createInstance());
         rigging = new SmartRecycler<>(key -> instancerProvider().instancer(InstanceTypes.TRANSFORMED, Models.partial(AllPartialModels.PACKAGE_RIGGING.get(key))).createInstance());
+    }
+
+    @Override
+    public void update(float pt) {
+        super.update(pt);
+        setupGuards();
+    }
+
+    private void setupGuards() {
+        for (TransformedInstance guard : guards)
+            guard.delete();
+        guards.clear();
+
+        var model = Models.partial(ResourceLocation.fromNamespaceAndPath(
+            "copycats_extended", "block/copycat_chain_conveyor_guard"
+        ));
+        var instancer = instancerProvider().instancer(InstanceTypes.TRANSFORMED, model);
+
+        for (BlockPos blockPos : blockEntity.connections) {
+            ChainConveyorBlockEntity.ConnectionStats stats = blockEntity.connectionStats.get(blockPos);
+            if (stats == null)
+                continue;
+
+            Vec3 diff = stats.end().subtract(stats.start());
+            float yaw = Mth.RAD_TO_DEG * (float) Mth.atan2(diff.x, diff.z);
+
+            TransformedInstance guard = instancer.createInstance();
+            guard.translate(getVisualPosition())
+                .center()
+                .rotateYDegrees(yaw)
+                .uncenter()
+                .light(rotatingModel.light)
+                .setChanged();
+            guards.add(guard);
+        }
+    }
+
+    @Override
+    public void updateLight(float partialTick) {
+        super.updateLight(partialTick);
+        for (TransformedInstance guard : guards)
+            relight(guard);
     }
 
     @Override
@@ -99,7 +143,7 @@ public class CopycatChainConveyorVisual extends SingleAxisRotatingVisual<ChainCo
     @Override
     protected void _delete() {
         super._delete();
-        boxes.delete();
+        for (TransformedInstance guard : guards)\n            guard.delete();\n        guards.clear();\n        boxes.delete();
         rigging.delete();
     }
 }
