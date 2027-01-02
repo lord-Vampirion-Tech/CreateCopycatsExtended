@@ -16,6 +16,11 @@ public final class ChainDriveModelRotation {
   }
 
   private record Rotation(int x, int y, int z) {
+    private Rotation {
+      x = Math.floorMod(x, 360);
+      y = Math.floorMod(y, 360);
+      z = Math.floorMod(z, 360);
+    }
   }
 
   public static QuadTransform getOriginalRotation(BlockState state) {
@@ -65,4 +70,6 @@ public final class ChainDriveModelRotation {
       );
     };
   }
+
+
 }
