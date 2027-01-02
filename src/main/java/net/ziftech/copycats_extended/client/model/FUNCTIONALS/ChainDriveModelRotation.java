@@ -62,7 +62,7 @@ public final class ChainDriveModelRotation {
       );
 
       case Y -> new Rotation(
-        90,
+        alongFirst ? (end ? 270 : 90) : 90,
         alongFirst ? 0 : (end ? 270 : 90),
         alongFirst && end ? 180 : 0
       );
