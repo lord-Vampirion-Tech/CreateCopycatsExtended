@@ -209,27 +209,22 @@ public final class CopycatsExtendedClientEvents {
     var block = ModBlocks.COPYCAT_ADJUSTABLE_CHAIN_GEARSHIFT.get();
     var single = loadTranslucentModel(event, "copycat_adjustable_chain_gearshift/single");
     var singlePowered = loadTranslucentModel(event, "copycat_adjustable_chain_gearshift/single_powered");
-    var endHorizontal = loadTranslucentModel(event, "copycat_adjustable_chain_gearshift/end_horizontal");
-    var endHorizontalPowered = loadTranslucentModel(event, "copycat_adjustable_chain_gearshift/end_horizontal_powered");
-    var endVertical = loadTranslucentModel(event, "copycat_adjustable_chain_gearshift/end_vertical");
-    var endVerticalPowered = loadTranslucentModel(event, "copycat_adjustable_chain_gearshift/end_vertical_powered");
-    var middleHorizontal = loadTranslucentModel(event, "copycat_adjustable_chain_gearshift/middle_horizontal");
-    var middleHorizontalPowered = loadTranslucentModel(event, "copycat_adjustable_chain_gearshift/middle_horizontal_powered");
-    var middleVertical = loadTranslucentModel(event, "copycat_adjustable_chain_gearshift/middle_vertical");
-    var middleVerticalPowered = loadTranslucentModel(event, "copycat_adjustable_chain_gearshift/middle_vertical_powered");
+    var end = loadTranslucentModel(event, "copycat_adjustable_chain_gearshift/end");
+    var endPowered = loadTranslucentModel(event, "copycat_adjustable_chain_gearshift/end_powered");
+    var middle = loadTranslucentModel(event, "copycat_adjustable_chain_gearshift/middle");
+    var middlePowered = loadTranslucentModel(event, "copycat_adjustable_chain_gearshift/middle_powered");
 
     registerModel(event, block, state -> {
       var part = state.getValue(ChainDriveBlock.PART);
-      boolean vertical = state.getValue(ChainDriveBlock.AXIS).isVertical();
       var groups = switch (part) {
         case NONE -> single;
-        case START, END -> vertical ? endVertical : endHorizontal;
-        case MIDDLE -> vertical ? middleVertical : middleHorizontal;
+        case START, END -> end;
+        case MIDDLE -> middle;
       };
       var powered = switch (part) {
         case NONE -> singlePowered;
-        case START, END -> vertical ? endVerticalPowered : endHorizontalPowered;
-        case MIDDLE -> vertical ? middleVerticalPowered : middleHorizontalPowered;
+        case START, END -> endPowered;
+        case MIDDLE -> middlePowered;
       };
       return new CopycatAdjustableChainGearshiftModelCore(groups, powered.originalModel());
     });
