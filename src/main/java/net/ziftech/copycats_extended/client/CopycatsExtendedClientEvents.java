@@ -9,7 +9,7 @@ import com.simibubi.create.content.kinetics.base.SingleAxisRotatingVisual;
 import com.simibubi.create.content.kinetics.base.ShaftRenderer;
 import com.simibubi.create.content.kinetics.chainDrive.ChainDriveBlock;
 import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorRenderer;
-import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorVisual;
+import net.ziftech.copycats_extended.client.visual.CopycatChainConveyorVisual;
 import com.simibubi.create.content.kinetics.drill.DrillRenderer;
 import com.simibubi.create.content.kinetics.gearbox.GearboxRenderer;
 import com.simibubi.create.content.kinetics.gearbox.GearboxVisual;
@@ -296,7 +296,7 @@ public final class CopycatsExtendedClientEvents {
 
     event.enqueueWork(() -> {
       SimpleBlockEntityVisualizer.builder(ModBlockEntities.COPYCAT_CHAIN_CONVEYOR.get())
-        .factory(ChainConveyorVisual::new)
+        .factory(CopycatChainConveyorVisual::new)
         .skipVanillaRender(be -> false)
         .apply();
 
