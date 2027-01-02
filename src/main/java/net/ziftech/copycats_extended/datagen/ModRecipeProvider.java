@@ -48,6 +48,7 @@ public class ModRecipeProvider extends RecipeProvider {
 
     if (ModList.get().isLoaded("create_connected")) {
       recipes.addAll(List.of(
+        Map.entry(CreateConnectedRegistration.COPYCAT_CHAIN_COGWHEEL_ITEM, "create_connected:encased_chain_cogwheel"),
         Map.entry(CreateConnectedRegistration.COPYCAT_INVERTED_CLUTCH_ITEM, "create_connected:inverted_clutch"),
         Map.entry(CreateConnectedRegistration.COPYCAT_INVERTED_GEARSHIFT_ITEM, "create_connected:inverted_gearshift"),
         Map.entry(CreateConnectedRegistration.COPYCAT_PARALLEL_GEARBOX_ITEM, "create_connected:parallel_gearbox"),
