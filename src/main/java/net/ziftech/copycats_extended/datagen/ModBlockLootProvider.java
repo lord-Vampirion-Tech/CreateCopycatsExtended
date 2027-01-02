@@ -6,10 +6,12 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.neoforged.fml.ModList;
 
 import net.minecraft.data.loot.BlockLootSubProvider;
 
 import net.ziftech.copycats_extended.registry.ModBlocks;
+import net.ziftech.copycats_extended.registry.CreateConnectedRegistration;
 import org.jetbrains.annotations.NotNull;
 
 public final class ModBlockLootProvider extends BlockLootSubProvider {
@@ -33,8 +35,11 @@ public final class ModBlockLootProvider extends BlockLootSubProvider {
 
   @Override
   protected @NotNull Iterable<Block> getKnownBlocks() {
-    return ModBlocks.BLOCKS.getEntries().stream()
+    java.util.List<Block> blocks = new java.util.ArrayList<>(ModBlocks.BLOCKS.getEntries().stream()
       .map(entry -> (Block) entry.value())
-      .toList();
+      .toList());
+    if (ModList.get().isLoaded("create_connected"))
+      CreateConnectedRegistration.BLOCKS.getEntries().forEach(entry -> blocks.add(entry.value()));
+    return blocks;
   }
 }
