@@ -52,6 +52,11 @@ public class CopycatChainConveyorBlock extends ChainConveyorBlock implements ICo
   }
 
   @Override
+  public InteractionResult onWrenched(BlockState state, UseOnContext context) {
+    return super.onWrenched(state, context);
+  }
+
+  @Override
   public InteractionResult onSneakWrenched(BlockState state, UseOnContext context) {
     return FunctionalCopycatProperties.onSneakWrenched(
       state,
