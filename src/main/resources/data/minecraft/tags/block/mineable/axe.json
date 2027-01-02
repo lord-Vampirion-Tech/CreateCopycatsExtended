@@ -12,6 +12,11 @@
     "copycats_extended:adjustable_chain_gearshift",
     "copycats_extended:copycat_encasing_shaft",
     "copycats_extended:copycat_encased_cogwheel",
-    "copycats_extended:copycat_encased_large_cogwheel"
+    "copycats_extended:copycat_encased_large_cogwheel",
+    "copycats_extended:copycat_encased_chain_cogwheel",
+    "copycats_extended:copycat_inverted_clutch",
+    "copycats_extended:copycat_inverted_gearshift",
+    "copycats_extended:copycat_parallel_gearbox",
+    "copycats_extended:copycat_six_way_gearbox"
   ]
 }
