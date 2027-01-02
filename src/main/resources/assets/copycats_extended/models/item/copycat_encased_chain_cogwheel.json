@@ -1,6 +1,7 @@
 {
 	"format_version": "1.9.0",
 	"credit": "Made Zif_Tech",
+	"render_type": "minecraft:translucent",
 	"textures": {
 		"1": "copycats_extended:block/copycat_shaft",
 		"3": "create:block/axis",
