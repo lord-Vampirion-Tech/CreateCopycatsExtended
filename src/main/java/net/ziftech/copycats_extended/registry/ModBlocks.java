@@ -79,6 +79,11 @@ public class ModBlocks {
     () -> new CopycatChainDriveBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL).strength(1.5F, 6.0F).noOcclusion())
   );
 
+  public static final DeferredBlock<CopycatChainConveyorBlock> COPYCAT_CHAIN_CONVEYOR = BLOCKS.register(
+    "copycat_chain_conveyor",
+    () -> new CopycatChainConveyorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(1.5F, 6.0F).noOcclusion())
+  );
+
   public static final DeferredBlock<CopycatAdjustableChainGearshiftBlock> COPYCAT_ADJUSTABLE_CHAIN_GEARSHIFT = BLOCKS.register(
     "adjustable_chain_gearshift",
     () -> new CopycatAdjustableChainGearshiftBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NETHER).strength(1.5F, 6.0F).noOcclusion())
