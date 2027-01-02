@@ -86,6 +86,9 @@ dependencies {
 }
 
 tasks.withType(ProcessResources).configureEach {
+    exclude 'assets/create/**'
+    exclude 'assets/create_connected/**'
+
     def replaceProperties = [
             minecraft_version: minecraft_version,
             neoforge_version : neoforge_version,
