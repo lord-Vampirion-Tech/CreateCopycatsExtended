@@ -36,6 +36,8 @@ public class CreateConnectedPonderPlugin implements PonderPlugin {
 
   @Override
   public void registerScenes(PonderSceneRegistrationHelper<ResourceLocation> helper) {
+    addScene(helper, new String[]{"copycat_encased_chain_cogwheel"}, "chain_cogwheel",
+      "ChainCogwheelScenes", "chainCogwheelAsRelay");
     addScene(helper, new String[]{"copycat_inverted_clutch"}, "inverted_clutch",
       "InvertedClutchScenes", "invertedClutch");
     addScene(helper, new String[]{"copycat_inverted_gearshift"}, "inverted_gearshift",
