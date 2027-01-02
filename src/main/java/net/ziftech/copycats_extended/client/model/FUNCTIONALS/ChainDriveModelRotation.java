@@ -51,7 +51,7 @@ public final class ChainDriveModelRotation {
 
     switch (axis) {
       case X -> {
-
+        //TODO: сделать поворот моделй нужным образом. у меня не вышло :(
       }
       case Y -> {
         if (alongFirst) {
