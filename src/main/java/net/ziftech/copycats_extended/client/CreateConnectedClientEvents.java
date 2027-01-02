@@ -101,22 +101,18 @@ public final class CreateConnectedClientEvents {
   private static void registerChainCogwheelModel(ModelEvent.ModifyBakingResult event) {
     var single = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID,
       "models/block/create_connected/copycat_encased_chain_cogwheel/single.json"), event.getTextureGetter(), true);
-    var endHorizontal = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID,
-      "models/block/create_connected/copycat_encased_chain_cogwheel/end_horizontal.json"), event.getTextureGetter(), true);
-    var endVertical = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID,
-      "models/block/create_connected/copycat_encased_chain_cogwheel/end_vertical.json"), event.getTextureGetter(), true);
-    var middleHorizontal = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID,
-      "models/block/create_connected/copycat_encased_chain_cogwheel/middle_horizontal.json"), event.getTextureGetter(), true);
-    var middleVertical = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID,
-      "models/block/create_connected/copycat_encased_chain_cogwheel/middle_vertical.json"), event.getTextureGetter(), true);
+    var end = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID,
+      "models/block/create_connected/copycat_encased_chain_cogwheel/end.json"), event.getTextureGetter(), true);
+    var middle = Blockbench_GroupModel.loadModel(ResourceLocation.fromNamespaceAndPath(CopycatsExtended.MOD_ID,
+      "models/block/create_connected/copycat_encased_chain_cogwheel/middle.json"), event.getTextureGetter(), true);
 
     Block block = CreateConnectedRegistration.COPYCAT_CHAIN_COGWHEEL.get();
     for (BlockState state : block.getStateDefinition().getPossibleStates()) {
       var part = state.getValue(ChainDriveBlock.PART);
       var groups = switch (part) {
         case NONE -> single;
-        case START, END -> state.getValue(ChainDriveBlock.AXIS).isVertical() ? endVertical : endHorizontal;
-        case MIDDLE -> state.getValue(ChainDriveBlock.AXIS).isVertical() ? middleVertical : middleHorizontal;
+        case START, END -> end;
+        case MIDDLE -> middle;
       };
       var location = BlockModelShaper.stateToModelLocation(state);
       event.getModels().computeIfPresent(location, (modelLocation, originalModel) ->

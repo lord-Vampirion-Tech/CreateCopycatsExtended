@@ -13,7 +13,8 @@ import net.minecraft.resources.ResourceLocation;
 import org.joml.Vector3f;
 
 public final class Blockbench_GroupModel {
-  private Blockbench_GroupModel() {}
+  private Blockbench_GroupModel() {
+  }
 
   public static GroupModel loadModel(
     ResourceLocation modelLocation,
@@ -35,17 +36,18 @@ public final class Blockbench_GroupModel {
     List<Piece> originalPieces,
     List<Piece> indicatorPieces,
     List<Piece> copycatPieces
-  ) {}
+  ) {
+  }
 
   public record Metadata(List<MetadataOperation> operations) {
     static final Metadata EMPTY = new Metadata(List.of());
   }
 
-  public sealed interface MetadataOperation permits TextureMoveOperation, TextureSideOperation {}
+  public sealed interface MetadataOperation permits TextureSideOperation {
+  }
 
-  public record TextureMoveOperation(float x, float y, float z) implements MetadataOperation {}
-
-  public record TextureSideOperation(Direction currentDir, Direction secondDir) implements MetadataOperation {}
+  public record TextureSideOperation(Direction currentDir, Direction secondDir) implements MetadataOperation {
+  }
 
   public record Piece(
     String name,
@@ -60,17 +62,41 @@ public final class Blockbench_GroupModel {
     Map<Direction, FaceUV> faceUVs
   ) {
     public Vector3f textureMove() {
-      float x = 0;
-      float y = 0;
-      float z = 0;
-      for (MetadataOperation operation : metadata.operations()) {
-        if (operation instanceof TextureMoveOperation(float x1, float y1, float z1)) {
-          x += x1;
-          y += y1;
-          z += z1;
-        }
+      float X = 0;
+      float Y = 0;
+      float Z = 0;
+
+      if (faceUVs.containsKey(Direction.NORTH)) {
+        X = 16 - faceUVs.get(Direction.NORTH).u2();
+      } else if (faceUVs.containsKey(Direction.SOUTH)) {
+        X = faceUVs.get(Direction.SOUTH).u1();
+      } else if (faceUVs.containsKey(Direction.UP)) {
+        X = faceUVs.get(Direction.UP).u1();
+      } else if (faceUVs.containsKey(Direction.DOWN)) {
+        X = faceUVs.get(Direction.DOWN).u1();
       }
-      return new Vector3f(x, y, z);
+
+      if (faceUVs.containsKey(Direction.WEST)) {
+        Z = faceUVs.get(Direction.WEST).u1();
+      } else if (faceUVs.containsKey(Direction.EAST)) {
+        Z = 16 - faceUVs.get(Direction.EAST).u2();
+      } else if (faceUVs.containsKey(Direction.UP)) {
+        Z = faceUVs.get(Direction.UP).v1();
+      } else if (faceUVs.containsKey(Direction.DOWN)) {
+        Z = 16 - faceUVs.get(Direction.DOWN).v2();
+      }
+
+      if (faceUVs.containsKey(Direction.NORTH)) {
+        Y = 16 - faceUVs.get(Direction.NORTH).v2();
+      } else if (faceUVs.containsKey(Direction.SOUTH)) {
+        Y = 16 - faceUVs.get(Direction.SOUTH).v2();
+      } else if (faceUVs.containsKey(Direction.WEST)) {
+        Y = 16 - faceUVs.get(Direction.WEST).v2();
+      } else if (faceUVs.containsKey(Direction.EAST)) {
+        Y = 16 - faceUVs.get(Direction.EAST).v2();
+      }
+
+      return new Vector3f(X, Y, Z);
     }
 
     public int textureRotation(Direction direction) {
@@ -79,5 +105,6 @@ public final class Blockbench_GroupModel {
     }
   }
 
-  public record FaceUV(int rotation) {}
+  public record FaceUV(int rotation, float u1, float v1, float u2, float v2) {
+  }
 }
